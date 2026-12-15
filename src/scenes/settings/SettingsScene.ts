@@ -1,0 +1,108 @@
+import type { AppContext } from '../../app/context';
+import type { Scene } from '../../app/routes';
+import type { Settings } from '../../core/save';
+import { LOCALES, MESSAGES } from '../../i18n';
+import { screenHeader, toggle } from '../../ui/components';
+import { toast } from '../../ui/dialog';
+import { h } from '../../ui/dom';
+import { devMenu } from './devMenu';
+
+const DEV_UNLOCK_TAPS = 7;
+const DEVICE_LANGUAGE = '';
+/** Survives leaving the screen, not an app restart. */
+let devUnlocked = false;
+
+export function createSettingsScene(ctx: AppContext): Scene {
+  const { t } = ctx;
+  const body = h('div', { className: 'screen-body' });
+
+  const setSetting = (change: Partial<Settings>): void => {
+    ctx.update((save) => ({ ...save, settings: { ...save.settings, ...change } }));
+  };
+
+  const render = (): void => {
+    const { settings } = ctx.save;
+    const language = h('select', {
+      className: 'select',
+      attrs: { 'aria-label': t('settings.language'), 'data-testid': 'language' },
+    });
+    language.append(
+      h('option', { text: t('settings.languageAuto'), attrs: { value: DEVICE_LANGUAGE } }),
+    );
+    for (const locale of LOCALES) {
+      language.append(
+        h('option', { text: MESSAGES[locale]['language.name'], attrs: { value: locale } }),
+      );
+    }
+    language.value = settings.language ?? DEVICE_LANGUAGE;
+    language.addEventListener('change', () => {
+      setSetting({ language: language.value === DEVICE_LANGUAGE ? null : language.value });
+      ctx.refresh();
+    });
+
+    let taps = 0;
+    const version = h('button', {
+      className: 'version',
+      attrs: { type: 'button', 'data-testid': 'version' },
+      text: t('settings.version', { v: __APP_VERSION__ }),
+      on: {
+        click: () => {
+          if (devUnlocked) return;
+          taps++;
+          if (taps < DEV_UNLOCK_TAPS) return;
+          devUnlocked = true;
+          toast(ctx.root, t('dev.unlocked'));
+          render();
+        },
+      },
+    });
+
+    body.replaceChildren(
+      h(
+        'section',
+        { className: 'panel list' },
+        toggle(
+          t('settings.sound'),
+          settings.sound,
+          (value) => {
+            setSetting({ sound: value });
+            ctx.services.audio.setEnabled(value);
+            ctx.feedback('button');
+          },
+          undefined,
+          'setting-sound',
+        ),
+        toggle(
+          t('settings.haptics'),
+          settings.haptics,
+          (value) => {
+            setSetting({ haptics: value });
+            ctx.services.haptics.setEnabled(value);
+            ctx.services.haptics.fire('light');
+          },
+          undefined,
+          'setting-haptics',
+        ),
+        toggle(
+          t('settings.colorblind'),
+          settings.colorblind,
+          (value) => setSetting({ colorblind: value }),
+          t('settings.colorblind.desc'),
+          'setting-colorblind',
+        ),
+        h('label', { className: 'setting' }, h('span', { text: t('settings.language') }), language),
+      ),
+      ...(devUnlocked ? [devMenu(ctx, render)] : []),
+      version,
+    );
+  };
+  render();
+
+  const element = h(
+    'main',
+    { className: 'screen' },
+    screenHeader(t('settings.title'), () => ctx.navigate({ name: 'home' }), t('common.back')),
+    body,
+  );
+  return { element };
+}
