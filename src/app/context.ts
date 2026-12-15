@@ -1,0 +1,37 @@
+import type { FeatureFlags } from '../config/flags';
+import type { SaveData } from '../core/save';
+import type { Locale, Translate } from '../i18n';
+import type { FakeAdService } from '../services/ads/FakeAdService';
+import type { AdService } from '../services/ads/AdService';
+import type { AnalyticsService } from '../services/analytics/AnalyticsService';
+import type { AudioService, SoundCue } from '../services/audio/AudioService';
+import type { HapticCue, HapticsService } from '../services/haptics/HapticsService';
+import type { PurchaseService } from '../services/purchase/PurchaseService';
+import type { DialogHost } from '../ui/dialog';
+import type { Route } from './routes';
+
+export interface Services {
+  readonly ads: AdService;
+  /** The fake backend itself, for the developer menu's "no fill" switch. */
+  readonly fakeAds: FakeAdService;
+  readonly purchases: PurchaseService;
+  readonly analytics: AnalyticsService;
+  readonly audio: AudioService;
+  readonly haptics: HapticsService;
+}
+
+/** Everything a scene may touch; scenes never reach for globals. */
+export interface AppContext {
+  readonly root: HTMLElement;
+  readonly dialogs: DialogHost;
+  readonly services: Services;
+  readonly t: Translate;
+  readonly locale: Locale;
+  readonly save: SaveData;
+  readonly flags: FeatureFlags;
+  update(change: (save: SaveData) => SaveData): void;
+  navigate(route: Route): void;
+  /** Re-reads language and settings and redraws the current screen. */
+  refresh(): void;
+  feedback(sound: SoundCue, haptic?: HapticCue): void;
+}

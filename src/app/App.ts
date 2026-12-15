@@ -1,0 +1,126 @@
+import { resolveFlags, type FeatureFlags } from '../config/flags';
+import type { SaveData, SaveStore } from '../core/save';
+import {
+  createTranslator,
+  detectLocale,
+  isLocale,
+  isRightToLeft,
+  type Locale,
+  type Translate,
+} from '../i18n';
+import { FakeAdService } from '../services/ads/FakeAdService';
+import { TrackedAdService } from '../services/ads/TrackedAdService';
+import { LocalQueueAnalytics } from '../services/analytics/LocalQueueAnalytics';
+import { AudioService, type SoundCue } from '../services/audio/AudioService';
+import { HapticsService, type HapticCue } from '../services/haptics/HapticsService';
+import { FakePurchaseService } from '../services/purchase/FakePurchaseService';
+import type { KeyValueStorage } from '../services/storage/keyValue';
+import { DialogHost } from '../ui/dialog';
+import { confirmFakePurchase, presentFakeAd } from '../ui/overlays';
+import type { AppContext, Services } from './context';
+import type { Route, Scene } from './routes';
+import { createScene } from './scenes';
+import { installTestHooks } from './testHooks';
+
+/** Composition root: owns the save, the services and whichever scene is on screen. */
+export class App implements AppContext {
+  readonly dialogs: DialogHost;
+  readonly services: Services;
+  private current: { route: Route; scene: Scene } | null = null;
+  private data: SaveData;
+  private translate: Translate;
+  private language: Locale;
+
+  constructor(
+    readonly root: HTMLElement,
+    private readonly store: SaveStore,
+    storage: KeyValueStorage,
+  ) {
+    this.data = store.load();
+    this.language = this.resolveLocale();
+    this.translate = createTranslator(this.language);
+    this.dialogs = new DialogHost(root);
+    const analytics = new LocalQueueAnalytics(storage);
+    const fakeAds = new FakeAdService(() => presentFakeAd(root, this.t));
+    this.services = {
+      ads: new TrackedAdService(fakeAds, analytics),
+      fakeAds,
+      purchases: new FakePurchaseService((product) =>
+        confirmFakePurchase(this.dialogs, this.t, product),
+      ),
+      analytics,
+      audio: new AudioService(),
+      haptics: new HapticsService(),
+    };
+    this.applySettings();
+    // Browsers only allow audio after a gesture; the first touch anywhere unlocks it.
+    root.addEventListener('pointerdown', () => this.services.audio.unlock(), { capture: true });
+    installTestHooks(this);
+  }
+
+  get t(): Translate {
+    return this.translate;
+  }
+
+  get locale(): Locale {
+    return this.language;
+  }
+
+  get save(): SaveData {
+    return this.data;
+  }
+
+  get flags(): FeatureFlags {
+    return resolveFlags(this.data.flagOverrides);
+  }
+
+  get route(): Route | null {
+    return this.current?.route ?? null;
+  }
+
+  update(change: (save: SaveData) => SaveData): void {
+    const next = change(this.data);
+    if (next === this.data) return;
+    this.data = next;
+    this.store.save(next);
+  }
+
+  start(route: Route = { name: 'home' }): void {
+    this.navigate(route);
+  }
+
+  navigate(route: Route): void {
+    this.dialogs.closeImmediately();
+    this.current?.scene.destroy?.();
+    this.current?.scene.element.remove();
+    const scene = createScene(this, route);
+    this.current = { route, scene };
+    this.root.prepend(scene.element);
+  }
+
+  refresh(): void {
+    this.language = this.resolveLocale();
+    this.translate = createTranslator(this.language);
+    this.applySettings();
+    if (this.current) this.navigate(this.current.route);
+  }
+
+  feedback(sound: SoundCue, haptic?: HapticCue): void {
+    this.services.audio.play(sound);
+    if (haptic) this.services.haptics.fire(haptic);
+  }
+
+  private resolveLocale(): Locale {
+    const chosen = this.data.settings.language;
+    return isLocale(chosen) ? chosen : detectLocale(navigator.languages);
+  }
+
+  private applySettings(): void {
+    const { settings } = this.data;
+    this.services.audio.setEnabled(settings.sound);
+    this.services.haptics.setEnabled(settings.haptics);
+    document.documentElement.lang = this.language;
+    document.documentElement.dir = isRightToLeft(this.language) ? 'rtl' : 'ltr';
+    document.title = this.translate('app.title');
+  }
+}
