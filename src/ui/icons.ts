@@ -1,0 +1,56 @@
+import { PALETTE } from './theme';
+import { rosette } from './ornament';
+
+/**
+ * Hand-drawn icon set on a 32-unit grid. Shapes are chunky and slightly rounded, like
+ * glaze painted with a brush, rather than thin pictogram strokes.
+ */
+const stroke = (d: string, width = 3.4): string =>
+  `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+const ICONS = {
+  back: stroke('M19.5 6.5 L10 16 L19.5 25.5', 4),
+  close: stroke('M9 9 L23 23 M23 9 L9 23', 4),
+  check: stroke('M7.5 16.5 L13.5 22.5 L24.5 9.5', 4),
+  play: '<path d="M11 6.8 Q9 5.7 9 8 V24 Q9 26.3 11 25.2 L25 17.6 Q27 16 25 14.4 Z" fill="currentColor"/>',
+  pause:
+    '<rect x="8" y="6.5" width="5.6" height="19" rx="2.6" fill="currentColor"/><rect x="18.4" y="6.5" width="5.6" height="19" rx="2.6" fill="currentColor"/>',
+  gear: (() => {
+    const petals = Array.from({ length: 8 }, (_, i) => {
+      const a = (Math.PI / 4) * i;
+      return `<circle cx="${(16 + 10.4 * Math.cos(a)).toFixed(2)}" cy="${(16 + 10.4 * Math.sin(a)).toFixed(2)}" r="3.6" fill="currentColor"/>`;
+    }).join('');
+    return `${petals}<circle cx="16" cy="16" r="9.6" fill="currentColor"/><circle cx="16" cy="16" r="3.8" class="accent"/>`;
+  })(),
+  coin: `<circle cx="16" cy="16" r="13" fill="${PALETTE.saffron}"/><circle cx="16" cy="16" r="10" fill="none" stroke="${PALETTE.navy}" stroke-opacity="0.35" stroke-width="1.6"/>${rosette(16, 16, 9, PALETTE.white, PALETTE.coral)}`,
+  undo: `${stroke('M11 12.5 H19.5 A6.8 6.8 0 0 1 19.5 26 H12')}<path d="M5.5 12.5 L12.5 6.5 V18.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`,
+  shuffle: `${stroke('M5 10 H10 Q15 10 17 16 Q19 22 24 22 H25')}${stroke('M5 22 H10 Q13 22 14.5 19 M17.5 13 Q19 10 24 10 H25')}<path d="M24 5.5 L29 10 L24 14.5 Z M24 17.5 L29 22 L24 26.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>`,
+  extraSlot:
+    '<path d="M4 15 H28 L25.5 25.5 Q25 27 23.5 27 H8.5 Q7 27 6.5 25.5 Z" fill="currentColor"/><rect x="8.5" y="18" width="4.4" height="5.5" rx="1.2" class="accent"/><rect x="13.8" y="18" width="4.4" height="5.5" rx="1.2" class="accent"/><rect x="19.1" y="18" width="4.4" height="5.5" rx="1.2" class="accent"/>' +
+    stroke('M16 3.5 V11.5 M12 7.5 H20', 3.2),
+  masterHand:
+    '<path d="M21.5 4.5 Q24 2.5 26 4.5 Q28 6.5 25.6 9 L15.5 19.5 L11 15 Z" fill="currentColor"/><path d="M10 16 L14.6 20.6 Q13 26.5 6.5 27.5 Q5 27.7 5.4 26.3 Q7 22 7.6 19.2 Q8 16.6 10 16 Z" class="accent-strong"/><circle cx="24.5" cy="22.5" r="2.4" class="accent-strong"/>',
+  album:
+    '<path d="M6 6.5 Q6 4.5 8 4.5 H24 Q26 4.5 26 6.5 V27.5 L22 25 L18 27.5 V4.5" fill="currentColor"/><rect x="6" y="4.5" width="20" height="23" rx="2.5" fill="currentColor"/>' +
+    rosette(16, 15, 8, PALETTE.creamLight, PALETTE.coral),
+  calendar:
+    '<rect x="4.5" y="6.5" width="23" height="21" rx="3.5" fill="currentColor"/><rect x="9" y="3.5" width="3.4" height="7" rx="1.7" class="accent-strong"/><rect x="19.6" y="3.5" width="3.4" height="7" rx="1.7" class="accent-strong"/>' +
+    rosette(16, 18.5, 8, PALETTE.creamLight, PALETTE.saffron),
+  bazaar:
+    '<path d="M3.5 11 L7 4.5 H25 L28.5 11 Z" fill="currentColor"/><path d="M3.5 11 Q5.7 15 8 11 Q10.3 15 12.6 11 Q14.9 15 17.2 11 Q19.5 15 21.8 11 Q24.1 15 26.4 11 Q27.6 13.4 28.5 11" class="accent-strong"/><rect x="6" y="14" width="20" height="13" rx="2" fill="currentColor"/><rect x="12.5" y="18" width="7" height="9" rx="3.5" class="accent"/>',
+  city: '<path d="M7 27 V17 Q7 9 16 8.5 Q25 9 25 17 V27 Z" fill="currentColor"/><rect x="26" y="6" width="3.2" height="21" rx="1.2" fill="currentColor"/><path d="M27.6 2.5 L29.6 6.2 H25.6 Z" fill="currentColor"/><rect x="13.2" y="18" width="5.6" height="9" rx="2.8" class="accent"/><path d="M16 4 V8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  lock:
+    '<rect x="6.5" y="14" width="19" height="14" rx="3.5" fill="currentColor"/>' +
+    stroke('M10.5 14 V10.5 Q10.5 5 16 5 Q21.5 5 21.5 10.5 V14', 3.4) +
+    '<circle cx="16" cy="20.5" r="2.2" class="accent"/>',
+  restart: `${stroke('M24.5 12 A9.5 9.5 0 1 0 25.5 19')}<path d="M27.5 4.5 V13.5 H18.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>`,
+  sound:
+    '<path d="M5 12.5 H10 L17 6.5 V25.5 L10 19.5 H5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>' +
+    stroke('M21 11.5 Q24 16 21 20.5 M24.5 8 Q30 16 24.5 24', 3),
+} as const;
+
+export type IconName = keyof typeof ICONS;
+
+export function icon(name: IconName, className = ''): string {
+  return `<svg class="icon ${className}" viewBox="0 0 32 32" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
+}
