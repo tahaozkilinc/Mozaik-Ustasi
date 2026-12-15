@@ -34,7 +34,10 @@ export default tseslint.config(
   {
     files: ['build/sw-template.js'],
     ...tseslint.configs.disableTypeChecked,
-    languageOptions: { globals: globals.serviceworker },
+    languageOptions: {
+      ...tseslint.configs.disableTypeChecked.languageOptions,
+      globals: globals.serviceworker,
+    },
   },
   {
     files: ['eslint.config.js'],
