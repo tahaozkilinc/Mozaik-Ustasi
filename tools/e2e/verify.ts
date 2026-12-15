@@ -1,0 +1,395 @@
+import { copyFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import { chromium, devices, type Browser, type BrowserContextOptions, type Page } from 'playwright';
+import { preview } from 'vite';
+import { BOOSTER_KINDS } from '../../src/core/boosters';
+import type { RevealMode } from '../../src/core/level';
+import { createDefaultSave, type SaveData } from '../../src/core/save';
+import { LOCALES } from '../../src/i18n';
+import { findLayoutProblems } from './checks';
+import { gameState, playMoves, playToLose, solution, tapStack, waitSettled } from './player';
+
+// Drives the production build in mobile Chromium: plays levels, loses one on purpose,
+// checks offline start-up and both reveal modes, and saves screenshots for review.
+
+const PORT = 4317;
+const OUT_DIR = 'artifacts/e2e';
+const DOCS_DIR = 'docs/screenshots';
+const AUTOPLAY_LEVELS = 5;
+const LOSE_LEVEL = 6;
+const DEV_MENU_TAPS = 7;
+const UI_TIMEOUT_MS = 10_000;
+/** Longest screen or dialog entrance animation, so screenshots show the settled frame. */
+const ENTRANCE_MS = 450;
+
+const MOBILE = { isMobile: true, hasTouch: true } as const;
+const DEVICES: { name: string; options: BrowserContextOptions }[] = [
+  {
+    name: '360x800',
+    options: { ...MOBILE, viewport: { width: 360, height: 800 }, deviceScaleFactor: 2 },
+  },
+  { name: 'pixel-7', options: devices['Pixel 7'] },
+  {
+    name: '430x932',
+    options: { ...MOBILE, viewport: { width: 430, height: 932 }, deviceScaleFactor: 2 },
+  },
+];
+const PRIMARY = DEVICES[0]!;
+/** The few screenshots worth keeping in the repository; everything else stays in artifacts. */
+const CURATED = new Set([
+  'home-after-5',
+  'classic-level-3-play',
+  'classic-level-3-win',
+  'orderedReveal-level-3-play',
+  'fail',
+  'booster-offer',
+  'screen-cities',
+]);
+
+interface Outcome {
+  readonly name: string;
+  readonly ok: boolean;
+  readonly detail: string;
+}
+const outcomes: Outcome[] = [];
+
+function record(name: string, ok: boolean, detail = ''): void {
+  outcomes.push({ name, ok, detail });
+  console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? `  (${detail})` : ''}`);
+}
+
+async function shot(page: Page, device: string, name: string, curated = false): Promise<void> {
+  const dir = join(OUT_DIR, device);
+  mkdirSync(dir, { recursive: true });
+  const path = join(dir, `${name}.png`);
+  await page.screenshot({ path });
+  if (curated && CURATED.has(name)) {
+    mkdirSync(DOCS_DIR, { recursive: true });
+    copyFileSync(path, join(DOCS_DIR, `${name}.png`));
+  }
+}
+
+async function layoutCheck(page: Page, label: string): Promise<void> {
+  const problems = await findLayoutProblems(page);
+  record(
+    `layout: ${label}`,
+    problems.length === 0,
+    problems.map((p) => `${p.kind} ${p.detail}`).join('; '),
+  );
+}
+
+async function openPage(
+  browser: Browser,
+  options: BrowserContextOptions,
+  serviceWorkers: 'allow' | 'block' = 'block',
+  locale = 'tr-TR',
+): Promise<Page> {
+  const context = await browser.newContext({ ...options, locale, serviceWorkers });
+  // tsx keeps function names through an __name helper that page-side code does not have.
+  await context.addInitScript({ content: 'globalThis.__name = (fn) => fn;' });
+  await context.addInitScript(() => localStorage.setItem('mozaik.testHooks', '1'));
+  const page = await context.newPage();
+  page.on('pageerror', (error) => record('no page errors', false, String(error)));
+  return page;
+}
+
+async function seedSave(
+  page: Page,
+  url: string,
+  change: (save: SaveData) => SaveData,
+): Promise<void> {
+  await page.goto(url);
+  const save = change(createDefaultSave());
+  await page.evaluate((data) => localStorage.setItem('mozaik.save', data), JSON.stringify(save));
+  await page.reload();
+}
+
+async function readSave(page: Page): Promise<SaveData> {
+  const save = await page.evaluate(() => window.__mozaikTest?.save());
+  if (!save) throw new Error('test hooks missing');
+  return save;
+}
+
+async function waitForLevel(page: Page, number: number): Promise<void> {
+  const id = `level-${String(number).padStart(3, '0')}`;
+  await page.waitForFunction((levelId) => window.__mozaikTest?.game()?.levelId === levelId, id, {
+    timeout: UI_TIMEOUT_MS,
+  });
+  await page.waitForTimeout(300);
+}
+
+async function winLevel(
+  page: Page,
+  number: number,
+  mode: RevealMode,
+  device: string,
+  curated: boolean,
+): Promise<void> {
+  await waitForLevel(page, number);
+  const state = await gameState(page);
+  record(`L${number} ${mode}: runs in ${mode}`, state.mode === mode, state.mode);
+  const moves = solution(number, mode);
+  const midpoint = Math.floor(moves.length * 0.6);
+  await playMoves(page, moves, async (index) => {
+    if (index !== midpoint) return;
+    await page.waitForTimeout(160);
+    await shot(page, device, `${mode}-level-${number}-play`, curated && number === 3);
+  });
+  const dialog = page.getByTestId('win-dialog');
+  await dialog.waitFor({ timeout: UI_TIMEOUT_MS });
+  record(
+    `L${number} ${mode}: won in ${moves.length} taps`,
+    (await gameState(page)).status === 'won',
+  );
+  await page.waitForTimeout(ENTRANCE_MS);
+  await shot(page, device, `${mode}-level-${number}-win`, curated && number === 3);
+  if (number === 1) await layoutCheck(page, `${device} win dialog`);
+}
+
+async function playOpeningLevels(
+  page: Page,
+  mode: RevealMode,
+  device: string,
+  curated: boolean,
+): Promise<void> {
+  await page.getByTestId('play').click();
+  for (let number = 1; number <= AUTOPLAY_LEVELS; number++) {
+    if (number > 1) await page.getByTestId('win-next').click();
+    await winLevel(page, number, mode, device, curated);
+    if (number === 1) await layoutCheck(page, `${device} ${mode} game`);
+  }
+  const save = await readSave(page);
+  const expected = Array.from({ length: AUTOPLAY_LEVELS }, (_, i) => i + 1);
+  record(
+    `${device} ${mode}: progress saved`,
+    expected.every((n) => save.completedLevels.includes(n)),
+    save.completedLevels.join(','),
+  );
+}
+
+async function visitScreens(page: Page, device: string, curated: boolean): Promise<void> {
+  const screens = ['cities', 'album', 'shop', 'settings'] as const;
+  for (const screen of screens) {
+    await page.getByTestId(screen).click();
+    await page.waitForTimeout(ENTRANCE_MS);
+    await shot(page, device, `screen-${screen}`, curated);
+    await layoutCheck(page, `${device} ${screen}`);
+    await page.getByTestId('back').click();
+    await page.waitForTimeout(300);
+  }
+}
+
+async function deviceRun(
+  browser: Browser,
+  url: string,
+  device: (typeof DEVICES)[number],
+): Promise<void> {
+  const page = await openPage(browser, device.options);
+  const curated = device === PRIMARY;
+  await page.goto(url);
+  await page.getByTestId('play').waitFor();
+  await page.waitForTimeout(400);
+  await shot(page, device.name, 'home-start', curated);
+  await layoutCheck(page, `${device.name} home`);
+  await playOpeningLevels(page, 'classic', device.name, curated);
+  await page.getByTestId('win-home').click();
+  await page.waitForTimeout(500);
+  await shot(page, device.name, 'home-after-5', curated);
+  await visitScreens(page, device.name, curated);
+  await page.context().close();
+}
+
+async function loseThenWin(browser: Browser, url: string): Promise<void> {
+  const device = PRIMARY.name;
+  const page = await openPage(browser, PRIMARY.options);
+  await seedSave(page, url, (save) => ({ ...save, completedLevels: [1, 2, 3, 4, 5] }));
+  await page.getByTestId('play').click();
+  await waitForLevel(page, LOSE_LEVEL);
+
+  const taps = await playToLose(page);
+  const fail = page.getByTestId('fail-dialog');
+  await fail.waitFor({ timeout: UI_TIMEOUT_MS });
+  record(
+    `L${LOSE_LEVEL}: lost on purpose after ${taps} taps`,
+    (await gameState(page)).status === 'lost',
+  );
+  await page.waitForTimeout(ENTRANCE_MS);
+  await shot(page, device, 'fail', true);
+  await layoutCheck(page, 'fail dialog');
+
+  await page.getByTestId('fail-ad').click();
+  await page.getByTestId('fake-ad').waitFor({ timeout: UI_TIMEOUT_MS });
+  await page.waitForTimeout(700);
+  await shot(page, device, 'fake-ad', true);
+  await page.getByTestId('fake-ad').waitFor({ state: 'detached', timeout: UI_TIMEOUT_MS });
+  await waitSettled(page);
+  const continued = await gameState(page);
+  record(
+    'continue after rewarded ad adds a slot',
+    continued.status === 'playing' && continued.capacity === 6,
+    `capacity ${continued.capacity}`,
+  );
+
+  await playToLose(page);
+  await fail.waitFor({ timeout: UI_TIMEOUT_MS });
+  await page.getByTestId('fail-retry').click();
+  await waitForLevel(page, LOSE_LEVEL);
+  await waitSettled(page);
+
+  // Undo twice from stock, then a third time through the booster dialog and a rewarded ad.
+  const moves = solution(LOSE_LEVEL, 'classic');
+  const first = moves[0]!;
+  for (let round = 0; round < 3; round++) {
+    await tapStack(page, first);
+    await page.getByTestId('booster-undo').click();
+    if (round === 2) {
+      await page.getByTestId('booster-dialog').waitFor({ timeout: UI_TIMEOUT_MS });
+      await page.waitForTimeout(ENTRANCE_MS);
+      await shot(page, device, 'booster-offer', true);
+      await layoutCheck(page, 'booster dialog');
+      await page.getByTestId('booster-ad').click();
+      await page.getByTestId('fake-ad').waitFor({ state: 'detached', timeout: UI_TIMEOUT_MS });
+    }
+    await waitSettled(page);
+  }
+  const reset = await gameState(page);
+  record(
+    'undo returns tiles to their stacks',
+    reset.basket.length === 0,
+    `basket ${reset.basket.length}`,
+  );
+
+  await playMoves(page, moves);
+  await page.getByTestId('win-dialog').waitFor({ timeout: UI_TIMEOUT_MS });
+  record(`L${LOSE_LEVEL}: won after retry`, (await gameState(page)).status === 'won');
+
+  const events = await page.evaluate(
+    () => window.__mozaikTest?.analytics().map((e) => e.name) ?? [],
+  );
+  for (const name of [
+    'level_start',
+    'level_complete',
+    'level_fail',
+    'booster_used',
+    'ad_requested',
+    'ad_completed',
+  ]) {
+    record(`analytics queued ${name}`, events.includes(name as never));
+  }
+  await page.context().close();
+}
+
+async function orderedRevealRun(browser: Browser, url: string): Promise<void> {
+  const page = await openPage(browser, PRIMARY.options);
+  await page.goto(url);
+  await page.getByTestId('settings').click();
+  for (let i = 0; i < DEV_MENU_TAPS; i++) await page.getByTestId('version').click();
+  await page.getByTestId('dev-menu').waitFor({ timeout: UI_TIMEOUT_MS });
+  await page.getByTestId('dev-ordered-reveal').click();
+  // The unlock toast fades out first so it does not cover the menu in the screenshot.
+  await page.waitForTimeout(2400);
+  await shot(page, PRIMARY.name, 'screen-dev-menu', true);
+  await layoutCheck(page, 'dev menu');
+  const save = await readSave(page);
+  record('dev menu switches orderedReveal on', save.flagOverrides.orderedReveal === true);
+  await page.getByTestId('back').click();
+  await playOpeningLevels(page, 'orderedReveal', PRIMARY.name, true);
+  await page.context().close();
+}
+
+async function offlineRun(browser: Browser, url: string): Promise<void> {
+  const page = await openPage(browser, PRIMARY.options, 'allow');
+  await page.goto(url);
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await page.reload();
+  const controlled = await page.evaluate(() => navigator.serviceWorker.controller !== null);
+  record('service worker controls the page', controlled);
+
+  await page.context().setOffline(true);
+  await page.reload();
+  await page.getByTestId('play').waitFor({ timeout: UI_TIMEOUT_MS });
+  record('starts with the network off', true);
+  const fonts = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return document.fonts.check('700 16px "El Messiri"');
+  });
+  record('bundled font available offline', fonts);
+
+  await page.getByTestId('play').click();
+  await winLevel(page, 1, 'classic', 'offline', false);
+  await page.getByTestId('win-home').click();
+  await page.reload();
+  await page.getByTestId('play').waitFor({ timeout: UI_TIMEOUT_MS });
+  const save = await readSave(page);
+  const label = await page.getByTestId('play').innerText();
+  record(
+    'offline progress survives a reload',
+    save.completedLevels.includes(1),
+    `${save.completedLevels.join(',')} / ${label.trim()}`,
+  );
+  await shot(page, 'offline', 'home-offline');
+  await page.context().close();
+}
+
+async function localeSweep(browser: Browser, url: string): Promise<void> {
+  for (const locale of LOCALES) {
+    const page = await openPage(browser, PRIMARY.options, 'block', locale);
+    await seedSave(page, url, (save) => ({
+      ...save,
+      settings: { ...save.settings, language: locale },
+      boosters: Object.fromEntries(BOOSTER_KINDS.map((kind) => [kind, 0])) as SaveData['boosters'],
+    }));
+    await page.getByTestId('play').waitFor({ timeout: UI_TIMEOUT_MS });
+    await page.waitForTimeout(ENTRANCE_MS);
+    await layoutCheck(page, `${locale} home`);
+    await shot(page, 'locales', `${locale}-home`);
+    for (const screen of ['shop', 'settings'] as const) {
+      await page.getByTestId(screen).click();
+      await page.waitForTimeout(350);
+      await layoutCheck(page, `${locale} ${screen}`);
+      await page.getByTestId('back').click();
+    }
+    await page.getByTestId('play').click();
+    await waitForLevel(page, 1);
+    await layoutCheck(page, `${locale} game`);
+    await page.getByTestId('booster-shuffle').click();
+    await page.getByTestId('booster-dialog').waitFor({ timeout: UI_TIMEOUT_MS });
+    await page.waitForTimeout(ENTRANCE_MS);
+    await layoutCheck(page, `${locale} booster dialog`);
+    await shot(page, 'locales', `${locale}-booster`);
+    await page.context().close();
+  }
+}
+
+async function main(): Promise<void> {
+  if (!existsSync('dist/index.html')) throw new Error('run npm run build first');
+  rmSync(OUT_DIR, { recursive: true, force: true });
+  const server = await preview({ preview: { port: PORT, strictPort: true }, logLevel: 'warn' });
+  const url = `http://localhost:${PORT}/`;
+  const browser = await chromium.launch();
+  try {
+    for (const device of DEVICES) await deviceRun(browser, url, device);
+    await loseThenWin(browser, url);
+    await orderedRevealRun(browser, url);
+    await offlineRun(browser, url);
+    await localeSweep(browser, url);
+  } catch (error) {
+    record(
+      'scenario finished',
+      false,
+      error instanceof Error ? error.message.split('\n')[0] : String(error),
+    );
+  } finally {
+    await browser.close();
+    await server.close();
+  }
+  const failed = outcomes.filter((o) => !o.ok);
+  console.log(
+    `\n${outcomes.length - failed.length}/${outcomes.length} checks passed; screenshots in ${OUT_DIR}`,
+  );
+  if (failed.length > 0) process.exit(1);
+}
+
+await main();
