@@ -1,0 +1,198 @@
+import { GROUND_CELL, type MosaicStyle } from '../level';
+import type { Rng } from '../rng';
+
+/**
+ * Original motifs built from simple geometry on a square grid. Each generator returns
+ * "role" numbers (0 = ground, 1..n = colour role); the level generator maps roles to a
+ * palette. Sizes are odd so every motif has a true centre cell.
+ */
+type RoleGrid = number[][];
+
+interface Point {
+  readonly dx: number;
+  readonly dy: number;
+  readonly radius: number;
+  readonly angle: number;
+  readonly manhattan: number;
+  readonly chebyshev: number;
+}
+
+function forEachCell(size: number, paint: (p: Point) => number): RoleGrid {
+  const center = (size - 1) / 2;
+  return Array.from({ length: size }, (_, y) =>
+    Array.from({ length: size }, (_, x) => {
+      const dx = x - center;
+      const dy = y - center;
+      return paint({
+        dx,
+        dy,
+        radius: Math.hypot(dx, dy),
+        angle: Math.atan2(dy, dx),
+        manhattan: Math.abs(dx) + Math.abs(dy),
+        chebyshev: Math.max(Math.abs(dx), Math.abs(dy)),
+      });
+    }),
+  );
+}
+
+/** Folds an angle into one petal sector so petals can be drawn with one test. */
+function sectorOffset(angle: number, petals: number, phase: number): number {
+  const sector = (Math.PI * 2) / petals;
+  const shifted = (((angle - phase) % sector) + sector) % sector;
+  return Math.abs(shifted - sector / 2) / (sector / 2);
+}
+
+function cycle(roles: number, index: number): number {
+  return (index % roles) + 1;
+}
+
+/** A stepped "eye" medallion with diagonal ram-horn arms and a notched border. */
+function kilim(size: number, roles: number, rng: Rng): RoleGrid {
+  const half = (size - 1) / 2;
+  // Bands narrower than two cells only touch diagonally and read as a chequer, not a lozenge.
+  const bandWidth = rng.pick([2, 3]);
+  const period = bandWidth + 1;
+  const arms = rng.chance(0.75);
+  // The last role is kept for the border so the frame always contrasts with the field.
+  const fieldRoles = Math.max(1, roles - 1);
+  return forEachCell(size, ({ dx, dy, manhattan, chebyshev }) => {
+    if (chebyshev === half) return (Math.abs(dx) + Math.abs(dy)) % 3 === 0 ? 0 : roles;
+    if (manhattan <= half) {
+      if (manhattan % period === bandWidth) return 0;
+      return cycle(fieldRoles, Math.floor(manhattan / period));
+    }
+    if (arms && Math.abs(dx) === Math.abs(dy)) return cycle(fieldRoles, 1);
+    if (arms && (Math.abs(dx) === Math.abs(dy) + 1 || Math.abs(dy) === Math.abs(dx) + 1)) {
+      return manhattan > half + 2 ? cycle(fieldRoles, 2) : 0;
+    }
+    return 0;
+  });
+}
+
+/** Concentric frames, a chequer band and a central lozenge, as on Roman floors. */
+function roman(size: number, roles: number, rng: Rng): RoleGrid {
+  const half = (size - 1) / 2;
+  const checkerRing = half - 1;
+  const lozenge = Math.max(2, half - 2);
+  const centerCross = rng.chance(0.5);
+  return forEachCell(size, ({ dx, dy, manhattan, chebyshev }) => {
+    if (chebyshev === half) return 1;
+    if (chebyshev === checkerRing) return (dx + dy) % 2 === 0 ? cycle(roles, 1) : 0;
+    if (manhattan === lozenge) return cycle(roles, 2);
+    if (manhattan < lozenge) {
+      if (centerCross && (dx === 0 || dy === 0)) return cycle(roles, 3);
+      if (manhattan <= 1) return cycle(roles, 4);
+      return manhattan % 2 === 0 ? cycle(roles, 3) : 0;
+    }
+    // Corner fans between the lozenge and the frame.
+    const cornerDistance = Math.hypot(Math.abs(dx) - half, Math.abs(dy) - half);
+    if (cornerDistance < half - lozenge + 0.6) return cycle(roles, 5);
+    return 0;
+  });
+}
+
+/** Byzantine opus sectile: a large roundel with four satellites, joined by bands. */
+function opus(size: number, roles: number, rng: Rng): RoleGrid {
+  const half = (size - 1) / 2;
+  const outer = half * 0.62;
+  const satellite = Math.max(1.2, half * 0.28);
+  const corner = half * 0.72;
+  const bands = rng.chance(0.6);
+  return forEachCell(size, ({ dx, dy, radius }) => {
+    for (const [cx, cy] of [
+      [corner, corner],
+      [-corner, corner],
+      [corner, -corner],
+      [-corner, -corner],
+    ] as const) {
+      const r = Math.hypot(dx - cx, dy - cy);
+      if (r < satellite - 0.6) return cycle(roles, 3);
+      if (r < satellite + 0.4) return cycle(roles, 2);
+    }
+    if (radius < 1.1) return cycle(roles, 4);
+    if (radius < outer - 1) return Math.round(radius) % 2 === 0 ? cycle(roles, 0) : cycle(roles, 4);
+    if (radius < outer + 0.3) return cycle(roles, 1);
+    if (bands && (Math.abs(dx) <= 0.5 || Math.abs(dy) <= 0.5)) return cycle(roles, 5);
+    return 0;
+  });
+}
+
+/** Seljuk eight-pointed star: two crossed squares around an octagonal heart. */
+function seljuk(size: number, roles: number, rng: Rng): RoleGrid {
+  const half = (size - 1) / 2;
+  const reach = half * rng.pick([0.68, 0.75]);
+  const diamond = reach * 1.35;
+  return forEachCell(size, ({ dx, dy, manhattan, chebyshev }) => {
+    const inSquare = chebyshev <= reach;
+    const inDiamond = manhattan <= diamond;
+    const inStar = inSquare || inDiamond;
+    const onEdge =
+      inStar && (Math.abs(chebyshev - reach) < 0.6 || Math.abs(manhattan - diamond) < 0.8);
+    if (
+      onEdge &&
+      !(inSquare && inDiamond && chebyshev < reach - 0.5 && manhattan < diamond - 0.7)
+    ) {
+      return cycle(roles, 0);
+    }
+    if (inSquare && inDiamond) {
+      if (Math.max(chebyshev, manhattan / 1.4) < reach * 0.45) return cycle(roles, 2);
+      return cycle(roles, 1);
+    }
+    if (inStar) return cycle(roles, 3);
+    // Small crosses tile the field around the star.
+    if ((Math.abs(dx) + Math.abs(dy)) % 4 === 0 && chebyshev > reach + 1) return cycle(roles, 4);
+    return 0;
+  });
+}
+
+/** Iznik rosette: tulip petals, saz leaves between them and a beaded rim. */
+function iznik(size: number, roles: number, rng: Rng): RoleGrid {
+  const half = (size - 1) / 2;
+  const petals = rng.pick([4, 6, 8]);
+  const heart = half * 0.24;
+  const petalEnd = half * 0.82;
+  const phase = rng.chance(0.5) ? 0 : Math.PI / petals;
+  return forEachCell(size, ({ radius, angle, chebyshev, dx, dy }) => {
+    if (chebyshev === half) return (Math.abs(dx) + Math.abs(dy)) % 2 === 0 ? cycle(roles, 4) : 0;
+    if (radius <= heart) return cycle(roles, 2);
+    if (radius <= heart + 0.9) return cycle(roles, 0);
+    const offset = sectorOffset(angle, petals, phase);
+    const along = (radius - heart) / (petalEnd - heart);
+    // Tulip silhouette: widest at two thirds, pinched at the tip.
+    const width = 0.95 * Math.sin(Math.PI * Math.min(1, along * 0.9 + 0.05));
+    if (along <= 1 && offset >= 1 - width) {
+      return offset > 1 - width * 0.45 ? cycle(roles, 1) : cycle(roles, 0);
+    }
+    const leaf = sectorOffset(angle, petals, phase + Math.PI / petals);
+    if (along > 0.35 && along < 1.05 && leaf > 0.82) return cycle(roles, 3);
+    return 0;
+  });
+}
+
+const GENERATORS: Record<MosaicStyle, (size: number, roles: number, rng: Rng) => RoleGrid> = {
+  kilim,
+  roman,
+  opus,
+  seljuk,
+  iznik,
+};
+
+export interface MosaicPattern {
+  readonly rows: string[];
+  readonly colorCount: number;
+}
+
+/** Drops unused roles so digits stay consecutive, then writes readable rows. */
+export function generatePattern(
+  style: MosaicStyle,
+  size: number,
+  roles: number,
+  rng: Rng,
+): MosaicPattern {
+  if (size % 2 === 0) throw new Error('mosaic size must be odd');
+  const grid = GENERATORS[style](size, roles, rng);
+  const used = [...new Set(grid.flat().filter((role) => role > 0))].sort((a, b) => a - b);
+  const digit = new Map(used.map((role, index) => [role, String(index + 1)]));
+  const rows = grid.map((row) => row.map((role) => digit.get(role) ?? GROUND_CELL).join(''));
+  return { rows, colorCount: used.length };
+}
