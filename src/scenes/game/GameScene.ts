@@ -1,0 +1,373 @@
+import type { AppContext } from '../../app/context';
+import type { Scene } from '../../app/routes';
+import { registerGameProbe } from '../../app/testHooks';
+import { addExtraSlot, applyBooster, BOOSTER_KINDS, type BoosterKind } from '../../core/boosters';
+import { MAX_BASKET_CAPACITY } from '../../core/constants';
+import { dailyLevel, dateKey } from '../../core/daily';
+import { BOOSTER_PRICES, DAILY_REWARD_COINS, LEVEL_REWARD_COINS } from '../../core/economy';
+import { createGame, tapStack, type GameState, type Transition } from '../../core/game';
+import { prepareLevel, type LevelDefinition, type RevealMode } from '../../core/level';
+import { cityOfLevel } from '../../core/meta';
+import {
+  completeDaily,
+  completeLevel,
+  isLevelCompleted,
+  payForBooster,
+  recordAttempt,
+} from '../../core/profile';
+import { createRng } from '../../core/rng';
+import { solveLevel } from '../../core/solver';
+import { shouldShowInterstitial } from '../../core/adPolicy';
+import { LEVEL_COUNT, levelByNumber } from '../../levels';
+import type { BoosterSource } from '../../services/analytics/AnalyticsService';
+import { coinBadge, iconButton, shake, updateCoinBadge } from '../../ui/components';
+import { toast } from '../../ui/dialog';
+import { h } from '../../ui/dom';
+import { icon } from '../../ui/icons';
+import { acquireBooster, watchRewarded } from './boosterFlow';
+import { GameView, type ViewCue } from './GameView';
+import { HintBanner } from './hints';
+import { showFailPanel, showPausePanel, showWinPanel } from './panels';
+
+export type GameTarget =
+  { readonly kind: 'level'; readonly number: number } | { readonly kind: 'daily' };
+
+const MAX_DEVICE_PIXEL_RATIO = 3;
+/** Onboarding levels that ring the next good move while the player follows it. */
+const GUIDED_LEVELS = 2;
+const GUIDED_MOVES = 3;
+const HINT_SHORT_MS = 3200;
+const HINT_LONG_MS = 4500;
+
+const CUE_FEEDBACK: Record<ViewCue, Parameters<AppContext['feedback']>> = {
+  tap: ['tap', 'light'],
+  land: ['land'],
+  triple: ['triple', 'medium'],
+  paint: ['paint'],
+  win: ['win', 'success'],
+  fail: ['fail', 'error'],
+  booster: ['booster', 'medium'],
+};
+
+function loadDefinition(target: GameTarget): LevelDefinition {
+  if (target.kind === 'daily') return dailyLevel(dateKey(new Date()));
+  const definition = levelByNumber(target.number) ?? levelByNumber(1);
+  if (!definition) throw new Error('no levels bundled');
+  return definition;
+}
+
+export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
+  const { t } = ctx;
+  const definition = loadDefinition(target);
+  const level = prepareLevel(definition);
+  const mode: RevealMode = ctx.flags.orderedReveal ? 'orderedReveal' : 'classic';
+  const rng = createRng((Date.now() ^ (definition.number * 7919)) >>> 0);
+  let state: GameState = createGame(level, mode);
+  let boostersUsed = 0;
+  let finished = false;
+  const startedAt = performance.now();
+
+  ctx.update((save) => recordAttempt(save, definition.id));
+  ctx.services.analytics.track({
+    name: 'level_start',
+    params: { level: definition.id, mode, attempt: ctx.save.attempts[definition.id] ?? 1 },
+  });
+
+  // ---- DOM ---------------------------------------------------------------------
+  const coins = coinBadge(t, ctx.save.coins);
+  const isDaily = target.kind === 'daily';
+  const title = h(
+    'div',
+    { className: 'game-title' },
+    h('strong', { text: isDaily ? t('home.daily') : t('common.levelN', { n: definition.number }) }),
+    h('span', { text: t(`style.${definition.style}`) }),
+  );
+  const canvas = h('canvas', {
+    attrs: { role: 'img', 'aria-label': t('a11y.board'), 'data-testid': 'board' },
+  });
+  const hint = new HintBanner();
+  const host = h('div', { className: 'game-canvas-host' }, canvas, hint.element);
+  const boosterButtons = new Map<BoosterKind, HTMLButtonElement>();
+  const boosterBar = h('nav', { className: 'booster-bar' });
+  for (const kind of BOOSTER_KINDS) {
+    const element = h('button', {
+      className: 'booster',
+      attrs: {
+        type: 'button',
+        'data-testid': `booster-${kind}`,
+        'aria-label': t(`booster.${kind}`),
+      },
+      html: icon(kind),
+      on: { click: () => void useBooster(kind) },
+    });
+    element.append(
+      h('span', { className: 'name', text: t(`booster.${kind}`) }),
+      h('span', { className: 'count' }),
+    );
+    boosterButtons.set(kind, element);
+    boosterBar.append(element);
+  }
+  const element = h(
+    'main',
+    { className: 'screen game' },
+    h(
+      'header',
+      { className: 'game-top' },
+      iconButton('pause', t('game.pause'), () => void pause(), 'pause'),
+      title,
+      coins,
+    ),
+    host,
+    boosterBar,
+  );
+
+  const refreshWallet = (): void => {
+    updateCoinBadge(coins, ctx.save.coins);
+    for (const [kind, button] of boosterButtons) {
+      const owned = ctx.save.boosters[kind];
+      const badge = button.querySelector('.count');
+      if (!badge) continue;
+      badge.textContent = owned > 0 ? String(owned) : '+';
+      badge.classList.toggle('plus', owned === 0);
+    }
+  };
+  refreshWallet();
+
+  // ---- view ----------------------------------------------------------------------
+  const view = new GameView(state, {
+    canvas,
+    colorblind: ctx.save.settings.colorblind,
+    nextLabel: t('game.next'),
+    onCue: (cue) => ctx.feedback(...CUE_FEEDBACK[cue]),
+  });
+  const resizeObserver = new ResizeObserver(() => {
+    const rect = host.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    view.resize(
+      rect.width,
+      rect.height,
+      Math.min(window.devicePixelRatio || 1, MAX_DEVICE_PIXEL_RATIO),
+    );
+    hint.anchor(view.hintBottom());
+  });
+  resizeObserver.observe(host);
+
+  // ---- onboarding ------------------------------------------------------------------
+  const guide =
+    !isDaily && definition.number <= GUIDED_LEVELS ? solveLevel(level, { mode }).moves : [];
+  let guideOnTrack = guide.length > 0;
+  const updateGuide = (): void => {
+    const nextMove = guide[state.moves];
+    const active = guideOnTrack && state.moves < GUIDED_MOVES && nextMove !== undefined;
+    view.setHint(active ? nextMove : -1);
+  };
+  updateGuide();
+  if (!isDaily && definition.number === 1) hint.show(t('game.hintTap'));
+  else if (!isDaily && definition.number === 2) hint.show(t('game.hintBasket'), HINT_LONG_MS);
+  else if (mode === 'orderedReveal' && !isDaily && definition.number <= 3) {
+    hint.show(t('game.hintOrdered'), HINT_LONG_MS);
+  }
+
+  // ---- state changes ---------------------------------------------------------------
+  const commit = (transition: Transition): void => {
+    const previous = state;
+    state = transition.state;
+    view.apply(transition, previous);
+    if (definition.number === 1 && !isDaily) {
+      if (previous.moves === 0 && state.moves === 1) hint.hide();
+      if (
+        transition.events.some((e) => e.type === 'tripleResolved') &&
+        previous.paintedPerColor.every((n) => n === 0)
+      ) {
+        hint.show(t('game.hintTriple'), HINT_SHORT_MS);
+      }
+    }
+    if (state.status === 'won' || state.status === 'lost') void settleOutcome();
+  };
+
+  const onPointerDown = (event: PointerEvent): void => {
+    if (finished || ctx.dialogs.isOpen || state.status !== 'playing') return;
+    const rect = canvas.getBoundingClientRect();
+    const stack = view.hitStack(event.clientX - rect.left, event.clientY - rect.top);
+    if (stack < 0) return;
+    const transition = tapStack(state, stack);
+    if (!transition) return;
+    if (guide[state.moves] !== stack) guideOnTrack = false;
+    commit(transition);
+    updateGuide();
+  };
+  canvas.addEventListener('pointerdown', onPointerDown);
+
+  async function useBooster(kind: BoosterKind): Promise<void> {
+    const button = boosterButtons.get(kind);
+    if (finished || ctx.dialogs.isOpen || state.status !== 'playing') return;
+    // Check before paying: a booster that would change nothing is never charged.
+    if (!applyBooster(state, kind, rng)) {
+      if (button) shake(button);
+      toast(ctx.root, t('booster.notNow'));
+      return;
+    }
+    const source = await acquireBooster(ctx, kind);
+    refreshWallet();
+    if (!source) return;
+    const transition = applyBooster(state, kind, rng);
+    if (!transition) return;
+    boostersUsed++;
+    trackBooster(kind, source);
+    commit(transition);
+    guideOnTrack = false;
+    updateGuide();
+  }
+
+  function trackBooster(kind: BoosterKind, source: BoosterSource): void {
+    ctx.services.analytics.track({
+      name: 'booster_used',
+      params: { level: definition.id, booster: kind, source },
+    });
+  }
+
+  async function pause(): Promise<void> {
+    if (finished || ctx.dialogs.isOpen) return;
+    ctx.feedback('button', 'light');
+    const choice = await showPausePanel(ctx);
+    if (choice === 'restart') ctx.navigate(currentRoute());
+    else if (choice === 'home') ctx.navigate({ name: 'home' });
+  }
+
+  const currentRoute = (): Parameters<AppContext['navigate']>[0] =>
+    isDaily ? { name: 'daily' } : { name: 'level', number: definition.number };
+
+  // ---- outcomes --------------------------------------------------------------------
+  let settling = false;
+  async function settleOutcome(): Promise<void> {
+    if (settling) return;
+    settling = true;
+    await view.whenSettled();
+    settling = false;
+    if (state.status === 'won') await onWin();
+    else if (state.status === 'lost') await onFail();
+  }
+
+  async function onWin(): Promise<void> {
+    if (finished) return;
+    finished = true;
+    hint.hide();
+    const seconds = Math.round((performance.now() - startedAt) / 1000);
+    ctx.services.analytics.track({
+      name: 'level_complete',
+      params: { level: definition.id, mode, moves: state.moves, seconds, boosters: boostersUsed },
+    });
+    let reward: number;
+    let city = null;
+    if (isDaily) {
+      const key = dateKey(new Date());
+      reward = ctx.save.dailyCompleted.includes(key) ? 0 : DAILY_REWARD_COINS;
+      ctx.update((save) => completeDaily(save, key, DAILY_REWARD_COINS));
+    } else {
+      const firstTime = !isLevelCompleted(ctx.save, definition.number);
+      const base = LEVEL_REWARD_COINS[definition.difficulty];
+      const before = ctx.save.coins;
+      ctx.update((save) => completeLevel(save, definition.number, base));
+      reward = ctx.save.coins - before;
+      city = firstTime ? (cityOfLevel(definition.number)?.city ?? null) : null;
+    }
+    refreshWallet();
+    const hasNext = !isDaily && definition.number < LEVEL_COUNT;
+    const choice = await showWinPanel(ctx, {
+      title: isDaily ? t('win.dailyTitle') : t('win.title'),
+      mosaic: {
+        width: level.width,
+        height: level.height,
+        cells: level.cells,
+        palette: definition.palette,
+      },
+      coins: reward,
+      city,
+      hasNext,
+    });
+    if (choice === 'next') {
+      await maybeInterstitial();
+      ctx.navigate({ name: 'level', number: definition.number + 1 });
+    } else {
+      ctx.navigate({ name: 'home' });
+    }
+  }
+
+  async function maybeInterstitial(): Promise<void> {
+    const save = ctx.save;
+    const show = shouldShowInterstitial({
+      completedLevel: definition.number,
+      lastInterstitialLevel: save.lastInterstitialLevel,
+      adsRemoved: save.adsRemoved,
+      adReady: ctx.services.ads.isReady('interstitial'),
+    });
+    if (!show) return;
+    ctx.update((s) => ({ ...s, lastInterstitialLevel: definition.number }));
+    await ctx.services.ads.show('interstitial', 'level_end');
+  }
+
+  async function onFail(): Promise<void> {
+    ctx.services.analytics.track({
+      name: 'level_fail',
+      params: { level: definition.id, mode, moves: state.moves, reason: 'basket_full' },
+    });
+    const price = BOOSTER_PRICES.extraSlot;
+    const choice = await showFailPanel(ctx, {
+      canExtend: state.capacity < MAX_BASKET_CAPACITY,
+      adReady: ctx.services.ads.isReady('rewarded'),
+      price,
+      affordable: ctx.save.coins >= price,
+    });
+    if (choice === 'retry') {
+      ctx.navigate(currentRoute());
+      return;
+    }
+    if (choice === 'home') {
+      ctx.navigate({ name: 'home' });
+      return;
+    }
+    let source: BoosterSource | null = null;
+    if (choice === 'ad' && (await watchRewarded(ctx, 'continue'))) source = 'rewarded_ad';
+    if (choice === 'coins') {
+      const paid = payForBooster(ctx.save, 'extraSlot');
+      if (paid) {
+        ctx.update(() => paid);
+        source = 'coins';
+      }
+    }
+    refreshWallet();
+    const transition = source ? addExtraSlot(state) : null;
+    if (!source || !transition) {
+      // Nothing was granted, so the loss still stands: offer the same choices again.
+      await onFail();
+      return;
+    }
+    boostersUsed++;
+    trackBooster('extraSlot', source);
+    commit(transition);
+  }
+
+  registerGameProbe({
+    levelId: definition.id,
+    state: () => state,
+    tapPoint: (stack) => {
+      const point = view.tapPoint(stack);
+      if (!point) return null;
+      const rect = canvas.getBoundingClientRect();
+      return { x: rect.left + point.x, y: rect.top + point.y };
+    },
+    settled: () => view.settled && !ctx.dialogs.isOpen,
+  });
+
+  return {
+    element,
+    destroy: () => {
+      finished = true;
+      resizeObserver.disconnect();
+      canvas.removeEventListener('pointerdown', onPointerDown);
+      view.destroy();
+      hint.destroy();
+      registerGameProbe(null);
+    },
+  };
+}

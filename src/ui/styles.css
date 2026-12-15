@@ -389,6 +389,7 @@ button {
   flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: var(--space-md);
   padding: 0 var(--space-lg) var(--space-lg);
   min-height: 0;
@@ -396,7 +397,7 @@ button {
 
 .city-card {
   position: relative;
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -404,9 +405,11 @@ button {
 }
 
 .city-card svg.city-art {
+  display: block;
   width: 100%;
-  flex: 1 1 auto;
-  min-height: 120px;
+  height: auto;
+  aspect-ratio: 320 / 190;
+  min-height: 0;
   max-height: 260px;
 }
 
@@ -493,6 +496,7 @@ button {
 .game-title span {
   display: block;
   font-size: var(--text-xs);
+  line-height: 1.4;
   opacity: 0.75;
   white-space: nowrap;
   overflow: hidden;
@@ -544,18 +548,23 @@ button {
 }
 
 .booster .icon {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
+  flex: none;
 }
 
 .booster .name {
   max-width: 100%;
   font-size: var(--text-xs);
   font-weight: 600;
+  line-height: 1.05;
+  text-align: center;
   color: var(--navy);
-  white-space: nowrap;
+  /* Long names in some languages take a second line instead of being cut. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .booster .count {
@@ -598,6 +607,7 @@ button {
 .hint {
   position: absolute;
   left: 50%;
+  width: max-content;
   z-index: 5;
   max-width: calc(100% - 32px);
   padding: 8px 14px;
@@ -607,7 +617,7 @@ button {
   font-size: var(--text-sm);
   font-weight: 600;
   text-align: center;
-  transform: translateX(-50%);
+  transform: translate(-50%, -100%);
   box-shadow: 0 3px 0 var(--navy);
   transition: opacity 240ms;
   pointer-events: none;
@@ -711,7 +721,12 @@ select.select {
 }
 
 .version {
+  display: block;
+  width: 100%;
+  margin: 0;
   padding: var(--space-lg) 0;
+  border: none;
+  background: none;
   text-align: center;
   font-size: var(--text-sm);
   opacity: 0.6;
@@ -719,8 +734,16 @@ select.select {
 }
 
 .dev {
-  border-top: 2px dashed var(--sand-dark);
-  padding-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.dev .queue {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--text-sm);
+  text-align: left;
 }
 
 .dev h3 {
@@ -771,6 +794,7 @@ select.select {
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  margin: 0;
   padding: 0;
   border: none;
   background: none;
@@ -881,4 +905,19 @@ select.select {
 .fake-ad small {
   max-width: 280px;
   opacity: 0.7;
+}
+
+.booster-hero {
+  display: flex;
+  justify-content: center;
+  color: var(--cobalt);
+}
+
+.booster-hero .icon {
+  width: 56px;
+  height: 56px;
+}
+
+.center {
+  text-align: center;
 }

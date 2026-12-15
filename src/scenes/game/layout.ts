@@ -92,12 +92,15 @@ export function computeGameLayout(input: LayoutInput): GameLayout {
   y += nextHeight;
 
   const basket = { x: PAD, y: height - PAD - basketHeight, w: innerWidth, h: basketHeight };
-  const board = { x: PAD, y, w: innerWidth, h: basket.y - GAP - y };
 
   const columnGap = tile * COLUMN_GAP_RATIO;
   const pitch = stackFootprint(tile) + ROW_GAP;
   const contentWidth = boardColumns * tile + (boardColumns - 1) * columnGap;
   const contentHeight = boardRows * pitch - ROW_GAP;
+  // The table hugs its stacks; spare height becomes breathing room around it.
+  const region = basket.y - GAP - y;
+  const boardHeight = Math.min(region, contentHeight + BOARD_PAD * 2);
+  const board = { x: PAD, y: y + (region - boardHeight) / 2, w: innerWidth, h: boardHeight };
   const left = board.x + (board.w - contentWidth) / 2;
   const top = board.y + (board.h - contentHeight) / 2;
   const stackCenter = (column: number, row: number): Point => ({

@@ -78,6 +78,7 @@ const CAPACITY_POP_MS = 400;
 const BASKET_TILE_RATIO = 0.86;
 const FLIGHT_LIFT = 60;
 const MAX_FRAME_SECONDS = 0.05;
+const HINT_INSET = 14;
 
 /**
  * Canvas renderer for one level. Core transitions are applied instantly; the view
@@ -200,6 +201,13 @@ export class GameView {
   private stackTop(layout: GameLayout, stackIndex: number): Point {
     const stack = this.state.level.definition.board.stacks[stackIndex];
     return stack ? layout.stackCenter(stack.column, stack.row) : { x: 0, y: 0 };
+  }
+
+  /** Bottom edge for coaching text: inside the mosaic frame, clear of the strip and stacks. */
+  hintBottom(): number {
+    if (!this.layout) return 0;
+    const { mosaic } = this.layout;
+    return mosaic.y + mosaic.size - HINT_INSET;
   }
 
   /** Centre of a stack's top tile in CSS pixels of the canvas, or null when it is empty. */
