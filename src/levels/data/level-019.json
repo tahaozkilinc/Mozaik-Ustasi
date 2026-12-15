@@ -1,0 +1,51 @@
+{
+  "id": "level-019",
+  "number": 19,
+  "title": "Opus: Porphyry Wheel",
+  "style": "opus",
+  "difficulty": "hard",
+  "palette": ["saffron", "cobalt", "navy", "turquoise", "green"],
+  "mosaic": [
+    ".33...1...33.",
+    "3443..1..3443",
+    "3443..2..3443",
+    ".33322222333.",
+    "...2211122...",
+    "...2155512...",
+    "1122155512211",
+    "...2155512...",
+    "...2211122...",
+    ".33322222333.",
+    "3443..2..3443",
+    "3443..1..3443",
+    ".33...1...33."
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "cobalt", "turquoise", "saffron", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["navy", "green", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["navy", "navy"] },
+      { "column": 3, "row": 0, "topToBottom": ["green", "saffron", "saffron", "turquoise", "navy"] },
+      { "column": 4, "row": 0, "topToBottom": ["cobalt", "saffron", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "saffron", "navy", "navy", "navy"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "cobalt", "navy", "navy"] },
+      { "column": 2, "row": 1, "topToBottom": ["green", "cobalt", "cobalt", "saffron", "navy", "turquoise", "navy"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "navy", "saffron", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "navy", "navy"] },
+      { "column": 0, "row": 2, "topToBottom": ["navy", "navy", "navy", "navy"] },
+      { "column": 1, "row": 2, "topToBottom": ["saffron", "cobalt", "navy"] },
+      { "column": 2, "row": 2, "topToBottom": ["cobalt", "cobalt", "cobalt", "navy"] },
+      { "column": 3, "row": 2, "topToBottom": ["saffron", "cobalt", "turquoise", "navy"] },
+      { "column": 4, "row": 2, "topToBottom": ["green", "green", "cobalt", "cobalt", "turquoise", "saffron", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 63,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.2, "orderedReveal": 0 },
+    "estimatedSeconds": 65,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

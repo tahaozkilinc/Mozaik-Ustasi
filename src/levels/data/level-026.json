@@ -1,0 +1,51 @@
+{
+  "id": "level-026",
+  "number": 26,
+  "title": "Seljuk: Caravan Star",
+  "style": "seljuk",
+  "difficulty": "normal",
+  "palette": ["turquoise", "cobalt", "navy", "saffron"],
+  "mosaic": [
+    "4...4.1.4...4",
+    ".....111.....",
+    "..111111111..",
+    "..112222211..",
+    "4.122232221.4",
+    ".11223332211.",
+    "1112333332111",
+    ".11223332211.",
+    "4.122232221.4",
+    "..112222211..",
+    "..111111111..",
+    ".....111.....",
+    "4...4.1.4...4"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["navy", "cobalt", "turquoise", "turquoise", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["navy", "turquoise", "cobalt", "cobalt", "turquoise", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["navy", "saffron", "cobalt", "turquoise", "turquoise", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "turquoise", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "cobalt", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["navy", "cobalt", "cobalt", "saffron", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "turquoise", "turquoise"] },
+      { "column": 0, "row": 2, "topToBottom": ["navy", "navy", "cobalt", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 1, "row": 2, "topToBottom": ["cobalt", "turquoise", "turquoise", "saffron"] },
+      { "column": 2, "row": 2, "topToBottom": ["cobalt", "turquoise", "saffron"] },
+      { "column": 3, "row": 2, "topToBottom": ["cobalt", "cobalt", "turquoise"] },
+      { "column": 4, "row": 2, "topToBottom": ["cobalt", "cobalt", "cobalt", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 60,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.53, "orderedReveal": 0.02 },
+    "estimatedSeconds": 50,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

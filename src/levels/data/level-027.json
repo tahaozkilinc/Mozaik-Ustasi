@@ -1,0 +1,51 @@
+{
+  "id": "level-027",
+  "number": 27,
+  "title": "Seljuk: Portal Knot",
+  "style": "seljuk",
+  "difficulty": "normal",
+  "palette": ["cobalt", "turquoise", "navy", "saffron"],
+  "mosaic": [
+    "4...4.1.4...4",
+    ".....111.....",
+    "..111111111..",
+    "..112222211..",
+    "4.122232221.4",
+    ".11223332211.",
+    "1112333332111",
+    ".11223332211.",
+    "4.122232221.4",
+    "..112222211..",
+    "..111111111..",
+    ".....111.....",
+    "4...4.1.4...4"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["navy", "turquoise", "turquoise", "cobalt", "cobalt", "cobalt"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "turquoise", "cobalt", "cobalt"] },
+      { "column": 3, "row": 0, "topToBottom": ["navy", "cobalt"] },
+      { "column": 4, "row": 0, "topToBottom": ["navy", "cobalt", "cobalt", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["turquoise", "turquoise", "cobalt", "cobalt"] },
+      { "column": 1, "row": 1, "topToBottom": ["navy", "turquoise", "cobalt"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "navy", "turquoise", "turquoise", "turquoise", "cobalt", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "cobalt"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "cobalt"] },
+      { "column": 0, "row": 2, "topToBottom": ["navy", "turquoise", "turquoise", "cobalt", "cobalt", "cobalt", "saffron"] },
+      { "column": 1, "row": 2, "topToBottom": ["turquoise", "cobalt", "cobalt", "cobalt", "saffron"] },
+      { "column": 2, "row": 2, "topToBottom": ["navy", "turquoise", "turquoise", "cobalt", "cobalt", "saffron"] },
+      { "column": 3, "row": 2, "topToBottom": ["turquoise", "cobalt", "cobalt"] },
+      { "column": 4, "row": 2, "topToBottom": ["navy", "navy", "turquoise", "saffron", "cobalt", "cobalt"] }
+    ]
+  },
+  "analysis": {
+    "moves": 63,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.5, "orderedReveal": 0.05 },
+    "estimatedSeconds": 53,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

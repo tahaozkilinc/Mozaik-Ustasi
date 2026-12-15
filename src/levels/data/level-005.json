@@ -1,0 +1,45 @@
+{
+  "id": "level-005",
+  "number": 5,
+  "title": "Kilim: Hands on Hips",
+  "style": "kilim",
+  "difficulty": "hard",
+  "palette": ["coral", "navy", "saffron", "turquoise"],
+  "mosaic": [
+    ".44.44.44.44.",
+    "4....3.3....4",
+    "4...3.2.3...4",
+    "...3.222.3...",
+    "4.3.22.22.3.4",
+    "43.22.1.22.34",
+    "..22.111.22..",
+    "43.22.1.22.34",
+    "4.3.22.22.3.4",
+    "...3.222.3...",
+    "4...3.2.3...4",
+    "4....3.3....4",
+    ".44.44.44.44."
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "turquoise", "navy", "saffron", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["navy", "coral", "navy", "saffron", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["navy", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["navy", "navy", "saffron", "turquoise"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["coral", "turquoise"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["navy", "saffron", "turquoise"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["saffron", "navy", "saffron", "turquoise", "turquoise"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["saffron", "navy", "navy", "navy", "navy", "saffron", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 36,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.46, "orderedReveal": 0.01 },
+    "estimatedSeconds": 31,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

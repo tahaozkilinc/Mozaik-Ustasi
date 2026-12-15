@@ -1,0 +1,50 @@
+{
+  "id": "level-017",
+  "number": 17,
+  "title": "Opus: Quincunx",
+  "style": "opus",
+  "difficulty": "normal",
+  "palette": ["saffron", "green", "coral", "turquoise", "cobalt"],
+  "mosaic": [
+    ".33...1...33.",
+    "3443..1..3443",
+    "3443..2..3443",
+    ".33322222333.",
+    "...2211122...",
+    "...2155512...",
+    "1122155512211",
+    "...2155512...",
+    "...2211122...",
+    ".33322222333.",
+    "3443..2..3443",
+    "3443..1..3443",
+    ".33...1...33."
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "green", "coral", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "turquoise", "coral", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["green", "coral", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "green", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron", "coral", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "cobalt", "coral", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["turquoise", "saffron", "saffron", "green", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["green", "coral", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "green", "saffron", "saffron", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["green", "coral"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "green", "coral"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "green", "green", "green", "turquoise"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["green", "coral"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "coral"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.2, "orderedReveal": 0 },
+    "estimatedSeconds": 49,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

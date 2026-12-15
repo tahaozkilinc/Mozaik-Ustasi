@@ -1,0 +1,50 @@
+{
+  "id": "level-018",
+  "number": 18,
+  "title": "Opus: Roundel",
+  "style": "opus",
+  "difficulty": "normal",
+  "palette": ["saffron", "cobalt", "coral", "turquoise", "navy"],
+  "mosaic": [
+    ".33.......33.",
+    "3443.....3443",
+    "3443..2..3443",
+    ".33322222333.",
+    "...2211122...",
+    "...2155512...",
+    "..221555122..",
+    "...2155512...",
+    "...2211122...",
+    ".33322222333.",
+    "3443..2..3443",
+    "3443.....3443",
+    ".33.......33."
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["navy", "cobalt", "turquoise", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "saffron", "coral", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "coral", "turquoise", "coral"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron", "cobalt", "cobalt", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["coral", "turquoise", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "navy", "cobalt", "coral", "cobalt"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "navy", "turquoise", "coral"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["coral"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["coral", "cobalt", "cobalt", "turquoise", "turquoise"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "turquoise", "coral"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["saffron", "cobalt", "coral", "cobalt", "turquoise", "coral"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.31, "orderedReveal": 0.01 },
+    "estimatedSeconds": 46,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

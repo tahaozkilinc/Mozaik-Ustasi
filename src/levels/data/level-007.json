@@ -1,0 +1,45 @@
+{
+  "id": "level-007",
+  "number": 7,
+  "title": "Kilim: Star Field",
+  "style": "kilim",
+  "difficulty": "normal",
+  "palette": ["coral", "saffron", "navy"],
+  "mosaic": [
+    "3.33.3.33.3",
+    ".....2.....",
+    "3...222...3",
+    "3..22.22..3",
+    "..22.1.22..",
+    "322.111.223",
+    "..22.1.22..",
+    "3..22.22..3",
+    "3...222...3",
+    ".....2.....",
+    "3.33.3.33.3"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "navy", "navy"] },
+      { "column": 1, "row": 0, "topToBottom": ["navy", "saffron", "saffron", "coral", "saffron", "navy", "navy"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "navy"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "saffron", "navy"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "saffron", "coral", "navy"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "navy"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "navy", "navy"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "navy"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "navy", "navy"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["saffron", "navy"] }
+    ]
+  },
+  "analysis": {
+    "moves": 33,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.63, "orderedReveal": 0.02 },
+    "estimatedSeconds": 26,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

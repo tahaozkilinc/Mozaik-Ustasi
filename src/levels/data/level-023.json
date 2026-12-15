@@ -1,0 +1,51 @@
+{
+  "id": "level-023",
+  "number": 23,
+  "title": "Opus: Gilded Ring",
+  "style": "opus",
+  "difficulty": "hard",
+  "palette": ["saffron", "cobalt", "green", "turquoise", "coral"],
+  "mosaic": [
+    ".33.......33.",
+    "3443.....3443",
+    "3443..2..3443",
+    ".33322222333.",
+    "...2211122...",
+    "...2155512...",
+    "..221555122..",
+    "...2155512...",
+    "...2211122...",
+    ".33322222333.",
+    "3443..2..3443",
+    "3443.....3443",
+    ".33.......33."
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "turquoise", "cobalt", "cobalt", "green", "green", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "green", "turquoise", "turquoise", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "cobalt", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "cobalt", "green", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["green", "green", "green"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "cobalt", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "green", "green", "green"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "coral", "saffron", "cobalt", "green", "turquoise", "green"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "saffron", "cobalt", "cobalt", "green"] },
+      { "column": 4, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt", "green", "turquoise", "turquoise"] },
+      { "column": 0, "row": 2, "topToBottom": ["saffron", "cobalt", "cobalt", "green", "green", "turquoise"] },
+      { "column": 1, "row": 2, "topToBottom": ["cobalt", "green", "turquoise", "green"] },
+      { "column": 2, "row": 2, "topToBottom": ["coral", "green", "turquoise"] },
+      { "column": 3, "row": 2, "topToBottom": ["saffron", "coral", "saffron", "cobalt"] },
+      { "column": 4, "row": 2, "topToBottom": ["saffron", "cobalt", "cobalt", "green", "green"] }
+    ]
+  },
+  "analysis": {
+    "moves": 72,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.17, "orderedReveal": 0 },
+    "estimatedSeconds": 75,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

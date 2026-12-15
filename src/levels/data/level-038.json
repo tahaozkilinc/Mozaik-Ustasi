@@ -1,0 +1,51 @@
+{
+  "id": "level-038",
+  "number": 38,
+  "title": "Iznik: Rumi Scroll",
+  "style": "iznik",
+  "difficulty": "normal",
+  "palette": ["cobalt", "turquoise", "coral", "green"],
+  "mosaic": [
+    "4.4.4.4.4.4.4",
+    ".............",
+    "4....121....4",
+    "...2112112...",
+    "4..1211121..4",
+    "..111333111..",
+    "4.221333122.4",
+    "..111333111..",
+    "4..1211121..4",
+    "...2112112...",
+    "4....121....4",
+    ".............",
+    "4.4.4.4.4.4.4"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "coral", "cobalt", "turquoise", "turquoise", "green", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "turquoise", "cobalt", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "cobalt", "cobalt", "green", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "turquoise", "cobalt", "cobalt", "green"] },
+      { "column": 4, "row": 0, "topToBottom": ["coral", "cobalt", "cobalt", "cobalt", "cobalt", "green", "green"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "cobalt", "turquoise", "cobalt"] },
+      { "column": 1, "row": 1, "topToBottom": ["coral", "cobalt", "cobalt", "cobalt", "green", "green"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "turquoise", "green", "green"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "turquoise", "green", "green"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 0, "row": 2, "topToBottom": ["cobalt", "cobalt", "turquoise"] },
+      { "column": 1, "row": 2, "topToBottom": ["cobalt", "cobalt", "turquoise", "turquoise"] },
+      { "column": 2, "row": 2, "topToBottom": ["turquoise", "coral", "green", "turquoise", "cobalt", "green", "green"] },
+      { "column": 3, "row": 2, "topToBottom": ["cobalt", "turquoise", "cobalt", "cobalt", "turquoise", "green"] },
+      { "column": 4, "row": 2, "topToBottom": ["coral", "cobalt", "turquoise", "green", "green"] }
+    ]
+  },
+  "analysis": {
+    "moves": 78,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.42, "orderedReveal": 0 },
+    "estimatedSeconds": 70,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

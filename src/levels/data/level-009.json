@@ -1,0 +1,45 @@
+{
+  "id": "level-009",
+  "number": 9,
+  "title": "Roman: Threshold",
+  "style": "roman",
+  "difficulty": "normal",
+  "palette": ["navy", "coral", "saffron", "green"],
+  "mosaic": [
+    "11111111111",
+    "12.2.2.2.21",
+    "1....3....1",
+    "12..343..21",
+    "1..34143..1",
+    "12341114321",
+    "1..34143..1",
+    "12..343..21",
+    "1....3....1",
+    "12.2.2.2.21",
+    "11111111111"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["navy", "navy"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "saffron", "saffron", "saffron", "coral", "navy", "navy"] },
+      { "column": 2, "row": 0, "topToBottom": ["navy"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "navy", "navy"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "saffron", "coral", "coral", "navy", "navy", "navy"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "navy"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "navy", "navy", "navy"] },
+      { "column": 3, "row": 1, "topToBottom": ["navy", "navy", "navy"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["navy"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "coral"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["navy", "coral", "navy", "navy"] }
+    ]
+  },
+  "analysis": {
+    "moves": 36,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.59, "orderedReveal": 0.48 },
+    "estimatedSeconds": 29,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

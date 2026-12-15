@@ -1,0 +1,51 @@
+{
+  "id": "level-036",
+  "number": 36,
+  "title": "Iznik: Hyacinth",
+  "style": "iznik",
+  "difficulty": "hard",
+  "palette": ["cobalt", "turquoise", "coral", "green", "navy"],
+  "mosaic": [
+    "5.5.5.5.5.5.5",
+    "......4......",
+    "5...21412...5",
+    "...1224221...",
+    "5.411111114.5",
+    "..111333111..",
+    "5.221333122.5",
+    "..111333111..",
+    "5.411111114.5",
+    "...1224221...",
+    "5...21412...5",
+    "......4......",
+    "5.5.5.5.5.5.5"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "navy", "green", "green", "cobalt", "turquoise", "navy"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt", "navy"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "cobalt", "cobalt", "cobalt", "cobalt", "green", "navy"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "coral", "turquoise", "cobalt", "navy"] },
+      { "column": 4, "row": 0, "topToBottom": ["coral", "cobalt", "cobalt", "cobalt", "cobalt", "navy", "navy"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "cobalt", "turquoise", "green", "green", "navy", "navy"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "cobalt", "navy", "turquoise", "turquoise", "navy", "navy"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "cobalt", "navy", "navy"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "turquoise", "cobalt", "cobalt", "cobalt", "navy", "navy"] },
+      { "column": 4, "row": 1, "topToBottom": ["coral", "cobalt", "cobalt", "turquoise", "green", "navy", "navy"] },
+      { "column": 0, "row": 2, "topToBottom": ["cobalt", "turquoise", "turquoise", "cobalt", "cobalt", "navy", "navy"] },
+      { "column": 1, "row": 2, "topToBottom": ["cobalt", "turquoise", "turquoise", "cobalt", "green", "navy"] },
+      { "column": 2, "row": 2, "topToBottom": ["coral", "cobalt", "cobalt", "green", "turquoise", "turquoise", "navy"] },
+      { "column": 3, "row": 2, "topToBottom": ["coral", "turquoise", "cobalt", "turquoise", "navy"] },
+      { "column": 4, "row": 2, "topToBottom": ["coral", "cobalt", "green", "cobalt", "turquoise", "navy"] }
+    ]
+  },
+  "analysis": {
+    "moves": 99,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.15, "orderedReveal": 0 },
+    "estimatedSeconds": 105,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

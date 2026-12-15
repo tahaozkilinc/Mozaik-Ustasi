@@ -1,0 +1,49 @@
+{
+  "id": "level-029",
+  "number": 29,
+  "title": "Seljuk: Octagon Heart",
+  "style": "seljuk",
+  "difficulty": "easy",
+  "palette": ["turquoise", "coral", "navy", "saffron"],
+  "mosaic": [
+    "4...4...4...4",
+    "......1......",
+    "..111111111..",
+    "..111222111..",
+    "4.112222211.4",
+    "..122333221..",
+    ".11223332211.",
+    "..122333221..",
+    "4.112222211.4",
+    "..111222111..",
+    "..111111111..",
+    "......1......",
+    "4...4...4...4"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["navy", "coral", "turquoise", "turquoise"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["coral", "coral", "turquoise", "coral"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["coral", "turquoise", "coral"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["turquoise", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["navy", "coral", "saffron", "turquoise", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["navy", "turquoise", "turquoise", "saffron"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["turquoise", "turquoise"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["turquoise", "turquoise"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["turquoise", "turquoise", "turquoise"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["coral", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 36,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.64, "orderedReveal": 0.24 },
+    "estimatedSeconds": 28,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "level-033",
+  "number": 33,
+  "title": "Iznik: Tulip Bud",
+  "style": "iznik",
+  "difficulty": "easy",
+  "palette": ["turquoise", "cobalt", "coral", "green"],
+  "mosaic": [
+    "4.4.4.4.4.4.4",
+    ".............",
+    "4....121....4",
+    "...2112112...",
+    "4..1211121..4",
+    "..111333111..",
+    "4.221333122.4",
+    "..111333111..",
+    "4..1211121..4",
+    "...2112112...",
+    "4....121....4",
+    ".............",
+    "4.4.4.4.4.4.4"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "coral", "turquoise", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "turquoise", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "green", "green"] },
+      { "column": 4, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "green"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["turquoise", "green", "cobalt", "turquoise"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["cobalt", "cobalt"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["coral", "green"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["coral", "cobalt", "turquoise"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["turquoise", "turquoise"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["turquoise", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["green"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "cobalt"] }
+    ]
+  },
+  "analysis": {
+    "moves": 36,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.64, "orderedReveal": 0.04 },
+    "estimatedSeconds": 28,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

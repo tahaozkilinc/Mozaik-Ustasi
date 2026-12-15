@@ -1,0 +1,42 @@
+{
+  "id": "level-006",
+  "number": 6,
+  "title": "Kilim: Burdock",
+  "style": "kilim",
+  "difficulty": "easy",
+  "palette": ["coral", "turquoise", "saffron"],
+  "mosaic": [
+    "3.33.3.33.3",
+    ".2..222..2.",
+    "3.222.222.3",
+    "3.22.1.22.3",
+    ".22.111.22.",
+    "32.11111.23",
+    ".22.111.22.",
+    "3.22.1.22.3",
+    "3.222.222.3",
+    ".2..222..2.",
+    "3.33.3.33.3"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "turquoise", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "turquoise", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["turquoise", "coral", "turquoise", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["turquoise", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron"] }
+    ]
+  },
+  "analysis": {
+    "moves": 18,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.82, "orderedReveal": 0.68 },
+    "estimatedSeconds": 12,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

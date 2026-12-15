@@ -1,0 +1,51 @@
+{
+  "id": "level-022",
+  "number": 22,
+  "title": "Opus: Nave Disc",
+  "style": "opus",
+  "difficulty": "normal",
+  "palette": ["saffron", "coral", "cobalt", "turquoise", "green"],
+  "mosaic": [
+    ".33.......33.",
+    "3443.....3443",
+    "3443..2..3443",
+    ".33322222333.",
+    "...2211122...",
+    "...2155512...",
+    "..221555122..",
+    "...2155512...",
+    "...2211122...",
+    ".33322222333.",
+    "3443..2..3443",
+    "3443.....3443",
+    ".33.......33."
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "coral", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "coral", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "coral", "cobalt"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "cobalt", "cobalt", "turquoise", "cobalt"] },
+      { "column": 4, "row": 0, "topToBottom": ["green", "green", "coral", "coral", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "turquoise", "cobalt"] },
+      { "column": 1, "row": 1, "topToBottom": ["coral", "coral", "coral", "cobalt", "cobalt"] },
+      { "column": 2, "row": 1, "topToBottom": ["green", "coral", "saffron", "cobalt", "cobalt"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "turquoise", "cobalt", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["green", "coral", "saffron", "cobalt"] },
+      { "column": 0, "row": 2, "topToBottom": ["saffron", "coral", "cobalt"] },
+      { "column": 1, "row": 2, "topToBottom": ["coral", "turquoise", "cobalt"] },
+      { "column": 2, "row": 2, "topToBottom": ["saffron", "cobalt"] },
+      { "column": 3, "row": 2, "topToBottom": ["green", "coral", "cobalt"] },
+      { "column": 4, "row": 2, "topToBottom": ["green", "cobalt", "cobalt"] }
+    ]
+  },
+  "analysis": {
+    "moves": 54,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.25, "orderedReveal": 0.05 },
+    "estimatedSeconds": 54,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

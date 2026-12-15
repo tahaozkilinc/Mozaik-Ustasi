@@ -1,0 +1,48 @@
+{
+  "id": "level-020",
+  "number": 20,
+  "title": "Opus: Four Satellites",
+  "style": "opus",
+  "difficulty": "easy",
+  "palette": ["saffron", "cobalt", "coral", "turquoise"],
+  "mosaic": [
+    ".33...2...33.",
+    "3443..2..3443",
+    "3443..2..3443",
+    ".33322222333.",
+    "...2211122...",
+    "...2111112...",
+    "2222111112222",
+    "...2111112...",
+    "...2211122...",
+    ".33322222333.",
+    "3443..2..3443",
+    "3443..2..3443",
+    ".33...2...33."
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "saffron", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "coral", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "coral", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "turquoise"] },
+      { "column": 0, "row": 2, "topToBottom": ["cobalt", "cobalt", "coral"] },
+      { "column": 1, "row": 2, "topToBottom": ["cobalt"] },
+      { "column": 2, "row": 2, "topToBottom": ["coral", "turquoise"] },
+      { "column": 3, "row": 2, "topToBottom": ["turquoise", "coral"] }
+    ]
+  },
+  "analysis": {
+    "moves": 30,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.68, "orderedReveal": 0.48 },
+    "estimatedSeconds": 22,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

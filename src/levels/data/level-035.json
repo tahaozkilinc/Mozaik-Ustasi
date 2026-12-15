@@ -1,0 +1,51 @@
+{
+  "id": "level-035",
+  "number": 35,
+  "title": "Iznik: Saz Leaf",
+  "style": "iznik",
+  "difficulty": "normal",
+  "palette": ["cobalt", "navy", "coral", "green"],
+  "mosaic": [
+    "4.4.4.4.4.4.4",
+    ".............",
+    "4....121....4",
+    "...2112112...",
+    "4..1211121..4",
+    "..111333111..",
+    "4.221333122.4",
+    "..111333111..",
+    "4..1211121..4",
+    "...2112112...",
+    "4....121....4",
+    ".............",
+    "4.4.4.4.4.4.4"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "coral", "coral", "cobalt", "cobalt", "green", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "green", "navy", "navy", "navy", "navy", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "cobalt", "cobalt", "cobalt", "cobalt", "navy", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "green", "green"] },
+      { "column": 4, "row": 0, "topToBottom": ["green"] },
+      { "column": 0, "row": 1, "topToBottom": ["navy", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["coral", "coral", "navy", "cobalt", "cobalt", "green"] },
+      { "column": 2, "row": 1, "topToBottom": ["navy", "green", "cobalt", "navy", "green"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "green", "green"] },
+      { "column": 4, "row": 1, "topToBottom": ["navy", "cobalt", "cobalt", "cobalt", "green"] },
+      { "column": 0, "row": 2, "topToBottom": ["cobalt", "cobalt", "navy", "navy", "green"] },
+      { "column": 1, "row": 2, "topToBottom": ["coral", "cobalt", "cobalt", "green", "green"] },
+      { "column": 2, "row": 2, "topToBottom": ["coral", "cobalt", "cobalt", "cobalt", "navy", "green"] },
+      { "column": 3, "row": 2, "topToBottom": ["cobalt", "navy", "cobalt", "green"] },
+      { "column": 4, "row": 2, "topToBottom": ["navy", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt", "green"] }
+    ]
+  },
+  "analysis": {
+    "moves": 75,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.5, "orderedReveal": 0 },
+    "estimatedSeconds": 64,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

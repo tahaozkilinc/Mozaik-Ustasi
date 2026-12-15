@@ -1,0 +1,51 @@
+{
+  "id": "level-039",
+  "number": 39,
+  "title": "Iznik: Spring Garden",
+  "style": "iznik",
+  "difficulty": "normal",
+  "palette": ["cobalt", "turquoise", "coral", "green"],
+  "mosaic": [
+    "4.4.4.4.4.4.4",
+    ".............",
+    "4....121....4",
+    "...2112112...",
+    "4..1211121..4",
+    "..111333111..",
+    "4.221333122.4",
+    "..111333111..",
+    "4..1211121..4",
+    "...2112112...",
+    "4....121....4",
+    ".............",
+    "4.4.4.4.4.4.4"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "cobalt", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "cobalt", "coral", "cobalt", "turquoise", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "coral", "coral", "cobalt", "cobalt", "cobalt", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "turquoise", "green"] },
+      { "column": 4, "row": 0, "topToBottom": ["coral", "green", "turquoise", "cobalt", "cobalt", "turquoise", "green"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "green", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["turquoise", "cobalt", "turquoise", "cobalt", "turquoise", "green"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "cobalt", "green"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "cobalt", "green", "green"] },
+      { "column": 4, "row": 1, "topToBottom": ["coral", "cobalt", "coral", "cobalt", "turquoise", "green", "green"] },
+      { "column": 0, "row": 2, "topToBottom": ["green", "green"] },
+      { "column": 1, "row": 2, "topToBottom": ["green", "cobalt", "cobalt", "green", "green"] },
+      { "column": 2, "row": 2, "topToBottom": ["cobalt", "cobalt", "green", "green"] },
+      { "column": 3, "row": 2, "topToBottom": ["coral", "cobalt", "cobalt", "turquoise", "cobalt", "green", "green"] },
+      { "column": 4, "row": 2, "topToBottom": ["cobalt", "cobalt", "cobalt", "turquoise", "cobalt", "green", "cobalt"] }
+    ]
+  },
+  "analysis": {
+    "moves": 81,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.29, "orderedReveal": 0 },
+    "estimatedSeconds": 79,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

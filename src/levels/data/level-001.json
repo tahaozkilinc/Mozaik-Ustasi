@@ -1,0 +1,37 @@
+{
+  "id": "level-001",
+  "number": 1,
+  "title": "Kilim: First Knot",
+  "style": "kilim",
+  "difficulty": "easy",
+  "palette": ["coral", "turquoise", "saffron"],
+  "mosaic": [
+    "33.333.33",
+    "32.2.2.23",
+    "..2.1.2..",
+    "32.111.23",
+    "3.11111.3",
+    "32.111.23",
+    "..2.1.2..",
+    "32.2.2.23",
+    "33.333.33"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 1,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "saffron", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "coral", "coral", "saffron"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron"] }
+    ]
+  },
+  "analysis": {
+    "moves": 12,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.97, "orderedReveal": 0.95 },
+    "estimatedSeconds": 7,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

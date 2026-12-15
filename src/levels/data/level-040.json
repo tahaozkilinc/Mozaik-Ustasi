@@ -1,0 +1,51 @@
+{
+  "id": "level-040",
+  "number": 40,
+  "title": "Iznik: Kiln Masterpiece",
+  "style": "iznik",
+  "difficulty": "hard",
+  "palette": ["cobalt", "saffron", "coral", "green", "navy"],
+  "mosaic": [
+    "5.5.5.5.5.5.5",
+    "......4......",
+    "5...1.4.1...5",
+    "...2214122...",
+    "5.122111221.5",
+    "...1133311...",
+    "5444133314445",
+    "...1133311...",
+    "5.122111221.5",
+    "...2214122...",
+    "5...1.4.1...5",
+    "......4......",
+    "5.5.5.5.5.5.5"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "coral", "saffron", "cobalt", "navy", "navy", "navy"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "cobalt", "green", "green", "navy", "navy", "navy"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "coral", "green", "cobalt", "cobalt", "green", "navy"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "coral", "navy", "saffron", "saffron", "cobalt", "navy"] },
+      { "column": 4, "row": 0, "topToBottom": ["coral", "coral", "saffron", "saffron", "cobalt", "saffron", "navy"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "coral", "cobalt", "cobalt", "cobalt", "cobalt", "navy"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "green", "cobalt", "cobalt", "cobalt", "navy", "navy"] },
+      { "column": 2, "row": 1, "topToBottom": ["green", "saffron", "cobalt", "saffron", "saffron", "navy", "navy"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "saffron", "cobalt", "saffron", "navy", "navy", "navy"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "saffron", "green", "saffron", "cobalt", "navy", "navy"] },
+      { "column": 0, "row": 2, "topToBottom": ["coral", "cobalt", "saffron", "saffron", "cobalt", "green", "navy"] },
+      { "column": 1, "row": 2, "topToBottom": ["cobalt", "cobalt", "cobalt", "saffron", "saffron", "green", "navy"] },
+      { "column": 2, "row": 2, "topToBottom": ["coral", "cobalt", "cobalt", "saffron", "green", "navy", "navy"] },
+      { "column": 3, "row": 2, "topToBottom": ["coral", "cobalt", "navy", "green", "green", "green", "navy"] },
+      { "column": 4, "row": 2, "topToBottom": ["green", "cobalt", "cobalt", "cobalt", "cobalt", "green", "navy"] }
+    ]
+  },
+  "analysis": {
+    "moves": 105,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.09, "orderedReveal": 0 },
+    "estimatedSeconds": 115,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

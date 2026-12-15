@@ -1,0 +1,48 @@
+{
+  "id": "level-010",
+  "number": 10,
+  "title": "Roman: Chequer Frame",
+  "style": "roman",
+  "difficulty": "hard",
+  "palette": ["navy", "saffron", "coral", "green"],
+  "mosaic": [
+    "1111111111111",
+    "12.2.2.2.2.21",
+    "1.....3.....1",
+    "12...343...21",
+    "1...3.4.3...1",
+    "12.3.444.3.21",
+    "1.344444443.1",
+    "12.3.444.3.21",
+    "1...3.4.3...1",
+    "12...343...21",
+    "1.....3.....1",
+    "12.2.2.2.2.21",
+    "1111111111111"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "navy"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "green", "navy"] },
+      { "column": 2, "row": 0, "topToBottom": ["green", "coral", "navy", "navy"] },
+      { "column": 3, "row": 0, "topToBottom": ["green", "navy", "saffron", "navy"] },
+      { "column": 0, "row": 1, "topToBottom": ["navy"] },
+      { "column": 1, "row": 1, "topToBottom": ["navy", "navy", "navy"] },
+      { "column": 2, "row": 1, "topToBottom": ["green", "coral", "coral", "coral", "green", "navy", "navy"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "coral", "navy", "saffron", "green", "navy", "navy"] },
+      { "column": 0, "row": 2, "topToBottom": ["green", "coral", "saffron", "navy"] },
+      { "column": 1, "row": 2, "topToBottom": ["saffron", "coral", "coral", "navy", "navy"] },
+      { "column": 2, "row": 2, "topToBottom": ["green", "coral", "saffron", "saffron", "saffron", "navy"] },
+      { "column": 3, "row": 2, "topToBottom": ["navy", "navy"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.3, "orderedReveal": 0 },
+    "estimatedSeconds": 47,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

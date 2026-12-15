@@ -1,0 +1,48 @@
+{
+  "id": "level-037",
+  "number": 37,
+  "title": "Iznik: Cintamani",
+  "style": "iznik",
+  "difficulty": "easy",
+  "palette": ["cobalt", "turquoise", "green", "coral"],
+  "mosaic": [
+    "4.4.4.4.4.4.4",
+    ".............",
+    "4....121....4",
+    "...2112112...",
+    "4..1211121..4",
+    "..111333111..",
+    "4.221333122.4",
+    "..111333111..",
+    "4..1211121..4",
+    "...2112112...",
+    "4....121....4",
+    ".............",
+    "4.4.4.4.4.4.4"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["green", "cobalt", "cobalt", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "cobalt", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "cobalt", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["green", "green", "coral", "turquoise", "coral"] },
+      { "column": 0, "row": 2, "topToBottom": ["green", "coral"] },
+      { "column": 1, "row": 2, "topToBottom": ["cobalt", "cobalt", "coral"] },
+      { "column": 2, "row": 2, "topToBottom": ["green", "cobalt", "cobalt", "turquoise", "coral"] },
+      { "column": 3, "row": 2, "topToBottom": ["turquoise", "turquoise", "coral", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 36,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.67, "orderedReveal": 0.3 },
+    "estimatedSeconds": 27,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "level-024",
+  "number": 24,
+  "title": "Opus: Imperial Floor",
+  "style": "opus",
+  "difficulty": "easy",
+  "palette": ["cobalt", "saffron", "coral", "turquoise"],
+  "mosaic": [
+    ".33...2...33.",
+    "3443..2..3443",
+    "3443..2..3443",
+    ".33322222333.",
+    "...2211122...",
+    "...2111112...",
+    "2222111112222",
+    "...2111112...",
+    "...2211122...",
+    ".33322222333.",
+    "3443..2..3443",
+    "3443..2..3443",
+    ".33...2...33."
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "coral", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "saffron", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "turquoise", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "cobalt", "coral", "saffron", "saffron", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron"] },
+      { "column": 0, "row": 2, "topToBottom": ["saffron", "coral", "coral"] },
+      { "column": 1, "row": 2, "topToBottom": ["cobalt", "coral"] },
+      { "column": 2, "row": 2, "topToBottom": ["saffron", "coral"] },
+      { "column": 3, "row": 2, "topToBottom": ["cobalt", "saffron", "turquoise", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 33,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.68, "orderedReveal": 0.37 },
+    "estimatedSeconds": 24,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}
