@@ -11,7 +11,7 @@ import type { Rng } from './rng';
 const WEIGHT_COMPLETES = 10;
 const WEIGHT_PAIRS = 3;
 const WEIGHT_NEW = 1;
-const WEIGHT_OPEN_BONUS = 1.6;
+const WEIGHT_OPEN_BONUS = 3;
 const WEIGHT_FATAL = 0.04;
 const WEIGHT_BLOCKED = 0.2;
 
