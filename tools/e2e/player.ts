@@ -1,7 +1,8 @@
 import type { Page } from 'playwright';
 import type { GameState } from '../../src/core/game';
 import type { RevealMode } from '../../src/core/level';
-import { prepareLevel } from '../../src/core/level';
+import { dailyLevel } from '../../src/core/daily';
+import { prepareLevel, type LevelDefinition } from '../../src/core/level';
 import { solveLevel } from '../../src/core/solver';
 import { readLevels } from '../levelFiles';
 
@@ -10,13 +11,22 @@ const SETTLE_TIMEOUT_MS = 15_000;
 
 const levels = readLevels();
 
+function solve(definition: LevelDefinition, mode: RevealMode): number[] {
+  const result = solveLevel(prepareLevel(definition), { mode, nodeBudget: 2_000_000 });
+  if (result.status !== 'solved') throw new Error(`${definition.id} not solved in ${mode}`);
+  return result.moves;
+}
+
 /** Tap order that wins the level, from the same solver that verified it. */
 export function solution(levelNumber: number, mode: RevealMode): number[] {
   const definition = levels.find((level) => level.number === levelNumber);
   if (!definition) throw new Error(`level ${levelNumber} missing`);
-  const result = solveLevel(prepareLevel(definition), { mode, nodeBudget: 2_000_000 });
-  if (result.status !== 'solved') throw new Error(`level ${levelNumber} not solved in ${mode}`);
-  return result.moves;
+  return solve(definition, mode);
+}
+
+/** The daily mosaic is rebuilt here from the same date key the browser used. */
+export function dailySolution(key: string, mode: RevealMode): number[] {
+  return solve(dailyLevel(key), mode);
 }
 
 export async function gameState(page: Page): Promise<GameState> {

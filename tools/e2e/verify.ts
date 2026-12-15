@@ -7,7 +7,15 @@ import type { RevealMode } from '../../src/core/level';
 import { createDefaultSave, type SaveData } from '../../src/core/save';
 import { LOCALES } from '../../src/i18n';
 import { findLayoutProblems } from './checks';
-import { gameState, playMoves, playToLose, solution, tapStack, waitSettled } from './player';
+import {
+  dailySolution,
+  gameState,
+  playMoves,
+  playToLose,
+  solution,
+  tapStack,
+  waitSettled,
+} from './player';
 
 // Drives the production build in mobile Chromium: plays levels, loses one on purpose,
 // checks offline start-up and both reveal modes, and saves screenshots for review.
@@ -17,6 +25,8 @@ const OUT_DIR = 'artifacts/e2e';
 const DOCS_DIR = 'docs/screenshots';
 const AUTOPLAY_LEVELS = 5;
 const LOSE_LEVEL = 6;
+/** First level after which the interstitial policy may show an ad. */
+const FIRST_INTERSTITIAL_LEVEL = 21;
 const DEV_MENU_TAPS = 7;
 const UI_TIMEOUT_MS = 10_000;
 /** Longest screen or dialog entrance animation, so screenshots show the settled frame. */
@@ -153,11 +163,16 @@ async function playOpeningLevels(
   curated: boolean,
 ): Promise<void> {
   await page.getByTestId('play').click();
+  let interstitials = 0;
   for (let number = 1; number <= AUTOPLAY_LEVELS; number++) {
-    if (number > 1) await page.getByTestId('win-next').click();
+    if (number > 1) {
+      await page.getByTestId('win-next').click();
+      interstitials += await page.getByTestId('fake-ad').count();
+    }
     await winLevel(page, number, mode, device, curated);
     if (number === 1) await layoutCheck(page, `${device} ${mode} game`);
   }
+  record(`${device} ${mode}: no interstitial in early levels`, interstitials === 0);
   const save = await readSave(page);
   const expected = Array.from({ length: AUTOPLAY_LEVELS }, (_, i) => i + 1);
   record(
@@ -333,6 +348,65 @@ async function offlineRun(browser: Browser, url: string): Promise<void> {
   await page.context().close();
 }
 
+async function monetisationRun(browser: Browser, url: string): Promise<void> {
+  const page = await openPage(browser, PRIMARY.options);
+  const before = Array.from({ length: FIRST_INTERSTITIAL_LEVEL - 1 }, (_, i) => i + 1);
+  await seedSave(page, url, (save) => ({ ...save, completedLevels: before }));
+  await page.getByTestId('play').click();
+  await winLevel(page, FIRST_INTERSTITIAL_LEVEL, 'classic', PRIMARY.name, false);
+  await page.getByTestId('win-next').click();
+  const shown = await page
+    .getByTestId('fake-ad')
+    .waitFor({ timeout: UI_TIMEOUT_MS })
+    .then(
+      () => true,
+      () => false,
+    );
+  record(`interstitial after level ${FIRST_INTERSTITIAL_LEVEL}`, shown);
+  await page.getByTestId('fake-ad').waitFor({ state: 'detached', timeout: UI_TIMEOUT_MS });
+  await waitForLevel(page, FIRST_INTERSTITIAL_LEVEL + 1);
+  const save = await readSave(page);
+  record('interstitial level remembered', save.lastInterstitialLevel === FIRST_INTERSTITIAL_LEVEL);
+
+  await page.getByTestId('pause').click();
+  await page.getByTestId('pause-home').click();
+  await page.getByTestId('shop').click();
+  await page.getByTestId('buy-remove_ads').click();
+  await page.getByTestId('purchase-dialog').waitFor({ timeout: UI_TIMEOUT_MS });
+  await page.waitForTimeout(ENTRANCE_MS);
+  await shot(page, PRIMARY.name, 'purchase-confirm');
+  await layoutCheck(page, 'purchase dialog');
+  await page.getByTestId('purchase-confirm').click();
+  await page.waitForTimeout(ENTRANCE_MS);
+  record('remove ads purchase saved', (await readSave(page)).adsRemoved);
+  record('remove ads shown as owned', await page.getByTestId('buy-remove_ads').isDisabled());
+  await page.context().close();
+}
+
+async function dailyRun(browser: Browser, url: string): Promise<void> {
+  const page = await openPage(browser, PRIMARY.options);
+  await page.goto(url);
+  await page.getByTestId('daily').click();
+  await page.waitForFunction(
+    () => window.__mozaikTest?.game()?.levelId.startsWith('daily-'),
+    undefined,
+    {
+      timeout: UI_TIMEOUT_MS,
+    },
+  );
+  const id = await page.evaluate(() => window.__mozaikTest?.game()?.levelId ?? '');
+  const key = id.slice('daily-'.length);
+  await page.waitForTimeout(ENTRANCE_MS);
+  await shot(page, PRIMARY.name, 'daily-start');
+  await playMoves(page, dailySolution(key, 'classic'));
+  await page.getByTestId('win-dialog').waitFor({ timeout: UI_TIMEOUT_MS });
+  record(`daily mosaic ${key} completed`, (await gameState(page)).status === 'won');
+  await page.getByTestId('win-home').click();
+  await page.waitForTimeout(ENTRANCE_MS);
+  record('daily completion saved', (await readSave(page)).dailyCompleted.includes(key));
+  await page.context().close();
+}
+
 async function localeSweep(browser: Browser, url: string): Promise<void> {
   for (const locale of LOCALES) {
     const page = await openPage(browser, PRIMARY.options, 'block', locale);
@@ -374,6 +448,8 @@ async function main(): Promise<void> {
     await loseThenWin(browser, url);
     await orderedRevealRun(browser, url);
     await offlineRun(browser, url);
+    await monetisationRun(browser, url);
+    await dailyRun(browser, url);
     await localeSweep(browser, url);
   } catch (error) {
     record(
