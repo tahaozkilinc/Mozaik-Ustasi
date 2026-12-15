@@ -1,0 +1,76 @@
+import type { BoosterKind } from './boosters';
+import { BOOSTER_PRICES, PRODUCT_GRANTS, type ProductId } from './economy';
+import type { SaveData } from './save';
+
+export function isLevelCompleted(save: SaveData, levelNumber: number): boolean {
+  return save.completedLevels.includes(levelNumber);
+}
+
+export function highestUnlockedLevel(save: SaveData, levelCount: number): number {
+  if (save.devUnlockAll) return levelCount;
+  let next = 1;
+  while (next <= levelCount && save.completedLevels.includes(next)) next++;
+  return Math.min(next, levelCount);
+}
+
+export function isLevelUnlocked(save: SaveData, levelNumber: number, levelCount: number): boolean {
+  return levelNumber >= 1 && levelNumber <= highestUnlockedLevel(save, levelCount);
+}
+
+export function completeLevel(save: SaveData, levelNumber: number, reward: number): SaveData {
+  const firstTime = !isLevelCompleted(save, levelNumber);
+  return {
+    ...save,
+    completedLevels: firstTime
+      ? [...save.completedLevels, levelNumber].sort((a, b) => a - b)
+      : save.completedLevels,
+    // Replays still pay, but less, so grinding an easy level is not the best strategy.
+    coins: save.coins + (firstTime ? reward : Math.floor(reward / 4)),
+  };
+}
+
+export function completeDaily(save: SaveData, dateKey: string, reward: number): SaveData {
+  if (save.dailyCompleted.includes(dateKey)) return save;
+  return {
+    ...save,
+    dailyCompleted: [...save.dailyCompleted, dateKey].sort(),
+    coins: save.coins + reward,
+  };
+}
+
+export function recordAttempt(save: SaveData, levelId: string): SaveData {
+  return { ...save, attempts: { ...save.attempts, [levelId]: (save.attempts[levelId] ?? 0) + 1 } };
+}
+
+export function takeBoosterFromInventory(save: SaveData, kind: BoosterKind): SaveData | null {
+  const owned = save.boosters[kind];
+  if (owned <= 0) return null;
+  return { ...save, boosters: { ...save.boosters, [kind]: owned - 1 } };
+}
+
+export function payForBooster(save: SaveData, kind: BoosterKind): SaveData | null {
+  const price = BOOSTER_PRICES[kind];
+  if (save.coins < price) return null;
+  return { ...save, coins: save.coins - price };
+}
+
+export function canBuyProduct(save: SaveData, product: ProductId): boolean {
+  if (product === 'remove_ads') return !save.adsRemoved;
+  if (product === 'starter_pack') return !save.starterPackOwned;
+  return true;
+}
+
+export function grantProduct(save: SaveData, product: ProductId): SaveData {
+  const grant = PRODUCT_GRANTS[product];
+  const boosters = { ...save.boosters };
+  for (const [kind, amount] of Object.entries(grant.boosters) as [BoosterKind, number][]) {
+    boosters[kind] += amount;
+  }
+  return {
+    ...save,
+    coins: save.coins + grant.coins,
+    boosters,
+    adsRemoved: save.adsRemoved || grant.removesAds,
+    starterPackOwned: save.starterPackOwned || product === 'starter_pack',
+  };
+}

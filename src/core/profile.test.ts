@@ -1,0 +1,109 @@
+import { describe, expect, it } from 'vitest';
+import { shouldShowInterstitial } from './adPolicy';
+import { BOOSTER_PRICES } from './economy';
+import { activeCity, cityOfLevel, cityProgress } from './meta';
+import {
+  canBuyProduct,
+  completeDaily,
+  completeLevel,
+  grantProduct,
+  highestUnlockedLevel,
+  isLevelUnlocked,
+  payForBooster,
+  takeBoosterFromInventory,
+} from './profile';
+import { createDefaultSave } from './save';
+
+describe('progression', () => {
+  it('unlocks the next level only after completing the previous one', () => {
+    let save = createDefaultSave();
+    expect(highestUnlockedLevel(save, 40)).toBe(1);
+    save = completeLevel(save, 1, 20);
+    expect(isLevelUnlocked(save, 2, 40)).toBe(true);
+    expect(isLevelUnlocked(save, 3, 40)).toBe(false);
+  });
+
+  it('pays full reward once and a quarter on replays', () => {
+    const start = createDefaultSave();
+    const once = completeLevel(start, 1, 20);
+    const twice = completeLevel(once, 1, 20);
+    expect(once.coins - start.coins).toBe(20);
+    expect(twice.coins - once.coins).toBe(5);
+    expect(twice.completedLevels).toEqual([1]);
+  });
+
+  it('rewards a daily mosaic once per date', () => {
+    const once = completeDaily(createDefaultSave(), '2026-12-15', 50);
+    expect(completeDaily(once, '2026-12-15', 50)).toBe(once);
+  });
+});
+
+describe('boosters and purchases', () => {
+  it('spends inventory before coins', () => {
+    const save = {
+      ...createDefaultSave(),
+      boosters: { undo: 1, shuffle: 0, extraSlot: 0, masterHand: 0 },
+    };
+    expect(takeBoosterFromInventory(save, 'undo')?.boosters.undo).toBe(0);
+    expect(takeBoosterFromInventory(save, 'shuffle')).toBeNull();
+  });
+
+  it('refuses a booster the player cannot afford', () => {
+    const poor = { ...createDefaultSave(), coins: BOOSTER_PRICES.masterHand - 1 };
+    expect(payForBooster(poor, 'masterHand')).toBeNull();
+    expect(payForBooster({ ...poor, coins: 1000 }, 'masterHand')?.coins).toBe(
+      1000 - BOOSTER_PRICES.masterHand,
+    );
+  });
+
+  it('grants one-time products once', () => {
+    const bought = grantProduct(createDefaultSave(), 'starter_pack');
+    expect(bought.starterPackOwned).toBe(true);
+    expect(canBuyProduct(bought, 'starter_pack')).toBe(false);
+    expect(bought.boosters.masterHand).toBe(createDefaultSave().boosters.masterHand + 3);
+    const noAds = grantProduct(bought, 'remove_ads');
+    expect(noAds.adsRemoved).toBe(true);
+    expect(canBuyProduct(noAds, 'coins_small')).toBe(true);
+  });
+});
+
+describe('cities', () => {
+  it('maps eight levels to each city', () => {
+    expect(cityOfLevel(1)).toEqual({ city: 'troy', piece: 0 });
+    expect(cityOfLevel(9)).toEqual({ city: 'ephesus', piece: 0 });
+    expect(cityOfLevel(40)).toEqual({ city: 'ottoman', piece: 7 });
+    expect(cityOfLevel(41)).toBeNull();
+  });
+
+  it('fills pieces as mosaics are completed', () => {
+    const progress = cityProgress([1, 2, 9]);
+    expect(progress[0]?.pieces.filter(Boolean)).toHaveLength(2);
+    expect(progress[1]?.pieces[0]).toBe(true);
+    expect(activeCity([1, 2, 3, 4, 5, 6, 7, 8]).city).toBe('ephesus');
+  });
+});
+
+describe('interstitial policy', () => {
+  const base = { lastInterstitialLevel: null, adsRemoved: false, adReady: true };
+
+  it('never shows during the first twenty levels', () => {
+    for (let level = 1; level <= 20; level++) {
+      expect(shouldShowInterstitial({ ...base, completedLevel: level })).toBe(false);
+    }
+    expect(shouldShowInterstitial({ ...base, completedLevel: 21 })).toBe(true);
+  });
+
+  it('waits at least three levels between interstitials', () => {
+    expect(shouldShowInterstitial({ ...base, completedLevel: 23, lastInterstitialLevel: 21 })).toBe(
+      false,
+    );
+    expect(shouldShowInterstitial({ ...base, completedLevel: 24, lastInterstitialLevel: 21 })).toBe(
+      true,
+    );
+  });
+
+  it('respects remove-ads and readiness', () => {
+    expect(shouldShowInterstitial({ ...base, completedLevel: 30, adsRemoved: true })).toBe(false);
+    expect(shouldShowInterstitial({ ...base, completedLevel: 30, adReady: false })).toBe(false);
+  });
+});
