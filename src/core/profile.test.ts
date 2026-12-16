@@ -68,18 +68,19 @@ describe('boosters and purchases', () => {
 });
 
 describe('cities', () => {
-  it('maps eight levels to each city', () => {
+  it('maps twelve levels to each city', () => {
     expect(cityOfLevel(1)).toEqual({ city: 'troy', piece: 0 });
-    expect(cityOfLevel(9)).toEqual({ city: 'ephesus', piece: 0 });
-    expect(cityOfLevel(40)).toEqual({ city: 'ottoman', piece: 7 });
-    expect(cityOfLevel(41)).toBeNull();
+    expect(cityOfLevel(12)).toEqual({ city: 'troy', piece: 11 });
+    expect(cityOfLevel(13)).toEqual({ city: 'ephesus', piece: 0 });
+    expect(cityOfLevel(60)).toEqual({ city: 'ottoman', piece: 11 });
+    expect(cityOfLevel(61)).toBeNull();
   });
 
   it('fills pieces as mosaics are completed', () => {
-    const progress = cityProgress([1, 2, 9]);
+    const progress = cityProgress([1, 2, 13]);
     expect(progress[0]?.pieces.filter(Boolean)).toHaveLength(2);
     expect(progress[1]?.pieces[0]).toBe(true);
-    expect(activeCity([1, 2, 3, 4, 5, 6, 7, 8]).city).toBe('ephesus');
+    expect(activeCity(Array.from({ length: 12 }, (_, i) => i + 1)).city).toBe('ephesus');
   });
 });
 

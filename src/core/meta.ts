@@ -1,7 +1,7 @@
 export const CITY_IDS = ['troy', 'ephesus', 'byzantium', 'konya', 'ottoman'] as const;
 export type CityId = (typeof CITY_IDS)[number];
 
-export const PIECES_PER_CITY = 8;
+export const PIECES_PER_CITY = 12;
 
 export interface CityProgress {
   readonly city: CityId;

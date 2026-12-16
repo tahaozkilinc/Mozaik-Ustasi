@@ -2,8 +2,9 @@ import type { CityId } from '../../core/meta';
 import { PALETTE as P } from '../theme';
 
 /**
- * Period cities as flat vector scenes. Each city has eight pieces, one per completed
+ * Period cities as flat vector scenes. Each city has twelve pieces, one per completed
  * mosaic; a locked piece is the same drawing shown as a dashed under-drawing (CSS).
+ * The last four sit in the foreground, sky or water, so they never cover earlier ones.
  */
 const W = 320;
 const H = 190;
@@ -93,6 +94,25 @@ const flag = (x: number, y: number, color: string): string =>
   rect(x, y - 14, 1.5, 14, P.navy) +
   path(`M${x + 1.5} ${y - 14} L${x + 11} ${y - 11} L${x + 1.5} ${y - 8} Z`, color);
 
+const birds = (points: readonly (readonly [number, number])[]): string =>
+  points
+    .map(([x, y]) =>
+      path(
+        `M${x - 5} ${y} q2.5 -3 5 0 q2.5 -3 5 0`,
+        'none',
+        `stroke="${P.navy}" stroke-width="1.2" stroke-linecap="round"`,
+      ),
+    )
+    .join('');
+
+function sailboat(x: number, y: number, w: number, sail: string): string {
+  return (
+    path(`M${x} ${y} H${x + w} L${x + w - 6} ${y + 8} H${x + 6} Z`, P.sandDark) +
+    rect(x + w / 2 - 1, y - 18, 2, 18, P.navy) +
+    path(`M${x + w / 2 + 1} ${y - 16} L${x + w / 2 + 13} ${y - 3} H${x + w / 2 + 1} Z`, sail)
+  );
+}
+
 function house(x: number, y: number, w: number, h: number, roof: string): string {
   return (
     rect(x, y, w, h, P.creamLight, `stroke="${P.sandDark}" stroke-width="1"`) +
@@ -137,6 +157,28 @@ const PIECES: Record<CityId, readonly string[]> = {
       tree(30, 140, 8) +
       tree(110, 146, 7) +
       tree(206, 146, 7),
+    tree(14, 168, 7) + tree(34, 176, 6),
+    rect(118, 168, 40, 7, P.sandDark) +
+      circle(126, 179, 5, P.navy) +
+      circle(150, 179, 5, P.navy) +
+      [124, 134, 144]
+        .map((x, i) =>
+          path(
+            `M${x} 168 q-4 -6 0 -13 h5 q4 7 0 13 Z`,
+            i === 1 ? P.saffron : P.coral,
+            `stroke="${P.sandDark}" stroke-width="0.8"`,
+          ),
+        )
+        .join(''),
+    rect(2, 110, 16, 10, P.creamLight, `stroke="${P.sandDark}" stroke-width="1"`) +
+      rect(0, 108, 20, 3, P.creamDeep) +
+      path('M10 107 Q4 100 9 92 Q10 98 13 96 Q16 102 10 107 Z', P.coral) +
+      path('M10 106 Q7 102 10 98 Q12 102 10 106 Z', P.saffron),
+    birds([
+      [70, 42],
+      [84, 36],
+      [96, 46],
+    ]),
   ],
   ephesus: [
     columns(20, 14, 21, 138, 18, 4) + rect(16, 135, 290, 3, P.creamDeep),
@@ -174,6 +216,35 @@ const PIECES: Record<CityId, readonly string[]> = {
       ) +
       path('M126 104 L138 98 L130 108 Z', P.saffron),
     cypress(14, 150, 40) + cypress(228, 70, 30) + cypress(306, 152, 36),
+    rect(22, 172, 38, 8, P.creamLight, `stroke="${P.sandDark}" stroke-width="1"`) +
+      rect(38, 160, 6, 12, P.creamDeep) +
+      path(
+        'M41 160 Q32 158 28 170 M41 160 Q50 158 54 170',
+        'none',
+        `stroke="${P.turquoise}" stroke-width="1.5"`,
+      ) +
+      rect(24, 174, 34, 3, P.turquoise),
+    rect(140, 176, 44, 8, P.sandDark) +
+      rect(142, 164, 2, 12, P.navy) +
+      rect(180, 164, 2, 12, P.navy) +
+      Array.from({ length: 4 }, (_, i) =>
+        rect(138 + i * 12, 160, 12, 5, i % 2 === 0 ? P.coral : P.creamLight),
+      ).join('') +
+      [150, 158, 166, 174]
+        .map((x, i) => circle(x, 173, 3, i % 2 === 0 ? P.saffron : P.green))
+        .join(''),
+    rect(282, 174, 16, 10, P.creamDeep, `stroke="${P.sandDark}" stroke-width="1"`) +
+      path(
+        'M286 174 V160 Q286 154 290 154 Q294 154 294 160 V174 Z',
+        P.white,
+        `stroke="${P.sandDark}" stroke-width="1"`,
+      ) +
+      circle(290, 150, 3.5, P.white, `stroke="${P.sandDark}" stroke-width="1"`),
+    birds([
+      [50, 44],
+      [64, 38],
+      [78, 48],
+    ]),
   ],
   byzantium: [
     rect(0, 150, W, 40, P.turquoise, 'opacity="0.85"') +
@@ -207,6 +278,20 @@ const PIECES: Record<CityId, readonly string[]> = {
       rect(240, 146, 2, 18, P.navy) +
       path('M242 148 L256 160 H242 Z', P.creamLight),
     cypress(14, 128, 34) + cypress(300, 128, 34) + flag(150, 128, P.saffron),
+    birds([
+      [40, 46],
+      [56, 38],
+      [70, 50],
+    ]),
+    path('M118 170 H198 L190 180 H126 Z', P.navy) +
+      Array.from({ length: 6 }, (_, i) =>
+        path(`M${132 + i * 10} 176 l-4 9`, 'none', `stroke="${P.sandDark}" stroke-width="1.2"`),
+      ).join('') +
+      rect(157, 140, 2, 30, P.sandDark) +
+      path('M146 144 H170 L166 164 H150 Z', P.coral),
+    rect(272, 152, 48, 4, P.sandDark) +
+      [278, 294, 310].map((x) => rect(x, 156, 3, 16, P.sandDark)).join(''),
+    path('M6 178 H36 L32 184 H10 Z', P.sandDark) + rect(20, 170, 1.5, 8, P.navy),
   ],
   konya: [
     rect(8, 122, 304, 36, P.sand, `stroke="${P.sandDark}" stroke-width="1.2"`) +
@@ -238,6 +323,47 @@ const PIECES: Record<CityId, readonly string[]> = {
         ),
       )
       .join(''),
+    [8, 20, 30]
+      .map(
+        (x, i) =>
+          circle(x, 178 - (i % 2) * 3, 6, P.green) +
+          circle(x - 2, 176 - (i % 2) * 3, 1.8, P.coral) +
+          circle(x + 2.5, 179 - (i % 2) * 3, 1.6, P.coral),
+      )
+      .join(''),
+    rect(214, 176, 44, 8, P.creamLight, `stroke="${P.sandDark}" stroke-width="1"`) +
+      [218, 234, 250].map((x) => rect(x, 162, 3, 14, P.creamDeep)).join('') +
+      rect(214, 158, 44, 4, P.creamDeep) +
+      dome(236, 158, 12, P.turquoise) +
+      rect(218, 178, 36, 2.5, P.turquoise),
+    (
+      [
+        [150, 44],
+        [176, 54],
+      ] as const
+    )
+      .map(
+        ([x, y]) =>
+          path(
+            `M${x - 10} ${y} Q${x - 4} ${y - 6} ${x} ${y} Q${x + 4} ${y - 6} ${x + 10} ${y}`,
+            P.white,
+            `stroke="${P.sandDark}" stroke-width="0.8"`,
+          ) +
+          path(
+            `M${x - 10} ${y} l-2 2 M${x + 10} ${y} l2 2`,
+            'none',
+            `stroke="${P.navy}" stroke-width="1.5"`,
+          ) +
+          path(`M${x} ${y} l7 1.5`, 'none', `stroke="${P.coral}" stroke-width="1"`),
+      )
+      .join(''),
+    path(
+      'M104 168 q4 -14 12 -12 q4 -8 8 0 q6 -2 6 6 v8 h-3 v-6 h-14 v6 h-3 Z',
+      P.saffron,
+      `stroke="${P.sandDark}" stroke-width="0.8"`,
+    ) +
+      rect(110, 152, 8, 6, P.coral) +
+      rect(110, 154, 8, 1.5, P.cobalt),
   ],
   ottoman: [
     rect(0, 148, W, 42, P.turquoise, 'opacity="0.8"') +
@@ -282,6 +408,31 @@ const PIECES: Record<CityId, readonly string[]> = {
       [P.cobalt, P.turquoise, P.coral, P.saffron, P.green, P.cobalt]
         .map((c, i) => rect(232 + i * 8, 140, 6, 6, c))
         .join(''),
+    path('M30 168 Q32 176 44 177 H78 Q90 176 92 166 Q80 170 60 170 Q42 170 30 168 Z', P.coral) +
+      path('M30 168 Q28 162 33 160', 'none', `stroke="${P.coral}" stroke-width="2"`) +
+      circle(62, 160, 3, P.navy) +
+      rect(60, 163, 4, 7, P.navy) +
+      path('M50 162 L74 174', 'none', `stroke="${P.sandDark}" stroke-width="1.5"`),
+    birds([
+      [128, 44],
+      [142, 36],
+      [156, 48],
+    ]),
+    sailboat(204, 172, 44, P.creamLight) +
+      path(
+        'M248 172 Q258 176 262 186',
+        'none',
+        `stroke="${P.sandDark}" stroke-width="1" stroke-dasharray="2 2"`,
+      ),
+    [6, 12, 18, 24]
+      .map((x, i) =>
+        path(
+          `M${x} 190 Q${x + 1} ${180 - i * 2} ${x + 3} ${170 + (i % 2) * 4}`,
+          'none',
+          `stroke="${P.green}" stroke-width="1.6"`,
+        ),
+      )
+      .join(''),
   ],
 };
 
