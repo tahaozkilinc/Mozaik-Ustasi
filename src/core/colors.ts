@@ -1,4 +1,4 @@
-export const TILE_COLORS = ['cobalt', 'turquoise', 'coral', 'navy', 'green', 'saffron'] as const;
+export const TILE_COLORS = ['cobalt', 'turquoise', 'coral', 'aubergine', 'green', 'saffron'] as const;
 
 export type TileColor = (typeof TILE_COLORS)[number];
 

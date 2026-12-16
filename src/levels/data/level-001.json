@@ -22,15 +22,15 @@
     "stacks": [
       { "column": 0, "row": 0, "topToBottom": ["turquoise", "saffron"] },
       { "column": 1, "row": 0, "topToBottom": ["coral", "saffron"] },
-      { "column": 2, "row": 0, "topToBottom": ["turquoise", "saffron", "saffron"] },
-      { "column": 3, "row": 0, "topToBottom": ["turquoise", "coral", "coral", "saffron"] },
-      { "column": 4, "row": 0, "topToBottom": ["saffron"] }
+      { "column": 2, "row": 0, "topToBottom": ["coral", "saffron", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "saffron", "turquoise", "saffron"] },
+      { "column": 4, "row": 0, "topToBottom": ["coral"] }
     ]
   },
   "analysis": {
     "moves": 12,
-    "peakBasket": 3,
-    "heuristicWinRate": { "classic": 0.97, "orderedReveal": 0.95 },
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.9, "orderedReveal": 0.94 },
     "estimatedSeconds": 7,
     "verifiedModes": ["classic", "orderedReveal"]
   }

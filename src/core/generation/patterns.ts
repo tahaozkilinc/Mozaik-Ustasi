@@ -182,6 +182,52 @@ export interface MosaicPattern {
   readonly colorCount: number;
 }
 
+const MIN_SPLIT_PART = 3;
+
+/** Symmetric ways to cut one colour region in two; each keeps every mirror of the motif. */
+const SPLITS: readonly ((dx: number, dy: number) => boolean)[] = [
+  (dx, dy) => Math.max(Math.abs(dx), Math.abs(dy)) % 2 === 1,
+  (dx, dy) => (Math.abs(dx) + Math.abs(dy)) % 2 === 1,
+  (dx, dy) => Math.abs(dx) === Math.abs(dy) || dx === 0 || dy === 0,
+];
+
+/**
+ * Some motifs draw fewer regions than the level asks colours for. The largest region is
+ * cut into rings or a chequer until the count is met, so colour count stays a real
+ * difficulty dial instead of depending on which motif a chapter uses.
+ */
+function addRoles(grid: RoleGrid, wanted: number): void {
+  const center = (grid.length - 1) / 2;
+  const cells = (role: number): [number, number][] =>
+    grid.flatMap((row, y) =>
+      row.flatMap((r, x) => (r === role ? [[x, y] as [number, number]] : [])),
+    );
+  for (;;) {
+    const used = [...new Set(grid.flat().filter((role) => role > 0))];
+    if (used.length >= wanted) return;
+    const fresh = Math.max(...used, 0) + 1;
+    const bySize = used.map((role) => ({ role, cells: cells(role) }));
+    bySize.sort((a, b) => b.cells.length - a.cells.length);
+    let split = false;
+    for (const region of bySize) {
+      for (const inSecond of SPLITS) {
+        const second = region.cells.filter(([x, y]) => inSecond(x - center, y - center));
+        if (
+          second.length < MIN_SPLIT_PART ||
+          region.cells.length - second.length < MIN_SPLIT_PART
+        ) {
+          continue;
+        }
+        for (const [x, y] of second) (grid[y] as number[])[x] = fresh;
+        split = true;
+        break;
+      }
+      if (split) break;
+    }
+    if (!split) return;
+  }
+}
+
 /** Drops unused roles so digits stay consecutive, then writes readable rows. */
 export function generatePattern(
   style: MosaicStyle,
@@ -191,6 +237,7 @@ export function generatePattern(
 ): MosaicPattern {
   if (size % 2 === 0) throw new Error('mosaic size must be odd');
   const grid = GENERATORS[style](size, roles, rng);
+  addRoles(grid, roles);
   const used = [...new Set(grid.flat().filter((role) => role > 0))].sort((a, b) => a - b);
   const digit = new Map(used.map((role, index) => [role, String(index + 1)]));
   const rows = grid.map((row) => row.map((role) => digit.get(role) ?? GROUND_CELL).join(''));

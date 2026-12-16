@@ -1,0 +1,48 @@
+{
+  "id": "level-041",
+  "number": 41,
+  "title": "Seljuk: Octagon Heart",
+  "style": "seljuk",
+  "difficulty": "hard",
+  "palette": ["turquoise", "cobalt", "aubergine", "saffron", "coral", "green"],
+  "mosaic": [
+    "4...4.1.4...4",
+    ".....555.....",
+    "..161616161..",
+    "..652222256..",
+    "4.122232221.4",
+    ".56223332265.",
+    "1512333332151",
+    ".56223332265.",
+    "4.122232221.4",
+    "..652222256..",
+    "..161616161..",
+    ".....555.....",
+    "4...4.1.4...4"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "cobalt", "coral", "green", "green", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise", "aubergine", "turquoise", "saffron", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "green", "turquoise", "turquoise", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "aubergine", "cobalt", "cobalt", "coral", "green", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "aubergine", "cobalt", "saffron", "coral", "green", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "coral", "turquoise", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "cobalt", "cobalt", "cobalt", "green", "turquoise", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "turquoise", "green", "turquoise", "coral", "green"] },
+      { "column": 0, "row": 2, "topToBottom": ["aubergine", "saffron", "green", "turquoise", "coral", "coral", "saffron"] },
+      { "column": 1, "row": 2, "topToBottom": ["aubergine", "cobalt", "green", "coral", "coral", "green", "turquoise"] },
+      { "column": 2, "row": 2, "topToBottom": ["aubergine", "cobalt", "green", "turquoise", "coral", "turquoise", "saffron"] },
+      { "column": 3, "row": 2, "topToBottom": ["aubergine", "turquoise", "aubergine", "cobalt", "saffron"] }
+    ]
+  },
+  "analysis": {
+    "moves": 75,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.03, "orderedReveal": 0 },
+    "estimatedSeconds": 85,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

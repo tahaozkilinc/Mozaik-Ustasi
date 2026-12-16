@@ -1,0 +1,48 @@
+{
+  "id": "level-043",
+  "number": 43,
+  "title": "Seljuk: Minaret Band",
+  "style": "seljuk",
+  "difficulty": "normal",
+  "palette": ["turquoise", "cobalt", "aubergine", "saffron", "coral", "green"],
+  "mosaic": [
+    "4...4...4...4",
+    "......5......",
+    "..161616161..",
+    "..655222556..",
+    "4.152222251.4",
+    "..622333226..",
+    ".51223332215.",
+    "..622333226..",
+    "4.152222251.4",
+    "..655222556..",
+    "..161616161..",
+    "......5......",
+    "4...4...4...4"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "cobalt", "coral", "turquoise", "green", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "green", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "cobalt", "cobalt", "turquoise", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "cobalt", "coral", "coral", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "green", "green", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["aubergine", "turquoise", "green"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "cobalt", "coral", "green", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["aubergine", "cobalt", "cobalt", "coral", "turquoise", "turquoise", "saffron"] },
+      { "column": 0, "row": 2, "topToBottom": ["cobalt", "cobalt", "green", "turquoise", "turquoise"] },
+      { "column": 1, "row": 2, "topToBottom": ["aubergine", "cobalt", "cobalt", "cobalt", "green", "turquoise"] },
+      { "column": 2, "row": 2, "topToBottom": ["aubergine", "cobalt", "cobalt", "coral", "turquoise", "turquoise", "saffron"] },
+      { "column": 3, "row": 2, "topToBottom": ["saffron", "coral", "green", "coral", "saffron"] }
+    ]
+  },
+  "analysis": {
+    "moves": 63,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.03, "orderedReveal": 0 },
+    "estimatedSeconds": 71,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

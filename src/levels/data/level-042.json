@@ -1,0 +1,45 @@
+{
+  "id": "level-042",
+  "number": 42,
+  "title": "Seljuk: Turquoise Dome",
+  "style": "seljuk",
+  "difficulty": "easy",
+  "palette": ["cobalt", "turquoise", "aubergine", "saffron"],
+  "mosaic": [
+    "1...1.1.1...1",
+    ".....444.....",
+    "..111111111..",
+    "..142222241..",
+    "1.122232221.1",
+    ".41223332214.",
+    "1412333332141",
+    ".41223332214.",
+    "1.122232221.1",
+    "..142222241..",
+    "..111111111..",
+    ".....444.....",
+    "1...1.1.1...1"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "saffron", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "turquoise", "turquoise", "cobalt", "cobalt", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "cobalt", "cobalt", "cobalt"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "aubergine", "turquoise", "cobalt"] },
+      { "column": 4, "row": 0, "topToBottom": ["turquoise", "cobalt", "cobalt"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["cobalt"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["turquoise", "turquoise", "cobalt", "saffron", "cobalt"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["aubergine", "turquoise", "cobalt", "saffron", "saffron", "saffron"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["cobalt", "turquoise", "turquoise", "cobalt"] }
+    ]
+  },
+  "analysis": {
+    "moves": 36,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.59, "orderedReveal": 0.46 },
+    "estimatedSeconds": 29,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

@@ -4,6 +4,9 @@ import { MOSAIC_STYLES, type LevelDefinition, type MosaicStyle } from './level';
 import { hashSeed } from './rng';
 
 const DAILY_SEED_ATTEMPTS = 8;
+/** Provable boards to look through for one that needs four basket slots; keeps opening quick. */
+const DAILY_PRESSURE_TRIES = 4;
+const DAILY_MIN_PEAK = 4;
 const DAILY_PLAYOUTS = 80;
 const DAILY_NODE_BUDGET = 150_000;
 const MS_PER_DAY = 86_400_000;
@@ -30,10 +33,10 @@ export function dailyPlan(key: string): LevelPlan {
     style,
     difficulty: 'normal',
     gridSize: 11,
-    colors: 4 + (seed % 2),
+    colors: 5 + (seed % 2),
     triples: 14 + (seed % 5),
-    averageDepth: 3,
-    decoyRate: 0.3,
+    averageDepth: 4.6,
+    decoyRate: 0.45,
   };
 }
 
@@ -44,6 +47,8 @@ export function dailyPlan(key: string): LevelPlan {
 export function dailyLevel(key: string): LevelDefinition {
   const plan = dailyPlan(key);
   const base = hashSeed(plan.id);
+  let fallback: LevelDefinition | null = null;
+  let provable = 0;
   for (let attempt = 0; attempt < DAILY_SEED_ATTEMPTS; attempt++) {
     const seed = (base + attempt) >>> 0;
     const candidate = generateCandidate(plan, seed);
@@ -52,7 +57,12 @@ export function dailyLevel(key: string): LevelDefinition {
       nodeBudget: DAILY_NODE_BUDGET,
       seed,
     });
-    if (analysis) return { ...candidate, analysis };
+    if (!analysis) continue;
+    const level = { ...candidate, analysis };
+    if (analysis.peakBasket >= DAILY_MIN_PEAK) return level;
+    fallback ??= level;
+    if (++provable >= DAILY_PRESSURE_TRIES) break;
   }
+  if (fallback) return fallback;
   throw new Error(`no provable daily mosaic for ${key}`);
 }

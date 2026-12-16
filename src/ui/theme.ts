@@ -25,7 +25,8 @@ export const TILE_HEX: Record<TileColor, string> = {
   cobalt: PALETTE.cobalt,
   turquoise: PALETTE.turquoise,
   coral: PALETTE.coral,
-  navy: '#27305a',
+  // Iznik's manganese aubergine: a navy tile sat too close to cobalt once six colours share a board.
+  aubergine: '#74366a',
   green: PALETTE.green,
   saffron: PALETTE.saffron,
 };

@@ -1,0 +1,47 @@
+{
+  "id": "level-056",
+  "number": 56,
+  "title": "Iznik: Kiln Masterpiece",
+  "style": "iznik",
+  "difficulty": "easy",
+  "palette": ["coral", "turquoise", "cobalt", "green"],
+  "mosaic": [
+    "1.1.1.1.1.1.1",
+    "......4......",
+    "1...21412...1",
+    "...1224221...",
+    "1.411111114.1",
+    "..111333111..",
+    "1.221333122.1",
+    "..111333111..",
+    "1.411111114.1",
+    "...1224221...",
+    "1...21412...1",
+    "......4......",
+    "1.1.1.1.1.1.1"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "turquoise", "coral", "coral", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "coral", "coral", "turquoise", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "green", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "turquoise", "coral", "coral", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "coral", "coral", "coral", "coral", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "turquoise", "green", "green", "turquoise", "coral"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["green", "coral", "coral", "coral"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["coral", "coral", "coral"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["turquoise", "green", "turquoise", "coral"] }
+    ]
+  },
+  "analysis": {
+    "moves": 45,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.65, "orderedReveal": 0.33 },
+    "estimatedSeconds": 34,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

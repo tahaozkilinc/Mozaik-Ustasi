@@ -1,0 +1,48 @@
+{
+  "id": "level-046",
+  "number": 46,
+  "title": "Seljuk: Whirling Rose",
+  "style": "seljuk",
+  "difficulty": "hard",
+  "palette": ["turquoise", "cobalt", "aubergine", "saffron", "coral", "green"],
+  "mosaic": [
+    "4...4.1.4...4",
+    ".....555.....",
+    "..161616161..",
+    "..652222256..",
+    "4.122232221.4",
+    ".56223332265.",
+    "1512333332151",
+    ".56223332265.",
+    "4.122232221.4",
+    "..652222256..",
+    "..161616161..",
+    ".....555.....",
+    "4...4.1.4...4"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "cobalt", "cobalt", "green", "coral", "turquoise", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "cobalt", "turquoise", "turquoise", "aubergine", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "aubergine", "cobalt", "cobalt", "green", "turquoise", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "coral", "coral", "coral", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "turquoise", "turquoise", "green", "green", "coral", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["aubergine", "cobalt", "cobalt", "cobalt", "saffron", "coral", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "green", "green", "coral", "turquoise", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["green", "coral", "aubergine", "cobalt", "green", "green", "coral"] },
+      { "column": 0, "row": 2, "topToBottom": ["cobalt", "cobalt", "cobalt", "coral", "turquoise", "turquoise", "saffron"] },
+      { "column": 1, "row": 2, "topToBottom": ["cobalt", "cobalt", "turquoise", "aubergine", "coral", "green", "turquoise"] },
+      { "column": 2, "row": 2, "topToBottom": ["cobalt", "cobalt", "cobalt", "saffron", "green", "aubergine", "green"] },
+      { "column": 3, "row": 2, "topToBottom": ["aubergine", "cobalt", "turquoise", "turquoise", "turquoise", "saffron"] }
+    ]
+  },
+  "analysis": {
+    "moves": 81,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "estimatedSeconds": 93,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

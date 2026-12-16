@@ -1,0 +1,49 @@
+{
+  "id": "level-059",
+  "number": 59,
+  "title": "Iznik: Rose Branch",
+  "style": "iznik",
+  "difficulty": "normal",
+  "palette": ["cobalt", "turquoise", "coral", "aubergine", "green", "saffron"],
+  "mosaic": [
+    "5.5.5.5.5.5.5",
+    "......4......",
+    "5...21412...5",
+    "...6224226...",
+    "5.461111164.5",
+    "..161333161..",
+    "5.221333122.5",
+    "..161333161..",
+    "5.461111164.5",
+    "...6224226...",
+    "5...21412...5",
+    "......4......",
+    "5.5.5.5.5.5.5"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["aubergine", "turquoise", "cobalt", "aubergine", "green"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["cobalt", "cobalt", "saffron", "cobalt", "aubergine", "green"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt", "saffron", "cobalt", "green"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["turquoise", "turquoise", "green", "green"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "cobalt", "cobalt", "turquoise", "cobalt", "green", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["coral", "turquoise", "aubergine", "turquoise", "saffron", "green"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "turquoise", "saffron", "cobalt", "cobalt", "aubergine", "aubergine"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "coral", "cobalt", "green", "green"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "saffron", "saffron", "green", "green"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["cobalt", "saffron", "aubergine", "cobalt", "turquoise"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["turquoise", "turquoise", "green", "turquoise", "green", "green", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["aubergine", "cobalt", "turquoise", "saffron", "aubergine", "green", "green"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["coral", "coral", "cobalt", "cobalt", "green", "green", "green"] }
+    ]
+  },
+  "analysis": {
+    "moves": 78,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.03, "orderedReveal": 0 },
+    "estimatedSeconds": 89,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

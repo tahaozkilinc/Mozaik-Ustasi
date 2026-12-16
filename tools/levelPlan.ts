@@ -1,9 +1,9 @@
 import type { LevelPlan } from '../src/core/generation/generateLevel';
 import type { DifficultyTier, MosaicStyle } from '../src/core/level';
 
-export const LEVEL_TOTAL = 40;
+export const LEVEL_TOTAL = 60;
 
-/** 2-3 normal levels, a hard one, then an easy breather. */
+/** 2-3 normal levels, a hard one, then an easy breather; the last level is a hard finale. */
 const WAVE: readonly DifficultyTier[] = [
   ...['easy', 'easy', 'normal', 'normal', 'hard', 'easy'],
   ...['normal', 'normal', 'normal', 'hard', 'easy'],
@@ -12,13 +12,17 @@ const WAVE: readonly DifficultyTier[] = [
   ...['normal', 'normal', 'hard', 'easy'],
   ...['normal', 'normal', 'normal', 'hard', 'easy'],
   ...['normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'normal', 'hard', 'easy'],
   ...['normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'hard'],
+  ...['normal', 'normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'normal', 'hard'],
 ] as DifficultyTier[];
 
-/** One city per chapter of eight levels; each city has its own mosaic tradition. */
+/** One city per chapter of twelve levels; each city has its own mosaic tradition. */
 const CHAPTER_STYLES: readonly MosaicStyle[] = ['kilim', 'roman', 'opus', 'seljuk', 'iznik'];
-const LEVELS_PER_CHAPTER = 8;
+const LEVELS_PER_CHAPTER = 12;
 
 const MOTIF_NAMES: Record<MosaicStyle, readonly string[]> = {
   kilim: [
@@ -30,6 +34,10 @@ const MOTIF_NAMES: Record<MosaicStyle, readonly string[]> = {
     'Burdock',
     'Star Field',
     'Loom Border',
+    'Nomad Tent',
+    'Bird Pair',
+    'Wolf Track',
+    'Dowry Chest',
   ],
   roman: [
     'Threshold',
@@ -40,6 +48,10 @@ const MOTIF_NAMES: Record<MosaicStyle, readonly string[]> = {
     'Atrium',
     'Bath House',
     'Forum Panel',
+    'Peristyle',
+    'Library Steps',
+    'Theatre Gate',
+    'Harbour Road',
   ],
   opus: [
     'Quincunx',
@@ -50,6 +62,10 @@ const MOTIF_NAMES: Record<MosaicStyle, readonly string[]> = {
     'Nave Disc',
     'Gilded Ring',
     'Imperial Floor',
+    'Cistern Vault',
+    'Hippodrome',
+    'Chora Ring',
+    'Golden Gate',
   ],
   seljuk: [
     'Eight Point',
@@ -60,6 +76,10 @@ const MOTIF_NAMES: Record<MosaicStyle, readonly string[]> = {
     'Turquoise Dome',
     'Minaret Band',
     'Sultan Star',
+    'Tile Mihrab',
+    'Whirling Rose',
+    'Han Courtyard',
+    'Mevlana Green',
   ],
   iznik: [
     'Tulip Bud',
@@ -70,6 +90,10 @@ const MOTIF_NAMES: Record<MosaicStyle, readonly string[]> = {
     'Rumi Scroll',
     'Spring Garden',
     'Kiln Masterpiece',
+    'Pomegranate',
+    'Cloud Band',
+    'Rose Branch',
+    'Palace Panel',
   ],
 };
 
@@ -77,12 +101,24 @@ export interface PlannedLevel {
   readonly plan: LevelPlan;
   /** Accepted range of the casual-player win rate in classic mode. */
   readonly winRateBand: readonly [number, number];
+  /**
+   * Fewest basket slots perfect play must use at its tightest moment. At 3 a careful
+   * player never holds more than two loose tiles, so the level cannot be lost by planning.
+   */
+  readonly minPeak: number;
 }
 
 const WIN_RATE_BANDS: Record<DifficultyTier, readonly [number, number]> = {
-  easy: [0.6, 1],
-  normal: [0.22, 0.65],
-  hard: [0.05, 0.3],
+  easy: [0.45, 0.9],
+  normal: [0.06, 0.35],
+  hard: [0.01, 0.12],
+};
+
+/** Between the tutorial and the full curve, so the step up is spread over a chapter. */
+const RAMP_LEVEL_BANDS: Record<DifficultyTier, readonly [number, number]> = {
+  easy: [0.55, 0.95],
+  normal: [0.15, 0.5],
+  hard: [0.05, 0.25],
 };
 
 const EARLY_LEVEL_BANDS: Record<DifficultyTier, readonly [number, number]> = {
@@ -91,18 +127,27 @@ const EARLY_LEVEL_BANDS: Record<DifficultyTier, readonly [number, number]> = {
   hard: [0.2, 0.5],
 };
 
+/** Hard levels differ from normal ones by length and a lower win band, not by peak. */
+const MIN_PEAKS: Record<DifficultyTier, number> = { easy: 3, normal: 4, hard: 4 };
+
+/** The tutorial stretch keeps the gentle bands, then the ramp eases into the full curve. */
 const EARLY_LEVEL_LIMIT = 6;
+const RAMP_LEVEL_LIMIT = 14;
+/** Basket pressure starts a little after the tutorial, so the step is not felt at once. */
+const PRESSURE_FROM_LEVEL = 9;
 
 function colorsFor(number: number, tier: DifficultyTier): number {
-  const base = number <= 2 ? 3 : number <= 10 ? 4 : number <= 24 ? 5 : 6;
-  return tier === 'easy' ? Math.max(3, base - 1) : base;
+  const base = number <= 2 ? 3 : number <= 5 ? 4 : number <= 10 ? 5 : 6;
+  // Easy levels are breathers: two colours fewer keeps them short and calm.
+  return tier === 'easy' ? Math.max(3, base - 2) : base;
 }
 
+/** Length grows slowly: later levels get harder through tighter boards, not more tapping. */
 function triplesFor(number: number, tier: DifficultyTier): number {
   if (number === 1) return 4;
-  const base = 7 + number * 0.5;
-  if (tier === 'easy') return Math.min(12, Math.round(base * 0.6));
-  if (tier === 'hard') return Math.round(base * 1.3);
+  const base = 8 + number * 0.3;
+  if (tier === 'easy') return Math.min(16, Math.round(base * 0.6));
+  if (tier === 'hard') return Math.round(base * 1.25);
   return Math.round(base);
 }
 
@@ -115,11 +160,13 @@ function gridSizeFor(number: number, tier: DifficultyTier): number {
 export function planLevel(number: number): PlannedLevel {
   const tier = WAVE[number - 1];
   if (!tier) throw new Error(`no plan for level ${number}`);
+  const early = number <= EARLY_LEVEL_LIMIT;
   const chapter = Math.floor((number - 1) / LEVELS_PER_CHAPTER);
   const style = CHAPTER_STYLES[chapter] as MosaicStyle;
   const motif = MOTIF_NAMES[style][(number - 1) % LEVELS_PER_CHAPTER] as string;
-  const depthBase = { easy: 2.2, normal: 3, hard: 3.8 }[tier];
-  const decoyBase = { easy: 0.05, normal: 0.25, hard: 0.5 }[tier];
+  // Fewer, deeper stacks leave fewer good taps on show; decoys fill the basket with strays.
+  const depthBase = early ? 2.4 : { easy: 3, normal: 4.6, hard: 5.6 }[tier];
+  const decoyBase = early ? 0.1 : { easy: 0.05, normal: 0.4, hard: 0.6 }[tier];
   return {
     plan: {
       id: `level-${String(number).padStart(3, '0')}`,
@@ -131,9 +178,14 @@ export function planLevel(number: number): PlannedLevel {
       colors: colorsFor(number, tier),
       triples: triplesFor(number, tier),
       averageDepth: depthBase + number * 0.02,
-      decoyRate: Math.min(0.7, decoyBase + number * 0.004),
+      decoyRate: tier === 'easy' ? decoyBase : Math.min(0.85, decoyBase + number * 0.004),
     },
-    winRateBand: number <= EARLY_LEVEL_LIMIT ? EARLY_LEVEL_BANDS[tier] : WIN_RATE_BANDS[tier],
+    winRateBand: early
+      ? EARLY_LEVEL_BANDS[tier]
+      : number <= RAMP_LEVEL_LIMIT
+        ? RAMP_LEVEL_BANDS[tier]
+        : WIN_RATE_BANDS[tier],
+    minPeak: number < PRESSURE_FROM_LEVEL ? 3 : MIN_PEAKS[tier],
   };
 }
 

@@ -32,11 +32,11 @@ const MIN_STACKS = 4;
 
 /** Colour order each style reaches for first; the first entry usually carries the frame. */
 const STYLE_PALETTES: Record<MosaicStyle, readonly TileColor[]> = {
-  kilim: ['coral', 'navy', 'saffron', 'turquoise', 'green', 'cobalt'],
-  roman: ['navy', 'coral', 'saffron', 'green', 'turquoise', 'cobalt'],
-  opus: ['saffron', 'cobalt', 'coral', 'turquoise', 'green', 'navy'],
-  seljuk: ['turquoise', 'cobalt', 'navy', 'saffron', 'coral', 'green'],
-  iznik: ['cobalt', 'turquoise', 'coral', 'green', 'navy', 'saffron'],
+  kilim: ['coral', 'aubergine', 'saffron', 'turquoise', 'green', 'cobalt'],
+  roman: ['aubergine', 'coral', 'saffron', 'green', 'turquoise', 'cobalt'],
+  opus: ['saffron', 'cobalt', 'coral', 'turquoise', 'green', 'aubergine'],
+  seljuk: ['turquoise', 'cobalt', 'aubergine', 'saffron', 'coral', 'green'],
+  iznik: ['cobalt', 'turquoise', 'coral', 'green', 'aubergine', 'saffron'],
 };
 
 function choosePalette(style: MosaicStyle, count: number, rng: Rng): TileColor[] {

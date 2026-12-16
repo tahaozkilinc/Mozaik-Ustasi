@@ -4,38 +4,40 @@
   "title": "Kilim: Eye Medallion",
   "style": "kilim",
   "difficulty": "normal",
-  "palette": ["coral", "navy", "turquoise"],
+  "palette": ["coral", "aubergine", "saffron", "turquoise"],
   "mosaic": [
     "33.333.33",
-    "3..222..3",
+    "34.444.43",
     "..22.22..",
-    "322.1.223",
-    "32.111.23",
-    "322.1.223",
+    "342.1.243",
+    "34.111.43",
+    "342.1.243",
     "..22.22..",
-    "3..222..3",
+    "34.444.43",
     "33.333.33"
   ],
   "board": {
-    "columns": 5,
-    "rows": 2,
+    "columns": 4,
+    "rows": 3,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["navy", "turquoise"] },
-      { "column": 1, "row": 0, "topToBottom": ["navy"] },
-      { "column": 2, "row": 0, "topToBottom": ["navy", "turquoise"] },
-      { "column": 3, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "turquoise"] },
-      { "column": 4, "row": 0, "topToBottom": ["coral", "coral", "navy", "navy", "navy", "navy", "turquoise"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["navy", "navy", "navy", "turquoise", "turquoise"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["navy", "turquoise"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["turquoise", "turquoise"] },
-      { "column": 3.5, "row": 1, "topToBottom": ["coral", "navy"] }
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "turquoise", "aubergine", "turquoise", "turquoise", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "turquoise", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "aubergine", "aubergine", "turquoise", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "saffron", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["saffron"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["aubergine", "aubergine", "turquoise"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["saffron"] }
     ]
   },
   "analysis": {
     "moves": 27,
     "peakBasket": 3,
-    "heuristicWinRate": { "classic": 0.93, "orderedReveal": 0.73 },
-    "estimatedSeconds": 16,
+    "heuristicWinRate": { "classic": 0.73, "orderedReveal": 0.17 },
+    "estimatedSeconds": 19,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

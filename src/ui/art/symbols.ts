@@ -35,7 +35,7 @@ export function drawSymbol(
       ctx.closePath();
       ctx.fill();
       break;
-    case 'navy':
+    case 'aubergine':
       ctx.moveTo(x - r * 0.8, y);
       ctx.lineTo(x + r * 0.8, y);
       ctx.moveTo(x, y - r * 0.8);

@@ -1,0 +1,46 @@
+{
+  "id": "level-047",
+  "number": 47,
+  "title": "Seljuk: Han Courtyard",
+  "style": "seljuk",
+  "difficulty": "easy",
+  "palette": ["turquoise", "cobalt", "saffron", "aubergine"],
+  "mosaic": [
+    "1...1...1...1",
+    "......4......",
+    "..111111111..",
+    "..144222441..",
+    "1.142222241.1",
+    "..122333221..",
+    ".41223332214.",
+    "..122333221..",
+    "1.142222241.1",
+    "..144222441..",
+    "..111111111..",
+    "......4......",
+    "1...1...1...1"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "saffron", "cobalt", "turquoise", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "turquoise", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "turquoise", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["cobalt", "cobalt", "aubergine", "cobalt", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "turquoise", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "cobalt", "turquoise", "aubergine", "aubergine"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "turquoise", "aubergine"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["saffron", "aubergine", "turquoise", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 39,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.59, "orderedReveal": 0.26 },
+    "estimatedSeconds": 31,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

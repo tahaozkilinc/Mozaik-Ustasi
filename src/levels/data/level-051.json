@@ -1,0 +1,46 @@
+{
+  "id": "level-051",
+  "number": 51,
+  "title": "Iznik: Saz Leaf",
+  "style": "iznik",
+  "difficulty": "easy",
+  "palette": ["cobalt", "turquoise", "coral", "aubergine"],
+  "mosaic": [
+    "1.1.1.1.1.1.1",
+    ".............",
+    "1....121....1",
+    "...2442442...",
+    "1..4211124..1",
+    "..141333141..",
+    "1.221333122.1",
+    "..141333141..",
+    "1..4211124..1",
+    "...2442442...",
+    "1....121....1",
+    ".............",
+    "1.1.1.1.1.1.1"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "turquoise", "cobalt", "cobalt", "cobalt"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "aubergine", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "aubergine"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "coral", "aubergine", "aubergine", "cobalt", "cobalt", "cobalt"] },
+      { "column": 4, "row": 0, "topToBottom": ["turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "aubergine", "cobalt"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "aubergine", "turquoise", "cobalt", "cobalt"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "turquoise", "turquoise", "cobalt", "cobalt", "cobalt"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "coral", "aubergine", "turquoise", "cobalt", "cobalt"] },
+      { "column": 4, "row": 1, "topToBottom": ["aubergine", "aubergine", "turquoise", "cobalt"] }
+    ]
+  },
+  "analysis": {
+    "moves": 42,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.63, "orderedReveal": 0.48 },
+    "estimatedSeconds": 32,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

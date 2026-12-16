@@ -4,7 +4,7 @@
   "title": "Kilim: Ram Horn",
   "style": "kilim",
   "difficulty": "easy",
-  "palette": ["coral", "saffron", "navy"],
+  "palette": ["coral", "saffron", "aubergine"],
   "mosaic": [
     "33.333.33",
     "3..2.2..3",
@@ -17,22 +17,21 @@
     "33.333.33"
   ],
   "board": {
-    "columns": 4,
+    "columns": 3,
     "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["coral", "saffron"] },
-      { "column": 1, "row": 0, "topToBottom": ["saffron", "navy"] },
-      { "column": 2, "row": 0, "topToBottom": ["coral", "coral", "navy", "navy"] },
-      { "column": 3, "row": 0, "topToBottom": ["navy"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["coral", "coral"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["coral", "saffron"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["navy", "navy"] }
+      { "column": 0, "row": 0, "topToBottom": ["coral", "saffron", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "aubergine"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "aubergine", "aubergine"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "aubergine"] },
+      { "column": 1, "row": 1, "topToBottom": ["coral", "coral", "aubergine"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "aubergine"] }
     ]
   },
   "analysis": {
     "moves": 15,
     "peakBasket": 3,
-    "heuristicWinRate": { "classic": 0.91, "orderedReveal": 0.79 },
+    "heuristicWinRate": { "classic": 0.94, "orderedReveal": 0.92 },
     "estimatedSeconds": 9,
     "verifiedModes": ["classic", "orderedReveal"]
   }

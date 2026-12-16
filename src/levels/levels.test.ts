@@ -6,10 +6,12 @@ import { LEVELS } from './index';
 
 const SHORT_LEVEL_SECONDS = 40;
 const SHORT_LEVEL_WINDOW = 6;
+/** From here on a careful player must hold three loose tiles at some point on non-easy levels. */
+const PRESSURE_FROM_LEVEL = 9;
 
 describe('shipped levels', () => {
-  it('has forty levels numbered in order', () => {
-    expect(LEVELS).toHaveLength(40);
+  it('has sixty levels numbered in order', () => {
+    expect(LEVELS).toHaveLength(60);
     LEVELS.forEach((level, index) => {
       expect(level.number).toBe(index + 1);
       expect(level.id).toBe(`level-${String(index + 1).padStart(3, '0')}`);
@@ -49,6 +51,14 @@ describe('shipped levels', () => {
       expect(normalsBetween).toBeGreaterThanOrEqual(2);
       expect(normalsBetween).toBeLessThanOrEqual(3);
     }
+  });
+
+  it('puts the basket under pressure after the opening levels', () => {
+    const relaxed = LEVELS.filter(
+      (l) =>
+        l.number >= PRESSURE_FROM_LEVEL && l.difficulty !== 'easy' && l.analysis.peakBasket < 4,
+    ).map((l) => l.id);
+    expect(relaxed).toEqual([]);
   });
 
   it('keeps short levels coming, late game included', () => {

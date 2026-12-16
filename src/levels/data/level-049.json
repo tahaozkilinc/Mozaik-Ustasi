@@ -1,0 +1,48 @@
+{
+  "id": "level-049",
+  "number": 49,
+  "title": "Iznik: Tulip Bud",
+  "style": "iznik",
+  "difficulty": "normal",
+  "palette": ["cobalt", "saffron", "coral", "green", "aubergine", "turquoise"],
+  "mosaic": [
+    "6.4.4.6.4.4.6",
+    ".............",
+    "4....121....4",
+    "...2552552...",
+    "4..5211125..4",
+    "..151333151..",
+    "6.221333122.6",
+    "..151333151..",
+    "4..5211125..4",
+    "...2552552...",
+    "4....121....4",
+    ".............",
+    "6.4.4.6.4.4.6"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "cobalt", "cobalt", "saffron", "cobalt", "turquoise", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "aubergine"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "saffron", "cobalt", "saffron", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["green", "cobalt", "saffron", "cobalt", "saffron", "green", "green"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "aubergine", "green", "cobalt", "green", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["coral", "cobalt", "saffron", "aubergine", "saffron", "green"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "coral", "coral", "aubergine", "aubergine", "turquoise", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["aubergine", "cobalt", "saffron", "aubergine", "aubergine", "turquoise", "turquoise"] },
+      { "column": 0, "row": 2, "topToBottom": ["aubergine", "cobalt", "green"] },
+      { "column": 1, "row": 2, "topToBottom": ["coral", "cobalt", "aubergine", "saffron", "green"] },
+      { "column": 2, "row": 2, "topToBottom": ["cobalt", "cobalt", "aubergine", "cobalt", "saffron", "saffron", "green"] },
+      { "column": 3, "row": 2, "topToBottom": ["coral", "coral", "cobalt", "cobalt", "cobalt", "aubergine", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 69,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.06, "orderedReveal": 0 },
+    "estimatedSeconds": 77,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

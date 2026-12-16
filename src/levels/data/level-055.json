@@ -1,0 +1,50 @@
+{
+  "id": "level-055",
+  "number": 55,
+  "title": "Iznik: Spring Garden",
+  "style": "iznik",
+  "difficulty": "hard",
+  "palette": ["cobalt", "turquoise", "coral", "aubergine", "green", "saffron"],
+  "mosaic": [
+    "5.5.5.5.5.5.5",
+    ".............",
+    "5....121....5",
+    "...4622264...",
+    "5..6411146..5",
+    "..121333121..",
+    "5.221333122.5",
+    "..121333121..",
+    "5..6411146..5",
+    "...4622264...",
+    "5....121....5",
+    ".............",
+    "5.5.5.5.5.5.5"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "coral", "coral", "turquoise", "turquoise", "aubergine", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise", "aubergine", "turquoise", "turquoise", "cobalt", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["green", "cobalt", "aubergine", "saffron", "cobalt", "green", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "cobalt", "cobalt", "turquoise", "cobalt", "green", "green"] },
+      { "column": 4, "row": 0, "topToBottom": ["coral", "turquoise", "aubergine", "turquoise", "saffron", "green", "green"] },
+      { "column": 0, "row": 1, "topToBottom": ["aubergine", "turquoise", "saffron", "saffron", "cobalt", "turquoise", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["coral", "coral", "turquoise", "turquoise", "saffron", "turquoise", "green"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "aubergine", "aubergine", "saffron", "turquoise", "green", "green"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "cobalt", "saffron", "cobalt", "green", "green", "green"] },
+      { "column": 4, "row": 1, "topToBottom": ["coral", "cobalt", "turquoise", "turquoise", "green"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "saffron", "green", "green"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["turquoise", "cobalt", "saffron", "green", "green", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "green", "green", "green", "green"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["turquoise", "coral", "cobalt", "aubergine", "cobalt", "aubergine", "green"] }
+    ]
+  },
+  "analysis": {
+    "moves": 93,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.02, "orderedReveal": 0 },
+    "estimatedSeconds": 106,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

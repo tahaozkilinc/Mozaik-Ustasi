@@ -1,0 +1,47 @@
+{
+  "id": "level-044",
+  "number": 44,
+  "title": "Seljuk: Sultan Star",
+  "style": "seljuk",
+  "difficulty": "normal",
+  "palette": ["turquoise", "cobalt", "aubergine", "saffron", "coral", "green"],
+  "mosaic": [
+    "4...4...4...4",
+    "......5......",
+    "..161616161..",
+    "..655222556..",
+    "4.152222251.4",
+    "..622333226..",
+    ".51223332215.",
+    "..622333226..",
+    "4.152222251.4",
+    "..655222556..",
+    "..161616161..",
+    "......5......",
+    "4...4...4...4"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "coral", "green", "green", "saffron", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "cobalt", "coral", "saffron", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "aubergine", "cobalt", "coral", "coral", "green", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "cobalt", "green", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "cobalt", "green", "green", "turquoise", "turquoise", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "cobalt", "aubergine", "cobalt", "coral", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["aubergine", "cobalt", "cobalt", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["aubergine", "cobalt", "cobalt", "cobalt", "turquoise", "green", "saffron"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["cobalt", "turquoise", "turquoise", "coral", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["aubergine", "green", "cobalt", "cobalt", "coral", "saffron", "saffron"] }
+    ]
+  },
+  "analysis": {
+    "moves": 63,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.04, "orderedReveal": 0 },
+    "estimatedSeconds": 71,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

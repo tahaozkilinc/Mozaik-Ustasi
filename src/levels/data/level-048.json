@@ -1,0 +1,48 @@
+{
+  "id": "level-048",
+  "number": 48,
+  "title": "Seljuk: Mevlana Green",
+  "style": "seljuk",
+  "difficulty": "normal",
+  "palette": ["cobalt", "turquoise", "aubergine", "saffron", "coral", "green"],
+  "mosaic": [
+    "4...4.1.4...4",
+    ".....555.....",
+    "..161616161..",
+    "..652222256..",
+    "4.122232221.4",
+    ".56223332265.",
+    "1512333332151",
+    ".56223332265.",
+    "4.122232221.4",
+    "..652222256..",
+    "..161616161..",
+    ".....555.....",
+    "4...4.1.4...4"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "turquoise", "turquoise", "cobalt", "green", "coral", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "aubergine", "cobalt", "coral", "coral", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "green", "coral", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["turquoise", "turquoise", "turquoise", "green", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "turquoise", "turquoise", "cobalt", "green", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "turquoise", "saffron", "turquoise", "green", "saffron", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["aubergine", "cobalt", "turquoise", "green", "green"] },
+      { "column": 0, "row": 2, "topToBottom": ["aubergine", "turquoise", "turquoise", "turquoise", "cobalt", "cobalt", "cobalt"] },
+      { "column": 1, "row": 2, "topToBottom": ["aubergine", "aubergine", "turquoise", "coral", "coral", "saffron"] },
+      { "column": 2, "row": 2, "topToBottom": ["cobalt", "coral", "green"] },
+      { "column": 3, "row": 2, "topToBottom": ["aubergine", "aubergine", "coral", "coral", "cobalt", "saffron"] }
+    ]
+  },
+  "analysis": {
+    "moves": 66,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.03, "orderedReveal": 0 },
+    "estimatedSeconds": 75,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

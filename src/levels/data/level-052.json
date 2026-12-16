@@ -1,0 +1,49 @@
+{
+  "id": "level-052",
+  "number": 52,
+  "title": "Iznik: Hyacinth",
+  "style": "iznik",
+  "difficulty": "normal",
+  "palette": ["cobalt", "turquoise", "green", "coral", "aubergine", "saffron"],
+  "mosaic": [
+    "5.5.5.5.5.5.5",
+    ".............",
+    "5....121....5",
+    "...4622264...",
+    "5..6411146..5",
+    "..121333121..",
+    "5.221333122.5",
+    "..121333121..",
+    "5..6411146..5",
+    "...4622264...",
+    "5....121....5",
+    ".............",
+    "5.5.5.5.5.5.5"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["coral", "turquoise", "turquoise", "aubergine"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["green", "green", "cobalt", "cobalt", "saffron", "cobalt", "aubergine"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "aubergine", "aubergine", "aubergine"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["green", "green", "turquoise", "turquoise", "aubergine"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "turquoise", "turquoise", "aubergine", "aubergine"] },
+      { "column": 1, "row": 1, "topToBottom": ["aubergine", "green", "cobalt", "turquoise", "turquoise", "coral", "aubergine"] },
+      { "column": 2, "row": 1, "topToBottom": ["green", "green", "green", "turquoise", "turquoise", "turquoise", "aubergine"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "cobalt", "coral", "saffron", "cobalt", "aubergine", "aubergine"] },
+      { "column": 4, "row": 1, "topToBottom": ["saffron", "cobalt", "coral", "turquoise", "turquoise", "aubergine"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["green", "turquoise", "turquoise", "cobalt", "saffron"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["coral", "coral", "aubergine"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["saffron", "saffron", "cobalt", "aubergine"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "aubergine", "cobalt", "cobalt", "aubergine"] }
+    ]
+  },
+  "analysis": {
+    "moves": 72,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.03, "orderedReveal": 0 },
+    "estimatedSeconds": 81,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}
