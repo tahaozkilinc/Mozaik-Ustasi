@@ -42,7 +42,10 @@ export const CITY_TONES: Readonly<
   konya: { sky: mix(PALETTE.creamLight, PALETTE.turquoise, 0.14), accent: PALETTE.turquoise },
   ottoman: { sky: mix(PALETTE.creamLight, PALETTE.coral, 0.1), accent: PALETTE.cobalt },
   fez: { sky: mix(PALETTE.creamLight, PALETTE.saffron, 0.28), accent: PALETTE.green },
-  lisbon: { sky: mix(PALETTE.creamLight, PALETTE.cobalt, 0.13), accent: PALETTE.cobalt },
+  lisbon: {
+    sky: mix(mix(PALETTE.creamLight, PALETTE.turquoise, 0.12), PALETTE.cobalt, 0.06),
+    accent: PALETTE.cobalt,
+  },
   puebla: { sky: mix(PALETTE.creamLight, PALETTE.coral, 0.16), accent: PALETTE.coral },
   kyoto: { sky: mix(PALETTE.creamLight, PALETTE.coral, 0.07), accent: TILE_HEX.aubergine },
 };

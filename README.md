@@ -78,6 +78,7 @@ Müzik dosya değil: `src/services/audio/music/` her çubuğu tema verisinden o 
 - 108 seviye, şehir başına 12 seviye: her şehir 12 parçadan kurulur. Yeni kültürler kendi çini geleneğiyle eşlendi: Fas zellige, Portekiz azulejo, Meksika talavera, Japonya seigaiha.
 - Ana ekranda varılmış herhangi bir şehir seçilebilir (Şehirler ekranı); seçilmezse yeniden kurulan şehir gösterilir. Seviye içindeyken o seviyenin şehrinin müziği çalar.
 - Müzik efekt sesinden ayrı bir ayar ve ana ekranda tek dokunuşla kapanır; tarayıcı izin vermeden ses çalınamadığı için ilk dokunuşta başlar.
+- Şehir çizimleri düz kâğıt kesiği üslubunda kaldı (resim dosyası yok, hepsi SVG): üstüne taş örgüsü, gölge, su dalgası ve kültüre göre bulut eklendi; kurulmamış parçalar kesik çizgi yerine soluk silüet olarak görünür.
 - Altı rengin aynı tahtaya girdiği seviyelerde lacivert taş kobalta çok yakın kaldı; yerine İznik'in mangan moru kullanıldı.
 - Sahte mağaza fiyatları sabit USD; gerçek fiyatlar mağazadan gelecek.
 

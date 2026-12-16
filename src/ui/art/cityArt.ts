@@ -1,4 +1,4 @@
-import type { CityId } from '../../core/meta';
+import { CITY_IDS, type CityId } from '../../core/meta';
 import { PALETTE as P } from '../theme';
 import {
   W,
@@ -19,12 +19,14 @@ import {
   birds,
   sailboat,
   house,
+  WATER,
 } from './cityParts';
+import { cityFinish } from './cityFinish';
 import { WORLD_BACKDROPS, WORLD_PIECES } from './worldCities';
 
 /**
  * Cities as flat vector scenes. Each city has twelve pieces, one per completed
- * mosaic; a locked piece is the same drawing shown as a dashed under-drawing (CSS).
+ * mosaic; a locked piece is the same drawing shown as a pale silhouette (CSS).
  * The last four sit in the foreground, sky or water, so they never cover earlier ones.
  */
 const PIECES: Record<CityId, readonly string[]> = {
@@ -154,7 +156,7 @@ const PIECES: Record<CityId, readonly string[]> = {
     ]),
   ],
   byzantium: [
-    rect(0, 150, W, 40, P.turquoise, 'opacity="0.85"') +
+    rect(0, 150, W, 40, P.turquoise, WATER) +
       rect(10, 128, 300, 22, P.sand, `stroke="${P.sandDark}" stroke-width="1.2"`) +
       crenels(10, 128, 300, 24, P.sand),
     Array.from({ length: 6 }, (_, i) =>
@@ -273,7 +275,7 @@ const PIECES: Record<CityId, readonly string[]> = {
       rect(110, 154, 8, 1.5, P.cobalt),
   ],
   ottoman: [
-    rect(0, 148, W, 42, P.turquoise, 'opacity="0.8"') +
+    rect(0, 148, W, 42, P.turquoise, WATER) +
       path(
         'M0 150 Q80 144 160 150 T320 150',
         'none',
@@ -366,11 +368,28 @@ export function cityArt(
   freshPiece = -1,
   sky = true,
 ): string {
-  const pieces = PIECES[city]
+  const finish = cityFinish(city, CITY_IDS.indexOf(city), city === 'kyoto' ? P.coral : P.saffron);
+  // Unbuilt pieces are pale silhouettes (CSS) drawn behind everything built, so a ghost
+  // never smudges a finished building; built pieces keep their order and get the finish.
+  const ghosts = PIECES[city]
+    .map((markup, index) => (unlocked[index] ? '' : `<g class="piece locked">${markup}</g>`))
+    .join('');
+  const built = PIECES[city]
     .map((markup, index) => {
-      const state = unlocked[index] ? (index === freshPiece ? 'fresh' : 'open') : 'locked';
-      return `<g class="piece ${state}">${markup}</g>`;
+      if (!unlocked[index]) return '';
+      const state = index === freshPiece ? 'fresh' : 'open';
+      return `<g class="piece ${state}" ${finish.lift}>${finish.dress(markup)}</g>`;
     })
     .join('');
-  return `<svg class="city-art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img">${sky ? rect(0, 0, W, H, P.creamLight) : ''}${backdrop(city)}${pieces}</svg>`;
+  const pieces = ghosts + built;
+  return (
+    `<svg class="city-art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img">` +
+    finish.defs +
+    (sky ? rect(0, 0, W, H, P.creamLight) : '') +
+    finish.sky +
+    backdrop(city) +
+    finish.ground +
+    pieces +
+    `</svg>`
+  );
 }

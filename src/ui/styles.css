@@ -1164,12 +1164,19 @@ select.select {
   height: 18px;
 }
 
-/* Locked city pieces show as a dashed under-drawing. */
+/* Unbuilt city pieces show as one pale silhouette each: the shape of what is to come,
+   without details. Open strokes (ropes, birds, ripples) are left out entirely. */
+.city-art .piece.locked {
+  opacity: 0.17;
+}
+
 .city-art .piece.locked * {
+  fill: var(--navy) !important;
+  stroke: none !important;
+}
+
+.city-art .piece.locked [fill='none'] {
   fill: none !important;
-  stroke: var(--sand-dark) !important;
-  stroke-width: 1.2px !important;
-  stroke-dasharray: 3 3;
 }
 
 .city-art .piece.fresh {

@@ -1,5 +1,5 @@
 import { PALETTE as P, TILE_HEX } from '../theme';
-import { archWindow, birds, circle, crenels, GROUND, H, path, rect, W } from './cityParts';
+import { archWindow, birds, circle, crenels, GROUND, H, path, rect, W, WATER } from './cityParts';
 
 /**
  * Tile traditions beyond Anatolia: Fez zellige, Lisbon azulejo, Puebla Talavera and
@@ -210,7 +210,7 @@ export const WORLD_PIECES: Record<WorldCity, readonly string[]> = {
     ]),
   ],
   lisbon: [
-    rect(0, 158, W, 32, P.turquoise, 'opacity="0.85"') +
+    rect(0, 158, W, 32, P.turquoise, WATER) +
       rect(0, 152, W, 6, P.sandDark) +
       path(
         'M0 170 Q80 165 160 170 T320 170',
