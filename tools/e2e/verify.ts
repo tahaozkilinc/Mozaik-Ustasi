@@ -54,6 +54,7 @@ const CURATED = new Set([
   'fail',
   'booster-offer',
   'screen-cities',
+  'home-world-city',
 ]);
 
 interface Outcome {
@@ -407,6 +408,48 @@ async function dailyRun(browser: Browser, url: string): Promise<void> {
   await page.context().close();
 }
 
+/** A player deep in the world tour: city choice on the home screen and music per city. */
+async function worldRun(browser: Browser, url: string): Promise<void> {
+  const page = await openPage(browser, PRIMARY.options);
+  const reachedFez = Array.from({ length: 64 }, (_, i) => i + 1);
+  await seedSave(page, url, (save) => ({ ...save, completedLevels: reachedFez }));
+  await page.getByTestId('play').waitFor({ timeout: UI_TIMEOUT_MS });
+  const music = (): Promise<string | null> =>
+    page.evaluate(() => window.__mozaikTest?.music() ?? null);
+  // Audio may only start after a gesture; tap the quiet wordmark.
+  await page.locator('.wordmark').click();
+  await page.waitForTimeout(300);
+  record('home plays the current city', (await music()) === 'fez', String(await music()));
+  await page.waitForTimeout(ENTRANCE_MS);
+  await shot(page, PRIMARY.name, 'home-world-city', true);
+  await layoutCheck(page, 'home in a world city');
+
+  await page.getByTestId('cities').click();
+  await page.getByTestId('home-city-ottoman').click();
+  record('choosing a home city plays its music', (await music()) === 'ottoman');
+  await page.getByTestId('back').click();
+  const heroCity = await page.locator('.hero-city').innerText();
+  record('home shows the chosen city', heroCity.includes('Osmanl'), heroCity);
+  record('home city saved', (await readSave(page)).homeCity === 'ottoman');
+
+  await page.getByTestId('play').click();
+  await waitForLevel(page, 65);
+  record('a level plays the music of its own city', (await music()) === 'fez');
+  await page.getByTestId('pause').click();
+  await page.getByTestId('pause-home').click();
+  await page.getByTestId('play').waitFor({ timeout: UI_TIMEOUT_MS });
+  record('back home the home city plays again', (await music()) === 'ottoman');
+
+  await page.getByTestId('music-toggle').click();
+  record('music toggle silences the music', (await music()) === null);
+  record('music setting saved', (await readSave(page)).settings.music === false);
+  await page.reload();
+  await page.locator('.wordmark').click();
+  await page.waitForTimeout(300);
+  record('music stays off after a reload', (await music()) === null);
+  await page.context().close();
+}
+
 async function localeSweep(browser: Browser, url: string): Promise<void> {
   for (const locale of LOCALES) {
     const page = await openPage(browser, PRIMARY.options, 'block', locale);
@@ -450,6 +493,7 @@ async function main(): Promise<void> {
     await offlineRun(browser, url);
     await monetisationRun(browser, url);
     await dailyRun(browser, url);
+    await worldRun(browser, url);
     await localeSweep(browser, url);
   } catch (error) {
     record(

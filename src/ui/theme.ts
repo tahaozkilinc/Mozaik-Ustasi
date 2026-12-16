@@ -1,4 +1,5 @@
 import type { TileColor } from '../core/colors';
+import type { CityId } from '../core/meta';
 
 /**
  * The only place colours are defined. Canvas code reads these constants; CSS reads the
@@ -29,6 +30,21 @@ export const TILE_HEX: Record<TileColor, string> = {
   aubergine: '#74366a',
   green: PALETTE.green,
   saffron: PALETTE.saffron,
+};
+
+/** Each city's home-screen sky and accent, all drawn from the palette above. */
+export const CITY_TONES: Readonly<
+  Record<CityId, { readonly sky: string; readonly accent: string }>
+> = {
+  troy: { sky: mix(PALETTE.creamLight, PALETTE.saffron, 0.16), accent: PALETTE.coral },
+  ephesus: { sky: mix(PALETTE.creamLight, PALETTE.turquoise, 0.1), accent: PALETTE.turquoise },
+  byzantium: { sky: mix(PALETTE.creamLight, PALETTE.saffron, 0.24), accent: PALETTE.saffron },
+  konya: { sky: mix(PALETTE.creamLight, PALETTE.turquoise, 0.14), accent: PALETTE.turquoise },
+  ottoman: { sky: mix(PALETTE.creamLight, PALETTE.coral, 0.1), accent: PALETTE.cobalt },
+  fez: { sky: mix(PALETTE.creamLight, PALETTE.saffron, 0.28), accent: PALETTE.green },
+  lisbon: { sky: mix(PALETTE.creamLight, PALETTE.cobalt, 0.13), accent: PALETTE.cobalt },
+  puebla: { sky: mix(PALETTE.creamLight, PALETTE.coral, 0.16), accent: PALETTE.coral },
+  kyoto: { sky: mix(PALETTE.creamLight, PALETTE.coral, 0.07), accent: TILE_HEX.aubergine },
 };
 
 export const FONT_FAMILY = '"El Messiri", "Georgia", serif';

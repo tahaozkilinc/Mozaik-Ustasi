@@ -1,111 +1,171 @@
 import type { AppContext } from '../../app/context';
-import type { Scene } from '../../app/routes';
+import type { Route, Scene } from '../../app/routes';
 import { dateKey } from '../../core/daily';
-import { activeCity, PIECES_PER_CITY } from '../../core/meta';
-import { highestUnlockedLevel, isLevelCompleted } from '../../core/profile';
-import { LEVEL_COUNT } from '../../levels';
+import { prepareLevel } from '../../core/level';
+import { cityProgress, COUNTRY_OF, PIECES_PER_CITY } from '../../core/meta';
+import { highestUnlockedLevel, homeCity, isLevelCompleted } from '../../core/profile';
+import { LEVEL_COUNT, levelByNumber } from '../../levels';
 import { cityArt } from '../../ui/art/cityArt';
-import { button, coinBadge, iconButton } from '../../ui/components';
+import { renderMosaicThumbnail } from '../../ui/art/mosaicArt';
+import { coinBadge, iconButton } from '../../ui/components';
 import { h } from '../../ui/dom';
 import { icon, type IconName } from '../../ui/icons';
-import { dividerSvg } from '../../ui/ornament';
+import { CITY_TONES } from '../../ui/theme';
 
-function menuTile(
+const THUMBNAIL_SIZE = 56;
+
+function navTile(
   iconName: IconName,
   label: string,
   onClick: () => void,
   testId: string,
-  note?: string,
+  badge?: HTMLElement,
 ): HTMLElement {
   const element = h('button', {
-    className: 'btn tile-btn',
+    className: 'nav-tile',
     attrs: { type: 'button', 'data-testid': testId },
     on: { click: onClick },
   });
   element.insertAdjacentHTML('beforeend', icon(iconName));
-  element.append(
-    h(
-      'span',
-      { className: 'label' },
-      h('span', { text: label }),
-      note ? h('small', { text: note }) : null,
-    ),
-  );
+  element.append(h('span', { className: 'nav-label', text: label }));
+  if (badge) element.append(badge);
   return element;
 }
 
+/** Twelve small tiles, one per stone piece: glazed when earned, bare when not. */
+function pieceTrack(pieces: readonly boolean[], label: string): HTMLElement {
+  const track = h('div', { className: 'piece-track', attrs: { role: 'img', 'aria-label': label } });
+  for (const earned of pieces) track.append(h('span', { className: earned ? 'on' : '' }));
+  return track;
+}
+
+/**
+ * The home screen is the city itself: its skyline fills the top of the screen on a sky in
+ * that city's colours, with its name and country lettered above it. Below sit one large
+ * play button that previews the next mosaic, and a row of glazed tiles for everything else.
+ */
 export function createHomeScene(ctx: AppContext): Scene {
   const { t, save } = ctx;
-  const go = (route: Parameters<AppContext['navigate']>[0]) => (): void => {
+  const go = (route: Route) => (): void => {
     ctx.feedback('button', 'light');
     ctx.navigate(route);
   };
 
-  const city = activeCity(save.completedLevels);
+  const cityId = homeCity(save);
+  const city = cityProgress(save.completedLevels).find((c) => c.city === cityId)!;
   const done = city.pieces.filter(Boolean).length;
-  const cityCard = h(
+  const tone = CITY_TONES[cityId];
+  const progressText = t('home.cityProgress', { done, total: PIECES_PER_CITY });
+
+  const musicButton = iconButton(
+    save.settings.music ? 'music' : 'musicOff',
+    t('a11y.music'),
+    () => {
+      const music = !ctx.save.settings.music;
+      ctx.update((s) => ({ ...s, settings: { ...s.settings, music } }));
+      ctx.services.music.setEnabled(music);
+      musicButton.innerHTML = icon(music ? 'music' : 'musicOff');
+      musicButton.setAttribute('aria-pressed', String(music));
+      ctx.feedback('button', 'light');
+    },
+    'music-toggle',
+  );
+  musicButton.setAttribute('aria-pressed', String(save.settings.music));
+
+  const hero = h(
     'button',
     {
-      className: 'panel city-card',
-      attrs: { type: 'button', 'data-testid': 'city-card', 'aria-label': t(`city.${city.city}`) },
+      className: 'home-hero',
+      attrs: {
+        type: 'button',
+        'data-testid': 'city-card',
+        'aria-label': `${t(`city.${cityId}`)}, ${progressText}`,
+      },
       on: { click: go({ name: 'cities' }) },
-      html: cityArt(city.city, city.pieces),
     },
     h(
       'div',
-      { className: 'city-caption' },
-      h('strong', { text: t(`city.${city.city}`) }),
-      h('span', {
-        className: 'muted',
-        text: t('home.cityProgress', { done, total: PIECES_PER_CITY }),
-      }),
+      { className: 'hero-name' },
+      h('span', { className: 'hero-country', text: t(`country.${COUNTRY_OF[cityId]}`) }),
+      h('strong', { className: 'hero-city', text: t(`city.${cityId}`) }),
+      h(
+        'span',
+        { className: 'hero-progress' },
+        pieceTrack(city.pieces, progressText),
+        h('small', { text: `${done}/${PIECES_PER_CITY}` }),
+      ),
     ),
+    h('div', { className: 'hero-art', html: cityArt(cityId, city.pieces, -1, false) }),
   );
 
   const next = highestUnlockedLevel(save, LEVEL_COUNT);
   const allDone = isLevelCompleted(save, LEVEL_COUNT) && next === LEVEL_COUNT;
-  const play = button(t('common.levelN', { n: next }), go({ name: 'level', number: next }), {
-    tone: 'primary',
-    icon: 'play',
-    wide: true,
-    className: 'play-btn',
-    testId: 'play',
-    ...(allDone ? { sub: t('home.allDone') } : {}),
-  });
-
-  const dailyDone = save.dailyCompleted.includes(dateKey(new Date()));
-  const grid = h(
-    'div',
-    { className: 'home-grid' },
-    menuTile(
-      'calendar',
-      t('home.daily'),
-      go({ name: 'daily' }),
-      'daily',
-      dailyDone ? t('home.dailyDone') : undefined,
+  const thumbnail = h('canvas', { className: 'play-thumb', attrs: { 'aria-hidden': 'true' } });
+  const definition = levelByNumber(next);
+  if (definition) {
+    const level = prepareLevel(definition);
+    renderMosaicThumbnail(
+      thumbnail,
+      {
+        width: level.width,
+        height: level.height,
+        cells: level.cells,
+        palette: definition.palette,
+      },
+      THUMBNAIL_SIZE,
+      true,
+    );
+  }
+  const play = h(
+    'button',
+    {
+      className: 'play-tile',
+      attrs: { type: 'button', 'data-testid': 'play' },
+      on: { click: go({ name: 'level', number: next }) },
+    },
+    thumbnail,
+    h(
+      'span',
+      { className: 'play-text' },
+      h('strong', { text: t('common.levelN', { n: next }) }),
+      h('small', { text: allDone ? t('home.allDone') : t('home.nextMosaic') }),
     ),
-    menuTile('album', t('home.album'), go({ name: 'album' }), 'album'),
-    menuTile('bazaar', t('home.shop'), go({ name: 'shop' }), 'shop'),
-    menuTile('city', t('home.cities'), go({ name: 'cities' }), 'cities'),
   );
+  play.insertAdjacentHTML('beforeend', `<span class="play-go">${icon('play')}</span>`);
+
+  const today = new Date();
+  const dailyDone = save.dailyCompleted.includes(dateKey(today));
+  const dailyBadge = h('span', {
+    className: dailyDone ? 'nav-badge done' : 'nav-badge',
+    attrs: { 'aria-label': dailyDone ? t('home.dailyDone') : undefined },
+  });
+  if (dailyDone) dailyBadge.innerHTML = icon('check');
+  else dailyBadge.textContent = String(today.getDate());
 
   const element = h(
     'main',
-    { className: 'screen home' },
+    { className: 'screen home', attrs: { style: `--sky:${tone.sky};--accent:${tone.accent}` } },
     h(
       'header',
-      { className: 'screen-header' },
+      { className: 'home-bar' },
       iconButton('gear', t('home.settings'), go({ name: 'settings' }), 'settings'),
+      h('span', { className: 'wordmark', text: t('app.title') }),
+      musicButton,
       coinBadge(t, save.coins),
     ),
+    hero,
     h(
       'div',
-      { className: 'home-body' },
-      h('h1', { className: 'home-title', text: t('app.title') }),
-      h('div', { html: dividerSvg(220) }),
-      cityCard,
+      { className: 'home-deck' },
       play,
-      grid,
+      h(
+        'nav',
+        { className: 'home-nav' },
+        navTile('calendar', t('home.daily'), go({ name: 'daily' }), 'daily', dailyBadge),
+        navTile('album', t('home.album'), go({ name: 'album' }), 'album'),
+        navTile('bazaar', t('home.shop'), go({ name: 'shop' }), 'shop'),
+        navTile('city', t('home.cities'), go({ name: 'cities' }), 'cities'),
+      ),
     ),
   );
   return { element };

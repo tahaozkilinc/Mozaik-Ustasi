@@ -8,6 +8,13 @@ import { rosette } from './ornament';
 const stroke = (d: string, width = 3.4): string =>
   `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
 
+/** Two beamed notes, shared by the music on and off icons. */
+const MUSIC_NOTES =
+  '<path d="M12 9.5 L26 6 V10.5 L12 14 Z" fill="currentColor"/>' +
+  stroke('M12 24 V9.5 M26 21 V6', 3) +
+  '<ellipse cx="8.6" cy="24" rx="4.2" ry="3.3" fill="currentColor" transform="rotate(-18 8.6 24)"/>' +
+  '<ellipse cx="22.6" cy="21" rx="4.2" ry="3.3" fill="currentColor" transform="rotate(-18 22.6 21)"/>';
+
 const ICONS = {
   back: stroke('M19.5 6.5 L10 16 L19.5 25.5', 4),
   close: stroke('M9 9 L23 23 M23 9 L9 23', 4),
@@ -47,6 +54,8 @@ const ICONS = {
   sound:
     '<path d="M5 12.5 H10 L17 6.5 V25.5 L10 19.5 H5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>' +
     stroke('M21 11.5 Q24 16 21 20.5 M24.5 8 Q30 16 24.5 24', 3),
+  music: MUSIC_NOTES,
+  musicOff: MUSIC_NOTES + stroke('M5.5 5.5 L26.5 26.5', 3.2),
 } as const;
 
 export type IconName = keyof typeof ICONS;
