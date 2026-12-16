@@ -1,4 +1,14 @@
-export const CITY_IDS = ['troy', 'ephesus', 'byzantium', 'konya', 'ottoman'] as const;
+export const CITY_IDS = [
+  'troy',
+  'ephesus',
+  'byzantium',
+  'konya',
+  'ottoman',
+  'fez',
+  'lisbon',
+  'puebla',
+  'kyoto',
+] as const;
 export type CityId = (typeof CITY_IDS)[number];
 
 export const PIECES_PER_CITY = 12;
@@ -33,4 +43,24 @@ export function cityProgress(completedLevels: readonly number[]): CityProgress[]
 export function activeCity(completedLevels: readonly number[]): CityProgress {
   const all = cityProgress(completedLevels);
   return all.find((c) => c.pieces.includes(false)) ?? (all[all.length - 1] as CityProgress);
+}
+
+export const COUNTRY_OF: Readonly<
+  Record<CityId, 'turkey' | 'morocco' | 'portugal' | 'mexico' | 'japan'>
+> = {
+  troy: 'turkey',
+  ephesus: 'turkey',
+  byzantium: 'turkey',
+  konya: 'turkey',
+  ottoman: 'turkey',
+  fez: 'morocco',
+  lisbon: 'portugal',
+  puebla: 'mexico',
+  kyoto: 'japan',
+};
+
+/** Cities the player has arrived in: every city up to and including the one being rebuilt. */
+export function reachedCities(completedLevels: readonly number[]): CityId[] {
+  const current = CITY_IDS.indexOf(activeCity(completedLevels).city);
+  return CITY_IDS.slice(0, current + 1);
 }

@@ -1,0 +1,51 @@
+{
+  "id": "level-064",
+  "number": 64,
+  "title": "Zellige: Tannery Vats",
+  "style": "zellige",
+  "difficulty": "hard",
+  "palette": ["green", "coral", "saffron", "aubergine", "turquoise", "cobalt"],
+  "mosaic": [
+    "5.5.5.5.5.5.5",
+    ".666.333.666.",
+    "5612331322165",
+    ".626.333.626.",
+    "5.3.4.2.4.3.5",
+    ".333.666.333.",
+    "5313261633135",
+    ".333.666.333.",
+    "5.2.4.3.4.2.5",
+    ".626.333.626.",
+    "5612331322165",
+    ".666.333.666.",
+    "5.5.5.5.5.5.5"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "aubergine", "coral", "saffron", "saffron", "turquoise", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "saffron", "cobalt", "saffron", "saffron", "saffron", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "coral", "saffron", "saffron", "turquoise", "cobalt", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "saffron", "cobalt", "green", "cobalt", "turquoise", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["cobalt", "saffron", "saffron", "saffron", "green", "cobalt", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "coral", "saffron", "saffron", "coral", "turquoise", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "green", "saffron", "saffron", "cobalt", "turquoise", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "saffron", "saffron", "saffron", "cobalt", "turquoise", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "cobalt", "saffron", "cobalt", "cobalt", "cobalt", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["aubergine", "saffron", "coral", "cobalt", "cobalt", "cobalt", "turquoise"] },
+      { "column": 0, "row": 2, "topToBottom": ["cobalt", "aubergine", "cobalt", "coral", "green", "turquoise"] },
+      { "column": 1, "row": 2, "topToBottom": ["saffron", "coral", "coral", "coral", "turquoise", "cobalt", "cobalt"] },
+      { "column": 2, "row": 2, "topToBottom": ["saffron", "saffron", "saffron", "saffron", "turquoise", "turquoise"] },
+      { "column": 3, "row": 2, "topToBottom": ["green", "cobalt", "green", "coral", "coral", "saffron", "cobalt"] },
+      { "column": 4, "row": 2, "topToBottom": ["green", "saffron", "green", "coral", "cobalt", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 102,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.02, "orderedReveal": 0 },
+    "estimatedSeconds": 116,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

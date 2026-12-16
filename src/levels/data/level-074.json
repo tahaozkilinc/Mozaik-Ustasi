@@ -1,0 +1,47 @@
+{
+  "id": "level-074",
+  "number": 74,
+  "title": "Azulejo: River Tile",
+  "style": "azulejo",
+  "difficulty": "easy",
+  "palette": ["aubergine", "saffron", "turquoise", "green"],
+  "mosaic": [
+    "2.2.2.2.2.2.2",
+    ".221..1..122.",
+    "2211..1..1122",
+    ".11...1...11.",
+    "2...33133...2",
+    "....33433....",
+    "2111144411112",
+    "....33433....",
+    "2...33133...2",
+    ".11...1...11.",
+    "2211..1..1122",
+    ".221..1..122.",
+    "2.2.2.2.2.2.2"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "turquoise", "saffron", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "aubergine", "turquoise", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["green", "aubergine", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "aubergine", "saffron", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "turquoise", "saffron", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["turquoise", "aubergine", "aubergine", "saffron", "aubergine", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "turquoise", "aubergine", "aubergine", "aubergine", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["green", "aubergine", "aubergine", "turquoise", "aubergine", "aubergine", "saffron"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["turquoise", "saffron", "saffron"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["aubergine", "aubergine", "saffron"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["aubergine", "saffron", "saffron", "saffron"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.72, "orderedReveal": 0.17 },
+    "estimatedSeconds": 35,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

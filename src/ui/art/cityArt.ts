@@ -1,127 +1,34 @@
 import type { CityId } from '../../core/meta';
 import { PALETTE as P } from '../theme';
+import {
+  W,
+  H,
+  GROUND,
+  rect,
+  path,
+  circle,
+  archWindow,
+  crenels,
+  tower,
+  columns,
+  dome,
+  minaret,
+  tree,
+  cypress,
+  flag,
+  birds,
+  sailboat,
+  house,
+} from './cityParts';
+import { WORLD_BACKDROPS, WORLD_PIECES } from './worldCities';
 
 /**
- * Period cities as flat vector scenes. Each city has twelve pieces, one per completed
+ * Cities as flat vector scenes. Each city has twelve pieces, one per completed
  * mosaic; a locked piece is the same drawing shown as a dashed under-drawing (CSS).
  * The last four sit in the foreground, sky or water, so they never cover earlier ones.
  */
-const W = 320;
-const H = 190;
-const GROUND = 158;
-
-const rect = (x: number, y: number, w: number, h: number, fill: string, extra = ''): string =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${extra}/>`;
-const path = (d: string, fill: string, extra = ''): string =>
-  `<path d="${d}" fill="${fill}" ${extra}/>`;
-const circle = (cx: number, cy: number, r: number, fill: string, extra = ''): string =>
-  `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" ${extra}/>`;
-
-const archWindow = (x: number, y: number, w: number, h: number, fill: string = P.navy): string =>
-  path(
-    `M${x} ${y + h} V${y + w / 2} A${w / 2} ${w / 2} 0 0 1 ${x + w} ${y + w / 2} V${y + h} Z`,
-    fill,
-  );
-
-function crenels(x: number, y: number, w: number, count: number, fill: string): string {
-  const step = w / (count * 2 - 1);
-  return Array.from({ length: count }, (_, i) =>
-    rect(x + i * step * 2, y - step, step, step, fill),
-  ).join('');
-}
-
-function tower(x: number, y: number, w: number, h: number, fill: string = P.sand): string {
-  return (
-    rect(x, y, w, h, fill, `stroke="${P.sandDark}" stroke-width="1.2"`) +
-    crenels(x, y, w, 3, fill) +
-    archWindow(x + w / 2 - 3, y + 8, 6, 10)
-  );
-}
-
-function columns(
-  x: number,
-  count: number,
-  gap: number,
-  top: number,
-  height: number,
-  w = 5,
-): string {
-  return Array.from(
-    { length: count },
-    (_, i) =>
-      rect(x + i * gap, top, w, height, P.white, `stroke="${P.sandDark}" stroke-width="1"`) +
-      rect(x + i * gap - 1.5, top - 3, w + 3, 3, P.creamDeep) +
-      rect(x + i * gap - 1.5, top + height, w + 3, 3, P.creamDeep),
-  ).join('');
-}
-
-function dome(cx: number, base: number, r: number, fill: string, finial = true): string {
-  return (
-    path(`M${cx - r} ${base} A${r} ${r * 0.95} 0 0 1 ${cx + r} ${base} Z`, fill) +
-    (finial
-      ? rect(cx - 0.8, base - r * 0.95 - 7, 1.6, 7, P.saffron) +
-        circle(cx, base - r * 0.95 - 8, 1.8, P.saffron)
-      : '')
-  );
-}
-
-function minaret(x: number, base: number, height: number, body: string, band: string): string {
-  const w = 7;
-  return (
-    rect(x, base - height, w, height, body) +
-    rect(x - 2, base - height * 0.62, w + 4, 3, band) +
-    rect(x - 2, base - height * 0.88, w + 4, 3, band) +
-    path(
-      `M${x - 1} ${base - height} L${x + w / 2} ${base - height - 16} L${x + w + 1} ${base - height} Z`,
-      P.cobalt,
-    ) +
-    circle(x + w / 2, base - height - 18, 1.6, P.saffron)
-  );
-}
-
-const tree = (x: number, y: number, r: number): string =>
-  rect(x - 1.5, y, 3, r * 1.2, P.sandDark) +
-  circle(x, y, r, P.green) +
-  circle(x - r * 0.4, y - r * 0.3, r * 0.45, P.green, 'opacity="0.7"');
-
-const cypress = (x: number, y: number, h: number): string =>
-  path(
-    `M${x} ${y - h} Q${x + 6} ${y - h * 0.4} ${x + 3} ${y} H${x - 3} Q${x - 6} ${y - h * 0.4} ${x} ${y - h} Z`,
-    P.green,
-  );
-
-const flag = (x: number, y: number, color: string): string =>
-  rect(x, y - 14, 1.5, 14, P.navy) +
-  path(`M${x + 1.5} ${y - 14} L${x + 11} ${y - 11} L${x + 1.5} ${y - 8} Z`, color);
-
-const birds = (points: readonly (readonly [number, number])[]): string =>
-  points
-    .map(([x, y]) =>
-      path(
-        `M${x - 5} ${y} q2.5 -3 5 0 q2.5 -3 5 0`,
-        'none',
-        `stroke="${P.navy}" stroke-width="1.2" stroke-linecap="round"`,
-      ),
-    )
-    .join('');
-
-function sailboat(x: number, y: number, w: number, sail: string): string {
-  return (
-    path(`M${x} ${y} H${x + w} L${x + w - 6} ${y + 8} H${x + 6} Z`, P.sandDark) +
-    rect(x + w / 2 - 1, y - 18, 2, 18, P.navy) +
-    path(`M${x + w / 2 + 1} ${y - 16} L${x + w / 2 + 13} ${y - 3} H${x + w / 2 + 1} Z`, sail)
-  );
-}
-
-function house(x: number, y: number, w: number, h: number, roof: string): string {
-  return (
-    rect(x, y, w, h, P.creamLight, `stroke="${P.sandDark}" stroke-width="1"`) +
-    rect(x - 1.5, y - 3, w + 3, 3, roof) +
-    rect(x + w / 2 - 2.5, y + h - 8, 5, 8, P.navy)
-  );
-}
-
 const PIECES: Record<CityId, readonly string[]> = {
+  ...WORLD_PIECES,
   troy: [
     path(
       `M18 ${GROUND} L28 122 H292 L302 ${GROUND} Z`,
@@ -437,24 +344,33 @@ const PIECES: Record<CityId, readonly string[]> = {
 };
 
 function backdrop(city: CityId): string {
+  if (city in WORLD_BACKDROPS) return WORLD_BACKDROPS[city as keyof typeof WORLD_BACKDROPS];
   const hills =
     city === 'byzantium' || city === 'ottoman'
       ? path(`M0 132 Q70 112 150 126 T320 118 V150 H0 Z`, P.creamDeep)
       : path(`M0 120 Q60 92 130 112 T250 98 T320 110 V${GROUND} H0 Z`, P.creamDeep);
   return (
-    rect(0, 0, W, H, P.creamLight) +
     circle(272, 38, 18, P.saffron, 'opacity="0.85"') +
     hills +
     rect(0, GROUND, W, H - GROUND, P.sand, 'opacity="0.55"')
   );
 }
 
-export function cityArt(city: CityId, unlocked: readonly boolean[], freshPiece = -1): string {
+/**
+ * The city as an SVG string. With `sky` false the sky is left transparent so the scene can
+ * sit on a coloured page (the home screen) without a visible box around it.
+ */
+export function cityArt(
+  city: CityId,
+  unlocked: readonly boolean[],
+  freshPiece = -1,
+  sky = true,
+): string {
   const pieces = PIECES[city]
     .map((markup, index) => {
       const state = unlocked[index] ? (index === freshPiece ? 'fresh' : 'open') : 'locked';
       return `<g class="piece ${state}">${markup}</g>`;
     })
     .join('');
-  return `<svg class="city-art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img">${backdrop(city)}${pieces}</svg>`;
+  return `<svg class="city-art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img">${sky ? rect(0, 0, W, H, P.creamLight) : ''}${backdrop(city)}${pieces}</svg>`;
 }

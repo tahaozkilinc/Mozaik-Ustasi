@@ -1,0 +1,51 @@
+{
+  "id": "level-100",
+  "number": 100,
+  "title": "Seigaiha: Stone Lantern",
+  "style": "seigaiha",
+  "difficulty": "hard",
+  "palette": ["cobalt", "coral", "saffron", "aubergine", "turquoise", "green"],
+  "mosaic": [
+    "5555555555555",
+    "5344432344435",
+    "5113111113115",
+    "5214122214125",
+    "5333311133335",
+    "5344116114435",
+    "5113166613115",
+    "5214116114125",
+    "5333311133335",
+    "5344432344435",
+    "5113111113115",
+    "5214122214125",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "saffron", "coral", "saffron", "saffron", "turquoise", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "cobalt", "cobalt", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "aubergine", "saffron", "aubergine", "turquoise", "cobalt", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "cobalt", "aubergine", "cobalt", "aubergine", "aubergine", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["aubergine", "cobalt", "saffron", "cobalt", "saffron", "turquoise", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "cobalt", "cobalt", "saffron", "turquoise", "turquoise", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "cobalt", "turquoise", "saffron", "aubergine", "cobalt", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "saffron", "coral", "saffron", "saffron", "coral", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "aubergine", "cobalt", "cobalt", "turquoise", "turquoise", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "coral", "coral", "turquoise", "turquoise"] },
+      { "column": 0, "row": 2, "topToBottom": ["cobalt", "aubergine", "cobalt", "aubergine", "turquoise", "turquoise", "turquoise"] },
+      { "column": 1, "row": 2, "topToBottom": ["cobalt", "saffron", "coral", "saffron", "coral", "cobalt", "cobalt"] },
+      { "column": 2, "row": 2, "topToBottom": ["cobalt", "saffron", "saffron", "cobalt", "coral", "aubergine", "turquoise"] },
+      { "column": 3, "row": 2, "topToBottom": ["green", "cobalt", "aubergine", "saffron", "aubergine", "coral", "turquoise"] },
+      { "column": 4, "row": 2, "topToBottom": ["aubergine", "cobalt", "aubergine", "saffron", "cobalt", "turquoise", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 105,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.02, "orderedReveal": 0 },
+    "estimatedSeconds": 120,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

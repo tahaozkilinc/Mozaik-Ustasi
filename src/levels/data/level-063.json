@@ -1,0 +1,50 @@
+{
+  "id": "level-063",
+  "number": 63,
+  "title": "Zellige: Riad Fountain",
+  "style": "zellige",
+  "difficulty": "normal",
+  "palette": ["green", "cobalt", "turquoise", "aubergine", "saffron", "coral"],
+  "mosaic": [
+    "5.5.5.5.5.5.5",
+    ".666.333.666.",
+    "5612.313.2165",
+    ".626.333.626.",
+    "5...4...4...5",
+    ".333.666.333.",
+    "5313.616.3135",
+    ".333.666.333.",
+    "5...4...4...5",
+    ".626.333.626.",
+    "5612.313.2165",
+    ".666.333.666.",
+    "5.5.5.5.5.5.5"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "green", "turquoise", "cobalt", "turquoise", "saffron", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "coral", "turquoise", "coral", "turquoise", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "coral", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "coral", "saffron", "coral"] },
+      { "column": 4, "row": 0, "topToBottom": ["coral", "turquoise", "cobalt", "turquoise", "turquoise", "saffron", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "green", "cobalt", "green", "turquoise", "coral", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["turquoise", "turquoise", "green", "green", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["green", "turquoise", "saffron", "saffron", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "turquoise", "cobalt", "saffron", "coral", "saffron"] },
+      { "column": 4, "row": 1, "topToBottom": ["aubergine", "turquoise", "cobalt", "turquoise", "coral", "coral", "coral"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["coral", "turquoise", "turquoise", "turquoise", "saffron", "saffron", "saffron"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["coral"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["coral", "turquoise", "turquoise", "coral", "cobalt", "saffron", "saffron"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["aubergine", "aubergine", "turquoise", "coral", "saffron", "coral", "saffron"] }
+    ]
+  },
+  "analysis": {
+    "moves": 81,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.04, "orderedReveal": 0 },
+    "estimatedSeconds": 91,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

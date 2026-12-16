@@ -37,6 +37,10 @@ const STYLE_PALETTES: Record<MosaicStyle, readonly TileColor[]> = {
   opus: ['saffron', 'cobalt', 'coral', 'turquoise', 'green', 'aubergine'],
   seljuk: ['turquoise', 'cobalt', 'aubergine', 'saffron', 'coral', 'green'],
   iznik: ['cobalt', 'turquoise', 'coral', 'green', 'aubergine', 'saffron'],
+  zellige: ['green', 'cobalt', 'saffron', 'aubergine', 'turquoise', 'coral'],
+  azulejo: ['cobalt', 'saffron', 'turquoise', 'green', 'aubergine', 'coral'],
+  talavera: ['cobalt', 'saffron', 'coral', 'green', 'turquoise', 'aubergine'],
+  seigaiha: ['cobalt', 'coral', 'turquoise', 'aubergine', 'saffron', 'green'],
 };
 
 function choosePalette(style: MosaicStyle, count: number, rng: Rng): TileColor[] {

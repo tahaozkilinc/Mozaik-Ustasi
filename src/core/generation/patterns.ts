@@ -169,12 +169,112 @@ function iznik(size: number, roles: number, rng: Rng): RoleGrid {
   });
 }
 
+/** Fez zellige: a lattice of small eight-pointed stars with diamonds between them. */
+function zellige(size: number, roles: number, rng: Rng): RoleGrid {
+  const half = (size - 1) / 2;
+  const period = 4;
+  const tips = rng.chance(0.6);
+  return forEachCell(size, ({ dx, dy, chebyshev }) => {
+    if (chebyshev === half) return (Math.abs(dx) + Math.abs(dy)) % 2 === 0 ? cycle(roles, 4) : 0;
+    const ix = Math.round(dx / period);
+    const iy = Math.round(dy / period);
+    const lx = Math.abs(dx - ix * period);
+    const ly = Math.abs(dy - iy * period);
+    const starRole = (ix + iy) % 2 === 0 ? 1 : 2;
+    if (lx === 0 && ly === 0) return cycle(roles, 0);
+    if (Math.max(lx, ly) <= 1) return cycle(roles, starRole);
+    if (tips && lx + ly === 2 && (lx === 0 || ly === 0)) return cycle(roles, starRole);
+    if (lx === period / 2 && ly === period / 2) return cycle(roles, 3);
+    return 0;
+  });
+}
+
+/** Lisbon azulejo panel: corner quarter-circles, a four-petal rosette and a ruled cross. */
+function azulejo(size: number, roles: number, rng: Rng): RoleGrid {
+  const half = (size - 1) / 2;
+  const corner = half * 0.62;
+  const heart = Math.max(1, half * 0.2);
+  const petalEnd = half * 0.62;
+  const cross = rng.chance(0.65);
+  return forEachCell(size, ({ dx, dy, radius, angle, chebyshev }) => {
+    if (chebyshev === half) return (dx + dy) % 2 === 0 ? cycle(roles, 5) : 0;
+    const cornerDistance = Math.hypot(half - Math.abs(dx), half - Math.abs(dy));
+    if (cornerDistance <= corner - 1.2) return cycle(roles, 1);
+    if (cornerDistance <= corner) return cycle(roles, 0);
+    if (radius <= heart) return cycle(roles, 3);
+    const along = (radius - heart) / (petalEnd - heart);
+    const offset = sectorOffset(angle, 4, Math.PI / 4);
+    if (along <= 1 && offset >= 1 - 0.85 * Math.sin(Math.PI * Math.min(1, along))) {
+      return cycle(roles, 2);
+    }
+    if (cross && (dx === 0 || dy === 0)) return cycle(roles, 4);
+    return 0;
+  });
+}
+
+/** Puebla Talavera: a bold flower with alternating petals, a dotted ring and corner buds. */
+function talavera(size: number, roles: number, rng: Rng): RoleGrid {
+  const half = (size - 1) / 2;
+  const petals = rng.pick([6, 8]);
+  const heart = Math.max(1, half * 0.22);
+  const petalEnd = half * 0.7;
+  const sector = (Math.PI * 2) / petals;
+  return forEachCell(size, ({ dx, dy, radius, angle, chebyshev }) => {
+    if (chebyshev === half) return cycle(roles, 4);
+    if (chebyshev === half - 1 && (Math.abs(dx) + Math.abs(dy)) % 2 === 1) return cycle(roles, 4);
+    if (radius <= heart) return cycle(roles, 0);
+    const along = (radius - heart) / (petalEnd - heart);
+    const offset = sectorOffset(angle, petals, 0);
+    if (along <= 1 && offset >= 1 - 0.9 * Math.sin(Math.PI * Math.min(1, along * 0.85 + 0.1))) {
+      const index = Math.floor((((angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) / sector);
+      return cycle(roles, index % 2 === 0 ? 1 : 2);
+    }
+    if (Math.abs(radius - (petalEnd + 1.2)) < 0.5 && sectorOffset(angle, petals * 2, 0) > 0.6) {
+      return cycle(roles, 3);
+    }
+    const budDistance = Math.hypot(half - 1.8 - Math.abs(dx), half - 1.8 - Math.abs(dy));
+    if (budDistance < 1.2) return cycle(roles, 5);
+    return 0;
+  });
+}
+
+/** Kyoto seigaiha: overlapping wave scales in rows, with a round crest at the centre. */
+function seigaiha(size: number, roles: number, rng: Rng): RoleGrid {
+  const half = (size - 1) / 2;
+  const scale = size >= 13 ? 3 : 2.5;
+  const crest = half * rng.pick([0.3, 0.38]);
+  const centres: { x: number; y: number; row: number }[] = [];
+  for (let row = -1; row * (scale / 1.5) <= size + scale; row++) {
+    const offset = row % 2 === 0 ? 0 : scale;
+    for (let x = -scale * 2 + offset; x <= size + scale * 2; x += scale * 2) {
+      centres.push({ x: x - half, y: row * (scale / 1.5) - half, row });
+    }
+  }
+  centres.sort((a, b) => b.y - a.y);
+  return forEachCell(size, ({ dx, dy, radius, chebyshev }) => {
+    if (chebyshev === half) return cycle(roles, 4);
+    if (radius <= crest - 1) return cycle(roles, 5);
+    if (radius <= crest) return cycle(roles, 0);
+    for (const c of centres) {
+      const r = Math.hypot(dx - c.x, dy - c.y);
+      if (r > scale || dy > c.y + 0.5) continue;
+      const ring = Math.floor(r);
+      return cycle(roles, (ring % 2) + 2 * (Math.abs(c.row) % 2));
+    }
+    return 0;
+  });
+}
+
 const GENERATORS: Record<MosaicStyle, (size: number, roles: number, rng: Rng) => RoleGrid> = {
   kilim,
   roman,
   opus,
   seljuk,
   iznik,
+  zellige,
+  azulejo,
+  talavera,
+  seigaiha,
 };
 
 export interface MosaicPattern {

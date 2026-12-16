@@ -1,0 +1,45 @@
+{
+  "id": "level-105",
+  "number": 105,
+  "title": "Seigaiha: Torii Path",
+  "style": "seigaiha",
+  "difficulty": "easy",
+  "palette": ["cobalt", "coral", "aubergine", "turquoise"],
+  "mosaic": [
+    "1111111111111",
+    "1344432344431",
+    "1113111113111",
+    "1214122214121",
+    "1333331333331",
+    "1344411144431",
+    "1113112113111",
+    "1214111114121",
+    "1333331333331",
+    "1344432344431",
+    "1113111113111",
+    "1214122214121",
+    "1111111111111"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "turquoise", "turquoise", "coral", "cobalt", "cobalt"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "aubergine", "aubergine", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "coral", "cobalt", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "turquoise", "aubergine", "cobalt", "cobalt"] },
+      { "column": 4, "row": 0, "topToBottom": ["aubergine", "cobalt", "cobalt"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["aubergine", "coral", "coral", "cobalt", "coral"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["turquoise", "turquoise", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["turquoise", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["aubergine", "aubergine", "cobalt", "aubergine", "cobalt", "cobalt"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.46, "orderedReveal": 0.21 },
+    "estimatedSeconds": 42,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

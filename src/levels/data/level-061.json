@@ -1,0 +1,47 @@
+{
+  "id": "level-061",
+  "number": 61,
+  "title": "Zellige: Khatam Star",
+  "style": "zellige",
+  "difficulty": "easy",
+  "palette": ["cobalt", "green", "saffron", "aubergine"],
+  "mosaic": [
+    "1.1.1.1.1.1.1",
+    ".222.333.222.",
+    "1212.313.2121",
+    ".222.333.222.",
+    "1...4...4...1",
+    ".333.222.333.",
+    "1313.212.3131",
+    ".333.222.333.",
+    "1...4...4...1",
+    ".222.333.222.",
+    "1212.313.2121",
+    ".222.333.222.",
+    "1.1.1.1.1.1.1"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "cobalt", "saffron", "saffron", "cobalt", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "saffron", "saffron", "cobalt", "cobalt"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "saffron", "green", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["aubergine", "aubergine", "green", "green", "cobalt"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "saffron", "green", "cobalt", "green", "green", "green"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["cobalt", "cobalt"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["green", "green", "saffron", "saffron", "green", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["saffron", "green", "cobalt", "cobalt"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.7, "orderedReveal": 0.14 },
+    "estimatedSeconds": 35,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

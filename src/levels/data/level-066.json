@@ -1,0 +1,50 @@
+{
+  "id": "level-066",
+  "number": 66,
+  "title": "Zellige: Brass Lantern",
+  "style": "zellige",
+  "difficulty": "normal",
+  "palette": ["saffron", "cobalt", "green", "aubergine", "turquoise", "coral"],
+  "mosaic": [
+    "5.5.5.5.5.5.5",
+    ".666.333.666.",
+    "5612.313.2165",
+    ".626.333.626.",
+    "5...4...4...5",
+    ".333.666.333.",
+    "5313.616.3135",
+    ".333.666.333.",
+    "5...4...4...5",
+    ".626.333.626.",
+    "5612.313.2165",
+    ".666.333.666.",
+    "5.5.5.5.5.5.5"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["green", "green", "green", "coral", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "green", "turquoise", "coral", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "green", "green", "coral", "coral", "turquoise", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "saffron", "coral", "green", "green", "coral"] },
+      { "column": 4, "row": 0, "topToBottom": ["aubergine", "coral", "green", "coral", "turquoise", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["aubergine", "green", "coral", "green", "turquoise", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "cobalt", "coral", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "green", "green", "green", "green", "turquoise", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["green", "saffron", "saffron", "cobalt", "turquoise", "turquoise", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["aubergine", "coral", "coral", "cobalt", "green", "saffron", "coral"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["coral", "green", "saffron", "coral", "turquoise"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "saffron", "green", "green", "green", "saffron", "turquoise"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["coral", "green", "cobalt", "coral", "coral"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["saffron", "cobalt", "green", "coral", "turquoise", "turquoise", "coral"] }
+    ]
+  },
+  "analysis": {
+    "moves": 84,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.04, "orderedReveal": 0 },
+    "estimatedSeconds": 95,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

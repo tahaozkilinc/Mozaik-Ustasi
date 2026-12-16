@@ -5,7 +5,17 @@ import { buildRevealPlan, GROUND_COLOR, type MosaicCell, type RevealPlan } from 
 export type RevealMode = 'classic' | 'orderedReveal';
 export const REVEAL_MODES: readonly RevealMode[] = ['classic', 'orderedReveal'];
 
-export const MOSAIC_STYLES = ['kilim', 'roman', 'opus', 'seljuk', 'iznik'] as const;
+export const MOSAIC_STYLES = [
+  'kilim',
+  'roman',
+  'opus',
+  'seljuk',
+  'iznik',
+  'zellige',
+  'azulejo',
+  'talavera',
+  'seigaiha',
+] as const;
 export type MosaicStyle = (typeof MOSAIC_STYLES)[number];
 
 export type DifficultyTier = 'easy' | 'normal' | 'hard';

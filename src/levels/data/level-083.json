@@ -1,0 +1,46 @@
+{
+  "id": "level-083",
+  "number": 83,
+  "title": "Azulejo: Harbour Light",
+  "style": "azulejo",
+  "difficulty": "easy",
+  "palette": ["cobalt", "aubergine", "turquoise", "green"],
+  "mosaic": [
+    "2.2.2.2.2.2.2",
+    ".221..1..122.",
+    "2211..1..1122",
+    ".11...1...11.",
+    "2...33133...2",
+    "....33433....",
+    "2111144411112",
+    "....33433....",
+    "2...33133...2",
+    ".11...1...11.",
+    "2211..1..1122",
+    ".221..1..122.",
+    "2.2.2.2.2.2.2"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "turquoise", "cobalt", "cobalt", "cobalt", "aubergine", "aubergine"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise", "turquoise", "cobalt", "aubergine", "cobalt", "aubergine"] },
+      { "column": 2, "row": 0, "topToBottom": ["green", "cobalt", "cobalt", "aubergine", "aubergine"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "aubergine"] },
+      { "column": 4, "row": 0, "topToBottom": ["turquoise", "aubergine", "aubergine"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "aubergine", "aubergine"] },
+      { "column": 1, "row": 1, "topToBottom": ["turquoise", "cobalt", "cobalt", "aubergine", "aubergine"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "cobalt", "aubergine"] },
+      { "column": 3, "row": 1, "topToBottom": ["green", "turquoise", "turquoise", "turquoise", "aubergine", "aubergine", "aubergine"] },
+      { "column": 4, "row": 1, "topToBottom": ["green", "turquoise", "cobalt", "cobalt", "cobalt", "cobalt", "aubergine"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.79, "orderedReveal": 0.37 },
+    "estimatedSeconds": 32,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

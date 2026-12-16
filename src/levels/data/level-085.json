@@ -1,0 +1,50 @@
+{
+  "id": "level-085",
+  "number": 85,
+  "title": "Talavera: Sun Flower",
+  "style": "talavera",
+  "difficulty": "normal",
+  "palette": ["cobalt", "saffron", "turquoise", "green", "coral", "aubergine"],
+  "mosaic": [
+    "5555555555555",
+    "565.5.5.5.565",
+    "554...2...455",
+    "5...3.2.2...5",
+    "55.2332233.55",
+    "5...23133...5",
+    "5522211122255",
+    "5...32132...5",
+    "55.3222332.55",
+    "5...2.2.3...5",
+    "554...2...455",
+    "565.5.5.5.565",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "green", "coral", "coral", "coral", "coral", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "turquoise", "saffron", "saffron", "coral", "coral", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["green", "saffron", "saffron", "saffron", "coral", "coral", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "aubergine", "aubergine", "coral", "coral", "coral", "coral"] },
+      { "column": 4, "row": 0, "topToBottom": ["green", "coral", "coral", "coral", "coral", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "turquoise", "saffron", "coral", "coral", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "turquoise", "saffron", "coral", "coral", "coral", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "turquoise", "saffron", "coral", "coral", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "saffron", "coral", "coral", "coral", "coral"] },
+      { "column": 4, "row": 1, "topToBottom": ["saffron", "turquoise", "saffron", "turquoise", "coral", "coral"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "coral", "coral", "coral", "aubergine", "coral"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["turquoise", "turquoise", "turquoise", "saffron", "coral", "coral", "coral"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["turquoise", "turquoise", "saffron", "coral", "coral", "coral", "coral"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "saffron", "turquoise", "coral", "coral"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.14, "orderedReveal": 0.01 },
+    "estimatedSeconds": 96,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

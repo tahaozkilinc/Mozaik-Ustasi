@@ -1,0 +1,50 @@
+{
+  "id": "level-062",
+  "number": 62,
+  "title": "Zellige: Medina Gate",
+  "style": "zellige",
+  "difficulty": "normal",
+  "palette": ["green", "cobalt", "saffron", "aubergine", "turquoise", "coral"],
+  "mosaic": [
+    "5.5.5.5.5.5.5",
+    ".666.333.666.",
+    "5612331322165",
+    ".626.333.626.",
+    "5.3.4.2.4.3.5",
+    ".333.666.333.",
+    "5313261633135",
+    ".333.666.333.",
+    "5.2.4.3.4.2.5",
+    ".626.333.626.",
+    "5612331322165",
+    ".666.333.666.",
+    "5.5.5.5.5.5.5"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["green", "saffron", "green", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "green", "saffron", "saffron", "turquoise", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "turquoise", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "saffron", "turquoise", "coral", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "saffron", "saffron", "turquoise", "turquoise", "coral", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "coral", "cobalt", "coral", "coral", "turquoise", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "saffron", "cobalt", "cobalt", "cobalt"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "aubergine", "saffron", "green", "turquoise", "turquoise", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["coral", "green", "saffron", "saffron", "saffron", "coral"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["aubergine", "aubergine", "coral", "saffron", "saffron", "coral", "turquoise"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "coral", "cobalt", "coral", "coral", "coral"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["coral", "coral", "cobalt", "coral", "saffron", "coral", "turquoise"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["turquoise", "saffron", "green", "cobalt", "saffron", "cobalt", "cobalt"] }
+    ]
+  },
+  "analysis": {
+    "moves": 81,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.06, "orderedReveal": 0 },
+    "estimatedSeconds": 90,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

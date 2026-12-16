@@ -1,0 +1,50 @@
+{
+  "id": "level-071",
+  "number": 71,
+  "title": "Zellige: Andalusian Arch",
+  "style": "zellige",
+  "difficulty": "normal",
+  "palette": ["green", "saffron", "cobalt", "aubergine", "turquoise", "coral"],
+  "mosaic": [
+    "5.5.5.5.5.5.5",
+    ".666.333.666.",
+    "5612331322165",
+    ".626.333.626.",
+    "5.3.4.2.4.3.5",
+    ".333.666.333.",
+    "5313261633135",
+    ".333.666.333.",
+    "5.2.4.3.4.2.5",
+    ".626.333.626.",
+    "5612331322165",
+    ".666.333.666.",
+    "5.5.5.5.5.5.5"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "aubergine", "cobalt", "cobalt", "coral", "turquoise", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "cobalt", "saffron", "cobalt", "turquoise", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "cobalt", "saffron", "coral", "coral", "cobalt", "cobalt"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "cobalt", "cobalt", "turquoise", "coral"] },
+      { "column": 4, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "coral", "turquoise", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["aubergine", "cobalt", "saffron", "cobalt", "coral", "coral", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["turquoise", "saffron", "cobalt", "saffron", "coral", "coral", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "coral", "saffron", "coral", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["aubergine", "green", "coral", "cobalt", "turquoise", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["saffron", "coral", "green", "turquoise", "turquoise", "turquoise"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["green", "cobalt", "cobalt", "saffron", "cobalt", "turquoise", "turquoise"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["cobalt", "saffron", "green", "green", "turquoise", "coral"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "coral", "coral", "cobalt", "coral", "coral"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "turquoise", "cobalt", "cobalt", "cobalt", "coral"] }
+    ]
+  },
+  "analysis": {
+    "moves": 87,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.03, "orderedReveal": 0 },
+    "estimatedSeconds": 98,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

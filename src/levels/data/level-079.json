@@ -1,0 +1,46 @@
+{
+  "id": "level-079",
+  "number": 79,
+  "title": "Azulejo: Fado Night",
+  "style": "azulejo",
+  "difficulty": "easy",
+  "palette": ["aubergine", "saffron", "turquoise", "green"],
+  "mosaic": [
+    "2.2.2.2.2.2.2",
+    ".221..1..122.",
+    "2211..1..1122",
+    ".11...1...11.",
+    "2...33133...2",
+    "....33433....",
+    "2111144411112",
+    "....33433....",
+    "2...33133...2",
+    ".11...1...11.",
+    "2211..1..1122",
+    ".221..1..122.",
+    "2.2.2.2.2.2.2"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["green", "turquoise", "turquoise", "saffron", "saffron", "saffron", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise", "aubergine", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "aubergine", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "aubergine", "aubergine", "saffron"] },
+      { "column": 4, "row": 0, "topToBottom": ["green", "turquoise", "aubergine", "aubergine", "turquoise", "saffron", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "turquoise", "turquoise", "aubergine", "aubergine", "saffron", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["aubergine", "aubergine", "aubergine", "aubergine", "saffron", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "aubergine", "aubergine", "saffron"] },
+      { "column": 4, "row": 1, "topToBottom": ["aubergine", "aubergine", "saffron", "saffron", "saffron"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.63, "orderedReveal": 0.31 },
+    "estimatedSeconds": 37,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

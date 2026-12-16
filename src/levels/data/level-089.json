@@ -1,0 +1,50 @@
+{
+  "id": "level-089",
+  "number": 89,
+  "title": "Talavera: Hummingbird",
+  "style": "talavera",
+  "difficulty": "normal",
+  "palette": ["cobalt", "saffron", "coral", "turquoise", "green", "aubergine"],
+  "mosaic": [
+    "5555555555555",
+    "565.5.5.5.565",
+    "554...2...455",
+    "5...3.2.2...5",
+    "55.2332233.55",
+    "5...23133...5",
+    "5522211122255",
+    "5...32132...5",
+    "55.3222332.55",
+    "5...2.2.3...5",
+    "554...2...455",
+    "565.5.5.5.565",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "coral", "saffron", "green", "green", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "saffron", "coral", "green", "green", "green", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "coral", "aubergine", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "green", "green", "green", "green"] },
+      { "column": 4, "row": 0, "topToBottom": ["coral", "saffron", "saffron", "green", "green", "green", "green"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "coral", "turquoise", "green", "green", "green", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "green", "turquoise", "green", "green", "green"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "saffron", "saffron", "saffron", "turquoise", "green", "green"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "coral", "saffron", "green", "green", "green", "green"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "saffron", "saffron", "green", "green", "green", "green"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "saffron", "green", "green", "green", "green", "green"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["aubergine", "saffron", "saffron", "green", "green", "green", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["aubergine", "saffron", "coral", "green", "green", "green"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["coral", "coral", "green", "green", "green", "green", "green"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 5,
+    "heuristicWinRate": { "classic": 0.1, "orderedReveal": 0 },
+    "estimatedSeconds": 98,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

@@ -4,14 +4,15 @@ import { countTilesByColor, prepareLevel, REVEAL_MODES, validateLevel } from '..
 import { solveLevel } from '../core/solver';
 import { LEVELS } from './index';
 
-const SHORT_LEVEL_SECONDS = 40;
+/** Easy levels are capped at 48 tiles by the plan; that lands them at 30-45 seconds. */
+const SHORT_LEVEL_SECONDS = 45;
 const SHORT_LEVEL_WINDOW = 6;
 /** From here on a careful player must hold three loose tiles at some point on non-easy levels. */
 const PRESSURE_FROM_LEVEL = 9;
 
 describe('shipped levels', () => {
-  it('has sixty levels numbered in order', () => {
-    expect(LEVELS).toHaveLength(60);
+  it('has 108 levels numbered in order', () => {
+    expect(LEVELS).toHaveLength(108);
     LEVELS.forEach((level, index) => {
       expect(level.number).toBe(index + 1);
       expect(level.id).toBe(`level-${String(index + 1).padStart(3, '0')}`);

@@ -1,0 +1,51 @@
+{
+  "id": "level-091",
+  "number": 91,
+  "title": "Talavera: Volcano Sky",
+  "style": "talavera",
+  "difficulty": "hard",
+  "palette": ["aubergine", "saffron", "coral", "green", "turquoise", "cobalt"],
+  "mosaic": [
+    "5555555555555",
+    "565.5.5.5.565",
+    "554...2...455",
+    "5...3.2.2...5",
+    "55.2332233.55",
+    "5...23133...5",
+    "5522211122255",
+    "5...32132...5",
+    "55.3222332.55",
+    "5...2.2.3...5",
+    "554...2...455",
+    "565.5.5.5.565",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "saffron", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "turquoise", "saffron", "coral", "coral", "turquoise", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "coral", "saffron", "saffron", "green", "turquoise", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["coral", "coral", "saffron", "green", "turquoise", "turquoise", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "saffron", "saffron", "green", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "cobalt", "turquoise", "turquoise", "cobalt", "turquoise", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["aubergine", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 0, "row": 2, "topToBottom": ["aubergine", "saffron", "saffron", "coral", "saffron", "turquoise", "turquoise"] },
+      { "column": 1, "row": 2, "topToBottom": ["turquoise", "aubergine", "turquoise", "cobalt", "turquoise", "turquoise", "turquoise"] },
+      { "column": 2, "row": 2, "topToBottom": ["coral", "saffron", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3, "row": 2, "topToBottom": ["aubergine", "saffron", "turquoise", "coral", "turquoise", "turquoise", "turquoise"] },
+      { "column": 4, "row": 2, "topToBottom": ["coral", "saffron", "saffron", "coral", "turquoise", "turquoise", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 105,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.03, "orderedReveal": 0 },
+    "estimatedSeconds": 119,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

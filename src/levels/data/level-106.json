@@ -1,0 +1,49 @@
+{
+  "id": "level-106",
+  "number": 106,
+  "title": "Seigaiha: Moon Garden",
+  "style": "seigaiha",
+  "difficulty": "normal",
+  "palette": ["aubergine", "coral", "turquoise", "cobalt", "saffron", "green"],
+  "mosaic": [
+    "5555555555555",
+    "5344432344435",
+    "5113111113115",
+    "5214122214125",
+    "5333331333335",
+    "5344411144435",
+    "5113116113115",
+    "5214111114125",
+    "5333331333335",
+    "5344432344435",
+    "5113111113115",
+    "5214122214125",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["cobalt", "turquoise", "aubergine", "turquoise", "aubergine", "saffron", "saffron"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["aubergine", "cobalt", "coral", "turquoise", "saffron", "cobalt", "saffron"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["aubergine", "aubergine", "aubergine", "aubergine", "saffron", "saffron"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "cobalt", "saffron", "saffron", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "aubergine", "aubergine", "aubergine", "coral", "saffron", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "turquoise", "saffron", "saffron", "turquoise", "saffron", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "coral", "coral", "turquoise", "aubergine", "turquoise", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["green", "green", "aubergine", "aubergine", "turquoise", "aubergine", "saffron"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "coral", "turquoise", "aubergine", "turquoise", "saffron", "saffron"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["aubergine", "aubergine", "aubergine", "aubergine", "saffron", "saffron", "saffron"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["cobalt", "aubergine", "turquoise", "aubergine", "cobalt", "saffron", "saffron"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["coral", "aubergine", "turquoise", "aubergine", "cobalt", "cobalt", "saffron"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "aubergine", "turquoise", "turquoise", "cobalt", "saffron", "saffron"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.05, "orderedReveal": 0 },
+    "estimatedSeconds": 101,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

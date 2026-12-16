@@ -1,0 +1,51 @@
+{
+  "id": "level-072",
+  "number": 72,
+  "title": "Zellige: Sixteen Points",
+  "style": "zellige",
+  "difficulty": "normal",
+  "palette": ["green", "cobalt", "saffron", "aubergine", "turquoise", "coral"],
+  "mosaic": [
+    "5.5.5.5.5.5.5",
+    ".666.333.666.",
+    "5612.313.2165",
+    ".626.333.626.",
+    "5...4...4...5",
+    ".333.666.333.",
+    "5313.616.3135",
+    ".333.666.333.",
+    "5...4...4...5",
+    ".626.333.626.",
+    "5612.313.2165",
+    ".666.333.666.",
+    "5.5.5.5.5.5.5"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "green", "coral", "saffron", "saffron", "saffron", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "saffron", "saffron", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "aubergine", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "cobalt", "turquoise", "turquoise", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["aubergine", "cobalt", "coral", "saffron", "turquoise", "turquoise", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "saffron", "saffron", "coral", "saffron", "coral", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "saffron", "coral", "saffron", "saffron", "turquoise", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "saffron", "green", "saffron", "green", "turquoise", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "coral", "coral", "coral"] },
+      { "column": 4, "row": 1, "topToBottom": ["saffron", "saffron", "saffron", "turquoise", "coral"] },
+      { "column": 0, "row": 2, "topToBottom": ["green", "cobalt", "coral", "coral", "turquoise", "turquoise"] },
+      { "column": 1, "row": 2, "topToBottom": ["saffron", "coral", "saffron", "saffron", "saffron", "turquoise", "turquoise"] },
+      { "column": 2, "row": 2, "topToBottom": ["coral", "saffron", "saffron", "coral", "turquoise", "coral", "turquoise"] },
+      { "column": 3, "row": 2, "topToBottom": ["coral", "saffron", "saffron", "cobalt", "coral", "coral", "coral"] },
+      { "column": 4, "row": 2, "topToBottom": ["green", "cobalt", "coral", "coral", "turquoise", "coral", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.05, "orderedReveal": 0 },
+    "estimatedSeconds": 101,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

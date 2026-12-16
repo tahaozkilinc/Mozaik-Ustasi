@@ -1,0 +1,50 @@
+{
+  "id": "level-068",
+  "number": 68,
+  "title": "Zellige: Saffron Souk",
+  "style": "zellige",
+  "difficulty": "normal",
+  "palette": ["green", "cobalt", "saffron", "aubergine", "turquoise", "coral"],
+  "mosaic": [
+    "5.5.5.5.5.5.5",
+    ".666.333.666.",
+    "5612331322165",
+    ".626.333.626.",
+    "5.3.4.2.4.3.5",
+    ".333.666.333.",
+    "5313261633135",
+    ".333.666.333.",
+    "5.2.4.3.4.2.5",
+    ".626.333.626.",
+    "5612331322165",
+    ".666.333.666.",
+    "5.5.5.5.5.5.5"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "saffron", "saffron", "saffron", "coral", "turquoise", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "coral", "green", "saffron", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "saffron", "cobalt", "cobalt", "cobalt", "coral", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["green", "coral", "turquoise", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["coral", "saffron", "green", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "coral", "saffron", "cobalt", "saffron", "coral", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "saffron", "cobalt", "saffron", "saffron", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "coral", "turquoise", "coral", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "coral", "turquoise", "turquoise", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "coral", "turquoise", "saffron", "saffron", "saffron", "turquoise"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["coral", "green", "coral", "saffron", "saffron", "coral", "turquoise"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["green", "saffron", "saffron", "saffron", "saffron", "coral", "turquoise"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["aubergine", "saffron", "saffron", "coral", "turquoise"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["coral", "cobalt", "saffron", "turquoise", "coral", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 84,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.06, "orderedReveal": 0 },
+    "estimatedSeconds": 94,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

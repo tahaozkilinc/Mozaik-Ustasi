@@ -1,7 +1,7 @@
 import type { LevelPlan } from '../src/core/generation/generateLevel';
 import type { DifficultyTier, MosaicStyle } from '../src/core/level';
 
-export const LEVEL_TOTAL = 60;
+export const LEVEL_TOTAL = 108;
 
 /** 2-3 normal levels, a hard one, then an easy breather; the last level is a hard finale. */
 const WAVE: readonly DifficultyTier[] = [
@@ -17,11 +17,32 @@ const WAVE: readonly DifficultyTier[] = [
   ...['normal', 'normal', 'normal', 'hard', 'easy'],
   ...['normal', 'normal', 'hard', 'easy'],
   ...['normal', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard'],
+  ...['normal', 'normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'hard'],
 ] as DifficultyTier[];
 
 /** One city per chapter of twelve levels; each city has its own mosaic tradition. */
-const CHAPTER_STYLES: readonly MosaicStyle[] = ['kilim', 'roman', 'opus', 'seljuk', 'iznik'];
+const CHAPTER_STYLES: readonly MosaicStyle[] = [
+  'kilim',
+  'roman',
+  'opus',
+  'seljuk',
+  'iznik',
+  'zellige',
+  'azulejo',
+  'talavera',
+  'seigaiha',
+];
 const LEVELS_PER_CHAPTER = 12;
 
 const MOTIF_NAMES: Record<MosaicStyle, readonly string[]> = {
@@ -95,6 +116,62 @@ const MOTIF_NAMES: Record<MosaicStyle, readonly string[]> = {
     'Rose Branch',
     'Palace Panel',
   ],
+  zellige: [
+    'Khatam Star',
+    'Medina Gate',
+    'Riad Fountain',
+    'Tannery Vats',
+    'Cedar Ceiling',
+    'Brass Lantern',
+    'Mosaic Mihrab',
+    'Saffron Souk',
+    'Courtyard Floor',
+    'Blue Gate',
+    'Andalusian Arch',
+    'Sixteen Points',
+  ],
+  azulejo: [
+    'Corner Ring',
+    'River Tile',
+    'Tram Line',
+    'Chequer Wall',
+    'Caravel',
+    'Cloister Panel',
+    'Fado Night',
+    'Pombaline Facade',
+    'Garden Bench',
+    'Tower Steps',
+    'Harbour Light',
+    'Royal Panel',
+  ],
+  talavera: [
+    'Sun Flower',
+    'Market Jar',
+    'Bell Tower',
+    'Marigold',
+    'Hummingbird',
+    'Kitchen Wall',
+    'Volcano Sky',
+    'Fountain Rim',
+    'Paper Banner',
+    'Courtyard Pot',
+    'Cathedral Dome',
+    'Puebla Star',
+  ],
+  seigaiha: [
+    'Small Waves',
+    'Plum Blossom',
+    'Temple Bell',
+    'Stone Lantern',
+    'Koi Pond',
+    'Maple Bridge',
+    'Bamboo Grove',
+    'Tea House',
+    'Torii Path',
+    'Moon Garden',
+    'Pagoda',
+    'Great Wave',
+  ],
 };
 
 export interface PlannedLevel {
@@ -143,11 +220,16 @@ function colorsFor(number: number, tier: DifficultyTier): number {
 }
 
 /** Length grows slowly: later levels get harder through tighter boards, not more tapping. */
+/** Length stops growing here: the board holds 105 tiles, and longer levels only add tapping. */
+const LENGTH_GROWTH_LIMIT = 72;
+/** 15 stacks of 7 tiles. */
+const MAX_TRIPLES = 35;
+
 function triplesFor(number: number, tier: DifficultyTier): number {
   if (number === 1) return 4;
-  const base = 8 + number * 0.3;
+  const base = 8 + Math.min(number, LENGTH_GROWTH_LIMIT) * 0.3;
   if (tier === 'easy') return Math.min(16, Math.round(base * 0.6));
-  if (tier === 'hard') return Math.round(base * 1.25);
+  if (tier === 'hard') return Math.min(MAX_TRIPLES, Math.round(base * 1.25));
   return Math.round(base);
 }
 
