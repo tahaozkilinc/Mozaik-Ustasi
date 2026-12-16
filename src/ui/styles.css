@@ -32,9 +32,27 @@ button {
   color: inherit;
 }
 
+/* The game is laid out for portrait phones; wider windows get a phone-width column. */
 #app {
   position: fixed;
   inset: 0;
+  width: 100%;
+  max-width: 430px;
+  margin-inline: auto;
+}
+
+@media (min-width: 470px) {
+  #app {
+    background-color: var(--cream);
+    background-image: var(--bg-pattern);
+    box-shadow:
+      0 0 0 1.5px color-mix(in srgb, var(--navy) 22%, transparent),
+      0 16px 48px color-mix(in srgb, var(--navy) 18%, transparent);
+  }
+
+  body {
+    background-color: color-mix(in srgb, var(--cream) 82%, var(--navy));
+  }
 }
 
 .screen {
