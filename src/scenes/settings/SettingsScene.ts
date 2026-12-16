@@ -73,6 +73,16 @@ export function createSettingsScene(ctx: AppContext): Scene {
           'setting-sound',
         ),
         toggle(
+          t('settings.music'),
+          settings.music,
+          (value) => {
+            setSetting({ music: value });
+            ctx.services.music.setEnabled(value);
+          },
+          t('settings.music.desc'),
+          'setting-music',
+        ),
+        toggle(
           t('settings.haptics'),
           settings.haptics,
           (value) => {

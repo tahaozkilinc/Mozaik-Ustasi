@@ -16,6 +16,7 @@ const semitone = (base: number, steps: number): number => base * 2 ** (steps / 1
 export class AudioService {
   private context: AudioContext | null = null;
   private master: GainNode | null = null;
+  private mix: AudioNode | null = null;
   private noise: AudioBuffer | null = null;
   private enabled = true;
   private lastPaint = 0;
@@ -38,7 +39,13 @@ export class AudioService {
     master.connect(compressor).connect(context.destination);
     this.context = context;
     this.master = master;
+    this.mix = compressor;
     this.noise = this.createNoise(context);
+  }
+
+  /** The running context and the shared mix bus, so music can join the same output. */
+  get graph(): { context: AudioContext; input: AudioNode } | null {
+    return this.context && this.mix ? { context: this.context, input: this.mix } : null;
   }
 
   play(cue: SoundCue): void {

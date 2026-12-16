@@ -1,4 +1,6 @@
 import { resolveFlags, type FeatureFlags } from '../config/flags';
+import { cityOfLevel, type CityId } from '../core/meta';
+import { homeCity } from '../core/profile';
 import type { SaveData, SaveStore } from '../core/save';
 import {
   createTranslator,
@@ -12,6 +14,7 @@ import { FakeAdService } from '../services/ads/FakeAdService';
 import { TrackedAdService } from '../services/ads/TrackedAdService';
 import { LocalQueueAnalytics } from '../services/analytics/LocalQueueAnalytics';
 import { AudioService, type SoundCue } from '../services/audio/AudioService';
+import { MusicService } from '../services/audio/music/MusicService';
 import { HapticsService, type HapticCue } from '../services/haptics/HapticsService';
 import { FakePurchaseService } from '../services/purchase/FakePurchaseService';
 import type { KeyValueStorage } from '../services/storage/keyValue';
@@ -50,11 +53,15 @@ export class App implements AppContext {
       ),
       analytics,
       audio: new AudioService(),
+      music: new MusicService(),
       haptics: new HapticsService(),
     };
     this.applySettings();
     // Browsers only allow audio after a gesture; the first touch anywhere unlocks it.
-    root.addEventListener('pointerdown', () => this.services.audio.unlock(), { capture: true });
+    root.addEventListener('pointerdown', () => this.unlockAudio(), { capture: true });
+    document.addEventListener('visibilitychange', () =>
+      this.services.music.setHidden(document.hidden),
+    );
     installTestHooks(this);
   }
 
@@ -96,6 +103,8 @@ export class App implements AppContext {
     const scene = createScene(this, route);
     this.current = { route, scene };
     this.root.prepend(scene.element);
+    const city = this.musicFor(route);
+    if (city) this.services.music.play(city);
   }
 
   refresh(): void {
@@ -110,6 +119,26 @@ export class App implements AppContext {
     if (haptic) this.services.haptics.fire(haptic);
   }
 
+  /** Home plays the home city, a level plays its own city; other screens keep the tune. */
+  private musicFor(route: Route): CityId | null {
+    switch (route.name) {
+      case 'home':
+      case 'daily':
+        return homeCity(this.data);
+      case 'level':
+        return cityOfLevel(route.number)?.city ?? homeCity(this.data);
+      default:
+        return null;
+    }
+  }
+
+  private unlockAudio(): void {
+    const { audio, music } = this.services;
+    audio.unlock();
+    const graph = audio.graph;
+    if (graph) music.attach(graph.context, graph.input);
+  }
+
   private resolveLocale(): Locale {
     const chosen = this.data.settings.language;
     return isLocale(chosen) ? chosen : detectLocale(navigator.languages);
@@ -118,6 +147,7 @@ export class App implements AppContext {
   private applySettings(): void {
     const { settings } = this.data;
     this.services.audio.setEnabled(settings.sound);
+    this.services.music.setEnabled(settings.music);
     this.services.haptics.setEnabled(settings.haptics);
     document.documentElement.lang = this.language;
     document.documentElement.dir = isRightToLeft(this.language) ? 'rtl' : 'ltr';

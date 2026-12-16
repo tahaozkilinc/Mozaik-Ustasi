@@ -1,10 +1,12 @@
 import { BOOSTER_KINDS, type BoosterKind } from './boosters';
 import { STARTING_BOOSTERS, STARTING_COINS } from './economy';
+import { CITY_IDS, type CityId } from './meta';
 
 export const SAVE_VERSION = 1;
 
 export interface Settings {
   readonly sound: boolean;
+  readonly music: boolean;
   readonly haptics: boolean;
   readonly colorblind: boolean;
   /** null follows the device language. */
@@ -28,6 +30,8 @@ export interface SaveData {
   readonly starterPackOwned: boolean;
   readonly lastInterstitialLevel: number | null;
   readonly attempts: Readonly<Record<string, number>>;
+  /** City shown (and heard) on the home screen; null follows the city being rebuilt. */
+  readonly homeCity: CityId | null;
 }
 
 export interface SaveStore {
@@ -42,13 +46,14 @@ export function createDefaultSave(): SaveData {
     dailyCompleted: [],
     coins: STARTING_COINS,
     boosters: { ...STARTING_BOOSTERS },
-    settings: { sound: true, haptics: true, colorblind: false, language: null },
+    settings: { sound: true, music: true, haptics: true, colorblind: false, language: null },
     flagOverrides: {},
     devUnlockAll: false,
     adsRemoved: false,
     starterPackOwned: false,
     lastInterstitialLevel: null,
     attempts: {},
+    homeCity: null,
   };
 }
 
@@ -104,6 +109,7 @@ export function migrateSave(raw: unknown): SaveData {
     boosters,
     settings: {
       sound: bool(settingsRaw.sound, defaults.settings.sound),
+      music: bool(settingsRaw.music, defaults.settings.music),
       haptics: bool(settingsRaw.haptics, defaults.settings.haptics),
       colorblind: bool(settingsRaw.colorblind, defaults.settings.colorblind),
       language: typeof settingsRaw.language === 'string' ? settingsRaw.language : null,
@@ -116,6 +122,9 @@ export function migrateSave(raw: unknown): SaveData {
     lastInterstitialLevel:
       typeof raw.lastInterstitialLevel === 'number' ? count(raw.lastInterstitialLevel, 0) : null,
     attempts,
+    homeCity: (CITY_IDS as readonly unknown[]).includes(raw.homeCity)
+      ? (raw.homeCity as CityId)
+      : null,
   };
 }
 

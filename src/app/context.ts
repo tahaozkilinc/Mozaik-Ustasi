@@ -5,6 +5,7 @@ import type { FakeAdService } from '../services/ads/FakeAdService';
 import type { AdService } from '../services/ads/AdService';
 import type { AnalyticsService } from '../services/analytics/AnalyticsService';
 import type { AudioService, SoundCue } from '../services/audio/AudioService';
+import type { MusicService } from '../services/audio/music/MusicService';
 import type { HapticCue, HapticsService } from '../services/haptics/HapticsService';
 import type { PurchaseService } from '../services/purchase/PurchaseService';
 import type { DialogHost } from '../ui/dialog';
@@ -17,6 +18,7 @@ export interface Services {
   readonly purchases: PurchaseService;
   readonly analytics: AnalyticsService;
   readonly audio: AudioService;
+  readonly music: MusicService;
   readonly haptics: HapticsService;
 }
 

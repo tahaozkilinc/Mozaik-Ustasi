@@ -1,5 +1,6 @@
 import type { BoosterKind } from './boosters';
 import { BOOSTER_PRICES, PRODUCT_GRANTS, type ProductId } from './economy';
+import { activeCity, CITY_IDS, reachedCities, type CityId } from './meta';
 import type { SaveData } from './save';
 
 export function isLevelCompleted(save: SaveData, levelNumber: number): boolean {
@@ -73,4 +74,17 @@ export function grantProduct(save: SaveData, product: ProductId): SaveData {
     adsRemoved: save.adsRemoved || grant.removesAds,
     starterPackOwned: save.starterPackOwned || product === 'starter_pack',
   };
+}
+
+/** Cities the player may pick as their home screen (and its music). */
+export function homeCityChoices(save: SaveData): CityId[] {
+  return save.devUnlockAll ? [...CITY_IDS] : reachedCities(save.completedLevels);
+}
+
+/** The chosen home city while it is still a valid choice, else the city being rebuilt. */
+export function homeCity(save: SaveData): CityId {
+  const chosen = save.homeCity;
+  return chosen && homeCityChoices(save).includes(chosen)
+    ? chosen
+    : activeCity(save.completedLevels).city;
 }

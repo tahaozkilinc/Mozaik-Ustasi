@@ -9,8 +9,21 @@ describe('save migration', () => {
       dailyCompleted: ['2026-12-14'],
       coins: 420,
       flagOverrides: { orderedReveal: true },
+      homeCity: 'lisbon' as const,
     };
     expect(migrateSave(JSON.parse(JSON.stringify(save)))).toEqual(save);
+  });
+
+  it('upgrades saves from before music and home cities', () => {
+    const old = migrateSave({
+      version: SAVE_VERSION,
+      completedLevels: [1, 2],
+      settings: { sound: false, haptics: true, colorblind: false, language: 'tr' },
+    });
+    expect(old.settings.music).toBe(true);
+    expect(old.settings.sound).toBe(false);
+    expect(old.homeCity).toBeNull();
+    expect(migrateSave({ version: SAVE_VERSION, homeCity: 'atlantis' }).homeCity).toBeNull();
   });
 
   it('falls back to defaults for garbage', () => {

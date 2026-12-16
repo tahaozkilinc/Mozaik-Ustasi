@@ -1,13 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { shouldShowInterstitial } from './adPolicy';
 import { BOOSTER_PRICES } from './economy';
-import { activeCity, cityOfLevel, cityProgress } from './meta';
+import { activeCity, CITY_IDS, cityOfLevel, cityProgress, COUNTRY_OF, reachedCities } from './meta';
 import {
   canBuyProduct,
   completeDaily,
   completeLevel,
   grantProduct,
   highestUnlockedLevel,
+  homeCity,
+  homeCityChoices,
   isLevelUnlocked,
   payForBooster,
   takeBoosterFromInventory,
@@ -73,7 +75,28 @@ describe('cities', () => {
     expect(cityOfLevel(12)).toEqual({ city: 'troy', piece: 11 });
     expect(cityOfLevel(13)).toEqual({ city: 'ephesus', piece: 0 });
     expect(cityOfLevel(60)).toEqual({ city: 'ottoman', piece: 11 });
-    expect(cityOfLevel(61)).toBeNull();
+    expect(cityOfLevel(61)).toEqual({ city: 'fez', piece: 0 });
+    expect(cityOfLevel(108)).toEqual({ city: 'kyoto', piece: 11 });
+    expect(cityOfLevel(109)).toBeNull();
+    expect(cityOfLevel(0)).toBeNull();
+  });
+
+  it('names a country for every city', () => {
+    for (const city of CITY_IDS) expect(COUNTRY_OF[city]).toBeTruthy();
+    expect(COUNTRY_OF.kyoto).toBe('japan');
+  });
+
+  it('offers reached cities as the home city and falls back when a choice is not allowed', () => {
+    const fresh = createDefaultSave();
+    expect(homeCityChoices(fresh)).toEqual(['troy']);
+    expect(homeCity(fresh)).toBe('troy');
+    expect(homeCity({ ...fresh, homeCity: 'kyoto' })).toBe('troy');
+
+    const travelled = { ...fresh, completedLevels: Array.from({ length: 30 }, (_, i) => i + 1) };
+    expect(reachedCities(travelled.completedLevels)).toEqual(['troy', 'ephesus', 'byzantium']);
+    expect(homeCity(travelled)).toBe('byzantium');
+    expect(homeCity({ ...travelled, homeCity: 'troy' })).toBe('troy');
+    expect(homeCity({ ...fresh, devUnlockAll: true, homeCity: 'kyoto' })).toBe('kyoto');
   });
 
   it('fills pieces as mosaics are completed', () => {

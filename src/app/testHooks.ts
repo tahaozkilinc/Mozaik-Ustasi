@@ -1,5 +1,6 @@
 import type { GameState } from '../core/game';
 import type { QueuedEvent } from '../services/analytics/AnalyticsService';
+import type { CityId } from '../core/meta';
 import type { SaveData } from '../core/save';
 import type { Route } from './routes';
 
@@ -17,6 +18,8 @@ export interface TestHooks {
   readonly save: () => SaveData;
   readonly analytics: () => readonly QueuedEvent[];
   readonly game: () => GameProbe | null;
+  /** City whose theme is playing, or null while silent. */
+  readonly music: () => CityId | null;
 }
 
 declare global {
@@ -35,7 +38,10 @@ export function registerGameProbe(probe: GameProbe | null): void {
 interface HookSource {
   readonly route: Route | null;
   readonly save: SaveData;
-  readonly services: { readonly analytics: { pending(): readonly QueuedEvent[] } };
+  readonly services: {
+    readonly analytics: { pending(): readonly QueuedEvent[] };
+    readonly music: { readonly playing: CityId | null };
+  };
 }
 
 /** Exposed in dev builds, or in production when the E2E runner sets a storage flag. */
@@ -52,5 +58,6 @@ export function installTestHooks(app: HookSource): void {
     save: () => app.save,
     analytics: () => app.services.analytics.pending(),
     game: () => activeProbe,
+    music: () => app.services.music.playing,
   };
 }
