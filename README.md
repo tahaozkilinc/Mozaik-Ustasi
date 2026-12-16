@@ -13,9 +13,12 @@ npm test           # Vitest: kurallar, çözücü, boosterlar, kayıt, 40 seviye
 npm run lint       # ESLint + Prettier
 npm run build      # tip kontrolü + üretim derlemesi (dist/, sw.js dahil)
 npm run e2e        # derlemeyi mobil Chromium'da oynatır (önce npm run build)
+npm run build:artifact  # claude.ai sayfası için sürüm (dist-artifact/)
 ```
 
 `npm run e2e` ilk 5 seviyeyi üç ekran boyutunda iki modda da otomatik oynar, bir seviyeyi bilerek kaybedip sonra kazanır, ağ kapalıyken açılışı ve kaydı, reklam arası kuralını, satın almayı, günlük mozaiği ve 8 dilde taşma kontrolünü yapar. Ekran görüntüleri `artifacts/e2e/` altına düşer.
+
+`build:artifact` claude.ai'da oynamak içindir: sayfa service worker'a izin vermediği için çevrimdışı katman yok, font aynı sürümüyle jsDelivr'den gelir, Capacitor yerine web davranışı kullanılır; derleme, pakete bağımlılık kodu girerse durur.
 
 Mobil paket: `npx cap add android` / `npx cap add ios`, sonra `npm run build && npx cap sync`.
 
