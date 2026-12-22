@@ -15,7 +15,10 @@ const SEARCH_TEXT =
 
 /** The claude.ai page only runs web code, so the native bridge is replaced by its web behaviour. */
 const STUBS: Record<string, string> = {
-  '@capacitor/core': 'export const Capacitor = { isNativePlatform: () => false };',
+  '@capacitor/core':
+    "export const Capacitor = { isNativePlatform: () => false, getPlatform: () => 'web' };",
+  // Ads load only inside the phone app; this keeps the plugin out of the page.
+  '@capacitor-community/admob': 'export const AdMob = {};',
   '@capacitor/haptics':
     'export const Haptics = {}; export const ImpactStyle = {}; export const NotificationType = {};',
 };
