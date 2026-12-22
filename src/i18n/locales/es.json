@@ -135,5 +135,9 @@
   "album.count": "{n} mosaicos",
   "a11y.board": "Área de juego del mosaico",
   "a11y.coins": "Monedas",
-  "a11y.music": "Activar o desactivar la música"
+  "a11y.music": "Activar o desactivar la música",
+  "settings.shake": "Vibración de pantalla",
+  "settings.shake.desc": "La pantalla tiembla con tríos, combos y la cesta casi llena.",
+  "game.combo": "Combo x{n}",
+  "game.danger": "¡Último hueco!"
 }

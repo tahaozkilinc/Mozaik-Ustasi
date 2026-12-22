@@ -135,5 +135,9 @@
   "album.count": "{n} mosaicos",
   "a11y.board": "Área de jogo do mosaico",
   "a11y.coins": "Moedas",
-  "a11y.music": "Ligar ou desligar a música"
+  "a11y.music": "Ligar ou desligar a música",
+  "settings.shake": "Tremor de tela",
+  "settings.shake.desc": "A tela treme em trincas, combos e com o cesto quase cheio.",
+  "game.combo": "Combo x{n}",
+  "game.danger": "Último espaço!"
 }

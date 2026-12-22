@@ -135,5 +135,9 @@
   "album.count": "{n} mosaics",
   "a11y.board": "Mosaic play area",
   "a11y.coins": "Coins",
-  "a11y.music": "Turn music on or off"
+  "a11y.music": "Turn music on or off",
+  "settings.shake": "Screen shake",
+  "settings.shake.desc": "The screen shakes on triples, combos and a nearly full basket.",
+  "game.combo": "Combo x{n}",
+  "game.danger": "Last slot!"
 }

@@ -83,6 +83,13 @@ export function createSettingsScene(ctx: AppContext): Scene {
           'setting-music',
         ),
         toggle(
+          t('settings.shake'),
+          settings.shake,
+          (value) => setSetting({ shake: value }),
+          t('settings.shake.desc'),
+          'setting-shake',
+        ),
+        toggle(
           t('settings.haptics'),
           settings.haptics,
           (value) => {

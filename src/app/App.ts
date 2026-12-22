@@ -114,8 +114,8 @@ export class App implements AppContext {
     if (this.current) this.navigate(this.current.route);
   }
 
-  feedback(sound: SoundCue, haptic?: HapticCue): void {
-    this.services.audio.play(sound);
+  feedback(sound: SoundCue, haptic?: HapticCue, strength?: number): void {
+    this.services.audio.play(sound, strength);
     if (haptic) this.services.haptics.fire(haptic);
   }
 

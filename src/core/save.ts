@@ -7,6 +7,8 @@ export const SAVE_VERSION = 1;
 export interface Settings {
   readonly sound: boolean;
   readonly music: boolean;
+  /** Screen shake on big moments (triples, combos, a full basket). */
+  readonly shake: boolean;
   readonly haptics: boolean;
   readonly colorblind: boolean;
   /** null follows the device language. */
@@ -46,7 +48,14 @@ export function createDefaultSave(): SaveData {
     dailyCompleted: [],
     coins: STARTING_COINS,
     boosters: { ...STARTING_BOOSTERS },
-    settings: { sound: true, music: true, haptics: true, colorblind: false, language: null },
+    settings: {
+      sound: true,
+      music: true,
+      shake: true,
+      haptics: true,
+      colorblind: false,
+      language: null,
+    },
     flagOverrides: {},
     devUnlockAll: false,
     adsRemoved: false,
@@ -110,6 +119,7 @@ export function migrateSave(raw: unknown): SaveData {
     settings: {
       sound: bool(settingsRaw.sound, defaults.settings.sound),
       music: bool(settingsRaw.music, defaults.settings.music),
+      shake: bool(settingsRaw.shake, defaults.settings.shake),
       haptics: bool(settingsRaw.haptics, defaults.settings.haptics),
       colorblind: bool(settingsRaw.colorblind, defaults.settings.colorblind),
       language: typeof settingsRaw.language === 'string' ? settingsRaw.language : null,

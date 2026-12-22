@@ -1,4 +1,5 @@
-export type SoundCue = 'tap' | 'land' | 'triple' | 'paint' | 'win' | 'fail' | 'button' | 'booster';
+export type SoundCue =
+  'tap' | 'land' | 'triple' | 'combo' | 'danger' | 'paint' | 'win' | 'fail' | 'button' | 'booster';
 
 const MASTER_VOLUME = 0.45;
 const PAINT_MIN_INTERVAL_MS = 45;
@@ -48,7 +49,8 @@ export class AudioService {
     return this.context && this.mix ? { context: this.context, input: this.mix } : null;
   }
 
-  play(cue: SoundCue): void {
+  /** `strength` raises the combo chime a step per link in the chain. */
+  play(cue: SoundCue, strength = 0): void {
     const context = this.context;
     if (!this.enabled || !context || !this.master || context.state !== 'running') return;
     const t = context.currentTime;
@@ -64,6 +66,20 @@ export class AudioService {
       case 'triple':
         [660, 880, 1175].forEach((hz, i) => this.tone(t + i * 0.055, hz, 0.16, 'triangle', 0.32));
         this.tone(t + 0.17, 1760, 0.3, 'sine', 0.12);
+        break;
+      case 'combo': {
+        // The triple chime climbs the Hicaz scale a step per link, so a run sounds like one.
+        const lift = HICAZ_STEPS[Math.min(HICAZ_STEPS.length - 1, Math.max(0, strength - 1))] ?? 0;
+        [0, 4, 7, 12].forEach((step, i) =>
+          this.tone(t + i * 0.05, semitone(660, step + lift), 0.16, 'triangle', 0.3),
+        );
+        this.tone(t + 0.2, semitone(1320, lift), 0.4, 'sine', 0.14);
+        break;
+      }
+      case 'danger':
+        this.tone(t, 98, 0.16, 'sine', 0.5);
+        this.tone(t + 0.19, 92, 0.22, 'sine', 0.42);
+        this.click(t, 300, 0.05, 0.3);
         break;
       case 'paint': {
         const now = performance.now();

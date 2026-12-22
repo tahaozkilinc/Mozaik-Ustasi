@@ -46,6 +46,8 @@ const CUE_FEEDBACK: Record<ViewCue, Parameters<AppContext['feedback']>> = {
   tap: ['tap', 'light'],
   land: ['land'],
   triple: ['triple', 'medium'],
+  combo: ['combo', 'success'],
+  danger: ['danger', 'error'],
   paint: ['paint'],
   win: ['win', 'success'],
   fail: ['fail', 'error'],
@@ -152,7 +154,12 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
     canvas,
     colorblind: ctx.save.settings.colorblind,
     nextLabel: t('game.next'),
-    onCue: (cue) => ctx.feedback(...CUE_FEEDBACK[cue]),
+    comboLabel: (n) => t('game.combo', { n }),
+    shake: ctx.save.settings.shake && !matchMedia('(prefers-reduced-motion: reduce)').matches,
+    onCue: (cue, strength) => {
+      const [sound, haptic] = CUE_FEEDBACK[cue];
+      ctx.feedback(sound, haptic, strength);
+    },
   });
   const resizeObserver = new ResizeObserver(() => {
     const rect = host.getBoundingClientRect();

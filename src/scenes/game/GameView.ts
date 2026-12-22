@@ -16,13 +16,27 @@ import { computeGameLayout, VISIBLE_LOWER_LAYERS, type GameLayout, type Point } 
 import { Particles } from './particles';
 import { ease, quadraticPoint } from './tween';
 
-export type ViewCue = 'tap' | 'land' | 'triple' | 'paint' | 'win' | 'fail' | 'booster';
+export type ViewCue =
+  'tap' | 'land' | 'triple' | 'combo' | 'danger' | 'paint' | 'win' | 'fail' | 'booster';
 
 export interface GameViewOptions {
   readonly canvas: HTMLCanvasElement;
   readonly colorblind: boolean;
   readonly nextLabel: string;
-  readonly onCue: (cue: ViewCue) => void;
+  /** Floating text for a run of triples, e.g. "Combo x3". */
+  readonly comboLabel: (count: number) => string;
+  /** Screen shake on big moments; off for players who turn it off or reduce motion. */
+  readonly shake: boolean;
+  /** `strength` grows with the combo count for 'combo'. */
+  readonly onCue: (cue: ViewCue, strength?: number) => void;
+}
+
+interface Popup {
+  readonly text: string;
+  readonly x: number;
+  readonly y: number;
+  readonly start: number;
+  readonly color: string;
 }
 
 interface Motion {
@@ -79,6 +93,22 @@ const BASKET_TILE_RATIO = 0.86;
 const FLIGHT_LIFT = 60;
 const MAX_FRAME_SECONDS = 0.05;
 const HINT_INSET = 14;
+/** Triples that lift off within this long of each other build a combo. */
+const COMBO_WINDOW_MS = 3200;
+const POPUP_MS = 1000;
+/** Largest shake offset in CSS pixels, reached at full trauma. */
+const SHAKE_MAX_PX = 11;
+const SHAKE_MAX_RAD = 0.018;
+/** Trauma lost per second; shake strength is trauma squared, so it eases out. */
+const TRAUMA_DECAY = 1.7;
+const TRAUMA = {
+  triple: 0.32,
+  comboStep: 0.1,
+  danger: 0.3,
+  booster: 0.36,
+  win: 0.5,
+  fail: 0.95,
+} as const;
 
 /**
  * Canvas renderer for one level. Core transitions are applied instantly; the view
@@ -102,6 +132,11 @@ export class GameView {
   private finaleStart: number | null = null;
   private capacityPopStart = -Infinity;
   private hintStack = -1;
+  private trauma = 0;
+  private combo = 0;
+  private lastTripleAt = -Infinity;
+  private popups: Popup[] = [];
+  private wasInDanger = false;
   private width = 0;
   private height = 0;
   private dpr = 1;
@@ -141,9 +176,20 @@ export class GameView {
     this.shakeStart = -Infinity;
     this.failCuePending = false;
     this.finaleStart = null;
+    this.trauma = 0;
+    this.combo = 0;
+    this.lastTripleAt = -Infinity;
+    this.popups = [];
+    this.wasInDanger = false;
     this.particles.clear();
     this.markPaintedCells();
     this.relayout();
+  }
+
+  /** Adds shake; strength is clamped so stacked events never throw the board off screen. */
+  private kick(amount: number): void {
+    if (!this.options.shake) return;
+    this.trauma = Math.min(1, this.trauma + amount);
   }
 
   resize(width: number, height: number, dpr: number): void {
@@ -273,6 +319,12 @@ export class GameView {
     this.state = transition.state;
     for (const event of transition.events) this.applyEvent(event, previous);
     this.retargetBasket(false);
+    const danger = this.inDanger();
+    if (danger && !this.wasInDanger) {
+      this.kick(TRAUMA.danger);
+      this.options.onCue('danger');
+    }
+    this.wasInDanger = danger;
     this.invalidate();
   }
 
@@ -297,6 +349,7 @@ export class GameView {
       case 'boardShuffled':
         this.oldStacks = previous.stacks;
         this.shuffleStart = this.now;
+        this.kick(TRAUMA.booster);
         this.options.onCue('booster');
         return;
       case 'capacityChanged':
@@ -311,6 +364,7 @@ export class GameView {
         );
         const sprites = [...this.basketSprites(event.fromBasket), ...fromBoard];
         this.startGroup(sprites, event.color, this.segmentCells(event.segments));
+        this.kick(TRAUMA.booster);
         this.options.onCue('booster');
         return;
       }
@@ -503,11 +557,14 @@ export class GameView {
     this.updateFinale();
     this.updateFail();
     this.particles.step(dt);
+    this.trauma = Math.max(0, this.trauma - dt * TRAUMA_DECAY);
+    this.popups = this.popups.filter((popup) => this.now < popup.start + POPUP_MS);
     this.draw();
 
     const busy = this.busy();
     if (!busy) this.flushSettled();
-    if (busy || this.particles.active || this.animatesContinuously()) {
+    const lively = this.trauma > 0 || this.popups.length > 0;
+    if (busy || lively || this.particles.active || this.animatesContinuously()) {
       this.frame = requestAnimationFrame(this.tick);
     } else {
       this.lastFrame = 0;
@@ -583,7 +640,24 @@ export class GameView {
       240,
       layout.slot * 0.2,
     );
-    this.options.onCue('triple');
+    this.combo = this.now - this.lastTripleAt <= COMBO_WINDOW_MS ? this.combo + 1 : 1;
+    this.lastTripleAt = this.now;
+    if (this.combo >= 2) {
+      // One combo label at a time: the new count replaces the old one where it stands.
+      this.popups = [];
+      this.popups.push({
+        text: this.options.comboLabel(this.combo),
+        x: group.mergePoint.x,
+        y: group.mergePoint.y - layout.slot * 0.5,
+        start: this.now,
+        color: shades.base,
+      });
+      this.kick(TRAUMA.triple + TRAUMA.comboStep * Math.min(5, this.combo));
+      this.options.onCue('combo', this.combo);
+    } else {
+      this.kick(TRAUMA.triple);
+      this.options.onCue('triple');
+    }
   }
 
   private merge(group: ResolveGroup): void {
@@ -658,6 +732,7 @@ export class GameView {
     if (this.groups.length > 0) return;
     for (const start of this.paintStart.values()) if (this.now < start + PAINT_POP_MS) return;
     this.finaleStart = this.now;
+    this.kick(TRAUMA.win);
     this.options.onCue('win');
     const { x, y, size } = layout.mosaic;
     const colors = [...this.palette.map((c) => tileShades(c).base), PALETTE.white];
@@ -670,6 +745,7 @@ export class GameView {
   private updateFail(): void {
     if (!this.failCuePending || this.now < this.shakeStart) return;
     this.failCuePending = false;
+    this.kick(TRAUMA.fail);
     this.options.onCue('fail');
   }
 
@@ -689,12 +765,80 @@ export class GameView {
     ctx.clearRect(0, 0, this.width, this.height);
     const layout = this.layout;
     if (!layout) return;
+    ctx.save();
+    this.applyShake();
     this.drawMosaic(layout);
     this.drawNextStrip(layout);
     this.drawBoard(layout);
     this.drawBasket(layout);
     this.drawSprites(layout);
     this.particles.draw(ctx);
+    this.drawPopups(layout);
+    ctx.restore();
+    this.drawDangerGlow();
+  }
+
+  /** Camera shake from accumulated trauma: smooth, decaying, never a jitter of noise. */
+  private applyShake(): void {
+    if (this.trauma <= 0) return;
+    const power = this.trauma * this.trauma;
+    const t = this.now / 1000;
+    const wave = (a: number, b: number, c: number): number =>
+      (Math.sin(t * a) + Math.sin(t * b + 1.7) * 0.6 + Math.sin(t * c + 4.1) * 0.3) / 1.9;
+    const ctx = this.ctx;
+    const cx = this.width / 2;
+    const cy = this.height / 2;
+    ctx.translate(
+      cx + wave(53, 87, 131) * SHAKE_MAX_PX * power,
+      cy + wave(61, 97, 149) * SHAKE_MAX_PX * power,
+    );
+    ctx.rotate(wave(41, 71, 113) * SHAKE_MAX_RAD * power);
+    ctx.translate(-cx, -cy);
+  }
+
+  private drawPopups(layout: GameLayout): void {
+    const ctx = this.ctx;
+    for (const popup of this.popups) {
+      const raw = clamp01((this.now - popup.start) / POPUP_MS);
+      const scale = raw < 0.25 ? ease.outBack(raw / 0.25) : 1;
+      const alpha = raw > 0.7 ? 1 - (raw - 0.7) / 0.3 : 1;
+      const y = popup.y - ease.outCubic(raw) * layout.slot * 0.9;
+      const size = Math.round(layout.slot * 0.5);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(popup.x, y);
+      ctx.scale(scale, scale);
+      ctx.font = `700 ${size}px ${FONT_FAMILY}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = Math.max(3, size * 0.22);
+      ctx.strokeStyle = PALETTE.navy;
+      ctx.strokeText(popup.text, 0, 0);
+      ctx.fillStyle = PALETTE.saffron;
+      ctx.fillText(popup.text, 0, 0);
+      ctx.restore();
+    }
+  }
+
+  /** A warm red breath at the screen edges while only one basket slot is left. */
+  private drawDangerGlow(): void {
+    if (!this.inDanger()) return;
+    const ctx = this.ctx;
+    const pulse = 0.5 + 0.5 * Math.sin(this.now / 220);
+    const r = Math.hypot(this.width, this.height) / 2;
+    const glow = ctx.createRadialGradient(
+      this.width / 2,
+      this.height / 2,
+      r * 0.55,
+      this.width / 2,
+      this.height / 2,
+      r,
+    );
+    glow.addColorStop(0, withAlpha(PALETTE.coral, 0));
+    glow.addColorStop(1, withAlpha(PALETTE.coral, 0.16 + 0.12 * pulse));
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, this.width, this.height);
   }
 
   private drawMosaic(layout: GameLayout): void {

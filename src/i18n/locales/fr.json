@@ -135,5 +135,9 @@
   "album.count": "{n} mosaïques",
   "a11y.board": "Zone de jeu de la mosaïque",
   "a11y.coins": "Pièces",
-  "a11y.music": "Activer ou couper la musique"
+  "a11y.music": "Activer ou couper la musique",
+  "settings.shake": "Secousse de l'écran",
+  "settings.shake.desc": "L'écran tremble aux triplés, aux combos et quand le panier est presque plein.",
+  "game.combo": "Combo x{n}",
+  "game.danger": "Dernière place !"
 }

@@ -135,5 +135,9 @@
   "album.count": "{n} mozaik",
   "a11y.board": "Mozaik oyun alanı",
   "a11y.coins": "Jeton",
-  "a11y.music": "Müziği aç ya da kapat"
+  "a11y.music": "Müziği aç ya da kapat",
+  "settings.shake": "Ekran sarsıntısı",
+  "settings.shake.desc": "Üçlülerde, kombolarda ve sepet dolarken ekran sarsılır.",
+  "game.combo": "Kombo x{n}",
+  "game.danger": "Son yuva!"
 }

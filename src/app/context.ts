@@ -35,5 +35,5 @@ export interface AppContext {
   navigate(route: Route): void;
   /** Re-reads language and settings and redraws the current screen. */
   refresh(): void;
-  feedback(sound: SoundCue, haptic?: HapticCue): void;
+  feedback(sound: SoundCue, haptic?: HapticCue, strength?: number): void;
 }

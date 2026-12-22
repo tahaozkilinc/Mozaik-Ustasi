@@ -135,5 +135,9 @@
   "album.count": "{n} Mosaike",
   "a11y.board": "Mosaik-Spielfläche",
   "a11y.coins": "Münzen",
-  "a11y.music": "Musik ein- oder ausschalten"
+  "a11y.music": "Musik ein- oder ausschalten",
+  "settings.shake": "Bildschirmwackeln",
+  "settings.shake.desc": "Der Bildschirm wackelt bei Dreiern, Combos und fast vollem Korb.",
+  "game.combo": "Combo x{n}",
+  "game.danger": "Letzter Platz!"
 }
