@@ -1,6 +1,6 @@
 # Mozaik Ustası
 
-Tezgâhtaki taşları sepete topla, aynı renkten üç taş mozaiğin o renkteki hücrelerini boyasın. Sepet (5 yuva) dolarsa seviye biter. Her mozaik bir şehrin bir parçasını kurar: on bir ülkeden on beş şehir, her biri kendi müziğiyle, kendi manzarasıyla ve her şehrin sonunda bir müze eseriyle. Üçlüler puan ve yıldız kazandırır, puanlar loncanın sıralama listesine yazılır. iOS ve Android uygulaması (Capacitor); oyun internetsiz oynanır, yalnızca reklamlar bağlantı ister.
+Tezgâhtaki taşları sepete topla, aynı renkten üç taş mozaiğin o renkteki hücrelerini boyasın. Sepet (5 yuva) dolarsa seviye biter. 360 seviye: her iki mozaik bir şehrin bir parçasını kurar (ilki temelini atar, ikincisi bitirir); on bir ülkeden on beş şehir, her biri kendi müziğiyle, kendi manzarasıyla ve her şehrin sonunda bir müze eseriyle. Üçlüler puan ve yıldız kazandırır, puanlar loncanın sıralama listesine yazılır. Günlük hediye, yıldız sandığı ve usta serisi oyuncuyu her gün geri çağırır. iOS ve Android uygulaması (Capacitor); oyun internetsiz oynanır, yalnızca reklamlar bağlantı ister.
 
 ![Ana ekran](docs/screenshots/home-world-city.png) ![Oyun](docs/screenshots/classic-level-3-play.png)
 
@@ -9,7 +9,7 @@ Tezgâhtaki taşları sepete topla, aynı renkten üç taş mozaiğin o renkteki
 ```bash
 npm install
 npm run dev        # geliştirme sunucusu
-npm test           # Vitest: kurallar, çözücü, boosterlar, kayıt, müzik, 180 seviyenin çözülebilirliği, puan, gökyüzü
+npm test           # Vitest: kurallar, çözücü, boosterlar, kayıt, müzik, 360 seviyenin çözülebilirliği, puan, gökyüzü, ödüller
 npm run lint       # ESLint + Prettier
 npm run build      # tip kontrolü + üretim derlemesi (dist/, sw.js dahil)
 npm run e2e        # derlemeyi mobil Chromium'da oynatır (önce npm run build)
@@ -17,7 +17,7 @@ npm run build:artifact  # claude.ai sayfası için sürüm (dist-artifact/)
 npm run build:native    # telefon uygulamasının sayfası (dist/, geliştirme araçları olmadan)
 ```
 
-`npm run e2e` ilk 5 seviyeyi üç ekran boyutunda iki modda da otomatik oynar, bir seviyeyi bilerek kaybedip sonra kazanır, ağ kapalıyken açılışı ve kaydı, reklam arası kuralını, satın almayı, günlük mozaiği, ana şehir seçimini ve şehirlere göre müziği, 8 dilde taşma kontrolünü, içerik güvenlik politikasını ve telefon derlemesinde geliştirme araçlarının olmadığını denetler. Ekran görüntüleri `artifacts/e2e/` altına düşer.
+`npm run e2e` ilk 5 seviyeyi üç ekran boyutunda iki modda da otomatik oynar, bir seviyeyi bilerek kaybedip sonra kazanır, ağ kapalıyken açılışı ve kaydı, reklam arası kuralını, satın almayı, günlük mozaiği, ana şehir seçimini ve şehirlere göre müziği, günlük hediyeyi, yıldız sandığını, usta serisini ve zor seviye uyarısını, 8 dilde taşma kontrolünü, içerik güvenlik politikasını ve telefon derlemesinde geliştirme araçlarının olmadığını denetler. Ekran görüntüleri `artifacts/e2e/` altına düşer.
 
 `build:artifact` claude.ai'da oynamak içindir: sayfa service worker'a izin vermediği için çevrimdışı katman yok, font aynı sürümüyle jsDelivr'den gelir, Capacitor yerine web davranışı kullanılır; derleme, pakete bağımlılık kodu girerse durur.
 
@@ -64,7 +64,7 @@ Bağlamak için:
 ```
 src/core/       saf oyun mantığı (DOM yok): kurallar, sıralı açılma, çözücü, boosterlar,
                 seviye üretimi, ekonomi, kayıt, günlük mozaik, reklam arası kuralı
-src/levels/     data/level-001..180.json ve yükleyici
+src/levels/     data/level-001..360.json ve yükleyici
 src/scenes/     ekranlar; game/ altında canvas çizimi (GameView) ve oyun akışı (GameScene)
 src/ui/         tema (tüm renkler theme.ts), vektör çizimler, bileşenler, stiller
                 art/world/: şehirlerin manzarası (dağ, su, tarla, gökyüzü) günün saatine göre
@@ -80,12 +80,13 @@ build/          service worker, CSP ve claude.ai derlemesi için Vite eklentiler
 ## Seviye üretimi
 
 ```bash
-npm run levels:generate   # 180 seviyeyi yeniden üretir (uzun sürer; numara verilebilir)
+npm run levels:generate   # 360 seviyeyi yeniden üretir (çok uzun sürer; numara verilebilir)
 npm run levels:verify     # her seviyeyi iki modda çözer ve çözümü kurallarla yeniden oynatır
 npm run levels:solve -- 12
+npx tsx tools/playtest.ts 1 48   # iki oyuncu modeliyle seviye başına kazanma oranı
 ```
 
-Üretici önce sıralı açılma kurallarına uyan oynanabilir bir dokunuş sırası kurar, sonra bunu yığınlara dağıtır; ardından bağımsız arama çözücüsü seviyeyi klasik ve orderedReveal modunda ayrı ayrı çözer. İki modda da çözülemeyen aday dosyaya yazılmaz. `analysis` alanı çözücüden gelir: gereken hamle, en düşük sepet tepe değeri, rastgele "sıradan oyuncu" oyunlarındaki kazanma oranı ve tahmini süre. Zorluk dalgası `tools/levelPlan.ts` içinde.
+Üretici önce sıralı açılma kurallarına uyan oynanabilir bir dokunuş sırası kurar, sonra bunu yığınlara dağıtır; ardından bağımsız arama çözücüsü seviyeyi klasik ve orderedReveal modunda ayrı ayrı çözer. İki modda da çözülemeyen aday dosyaya yazılmaz. `analysis` alanı çözücüden gelir: gereken hamle, en düşük sepet tepe değeri, iki oyuncu modelinin kazanma oranı ve tahmini süre. "Sıradan oyuncu" ileriyi hiç planlamaz; "dikkatli oyuncu" (`src/core/players.ts`) ekranda görüneni görür (en üstteki taş ve altındaki üç taş, kapalı seviyelerde yalnız en üstteki), sepeti dolduracak dokunuştan kaçınır, topladığı rengi açacak yığını seçer ve yirmi dokunuşta bir dalgın bir dokunuş yapar. Zorluk dalgası dikkatli oyuncunun ilk denemede kazanma oranına göre kurulur: kolay seviyeler neredeyse hep, normaller çoğunlukla kazanılır, zorlar yarı yarıya ya da daha az. Bantlar `tools/levelPlan.ts` içinde.
 
 Zorluğun asıl ölçüsü "en düşük sepet tepe değeri": kusursuz oyunun en sıkışık anında sepette kaç yuva dolu. 3 ise dikkatli oyuncu sepette en fazla iki serbest taş tutar ve seviyeyi planlayarak kaybedemez. Bu yüzden 9. seviyeden sonra her normal ve zor seviye için çözücünün 3 ile bitirilemediğini kanıtlaması (yani 4 yuva gerekmesi) aranır; zor seviyeler ayrıca daha uzun ve kazanma bandı daha düşüktür. Kolay seviyeler iki renk eksik, kısa ve sakin kalır.
 
@@ -120,8 +121,8 @@ Müzik dosya değil: `src/services/audio/music/` her çubuğu tema verisinden o 
 - Sepet dolunca "devam et" bir ekstra yuva verir (ödüllü reklam ya da jeton); sepet en fazla 7 yuvaya çıkar.
 - Usta eli: orderedReveal'da sıradaki rengi, klasikte sepette en çok bulunan rengi tamamlar.
 - Osmanlı şehri "Osmanlı İznik" olarak çizildi.
-- 144 seviye, şehir başına 12 seviye: her şehir 12 parçadan kurulur. Yeni kültürler kendi çini geleneğiyle eşlendi: Fas zellige, Portekiz azulejo, Meksika talavera, Japonya seigaiha, Özbekistan girih, Hollanda Delft mavisi, Hindistan jaali.
-- Son üç şehir (109-144) oyunun en zor bölümü: kazanma bantları daha dar, araya giren kolay seviye daha az ve yığınlardaki alt taşlar kapalı (yalnızca en üstteki taşın rengi görünür). Kapalı taş kuralı yalnız görüntüyü değiştirir; çözücü ve doğrulama tam bilgiyle çalışır, yani seviyeler yine çözülebilir.
+- Şehir başına 24 seviye: her şehir 12 parçadan kurulur, her parça iki mozaikle; ilk mozaik parçanın temelini atar (ana ekranda yarısı görünür), ikincisi bitirir. Böylece her kazanç şehirde görünür bir şey değiştirir. Yeni kültürler kendi çini geleneğiyle eşlendi: Fas zellige, Portekiz azulejo, Meksika talavera, Japonya seigaiha, Özbekistan girih, Hollanda Delft mavisi, Hindistan jaali.
+- Son altı şehir (217-360, Semerkant'tan Cusco'ya) oyunun en zor bölümü: kazanma bantları daha dar, araya giren kolay seviye daha az ve yığınlardaki alt taşlar kapalı (yalnızca en üstteki taşın rengi görünür). Kapalı taş kuralı yalnız görüntüyü değiştirir; çözücü ve doğrulama tam bilgiyle çalışır, yani seviyeler yine çözülebilir.
 - Oyun hissi: üçlülerde, kombolarda, boosterlarda, kazanınca ve sepet dolunca yumuşak bir ekran sarsıntısı var (ayarlardan kapanır, "hareketi azalt" açıksa hiç olmaz). 3,2 saniye içinde art arda gelen üçlüler kombo sayar; kombo sesi Hicaz dizisinde bir basamak yükselir. Kombo yalnızca his ve gösterim için, jeton vermez.
 - Taşların her rengine ayrı bir İznik motifi verildi (lale, karanfil, gül, çintemani, saz yaprağı, yıldız); renk körü modundaki şekiller ayrıca duruyor.
 - Ana ekranda şehir kırpılmadan tam görünür; kurulmamış parçalardan yalnızca sıradaki soluk silüet olarak yanıp söner. Şehirler ekranında kilitli şehirler tüm silüetleriyle önizlenir.
@@ -130,20 +131,26 @@ Müzik dosya değil: `src/services/audio/music/` her çubuğu tema verisinden o 
 - Şehir çizimleri düz kâğıt kesiği üslubunda kaldı (resim dosyası yok, hepsi SVG): üstüne taş örgüsü, gölge, su dalgası ve kültüre göre bulut eklendi; kurulmamış parçalar kesik çizgi yerine soluk silüet olarak görünür.
 - Altı rengin aynı tahtaya girdiği seviyelerde lacivert taş kobalta çok yakın kaldı; yerine İznik'in mangan moru kullanıldı.
 - Sahte mağaza fiyatları sabit USD; gerçek fiyatlar mağazadan gelecek.
-- 180 seviye, 15 şehir. Her şehrin 12. seviyesi bir müze seviyesi: mozaik, o ülkenin müzelerindeki bir eserden (Truva'nın çift kulplu kadehi, Efes'in arılı sikkesi, bir İznik tabağı, bir firavun maskesi, bir İnka tuniği gibi) 13x13 çizilmiş bir yorumdur; kazanınca eserin adı ve kısa notu çıkar. Bunlar eserlerin kopyası değil, oyunun karo diline çevrilmiş yorumlarıdır.
+- 360 seviye, 15 şehir. Her şehrin son (24.) seviyesi bir müze seviyesi: mozaik, o ülkenin müzelerindeki bir eserden (Truva'nın çift kulplu kadehi, Efes'in arılı sikkesi, bir İznik tabağı, bir firavun maskesi, bir İnka tuniği gibi) 13x13 çizilmiş bir yorumdur; kazanınca eserin adı ve kısa notu çıkar. Bunlar eserlerin kopyası değil, oyunun karo diline çevrilmiş yorumlarıdır.
 - Puan: her üçlü 100, kombo sürerken her basamak +50 (en çok +250); bitirmek +500, booster kullanmadan bitirmek +500. Yıldız da var: kazanmak 1, üçlü başına 110 puanın üstü 2, 150'nin üstü 3 yıldız. İkisi birden seçildi çünkü puan sıralamayı, yıldız tekrar oynamayı besliyor.
 - Sıralama listesi çevrimdışı: oyuncu 22 hayali lonca ustasıyla yarışır, sayfada bunun yerel bir liste olduğu yazar. Gerçek bir sıralama sunucu ister, prototip ağa çıkmaz.
 - Kombo süresi sepetin solundaki ahşap çerçeveli kum saatinde akar; son saniyelerde kum kızarır, cam parlar ve titrer, süre bitince kum saati ters döner ve kombo sıfırlanır. Kum saatinin köşesindeki yıldız madalyon kombo sayısını gösterir; her basamağın rengi ayrı (×2 turkuaz, ×3 kobalt, ×4 safran ve dönen ışınlar, ×5 ve üstü mercan), "Kombo" yazısı da aynı renkte bir kurdele üstünde çıkar.
 - Ses ve müzik düzeyi Ayarlar'daki iki kaydırıcıyla, açma-kapama Mola panelinden de yapılır.
 - Arka plan resim dosyası değil: her şehrin dağları, suyu, tarlaları, ağaçları ve yapıları SVG olarak tam ekran boyunda boyanır, boyut değişince yeniden boyanır. Gökyüzü cihazın saatine uyar: güneş 40° kuzey enlemine (İstanbul, Madrid) göre gerçek konumunda durur, sabah solda doğar, öğlen yükselir, akşam sağda batar; renkler şafaktan gündüze, gün batımına ve geceye yumuşakça geçer, gece ay gerçek evresiyle görünür. Öğle vakti saatle 12:50 kabul edildi, yaz saati uygulanıyorsa bir saat sonra. Gökyüzü dört dakikada bir (güneşin yaklaşık bir derecesi) yumuşak bir geçişle yeniden boyanır. Ayarlar'dan kapatılınca hep gündüzdür. Ekran görüntüleri için `?sky=dawn|day|dusk|night` ya da `?at=18:20` adres eki kullanılabilir.
 - Geniş ekranlarda (470 px üstü) telefon sütununun iki yanında şehrin manzarası açılır.
+- Zorluk dalgası her şehirde aynı ritmi izler: kolay bir seviyeyle açılır, iki-üç normalden sonra bir zor gelir, zordan sonra hep kolay bir nefes seviyesi gelir. Zor seviye ana ekrandaki oyna düğmesinde alevle işaretlenir ve seviye "Zor seviye" kartıyla açılır; oyuncu sürprizle değil hazırlıkla girer.
+- Usta serisi: yeni bir seviyeyi kaybetmeden art arda kazanmak seriyi büyütür; seri o seviyede ücretsiz booster verir (1 seri: geri al, 2: karıştır da, 3 ve üstü: ekstra yuva da). Ücretsiz boosterlar önce harcanır, stoktan düşmez. Seri yalnızca vazgeçince kırılır (yeniden dene, ana ekran ya da ilk hamleden sonra moladan çıkmak); kaybedip reklamla ya da jetonla devam etmek seriyi korur. Eski seviyeleri ve günlük mozaiği tekrar oynamak seriyi etkilemez.
+- Yıldız sandığı: her 30 yıldızda bir sandık açılır, içindekiler önceden gösterilir (jeton ve booster, dört sandıkta bir döner). Yıldızlar en iyi sonuçtan sayıldığı için eski seviyeleri daha iyi oynamak da sandığı doldurur.
+- Günlük hediye: yedi günlük takvim, gün geçtikçe büyür, yedinci gün usta eli verir. Bir gün atlanırsa birinci güne döner. Hediye yalnız uygulama açıldıktan sonraki ilk ana ekranda kendiliğinden açılır, bir seviyeden dönünce açılmaz.
+- Kaybedince panel mozaiğin yüzde kaçının boyandığını gösterir; %70'in üstünde "Çok az kaldı!" der. Seri varsa vazgeçmenin onu sıfırlayacağı yazar.
+- Ana ekranda dar telefonlarda (420 px altı) üstteki "Mozaik Ustası" yazısı gizlenir; şehrin adı ve parça izi kırpılmadan kalır.
 
 ## Bilinen eksikler
 
 - Arapça metinler çevrili ve sayfa `dir="rtl"` ile açılıyor, fakat ayna düzenin (ikon yönleri, canvas içindeki "Sıradaki" şeridi) ayrıca gözden geçirilmesi gerekiyor; ayrı iş.
 - Gerçek ödeme (App Store / Google Play) ve analitik SDK'sı yok: telefon derlemesinde mağaza kapalı, web derlemesindeki sahte satın alma yalnızca geliştirme içindir. Analitik olaylar yerel kuyrukta bekler, hiçbir yere gönderilmez. Ödüllü reklamların sunucu tarafı doğrulaması (SSV) yok, çünkü oyunun sunucusu yok; ödüller yalnızca cihazdaki oyunu etkiler.
-- orderedReveal oyuncu modeli için belirgin biçimde daha zor (180 seviyede ortalama kazanma oranı klasik/sıralı: kolay 0.63/0.39, normal 0.08/0.01, zor 0.04/0.01). Tüm seviyeler iki modda da çözülebilir, ama zorluk dalgası klasik moda göre ayarlandı.
-- Zorluk gerçek oyuncu verisiyle ayarlanmadı. "Sıradan oyuncu" modeli ileriyi planlamaz, gerçek oyuncunun kazanma oranı bundan yüksek olur; zor seviyeler bu modelde normallerden çok az zor, asıl farkları uzunluk. Bantlar ve sepet hedefi `tools/levelPlan.ts` içinde.
+- orderedReveal belirgin biçimde daha zor. Tüm seviyeler iki modda da çözülebilir, ama zorluk dalgası klasik moda göre ayarlandı.
+- Zorluk gerçek oyuncu verisiyle ayarlanmadı. "Dikkatli oyuncu" modeli insanın ne kadar ileri baktığına dair bir tahmin; gerçek oyuncu verisi gelince bantlar (`tools/levelPlan.ts`) buna göre kaydırılmalı. Seri, sandık ve hediye miktarları da tahmin; elde tutma verisiyle ayarlanmalı.
 - es, pt, de, fr, ru, ar çevirileri ana dili konuşan biri tarafından gözden geçirilmeli.
 - Uygulamalar emülatörde ve simülatörde başlatılıyor ama gerçek bir telefonda denenmedi. iOS mağaza derlemesi otomatik değil (Apple sertifikası gerekir). Kök (root) / jailbreak tespiti ve Play Integrity / App Attest yok: bunlar bir sunucu ister ve yalnızca cihazdaki oyunu koruyacaktı.
 - Müzik kulakla dinlenerek ayarlanmadı. Her çalgının akordu ölçüldü (±3 cent), temaların ses düzeyi, sessiz anları ve taşmaları tarayıcıda çevrimdışı render edilerek ölçüldü; gerçek bir telefonda hoparlörden dinleyip çalgı tınılarını ve karışımı ince ayarlamak gerekiyor.
