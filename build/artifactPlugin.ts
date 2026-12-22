@@ -7,9 +7,10 @@ const FONT_WEIGHTS = ['400', '500', '600', '700'];
 const SEARCH_TEXT =
   'Mozaik Ustası, renkli taşları üçlü eşleştirip mozaik desenlerini boyadığın bir bulmaca oyunu. ' +
   'Tezgahtaki yığınların en üstteki taşına dokunup sepete atarsın; aynı renkten üç taş mozaiğe uçar, ' +
-  'sepet dolarsa seviye biter. İznik renkleriyle çini, Roma mozaiği, kilim, zellige, azulejo, talavera ' +
-  "ve seigaiha desenli 108 seviye, günlük mozaik ve Türkiye, Fas, Portekiz, Meksika ve Japonya'dan dokuz " +
-  'şehri yeniden kurduğun bir albüm var; her şehrin kendi müziği çalar. Üçlü eşleştirme (triple match) türünde.';
+  'sepet dolarsa seviye biter. İznik renkleriyle çini, Roma mozaiği, kilim, zellige, azulejo, talavera, ' +
+  'seigaiha, girih, Delft mavisi ve jaali desenli 144 seviye, günlük mozaik ve Türkiye, Fas, Portekiz, ' +
+  "Meksika, Japonya, Özbekistan, Hollanda ve Hindistan'dan on iki şehri yeniden kurduğun bir albüm var; " +
+  'her şehrin kendi müziği çalar. Üçlü eşleştirme (triple match) türünde.';
 
 /** The claude.ai page only runs web code, so the native bridge is replaced by its web behaviour. */
 const STUBS: Record<string, string> = {
