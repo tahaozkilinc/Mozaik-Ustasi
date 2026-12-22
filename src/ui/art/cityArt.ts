@@ -351,45 +351,58 @@ function backdrop(city: CityId): string {
     city === 'byzantium' || city === 'ottoman'
       ? path(`M0 132 Q70 112 150 126 T320 118 V150 H0 Z`, P.creamDeep)
       : path(`M0 120 Q60 92 130 112 T250 98 T320 110 V${GROUND} H0 Z`, P.creamDeep);
-  return (
-    circle(272, 38, 18, P.saffron, 'opacity="0.85"') +
-    hills +
-    rect(0, GROUND, W, H - GROUND, P.sand, 'opacity="0.55"')
-  );
+  return hills + rect(0, GROUND, W, H - GROUND, P.sand, 'opacity="0.55"');
 }
 
-/**
- * The city as an SVG string. With `sky` false the sky is left transparent so the scene can
- * sit on a coloured page (the home screen) without a visible box around it.
- */
+export interface CityArtOptions {
+  /** Piece that has just been built and plays its entrance. */
+  readonly fresh?: number;
+  /** Paint the sky box; off where the scene sits on a coloured page. */
+  readonly sky?: boolean;
+  /** Draw sun and clouds; off where the page animates its own sky. */
+  readonly celestial?: boolean;
+  /**
+   * How unbuilt pieces show: 'ghost' as pale silhouettes of the whole plan (a preview),
+   * 'next' only the one to be built next, so a city in progress never looks unfinished.
+   */
+  readonly locked?: 'ghost' | 'next';
+}
+
+/** The city as an SVG string. */
 export function cityArt(
   city: CityId,
   unlocked: readonly boolean[],
-  freshPiece = -1,
-  sky = true,
+  options: CityArtOptions = {},
 ): string {
+  const { fresh = -1, sky = true, celestial = true, locked = 'ghost' } = options;
   const finish = cityFinish(city, CITY_IDS.indexOf(city), city === 'kyoto' ? P.coral : P.saffron);
+  const nextIndex = unlocked.findIndex((built) => !built);
   // Unbuilt pieces are pale silhouettes (CSS) drawn behind everything built, so a ghost
   // never smudges a finished building; built pieces keep their order and get the finish.
   const ghosts = PIECES[city]
-    .map((markup, index) => (unlocked[index] ? '' : `<g class="piece locked">${markup}</g>`))
+    .map((markup, index) => {
+      if (unlocked[index]) return '';
+      if (locked === 'next' && index !== nextIndex) return '';
+      return `<g class="piece ${locked === 'next' ? 'next' : 'locked'}">${markup}</g>`;
+    })
     .join('');
   const built = PIECES[city]
     .map((markup, index) => {
       if (!unlocked[index]) return '';
-      const state = index === freshPiece ? 'fresh' : 'open';
+      const state = index === fresh ? 'fresh' : 'open';
       return `<g class="piece ${state}" ${finish.lift}>${finish.dress(markup)}</g>`;
     })
     .join('');
-  const pieces = ghosts + built;
   return (
     `<svg class="city-art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img">` +
     finish.defs +
     (sky ? rect(0, 0, W, H, P.creamLight) : '') +
     finish.sky +
+    (celestial ? finish.celestial : '') +
     backdrop(city) +
     finish.ground +
-    pieces +
+    ghosts +
+    built +
     `</svg>`
   );
 }

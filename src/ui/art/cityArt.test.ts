@@ -22,6 +22,20 @@ describe('city art', () => {
     expect(markup.indexOf('piece locked')).toBeLessThan(markup.indexOf('piece open'));
   });
 
+  it('shows only the next piece to build when asked, so a city in progress looks whole', () => {
+    const half = all.map((_, i) => i < 5);
+    const markup = cityArt('troy', half, { locked: 'next' });
+    expect(markup.match(/class="piece next"/g)).toHaveLength(1);
+    expect(markup.match(/class="piece open"/g)).toHaveLength(5);
+    expect(markup).not.toContain('piece locked');
+    expect(cityArt('troy', all, { locked: 'next' })).not.toContain('piece next');
+  });
+
+  it('leaves sun and clouds to the page when it draws its own sky', () => {
+    expect(cityArt('fez', all)).toContain('r="18"');
+    expect(cityArt('fez', all, { celestial: false })).not.toContain('r="18"');
+  });
+
   it('dresses stone in masonry and water in ripples', () => {
     expect(cityArt('troy', all)).toMatch(/fill="url\(#ca\d+-stone\)"/);
     expect(cityArt('ottoman', all)).toMatch(/fill="url\(#ca\d+-water\)"/);

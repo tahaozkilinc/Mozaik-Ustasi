@@ -52,7 +52,9 @@ export function createCitiesScene(ctx: AppContext): Scene {
           className: `panel city-card${reached ? '' : ' is-locked'}`,
           attrs: { 'data-testid': `city-${city.city}` },
         },
-        h('div', { html: cityArt(city.city, city.pieces) }),
+        h('div', {
+          html: cityArt(city.city, city.pieces, { locked: reached ? 'next' : 'ghost' }),
+        }),
         h(
           'div',
           { className: 'city-caption' },

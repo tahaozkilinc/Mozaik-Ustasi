@@ -117,26 +117,18 @@ function pagodaRoof(cx: number, y: number, w: number): string {
 }
 
 /** The sky itself is painted by cityArt (or left to the page behind it). */
-const BACKDROP_BASE = (sun: string): string => circle(272, 38, 18, sun, 'opacity="0.85"');
 const GROUND_STRIP = rect(0, GROUND, W, H - GROUND, P.sand, 'opacity="0.55"');
 
 export const WORLD_BACKDROPS: Record<WorldCity, string> = {
-  fez:
-    BACKDROP_BASE(P.saffron) +
-    path(`M0 116 Q50 96 110 108 T220 100 T320 112 V${GROUND} H0 Z`, P.creamDeep) +
-    GROUND_STRIP,
+  fez: path(`M0 116 Q50 96 110 108 T220 100 T320 112 V${GROUND} H0 Z`, P.creamDeep) + GROUND_STRIP,
   lisbon:
-    BACKDROP_BASE(P.saffron) +
-    path(`M0 150 V96 Q30 70 80 74 Q130 80 160 110 T320 128 V150 Z`, P.creamDeep) +
-    GROUND_STRIP,
+    path(`M0 150 V96 Q30 70 80 74 Q130 80 160 110 T320 128 V150 Z`, P.creamDeep) + GROUND_STRIP,
   puebla:
-    BACKDROP_BASE(P.saffron) +
     path('M178 132 L236 62 Q242 56 248 62 L310 132 Z', P.creamDeep) +
     path('M228 72 L236 62 Q242 56 248 62 L256 72 Q248 70 242 74 Q236 70 228 72 Z', P.white) +
     path(`M0 126 Q70 110 150 122 T320 124 V${GROUND} H0 Z`, P.creamDeep) +
     GROUND_STRIP,
   kyoto:
-    BACKDROP_BASE(P.coral) +
     path(
       'M0 120 Q40 88 90 104 Q140 76 200 100 Q250 82 320 104 V150 H0 Z',
       P.creamDeep,

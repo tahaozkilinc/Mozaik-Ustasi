@@ -1,6 +1,7 @@
 import type { CityId } from '../../core/meta';
 import { PALETTE as P } from '../theme';
 import { circle, GROUND, path, rect, W } from './cityParts';
+import { cloud, CLOUD_STYLE } from './clouds';
 
 /*
  * The finishing pass every city scene gets on top of its flat drawing: masonry on stone,
@@ -13,8 +14,10 @@ let serial = 0;
 
 export interface Finish {
   readonly defs: string;
-  /** Behind the backdrop's hills: far range, sun halo, clouds. */
+  /** Behind the backdrop's hills: far range. */
   readonly sky: string;
+  /** Sun, halo and clouds; left out where the page draws its own sky. */
+  readonly celestial: string;
   /** Over the backdrop, under the pieces: contact shadow, paving, grass. */
   readonly ground: string;
   /** Rewrites a piece's markup (stone fills become masonry). */
@@ -25,64 +28,7 @@ export interface Finish {
 
 const STONE_FILL = `fill="${P.sand}"`;
 
-type CloudStyle = 'band' | 'kasumi' | 'puff';
-
-const CLOUD_STYLE: Readonly<Record<CityId, CloudStyle>> = {
-  troy: 'band',
-  ephesus: 'band',
-  byzantium: 'band',
-  konya: 'band',
-  ottoman: 'band',
-  fez: 'puff',
-  lisbon: 'puff',
-  puebla: 'puff',
-  kyoto: 'kasumi',
-};
-
 const SUN = { x: 272, y: 38 } as const;
-
-/**
- * Iznik "cloud band" (cintemani bulutu): a long ribbon that waves along and curls up at
- * both ends, the way it runs across tiles and kaftans.
- */
-function cloudBand(x: number, y: number, s: number): string {
-  const ribbon =
-    `M${x} ${y} c${6 * s} ${-7 * s} ${12 * s} ${5 * s} ${20 * s} ${-1 * s} ` +
-    `s${12 * s} ${-7 * s} ${20 * s} ${-1 * s}`;
-  const startCurl = `M${x} ${y} a${4 * s} ${4 * s} 0 1 1 ${-2 * s} ${-7 * s}`;
-  const endCurl = `M${x + 40 * s} ${y - 2 * s} a${3.6 * s} ${3.6 * s} 0 1 0 ${1 * s} ${-6.6 * s}`;
-  const style = (width: number, color: string, opacity: number): string =>
-    `stroke="${color}" stroke-width="${width * s}" stroke-linecap="round" stroke-linejoin="round" opacity="${opacity}"`;
-  const parts = [ribbon, startCurl, endCurl];
-  // Outline first for every part, then the white body, so the joins stay clean.
-  return (
-    parts.map((d) => path(d, 'none', style(8, P.creamDeep, 0.7))).join('') +
-    parts.map((d) => path(d, 'none', style(5.6, P.white, 1))).join('')
-  );
-}
-
-/** Kasumi: the long gold mist bars of folding screens. */
-function kasumi(x: number, y: number, s: number): string {
-  const bar = (dx: number, dy: number, w: number): string =>
-    rect(x + dx * s, y + dy * s, w * s, 5 * s, P.saffron, `rx="${2.5 * s}" opacity="0.3"`);
-  return bar(0, 0, 46) + bar(10, 6, 52) + bar(-6, 12, 30);
-}
-
-function puff(x: number, y: number, s: number): string {
-  return path(
-    `M${x} ${y} h${30 * s} a${5 * s} ${5 * s} 0 0 0 ${-4 * s} ${-8 * s} ` +
-      `a${7 * s} ${7 * s} 0 0 0 ${-12 * s} ${-4 * s} a${6 * s} ${6 * s} 0 0 0 ${-11 * s} ${4 * s} ` +
-      `a${4 * s} ${4 * s} 0 0 0 ${-3 * s} ${8 * s} Z`,
-    P.white,
-    'opacity="0.8"',
-  );
-}
-
-const CLOUDS: Readonly<Record<CloudStyle, (x: number, y: number, s: number) => string>> = {
-  band: cloudBand,
-  kasumi,
-  puff,
-};
 
 /** Cloud spots by city index, kept clear of the sun. */
 const CLOUD_SPOTS: readonly (readonly [number, number, number])[][] = [
@@ -148,11 +94,8 @@ export function cityFinish(city: CityId, cityIndex: number, sunColor: string): F
     circle(SUN.x, SUN.y, 44, sunColor, 'opacity="0.07"') +
     circle(SUN.x, SUN.y, 30, sunColor, 'opacity="0.12"');
   const style = CLOUD_STYLE[city];
-  const draw = CLOUDS[style];
-  // Cloud bands read as ribbons only when they are drawn a little larger.
-  const grow = style === 'band' ? 1.25 : 1;
   const clouds = (CLOUD_SPOTS[cityIndex % CLOUD_SPOTS.length] ?? [])
-    .map(([x, y, s]) => draw(x, y, s * grow))
+    .map(([x, y, s]) => cloud(style, x, y - 14 * s, s * 0.8))
     .join('');
 
   const paving = Array.from({ length: 16 }, (_, i) => {
@@ -177,7 +120,8 @@ export function cityFinish(city: CityId, cityIndex: number, sunColor: string): F
 
   return {
     defs,
-    sky: far + halo + clouds,
+    sky: far,
+    celestial: circle(SUN.x, SUN.y, 18, sunColor, 'opacity="0.85"') + halo + clouds,
     ground,
     dress: (markup) =>
       markup

@@ -6,6 +6,7 @@ import { cityProgress, COUNTRY_OF, PIECES_PER_CITY } from '../../core/meta';
 import { highestUnlockedLevel, homeCity, isLevelCompleted } from '../../core/profile';
 import { LEVEL_COUNT, levelByNumber } from '../../levels';
 import { cityArt } from '../../ui/art/cityArt';
+import { heroLand, heroSky } from './heroSky';
 import { renderMosaicThumbnail } from '../../ui/art/mosaicArt';
 import { coinBadge, iconButton } from '../../ui/components';
 import { h } from '../../ui/dom';
@@ -95,7 +96,15 @@ export function createHomeScene(ctx: AppContext): Scene {
         h('small', { text: `${done}/${PIECES_PER_CITY}` }),
       ),
     ),
-    h('div', { className: 'hero-art', html: cityArt(cityId, city.pieces, -1, false) }),
+    h('div', {
+      className: 'hero-art',
+      html:
+        heroSky(cityId) +
+        heroLand(
+          cityId,
+          cityArt(cityId, city.pieces, { sky: false, celestial: false, locked: 'next' }),
+        ),
+    }),
   );
 
   const next = highestUnlockedLevel(save, LEVEL_COUNT);
