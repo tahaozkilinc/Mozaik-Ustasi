@@ -26,3 +26,5 @@ jobs:
       - run: npm run lint
       - run: npx tsc -b
       - run: npm test
+      # The claude.ai build stubs every native plugin; a new plugin without a stub fails here.
+      - run: npm run build:artifact

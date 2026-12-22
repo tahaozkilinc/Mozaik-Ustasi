@@ -8,7 +8,8 @@ const SEARCH_TEXT =
   'Mozaik Ustası, renkli taşları üçlü eşleştirip mozaik desenlerini boyadığın bir bulmaca oyunu. ' +
   'Tezgahtaki yığınların en üstteki taşına dokunup sepete atarsın; aynı renkten üç taş mozaiğe uçar, ' +
   'sepet dolarsa seviye biter. İznik renkleriyle çini, Roma mozaiği, kilim, zellige, azulejo, talavera, ' +
-  'seigaiha, girih, Delft mavisi, jaali, fayans, Fars halısı ve tocapu desenli 180 seviye, müze eserlerinden ' +
+  'seigaiha, girih, Delft mavisi, jaali, fayans, Fars halısı ve tocapu desenli 360 seviye; altın, mühürlü, ' +
+  'çatlak ve gizemli özel taşlar, müze eserlerinden ' +
   'mozaikler, günlük mozaik ve Türkiye, Fas, Portekiz, Meksika, Japonya, Özbekistan, Hollanda, Hindistan, ' +
   "Mısır, İran ve Peru'dan on beş şehri yeniden kurduğun bir albüm var; her şehrin kendi müziği ve günün " +
   'saatine göre değişen manzarası var. Puan, yıldız ve sıralama listesi. Üçlü eşleştirme (triple match) türünde.';
@@ -21,6 +22,8 @@ const STUBS: Record<string, string> = {
   '@capacitor-community/admob': 'export const AdMob = {};',
   '@capacitor/haptics':
     'export const Haptics = {}; export const ImpactStyle = {}; export const NotificationType = {};',
+  // Reminders exist only in the phone app.
+  '@capacitor/local-notifications': 'export const LocalNotifications = {};',
 };
 
 const STUB_PREFIX = '\0mozaik-artifact:';
