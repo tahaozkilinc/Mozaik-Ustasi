@@ -1,12 +1,20 @@
-# Builds an installable Android app (APK) from every push to main. The app carries the
-# whole game inside it and never needs a connection. Download it from the run's
-# "Artifacts" section, copy it to the phone and open it to install.
-name: Android APK
+# Builds the Android app. Every push to main makes a test build: a release build (shrunk,
+# not debuggable) that shows only Google's test ads. A store build (real ads, signed with
+# the upload key, plus an .aab for Google Play) runs for a version tag (v1.0.0) or when
+# started by hand with "store" ticked, and stops if any secret it needs is missing.
+# Each build is then installed and started on an Android emulator.
+name: Android
 
 on:
   push:
     branches: [main]
+    tags: ['v*']
   workflow_dispatch:
+    inputs:
+      store:
+        description: 'Store build: real ads and the upload key'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -15,58 +23,139 @@ concurrency:
   group: android-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  STORE: ${{ startsWith(github.ref, 'refs/tags/v') || inputs.store == true }}
+
 jobs:
-  apk:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # The Capacitor command line needs Node 24.
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
 
       - run: npm ci
 
-      - name: Build the game
-        run: npm run build
+      - name: No known vulnerabilities in what ships
+        run: npm audit --omit=dev --audit-level=high
 
-      - name: Create the Android project
+      - name: Build the game
+        env:
+          VITE_ADS_LIVE: ${{ env.STORE == 'true' && '1' || '' }}
+          VITE_ADMOB_ANDROID_REWARDED: ${{ env.STORE == 'true' && secrets.ADMOB_ANDROID_REWARDED || '' }}
+          VITE_ADMOB_ANDROID_INTERSTITIAL: ${{ env.STORE == 'true' && secrets.ADMOB_ANDROID_INTERSTITIAL || '' }}
+        run: npm run build:native
+
+      - name: Create and harden the Android project
+        env:
+          ADS_LIVE: ${{ env.STORE == 'true' && '1' || '' }}
+          VITE_ADS_LIVE: ${{ env.STORE == 'true' && '1' || '' }}
+          ADMOB_ANDROID_APP_ID: ${{ env.STORE == 'true' && secrets.ADMOB_ANDROID_APP_ID || '' }}
+          VITE_ADMOB_ANDROID_REWARDED: ${{ env.STORE == 'true' && secrets.ADMOB_ANDROID_REWARDED || '' }}
+          VITE_ADMOB_ANDROID_INTERSTITIAL: ${{ env.STORE == 'true' && secrets.ADMOB_ANDROID_INTERSTITIAL || '' }}
+          BUILD_NUMBER: ${{ github.run_number }}
         run: |
           npx cap add android
           npx @capacitor/assets generate --android --assetPath assets
-          # A portrait game: the phone keeps it upright.
-          sed -i 's|android:name=".MainActivity"|android:name=".MainActivity"\n            android:screenOrientation="portrait"|' \
-            android/app/src/main/AndroidManifest.xml
-          version=$(node -p "require('./package.json').version")
-          sed -i "s/versionCode 1$/versionCode ${GITHUB_RUN_NUMBER}/; s/versionName \"1.0\"/versionName \"${version}\"/" \
-            android/app/build.gradle
+          npx tsx tools/native/configure-android.ts
           npx cap sync android
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: 21
 
-      # The runner already carries the Android SDK; Gradle fetches the platform the
-      # project asks for once the licences are accepted.
+      # The runner carries the Android SDK; Gradle fetches the platform the project asks for.
       - name: Accept the Android SDK licences
         run: yes 2>/dev/null | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
-      - name: Build the APK
-        working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+      - name: Unpack the upload key
+        if: env.STORE == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::A store build needs the ANDROID_KEYSTORE_BASE64 secret."
+            exit 1
+          fi
+          umask 077
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
 
-      - name: Name the APK
+      - name: Build
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ env.STORE == 'true' && secrets.ANDROID_KEYSTORE_PASSWORD || '' }}
+          ANDROID_KEY_ALIAS: ${{ env.STORE == 'true' && secrets.ANDROID_KEY_ALIAS || '' }}
+          ANDROID_KEY_PASSWORD: ${{ env.STORE == 'true' && secrets.ANDROID_KEY_PASSWORD || '' }}
+        run: ./gradlew assembleRelease bundleRelease --no-daemon
+
+      - name: Remove the upload key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
+
+      - name: Check what is in the app
+        run: bash .github/scripts/android-check.sh android/app/build/outputs/apk/release/app-release.apk
+
+      - name: Name the files
         run: |
           version=$(node -p "require('./package.json').version")
-          mv android/app/build/outputs/apk/debug/app-debug.apk "mozaik-ustasi-${version}-${GITHUB_RUN_NUMBER}.apk"
+          kind=$([ "$STORE" = true ] && echo store || echo test)
+          mkdir out
+          cp android/app/build/outputs/apk/release/app-release.apk "out/mozaik-ustasi-${version}-${GITHUB_RUN_NUMBER}-${kind}.apk"
+          if [ "$STORE" = true ]; then
+            cp android/app/build/outputs/bundle/release/app-release.aab "out/mozaik-ustasi-${version}-${GITHUB_RUN_NUMBER}.aab"
+          fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mozaik-ustasi-android
-          path: mozaik-ustasi-*.apk
+          path: out/
           if-no-files-found: error
           retention-days: 30
+
+  emulator:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mozaik-ustasi-android
+          path: apk
+
+      - name: Let the emulator use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install and start the app
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash .github/scripts/android-smoke.sh apk
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: android-emulator
+          path: |
+            smoke/
+          if-no-files-found: ignore
+          retention-days: 14

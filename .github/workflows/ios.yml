@@ -1,0 +1,80 @@
+# Builds the iOS app for the simulator on every push to main, checks what is inside it, and
+# starts it on an iPhone simulator. It always shows Google's test ads. The App Store build
+# is made on a Mac in Xcode (README: "iOS"), because it needs the Apple signing certificate.
+name: iOS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build the game
+        run: npm run build:native
+
+      - name: Create and harden the iOS project
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          npx cap add ios
+          npx @capacitor/assets generate --ios --assetPath assets
+          npx tsx tools/native/configure-ios.ts
+          npx cap sync ios
+
+      - name: Build for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -25
+
+      - name: Check what is in the app
+        run: |
+          app=build/Build/Products/Release-iphonesimulator/App.app
+          fail() { echo "::error::$1"; exit 1; }
+          plist=$(plutil -p "$app/Info.plist")
+          grep -E "GADApplicationIdentifier|NSUserTrackingUsageDescription|ITSAppUsesNonExemptEncryption|SKAdNetworkIdentifier" <<<"$plist"
+          grep -q GADApplicationIdentifier <<<"$plist" || fail "no AdMob app id"
+          grep -q NSUserTrackingUsageDescription <<<"$plist" || fail "no tracking prompt text"
+          if grep -q NSAppTransportSecurity <<<"$plist"; then fail "App Transport Security has exceptions"; fi
+          for locale in en tr es pt de fr ru ar; do
+            test -f "$app/$locale.lproj/InfoPlist.strings" || fail "no $locale tracking prompt"
+          done
+          grep -q Content-Security-Policy "$app/public/index.html" || fail "the page has no content security policy"
+          if [ -e "$app/public/sw.js" ]; then fail "the web build's service worker is in the app"; fi
+          if grep -rq __mozaikTest "$app/public/assets"; then fail "test hooks are in the app"; fi
+          echo "app checks passed"
+
+      - name: Start it on an iPhone simulator
+        run: bash .github/scripts/ios-smoke.sh build/Build/Products/Release-iphonesimulator/App.app
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ios-simulator
+          path: smoke/
+          if-no-files-found: ignore
+          retention-days: 14
