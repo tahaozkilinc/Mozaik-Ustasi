@@ -13,7 +13,7 @@ import { isSegmentPainted } from '../../core/reveal';
 import { cellCenter, cellGeometry, drawMosaic, type MosaicSource } from '../../ui/art/mosaicArt';
 import { roundRectPath } from '../../ui/art/shapes';
 import { TileArt } from '../../ui/art/tileArt';
-import { FONT_FAMILY, PALETTE, tileShades, withAlpha } from '../../ui/theme';
+import { FONT_FAMILY, mix, PALETTE, tileShades, withAlpha } from '../../ui/theme';
 import { computeGameLayout, VISIBLE_LOWER_LAYERS, type GameLayout, type Point } from './layout';
 import { Particles } from './particles';
 import { ease, quadraticPoint } from './tween';
@@ -38,6 +38,8 @@ export interface GameViewOptions {
 interface Popup {
   readonly kind: 'combo' | 'points';
   readonly text: string;
+  /** For a combo: its count, which picks the ribbon's colour. */
+  readonly level?: number;
   readonly x: number;
   readonly y: number;
   readonly start: number;
@@ -98,6 +100,14 @@ const BASKET_TILE_RATIO = 0.86;
 const FLIGHT_LIFT = 60;
 const MAX_FRAME_SECONDS = 0.05;
 const HINT_INSET = 14;
+/** Each step of a combo has its glaze: turquoise, cobalt, saffron, then coral. */
+function comboColor(count: number): string {
+  if (count >= 5) return PALETTE.coral;
+  if (count === 4) return PALETTE.saffron;
+  if (count === 3) return PALETTE.cobalt;
+  return PALETTE.turquoise;
+}
+
 /** Triples that lift off within this long of each other build a combo. */
 const COMBO_WINDOW_MS = 3200;
 const POPUP_MS = 1000;
@@ -691,11 +701,23 @@ export class GameView {
       this.popups.push({
         kind: 'combo',
         text: this.options.comboLabel(this.combo),
+        level: this.combo,
         x: group.mergePoint.x,
         y: group.mergePoint.y - layout.slot * 0.5,
         start: this.now,
         color: shades.base,
       });
+      // Sparks fly off the combo medallion as its count goes up.
+      const { x: hx, y: hy, w: hw } = layout.hourglass;
+      const tier = comboColor(this.combo);
+      this.particles.burst(
+        hx + hw,
+        hy,
+        [tier, mix(tier, PALETTE.white, 0.5), PALETTE.saffron],
+        6 + Math.min(5, this.combo) * 2,
+        170,
+        layout.slot * 0.08,
+      );
       this.kick(TRAUMA.triple + TRAUMA.comboStep * Math.min(5, this.combo));
       this.options.onCue('combo', this.combo);
     } else {
@@ -856,13 +878,57 @@ export class GameView {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.lineJoin = 'round';
-      ctx.lineWidth = Math.max(3, size * 0.22);
+      if (popup.kind === 'combo') this.drawRibbon(ctx.measureText(popup.text).width, size, popup);
+      ctx.lineWidth = Math.max(3, size * (popup.kind === 'combo' ? 0.16 : 0.22));
       ctx.strokeStyle = PALETTE.navy;
       ctx.strokeText(popup.text, 0, 0);
-      ctx.fillStyle = popup.kind === 'combo' ? PALETTE.saffron : PALETTE.creamLight;
+      ctx.fillStyle = popup.kind === 'combo' ? PALETTE.creamLight : PALETTE.creamLight;
       ctx.fillText(popup.text, 0, 0);
       ctx.restore();
     }
+  }
+
+  /** A glazed ribbon behind a combo's words, with folded ends, in its tier's colour. */
+  private drawRibbon(textWidth: number, size: number, popup: Popup): void {
+    const ctx = this.ctx;
+    const color = comboColor(popup.level ?? 2);
+    const w = textWidth + size * 1.3;
+    const h = size * 1.3;
+    const tail = size * 0.6;
+    // Folded tails tucked behind the band.
+    ctx.fillStyle = mix(color, PALETTE.navy, 0.4);
+    for (const side of [-1, 1] as const) {
+      const ex = side * (w / 2 + tail * 0.9);
+      ctx.beginPath();
+      ctx.moveTo(side * (w / 2 - tail * 0.3), -h * 0.28);
+      ctx.lineTo(ex, -h * 0.28);
+      ctx.lineTo(ex - side * tail * 0.45, h * 0.2);
+      ctx.lineTo(ex, h * 0.68);
+      ctx.lineTo(side * (w / 2 - tail * 0.3), h * 0.68);
+      ctx.closePath();
+      ctx.fill();
+    }
+    const band = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+    band.addColorStop(0, mix(color, PALETTE.white, 0.28));
+    band.addColorStop(1, color);
+    ctx.fillStyle = band;
+    ctx.beginPath();
+    ctx.moveTo(-w / 2, -h / 2);
+    ctx.quadraticCurveTo(0, -h / 2 - size * 0.18, w / 2, -h / 2);
+    ctx.lineTo(w / 2, h / 2);
+    ctx.quadraticCurveTo(0, h / 2 - size * 0.18, -w / 2, h / 2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = PALETTE.navy;
+    ctx.lineWidth = Math.max(1.5, size * 0.07);
+    ctx.stroke();
+    // A gold thread along the band.
+    ctx.strokeStyle = withAlpha(PALETTE.saffron, 0.9);
+    ctx.lineWidth = Math.max(1, size * 0.04);
+    ctx.beginPath();
+    ctx.moveTo(-w / 2 + size * 0.2, -h / 2 + size * 0.16);
+    ctx.quadraticCurveTo(0, -h / 2 - size * 0.02, w / 2 - size * 0.2, -h / 2 + size * 0.16);
+    ctx.stroke();
   }
 
   /** A warm red breath at the screen edges while only one basket slot is left. */
@@ -1083,116 +1149,274 @@ export class GameView {
     const { top, angle, flowing, pulse } = this.hourglassState();
     const cx = x + w / 2;
     const cy = y + h / 2;
-    const cap = Math.max(3, h * 0.09);
-    const bulb = h / 2 - cap - 1;
-    const half = w * 0.42;
-    const neck = Math.max(1.2, w * 0.06);
+    const running = flowing && this.combo >= 2;
+    // The last stretch of the window: the sand reddens, the glass glows and trembles.
+    const urgency = flowing ? clamp01((0.32 - top) / 0.32) : 0;
+    const tier = comboColor(this.combo);
+
+    if (running) {
+      const throb = urgency > 0 ? 0.5 + 0.5 * Math.sin(this.now / 110) : 0;
+      const glowColor = urgency > 0 ? PALETTE.coral : tier;
+      const glow = ctx.createRadialGradient(cx, cy, h * 0.1, cx, cy, h * 0.78);
+      glow.addColorStop(0, withAlpha(glowColor, 0.34 + 0.22 * urgency * throb));
+      glow.addColorStop(1, withAlpha(glowColor, 0));
+      ctx.fillStyle = glow;
+      ctx.fillRect(cx - h, cy - h, h * 2, h * 2);
+    }
+
+    const cap = Math.max(4, h * 0.12);
+    const bulb = h / 2 - cap;
+    const half = w * 0.34;
+    const neck = Math.max(1.4, w * 0.055);
+    const wobble = urgency > 0 ? Math.sin(this.now / 38) * 0.06 * urgency : 0;
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.rotate(angle);
+    ctx.rotate(angle + wobble);
     ctx.scale(pulse, pulse);
-    ctx.globalAlpha = flowing || angle > 0 ? 1 : 0.62;
+    ctx.globalAlpha = flowing || angle > 0 ? 1 : 0.72;
 
     const glass = (sign: 1 | -1): void => {
       ctx.beginPath();
       ctx.moveTo(-half, sign * bulb);
-      ctx.bezierCurveTo(-half, sign * bulb * 0.35, -neck, sign * bulb * 0.18, -neck, 0);
+      ctx.bezierCurveTo(-half * 1.02, sign * bulb * 0.42, -neck, sign * bulb * 0.22, -neck, 0);
       ctx.lineTo(neck, 0);
-      ctx.bezierCurveTo(neck, sign * bulb * 0.18, half, sign * bulb * 0.35, half, sign * bulb);
+      ctx.bezierCurveTo(
+        neck,
+        sign * bulb * 0.22,
+        half * 1.02,
+        sign * bulb * 0.42,
+        half,
+        sign * bulb,
+      );
       ctx.closePath();
     };
 
-    // Glass.
+    // Glass, faintly tinted and lighter at its edges.
+    const pane = ctx.createLinearGradient(-half, 0, half, 0);
+    pane.addColorStop(0, withAlpha(PALETTE.white, 0.62));
+    pane.addColorStop(0.45, withAlpha(mix(PALETTE.turquoise, PALETTE.white, 0.75), 0.4));
+    pane.addColorStop(1, withAlpha(PALETTE.white, 0.55));
     for (const sign of [-1, 1] as const) {
       glass(sign);
-      ctx.fillStyle = withAlpha(PALETTE.white, 0.5);
+      ctx.fillStyle = pane;
       ctx.fill();
     }
-    // Sand above: its surface sinks toward the neck as time runs out.
-    const sand = PALETTE.saffron;
+
+    // Sand: saffron, warming to coral as the time runs out.
+    const grain = mix(PALETTE.saffron, PALETTE.coral, urgency * 0.75);
+    const sandFill = (from: number, to: number): CanvasGradient => {
+      const g = ctx.createLinearGradient(0, from, 0, to);
+      g.addColorStop(0, mix(grain, PALETTE.white, 0.22));
+      g.addColorStop(1, mix(grain, PALETTE.navy, 0.18));
+      return g;
+    };
+    const fallen = 1 - top;
+    const moundHeight = bulb * Math.sqrt(fallen) * 0.86;
+    const moundPeak = bulb - moundHeight * 1.12;
     if (top > 0.01) {
       ctx.save();
       glass(-1);
       ctx.clip();
-      ctx.fillStyle = sand;
-      const surface = -bulb * Math.sqrt(top) * 0.92;
-      ctx.fillRect(-half, surface, half * 2, -surface + 0.5);
+      const surface = -bulb * Math.sqrt(top) * 0.9;
+      // While it runs, the surface dips into a funnel over the neck.
+      const dip = flowing ? Math.min(-surface * 0.55, bulb * 0.2) : 0;
+      ctx.beginPath();
+      ctx.moveTo(-half * 1.1, surface);
+      ctx.quadraticCurveTo(-half * 0.25, surface, 0, surface + dip);
+      ctx.quadraticCurveTo(half * 0.25, surface, half * 1.1, surface);
+      ctx.lineTo(half * 1.1, 1);
+      ctx.lineTo(-half * 1.1, 1);
+      ctx.closePath();
+      ctx.fillStyle = sandFill(surface, 0);
+      ctx.fill();
       ctx.restore();
     }
-    // Sand below: a mound that grows from the floor.
-    const fallen = 1 - top;
     if (fallen > 0.01) {
       ctx.save();
       glass(1);
       ctx.clip();
-      ctx.fillStyle = sand;
-      const height = bulb * Math.sqrt(fallen) * 0.9;
-      const base = bulb;
       ctx.beginPath();
-      ctx.moveTo(-half, base);
-      ctx.lineTo(-half, base - height * 0.55);
-      ctx.quadraticCurveTo(0, base - height * 1.25, half, base - height * 0.55);
-      ctx.lineTo(half, base);
+      ctx.moveTo(-half * 1.1, bulb);
+      ctx.lineTo(-half * 1.1, bulb - moundHeight * 0.4);
+      ctx.quadraticCurveTo(-half * 0.3, moundPeak + moundHeight * 0.12, 0, moundPeak);
+      ctx.quadraticCurveTo(
+        half * 0.3,
+        moundPeak + moundHeight * 0.12,
+        half * 1.1,
+        bulb - moundHeight * 0.4,
+      );
+      ctx.lineTo(half * 1.1, bulb);
       ctx.closePath();
+      ctx.fillStyle = sandFill(moundPeak, bulb);
       ctx.fill();
+      // Light on the mound's left slope.
+      ctx.strokeStyle = withAlpha(PALETTE.white, 0.45);
+      ctx.lineWidth = Math.max(0.8, w * 0.03);
+      ctx.beginPath();
+      ctx.moveTo(-half * 0.7, bulb - moundHeight * 0.45);
+      ctx.quadraticCurveTo(-half * 0.25, moundPeak + moundHeight * 0.18, -neck, moundPeak + 1);
+      ctx.stroke();
       ctx.restore();
     }
+    // The falling stream, with grains running down it.
     if (flowing && top > 0.01) {
-      ctx.strokeStyle = sand;
-      ctx.lineWidth = Math.max(1.2, neck * 0.9);
+      const bottom = fallen > 0.01 ? moundPeak : bulb;
+      ctx.strokeStyle = grain;
+      ctx.lineWidth = Math.max(1, neck * 0.8);
       ctx.beginPath();
       ctx.moveTo(0, -1);
-      ctx.lineTo(0, bulb * (1 - Math.sqrt(fallen) * 0.9 * 0.9));
+      ctx.lineTo(0, bottom);
       ctx.stroke();
+      ctx.fillStyle = mix(grain, PALETTE.white, 0.35);
+      for (let k = 0; k < 4; k++) {
+        const t = (this.now / 300 + k / 4) % 1;
+        ctx.beginPath();
+        ctx.arc(
+          (k % 2 ? 0.6 : -0.6) * neck * t,
+          bottom * t,
+          Math.max(0.7, neck * 0.55),
+          0,
+          Math.PI * 2,
+        );
+        ctx.fill();
+      }
     }
     for (const sign of [-1, 1] as const) {
       glass(sign);
-      ctx.strokeStyle = withAlpha(PALETTE.navy, 0.55);
-      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = withAlpha(PALETTE.navy, 0.5);
+      ctx.lineWidth = 1.3;
       ctx.stroke();
     }
-    // Glint on the glass.
-    ctx.strokeStyle = withAlpha(PALETTE.white, 0.9);
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.moveTo(-half * 0.62, -bulb * 0.86);
-    ctx.quadraticCurveTo(-half * 0.66, -bulb * 0.5, -half * 0.3, -bulb * 0.28);
-    ctx.stroke();
-    // Turned posts and caps.
-    ctx.strokeStyle = PALETTE.navy;
-    ctx.lineWidth = Math.max(1.6, w * 0.07);
-    ctx.beginPath();
-    ctx.moveTo(-w / 2 + ctx.lineWidth, -bulb);
-    ctx.lineTo(-w / 2 + ctx.lineWidth, bulb);
-    ctx.moveTo(w / 2 - ctx.lineWidth, -bulb);
-    ctx.lineTo(w / 2 - ctx.lineWidth, bulb);
-    ctx.stroke();
+    // Glints on both bulbs.
+    ctx.strokeStyle = withAlpha(PALETTE.white, 0.92);
+    ctx.lineCap = 'round';
+    ctx.lineWidth = Math.max(1, w * 0.045);
+    for (const sign of [-1, 1] as const) {
+      ctx.beginPath();
+      ctx.moveTo(-half * 0.66, sign * bulb * 0.86);
+      ctx.quadraticCurveTo(-half * 0.72, sign * bulb * 0.52, -half * 0.36, sign * bulb * 0.3);
+      ctx.stroke();
+    }
+
+    // The frame: turned walnut posts with beads, and caps trimmed in brass.
+    const wood = mix(PALETTE.sandDark, PALETTE.navy, 0.42);
+    const woodLight = mix(PALETTE.saffron, PALETTE.sandDark, 0.45);
+    const post = Math.max(2, w * 0.1);
+    for (const side of [-1, 1] as const) {
+      const px = side * (w / 2 - post * 0.75);
+      const grad = ctx.createLinearGradient(px - post / 2, 0, px + post / 2, 0);
+      grad.addColorStop(0, woodLight);
+      grad.addColorStop(1, wood);
+      ctx.fillStyle = grad;
+      ctx.fillRect(px - post / 2, -bulb, post, bulb * 2);
+      for (const at of [-0.5, 0, 0.5]) {
+        ctx.beginPath();
+        ctx.ellipse(px, at * bulb, post * 0.85, post * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
     for (const sign of [-1, 1] as const) {
       const capY = sign === -1 ? -h / 2 : h / 2 - cap;
-      ctx.fillStyle = PALETTE.navy;
+      const capGrad = ctx.createLinearGradient(0, capY, 0, capY + cap);
+      capGrad.addColorStop(0, woodLight);
+      capGrad.addColorStop(1, wood);
+      ctx.fillStyle = capGrad;
       roundRectPath(ctx, -w / 2, capY, w, cap, cap * 0.45);
       ctx.fill();
-      ctx.fillStyle = withAlpha(PALETTE.saffron, 0.9);
-      ctx.fillRect(-w / 2 + 3, capY + cap * 0.35, w - 6, Math.max(1, cap * 0.22));
+      ctx.strokeStyle = withAlpha(PALETTE.navyDeep, 0.5);
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = PALETTE.saffron;
+      ctx.fillRect(-w / 2 + 2, capY + cap * 0.42, w - 4, Math.max(1, cap * 0.18));
     }
     ctx.restore();
 
-    // The running count, once a combo has begun.
-    if (flowing && this.combo >= 2) {
-      const size = Math.max(11, Math.round(w * 0.42));
+    this.drawComboMedallion(layout);
+  }
+
+  /**
+   * The running combo as a glazed star tile pinned to the hourglass: "×3" in the colour
+   * of its tier, popping when it grows, with turning rays from ×4 on.
+   */
+  private drawComboMedallion(layout: GameLayout): void {
+    if (this.combo < 2) return;
+    const elapsed = this.now - this.lastTripleAt;
+    const fade =
+      elapsed <= COMBO_WINDOW_MS ? 1 : 1 - clamp01((elapsed - COMBO_WINDOW_MS) / HOURGLASS_FLIP_MS);
+    if (fade <= 0) return;
+    const ctx = this.ctx;
+    const { x, y, w } = layout.hourglass;
+    const r = Math.max(13, layout.slot * 0.36);
+    // Pinned over the glass's top corner, rising a little out of the basket.
+    const bx = x + w - r * 0.05;
+    const by = y + r * 0.05;
+    const popT = clamp01(elapsed / 420);
+    const scale = popT < 1 ? 0.55 + 0.45 * ease.outBack(popT) : 1;
+    const color = comboColor(this.combo);
+    ctx.save();
+    ctx.globalAlpha = fade;
+    ctx.translate(bx, by);
+    ctx.scale(scale, scale);
+    if (this.combo >= 4) {
       ctx.save();
-      ctx.font = `700 ${size}px ${FONT_FAMILY}`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.lineJoin = 'round';
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = PALETTE.navy;
-      const label = `x${this.combo}`;
-      ctx.strokeText(label, cx, y - size * 0.2);
-      ctx.fillStyle = PALETTE.saffron;
-      ctx.fillText(label, cx, y - size * 0.2);
+      ctx.rotate(this.now / 2200);
+      ctx.fillStyle = withAlpha(PALETTE.saffron, 0.5);
+      ctx.beginPath();
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        ctx.moveTo(Math.cos(a - 0.09) * r * 0.8, Math.sin(a - 0.09) * r * 0.8);
+        ctx.lineTo(Math.cos(a) * r * 1.75, Math.sin(a) * r * 1.75);
+        ctx.lineTo(Math.cos(a + 0.09) * r * 0.8, Math.sin(a + 0.09) * r * 0.8);
+      }
+      ctx.fill();
       ctx.restore();
     }
+    // An eight-pointed star, as on Iznik tiles: two squares turned against each other.
+    const star = (radius: number): void => {
+      ctx.beginPath();
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2 - Math.PI / 2;
+        const rr = i % 2 === 0 ? radius : radius * 0.78;
+        if (i === 0) ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+        else ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+      }
+      ctx.closePath();
+    };
+    ctx.shadowColor = withAlpha(PALETTE.navyDeep, 0.35);
+    ctx.shadowBlur = 4;
+    ctx.shadowOffsetY = 1.5;
+    star(r);
+    ctx.fillStyle = PALETTE.navy;
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    star(r * 0.86);
+    const glaze = ctx.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.1, 0, 0, r);
+    glaze.addColorStop(0, mix(color, PALETTE.white, 0.45));
+    glaze.addColorStop(1, color);
+    ctx.fillStyle = glaze;
+    ctx.fill();
+    // The time left as a thin bright ring around the count.
+    const left = clamp01(1 - elapsed / COMBO_WINDOW_MS);
+    if (left > 0) {
+      ctx.strokeStyle = withAlpha(PALETTE.white, 0.85);
+      ctx.lineWidth = Math.max(1.4, r * 0.09);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.6, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left);
+      ctx.stroke();
+    }
+    const size = Math.round(r * (this.combo >= 10 ? 0.62 : 0.78));
+    ctx.font = `700 ${size}px ${FONT_FAMILY}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = Math.max(2.5, size * 0.24);
+    ctx.strokeStyle = PALETTE.navy;
+    const label = `\u00d7${this.combo}`;
+    ctx.strokeText(label, 0, size * 0.04);
+    ctx.fillStyle = PALETTE.creamLight;
+    ctx.fillText(label, 0, size * 0.04);
+    ctx.restore();
   }
 
   private drawSprites(layout: GameLayout): void {

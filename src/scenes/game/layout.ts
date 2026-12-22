@@ -51,7 +51,7 @@ const PEEK_RATIO = 0.11;
 const EDGE_RATIO = 0.1;
 const MOSAIC_SHARE = 0.52;
 /** Hourglass width as a share of a slot, and the gap between it and the first slot. */
-const HOURGLASS_RATIO = 0.62;
+const HOURGLASS_RATIO = 0.8;
 const HOURGLASS_GAP = 8;
 
 /** Vertical room one stack needs: the tile, its fired edge, and the peeking lower layers. */
