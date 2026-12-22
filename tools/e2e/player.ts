@@ -1,5 +1,5 @@
 import type { Page } from 'playwright';
-import type { GameState } from '../../src/core/game';
+import { canTake, createGame, tapStack as tapGame, type GameState } from '../../src/core/game';
 import type { RevealMode } from '../../src/core/level';
 import { dailyLevel } from '../../src/core/daily';
 import { prepareLevel, type LevelDefinition } from '../../src/core/level';
@@ -75,7 +75,8 @@ export async function playToLose(page: Page): Promise<number> {
     let bestScore = Infinity;
     state.stacks.forEach((stack, index) => {
       const top = stack[stack.length - 1];
-      if (!top) return;
+      // A sealed tile cannot be taken: tapping it would never end the game.
+      if (!top || !canTake(state, index)) return;
       const score = inBasket.get(top.color) ?? 0;
       if (score < bestScore) {
         bestScore = score;
@@ -86,4 +87,40 @@ export async function playToLose(page: Page): Promise<number> {
     await tapStack(page, best);
     taps++;
   }
+}
+
+/**
+ * Taps that let a cracked tile run out: never touch the stack the crack sits on, and look
+ * ahead (triples first) so the basket does not fill before the crack does. Worked out here
+ * with the game's own rules, so the browser can replay it; null when no such line exists.
+ */
+export function crackingMoves(levelNumber: number): number[] | null {
+  const definition = levels.find((level) => level.number === levelNumber);
+  if (!definition) throw new Error(`level ${levelNumber} missing`);
+  const start = createGame(prepareLevel(definition), 'classic');
+  const crackStacks = new Set(
+    start.stacks.flatMap((stack, index) =>
+      stack.some((t) => t.crack !== undefined) ? [index] : [],
+    ),
+  );
+  let budget = 200_000;
+  const search = (state: GameState, moves: number[]): number[] | null => {
+    if (state.status === 'lost') return state.lossReason === 'cracked' ? moves : null;
+    if (state.status !== 'playing' || --budget <= 0) return null;
+    const inBasket = new Map<number, number>();
+    for (const entry of state.basket)
+      inBasket.set(entry.tile.color, (inBasket.get(entry.tile.color) ?? 0) + 1);
+    const options = state.stacks
+      .map((stack, index) => ({ index, top: stack[stack.length - 1] }))
+      .filter(({ index, top }) => top && !crackStacks.has(index) && canTake(state, index))
+      .sort((a, b) => (inBasket.get(b.top!.color) ?? 0) - (inBasket.get(a.top!.color) ?? 0));
+    for (const { index } of options) {
+      const next = tapGame(state, index);
+      if (!next) continue;
+      const found = search(next.state, [...moves, index]);
+      if (found) return found;
+    }
+    return null;
+  };
+  return search(start, []);
 }

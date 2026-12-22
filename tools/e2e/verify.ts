@@ -3,7 +3,11 @@ import { join } from 'node:path';
 import { chromium, devices, type Browser, type BrowserContextOptions, type Page } from 'playwright';
 import { build, preview } from 'vite';
 import { BOOSTER_KINDS } from '../../src/core/boosters';
-import type { RevealMode } from '../../src/core/level';
+import { crackLeft } from '../../src/core/game';
+import { MARK_INTRO_LEVEL, type RevealMode } from '../../src/core/level';
+import { CRACK_REPAIR_TAPS } from '../../src/core/boosters';
+import { GOLD_TILE_COINS } from '../../src/core/tips';
+import { LEVEL_REWARD_COINS } from '../../src/core/economy';
 import { createDefaultSave, type SaveData } from '../../src/core/save';
 import { dateKey } from '../../src/core/daily';
 import { CHEST_REWARDS, DAILY_GIFTS } from '../../src/core/rewards';
@@ -11,6 +15,7 @@ import { readLevels } from '../levelFiles';
 import { LOCALES } from '../../src/i18n';
 import { findLayoutProblems } from './checks';
 import {
+  crackingMoves,
   dailySolution,
   gameState,
   playMoves,
@@ -60,6 +65,8 @@ const CURATED = new Set([
   'booster-offer',
   'screen-cities',
   'home-world-city',
+  'tip-seal',
+  'crack-urgent',
 ]);
 
 interface Outcome {
@@ -157,6 +164,18 @@ async function waitForLevel(page: Page, number: number): Promise<void> {
     timeout: UI_TIMEOUT_MS,
   });
   await page.waitForTimeout(300);
+  await dismissTips(page);
+}
+
+/** Cards for a new tile or booster open with the level; each is read and closed. */
+async function dismissTips(page: Page): Promise<string[]> {
+  const titles: string[] = [];
+  while ((await page.getByTestId('tip-dialog').count()) > 0) {
+    titles.push(await page.getByTestId('tip-dialog').locator('h2').innerText());
+    await page.getByTestId('tip-ok').click();
+    await page.waitForTimeout(300);
+  }
+  return titles;
 }
 
 async function winLevel(
@@ -504,6 +523,7 @@ async function localeSweep(browser: Browser, url: string): Promise<void> {
       ...save,
       settings: { ...save.settings, language: locale },
       boosters: Object.fromEntries(BOOSTER_KINDS.map((kind) => [kind, 0])) as SaveData['boosters'],
+      completedLevels: levelsUpTo(MARK_INTRO_LEVEL.gold - 1),
     }));
     await page.getByTestId('play').waitFor({ timeout: UI_TIMEOUT_MS });
     await page.waitForTimeout(ENTRANCE_MS);
@@ -516,7 +536,11 @@ async function localeSweep(browser: Browser, url: string): Promise<void> {
       await page.getByTestId('back').click();
     }
     await page.getByTestId('play').click();
-    await waitForLevel(page, 1);
+    await page.getByTestId('tip-dialog').waitFor({ timeout: UI_TIMEOUT_MS });
+    await page.waitForTimeout(ENTRANCE_MS);
+    await layoutCheck(page, `${locale} tip card`);
+    await shot(page, 'locales', `${locale}-tip`);
+    await waitForLevel(page, MARK_INTRO_LEVEL.gold);
     await layoutCheck(page, `${locale} game`);
     await page.getByTestId('booster-shuffle').click();
     await page.getByTestId('booster-dialog').waitFor({ timeout: UI_TIMEOUT_MS });
@@ -744,6 +768,103 @@ async function phoneBuildRun(browser: Browser): Promise<void> {
   }
 }
 
+const levelsUpTo = (n: number): number[] => Array.from({ length: n }, (_, i) => i + 1);
+
+/**
+ * Special tiles in the browser: each opens with its card, gold pays on the win, a seal turns
+ * a tap away, and a crack that runs out ends the level until a rescue mends it.
+ */
+async function specialTilesRun(browser: Browser, url: string): Promise<void> {
+  const device = PRIMARY.name;
+  const page = await openPage(browser, PRIMARY.options);
+
+  // Gold: four gilded tiles on the first board that has them, each paying on the win.
+  const goldLevel = MARK_INTRO_LEVEL.gold;
+  await seedSave(page, url, (save) => ({
+    ...save,
+    completedLevels: levelsUpTo(goldLevel - 1),
+    seenTips: ['mark.gold'],
+  }));
+  const coinsBefore = (await readSave(page)).coins;
+  await page.getByTestId('play').click();
+  await waitForLevel(page, goldLevel);
+  const golden = (await gameState(page)).stacks.flat().filter((tile) => tile.gold).length;
+  await shot(page, device, 'gold-board');
+  await playMoves(page, solution(goldLevel, 'classic'));
+  await page.getByTestId('win-dialog').waitFor({ timeout: UI_TIMEOUT_MS });
+  const definition = readLevels().find((level) => level.number === goldLevel)!;
+  const paid = (await readSave(page)).coins - coinsBefore;
+  record(
+    `L${goldLevel}: gold tiles pay ${GOLD_TILE_COINS} coins each on the win`,
+    golden > 0 && paid === LEVEL_REWARD_COINS[definition.difficulty] + golden * GOLD_TILE_COINS,
+    `${golden} gold, +${paid}`,
+  );
+
+  // Seal: the card comes first, then a sealed top tile refuses the tap and says why.
+  const sealLevel = MARK_INTRO_LEVEL.seal;
+  await seedSave(page, url, (save) => ({
+    ...save,
+    completedLevels: levelsUpTo(sealLevel - 1),
+  }));
+  await page.getByTestId('play').click();
+  await page.getByTestId('tip-dialog').waitFor({ timeout: UI_TIMEOUT_MS });
+  await page.waitForTimeout(ENTRANCE_MS);
+  await shot(page, device, 'tip-seal', true);
+  await layoutCheck(page, 'tip card');
+  await waitForLevel(page, sealLevel);
+  record('the card is remembered once read', (await readSave(page)).seenTips.includes('mark.seal'));
+  const before = await gameState(page);
+  const sealed = before.stacks.findIndex((stack) => (stack.at(-1)?.seal ?? 0) > 0);
+  if (sealed >= 0) await tapStack(page, sealed);
+  await page.waitForTimeout(200);
+  record(
+    'a sealed tile cannot be taken, and the banner says what opens it',
+    sealed >= 0 &&
+      (await gameState(page)).moves === before.moves &&
+      (await page.getByTestId('hint').isVisible()),
+  );
+  await shot(page, device, 'seal-board');
+  await playMoves(page, solution(sealLevel, 'classic'));
+  await page.getByTestId('win-dialog').waitFor({ timeout: UI_TIMEOUT_MS });
+  record(`L${sealLevel}: won once the seal opened`, (await gameState(page)).status === 'won');
+
+  // Crack: leave the cracked tile alone until its count runs out, then mend it.
+  const crackLevel = MARK_INTRO_LEVEL.crack;
+  await seedSave(page, url, (save) => ({
+    ...save,
+    completedLevels: levelsUpTo(crackLevel - 1),
+    seenTips: ['mark.crack'],
+  }));
+  await page.getByTestId('play').click();
+  await waitForLevel(page, crackLevel);
+  const moves = crackingMoves(crackLevel);
+  if (!moves) {
+    record(`L${crackLevel}: found a line that lets the crack run out`, false);
+  } else {
+    await playMoves(page, moves.slice(0, -2));
+    await waitSettled(page);
+    await shot(page, device, 'crack-urgent', true);
+    await playMoves(page, moves.slice(-2));
+    await page.getByTestId('fail-dialog').waitFor({ timeout: UI_TIMEOUT_MS });
+    const lost = await gameState(page);
+    record('a crack that runs out ends the level', lost.lossReason === 'cracked');
+    await page.waitForTimeout(ENTRANCE_MS);
+    await shot(page, device, 'fail-cracked');
+    await layoutCheck(page, 'fail cracked');
+    await page.getByTestId('fail-ad').click();
+    await page.getByTestId('fake-ad').waitFor({ state: 'detached', timeout: UI_TIMEOUT_MS });
+    await waitSettled(page);
+    const mended = await gameState(page);
+    const left = Math.min(...mended.stacks.flat().map((tile) => crackLeft(mended, tile)));
+    record(
+      'a rescue mends the crack and play goes on',
+      mended.status === 'playing' && left === CRACK_REPAIR_TAPS,
+      `${left} taps left`,
+    );
+  }
+  await page.context().close();
+}
+
 async function main(): Promise<void> {
   if (!existsSync('dist/index.html')) throw new Error('run npm run build first');
   rmSync(OUT_DIR, { recursive: true, force: true });
@@ -765,6 +886,7 @@ async function main(): Promise<void> {
     await localeSweep(browser, url);
     await slideOffRun(browser, url);
     await goalsRun(browser, url);
+    await specialTilesRun(browser, url);
     await phoneBuildRun(browser);
   } catch (error) {
     record(
