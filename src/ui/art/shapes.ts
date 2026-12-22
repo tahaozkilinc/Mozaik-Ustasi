@@ -6,7 +6,8 @@ export function roundRectPath(
   h: number,
   r: number,
 ): void {
-  const radius = Math.min(r, w / 2, h / 2);
+  // Never negative: a shrinking sprite can ask for a box smaller than its inset.
+  const radius = Math.max(0, Math.min(r, w / 2, h / 2));
   ctx.beginPath();
   ctx.moveTo(x + radius, y);
   ctx.arcTo(x + w, y, x + w, y + h, radius);

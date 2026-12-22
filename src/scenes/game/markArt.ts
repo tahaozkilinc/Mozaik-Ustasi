@@ -27,6 +27,8 @@ export function drawGoldRim(
   time: number,
   faded = false,
 ): void {
+  // A tile shrinking into the basket gets too small for a rim.
+  if (size < 6) return;
   const f = face(cx, cy, size);
   ctx.save();
   ctx.lineWidth = Math.max(2, size * (faded ? 0.06 : 0.085));
