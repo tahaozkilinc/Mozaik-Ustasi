@@ -254,18 +254,50 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
     if (state.status === 'won' || state.status === 'lost') void settleOutcome();
   };
 
-  const onPointerDown = (event: PointerEvent): void => {
-    if (finished || ctx.dialogs.isOpen || state.status !== 'playing') return;
+  // A tile is taken when the finger lifts, not when it lands: touching a tile and sliding
+  // off it before lifting changes nothing, so a wrong touch can always be taken back.
+  let press: { pointer: number; stack: number } | null = null;
+  const stackUnder = (event: PointerEvent): number => {
     const rect = canvas.getBoundingClientRect();
-    const stack = view.hitStack(event.clientX - rect.left, event.clientY - rect.top);
+    return view.hitStack(event.clientX - rect.left, event.clientY - rect.top);
+  };
+  const canPlay = (): boolean => !finished && !ctx.dialogs.isOpen && state.status === 'playing';
+  const release = (): void => {
+    press = null;
+    view.setPressed(-1);
+  };
+  const onPointerDown = (event: PointerEvent): void => {
+    if (press || !canPlay()) return;
+    const stack = stackUnder(event);
     if (stack < 0) return;
+    press = { pointer: event.pointerId, stack };
+    view.setPressed(stack);
+    // Keep hearing this finger even if it slides off the canvas.
+    canvas.setPointerCapture?.(event.pointerId);
+  };
+  const onPointerMove = (event: PointerEvent): void => {
+    if (!press || event.pointerId !== press.pointer) return;
+    view.setPressed(stackUnder(event) === press.stack ? press.stack : -1);
+  };
+  const onPointerUp = (event: PointerEvent): void => {
+    if (!press || event.pointerId !== press.pointer) return;
+    const { stack } = press;
+    release();
+    if (stackUnder(event) !== stack || !canPlay()) return;
     const transition = tapStack(state, stack);
     if (!transition) return;
     if (guide[state.moves] !== stack) guideOnTrack = false;
     commit(transition);
     updateGuide();
   };
+  const onPointerCancel = (event: PointerEvent): void => {
+    if (press && event.pointerId === press.pointer) release();
+  };
   canvas.addEventListener('pointerdown', onPointerDown);
+  canvas.addEventListener('pointermove', onPointerMove);
+  canvas.addEventListener('pointerup', onPointerUp);
+  canvas.addEventListener('pointercancel', onPointerCancel);
+  canvas.addEventListener('lostpointercapture', onPointerCancel);
 
   async function useBooster(kind: BoosterKind): Promise<void> {
     const button = boosterButtons.get(kind);
@@ -451,6 +483,10 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
       finished = true;
       resizeObserver.disconnect();
       canvas.removeEventListener('pointerdown', onPointerDown);
+      canvas.removeEventListener('pointermove', onPointerMove);
+      canvas.removeEventListener('pointerup', onPointerUp);
+      canvas.removeEventListener('pointercancel', onPointerCancel);
+      canvas.removeEventListener('lostpointercapture', onPointerCancel);
       view.destroy();
       hint.destroy();
       stopWorld();

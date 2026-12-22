@@ -501,6 +501,42 @@ async function localeSweep(browser: Browser, url: string): Promise<void> {
   }
 }
 
+/** A finger that lands on a tile and slides off before lifting takes nothing. */
+async function slideOffRun(browser: Browser, url: string): Promise<void> {
+  const page = await openPage(browser, PRIMARY.options);
+  await page.goto(url);
+  await page.getByTestId('play').click();
+  await waitSettled(page);
+  const first = solution(1, 'classic')[0]!;
+  const point = await page.evaluate((index) => window.__mozaikTest?.game()?.tapPoint(index), first);
+  if (!point) throw new Error('no tile to press');
+  const session = await page.context().newCDPSession(page);
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', x: number, y: number) =>
+    session.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: type === 'touchEnd' ? [] : [{ x, y }],
+    });
+  await touch('touchStart', point.x, point.y);
+  await touch('touchMove', point.x, point.y - 160);
+  await touch('touchMove', point.x, point.y - 320);
+  await touch('touchEnd', point.x, point.y - 320);
+  await page.waitForTimeout(300);
+  const afterSlide = (await gameState(page)).moves;
+  record('touch, slide off and lift takes no tile', afterSlide === 0, `moves ${afterSlide}`);
+  await touch('touchStart', point.x, point.y);
+  await touch('touchMove', point.x, point.y - 160);
+  await touch('touchMove', point.x, point.y);
+  await touch('touchEnd', point.x, point.y);
+  await page.waitForTimeout(300);
+  const afterReturn = (await gameState(page)).moves;
+  record(
+    'sliding back onto the tile before lifting takes it',
+    afterReturn === 1,
+    `moves ${afterReturn}`,
+  );
+  await page.context().close();
+}
+
 const PHONE_DIR = 'artifacts/phone-dist';
 
 /** The phone bundle (vite --mode native) carries none of the development tools. */
@@ -575,6 +611,7 @@ async function main(): Promise<void> {
     await dailyRun(browser, url);
     await worldRun(browser, url);
     await localeSweep(browser, url);
+    await slideOffRun(browser, url);
     await phoneBuildRun(browser);
   } catch (error) {
     record(

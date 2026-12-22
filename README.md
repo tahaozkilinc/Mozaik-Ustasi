@@ -116,6 +116,7 @@ Müzik dosya değil: `src/services/audio/music/` her çubuğu tema verisinden o 
 - Phaser yerine düz Canvas 2D + DOM: oyun tek bir sahne ve birkaç menü; motor yüklemeden daha küçük ve kontrolü daha kolay.
 - "12. seviyeden sonra reklam arası" ile "ilk 20 seviyede reklam arası yok" çeliştiği için katı olan seçildi: ilk reklam arası 21. seviyeden sonra, en sık 3 seviyede bir, yalnızca reklam hazırsa.
 - orderedReveal varsayılan kapalı; Ayarlar ekranında sürüm yazısına 7 kez dokununca açılan geliştirici menüsünden açılır.
+- Taş, parmak ekrana değince değil kalkınca alınır: dokunulan taş hafifçe içeri basar, parmak taştan kayıp başka yerde kalkarsa hiçbir şey olmaz; yanlış dokunuş böylece geri alınabilir.
 - Sepet dolunca "devam et" bir ekstra yuva verir (ödüllü reklam ya da jeton); sepet en fazla 7 yuvaya çıkar.
 - Usta eli: orderedReveal'da sıradaki rengi, klasikte sepette en çok bulunan rengi tamamlar.
 - Osmanlı şehri "Osmanlı İznik" olarak çizildi.

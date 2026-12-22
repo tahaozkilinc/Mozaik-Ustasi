@@ -111,6 +111,8 @@ function comboColor(count: number): string {
 /** Triples that lift off within this long of each other build a combo. */
 const COMBO_WINDOW_MS = 3200;
 const POPUP_MS = 1000;
+/** A touched tile sinks to this size until the finger lifts (or slides away). */
+const PRESSED_SCALE = 0.9;
 /** The hourglass turns over this fast once the combo window has run out. */
 const HOURGLASS_FLIP_MS = 650;
 const HOURGLASS_REFILL_MS = 220;
@@ -150,6 +152,8 @@ export class GameView {
   private finaleStart: number | null = null;
   private capacityPopStart = -Infinity;
   private hintStack = -1;
+  /** The stack under a finger that has not lifted yet; its top tile sinks a little. */
+  private pressedStack = -1;
   private trauma = 0;
   private combo = 0;
   private best = 0;
@@ -243,6 +247,12 @@ export class GameView {
   /** Longest run of quick triples this attempt. */
   get bestCombo(): number {
     return this.best;
+  }
+
+  setPressed(stackIndex: number): void {
+    if (this.pressedStack === stackIndex) return;
+    this.pressedStack = stackIndex;
+    this.invalidate();
   }
 
   setHint(stackIndex: number): void {
@@ -1036,7 +1046,22 @@ export class GameView {
       }
       const top = visible[visible.length - 1];
       const topName = top ? this.palette[top.color] : undefined;
-      if (topName) this.tiles.draw(ctx, topName, center.x, center.y, tile, 'top', transform);
+      if (topName) {
+        const pressed = index === this.pressedStack;
+        const press = pressed ? PRESSED_SCALE : 1;
+        this.tiles.draw(
+          ctx,
+          topName,
+          center.x,
+          center.y + (pressed ? tile * 0.04 : 0),
+          tile,
+          'top',
+          {
+            scaleX: scale * press,
+            scaleY: scale * press,
+          },
+        );
+      }
 
       const hidden = visible.length - 1 - lower;
       if (hidden > 0 && scale > 0.5) {
