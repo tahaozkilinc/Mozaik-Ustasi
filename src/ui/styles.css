@@ -596,21 +596,25 @@ button {
 
 /* Text set on the sky changes ink with it. */
 .home[data-phase='night'] .home-hero,
-.home[data-phase='night'] .home-bar .wordmark {
+.home[data-phase='night'] .home-bar .wordmark,
+.home[data-phase='dusk'] .home-hero,
+.home[data-phase='dusk'] .home-bar .wordmark {
   color: var(--cream-light);
 }
 
-.home[data-phase='night'] .piece-track span {
+.home[data-phase='dusk'] .home-hero .hero-name,
+.home[data-phase='dusk'] .home-bar .wordmark {
+  text-shadow: 0 1px 6px color-mix(in srgb, var(--navy-deep) 45%, transparent);
+}
+
+.home[data-phase='night'] .piece-track span,
+.home[data-phase='dusk'] .piece-track span {
   border-color: var(--cream-light);
 }
 
 .home[data-phase='night'] .hero-country,
 .home[data-phase='dusk'] .hero-country {
   filter: brightness(1.6) saturate(0.8);
-}
-
-.home[data-phase='dusk'] .home-hero .hero-name {
-  text-shadow: 0 1px 0 color-mix(in srgb, var(--cream-light) 40%, transparent);
 }
 
 /* Stars twinkle; birds and volcano smoke drift. All of it stops for reduced motion. */
