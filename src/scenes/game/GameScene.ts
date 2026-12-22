@@ -1,11 +1,24 @@
 import type { AppContext } from '../../app/context';
 import type { Scene } from '../../app/routes';
 import { registerGameProbe } from '../../app/testHooks';
-import { addExtraSlot, applyBooster, BOOSTER_KINDS, type BoosterKind } from '../../core/boosters';
-import { MAX_BASKET_CAPACITY, TRIPLE_SIZE } from '../../core/constants';
+import {
+  applyBooster,
+  BOOSTER_KINDS,
+  canRescue,
+  rescue,
+  type BoosterKind,
+} from '../../core/boosters';
+import { TRIPLE_SIZE } from '../../core/constants';
 import { dailyLevel, dateKey } from '../../core/daily';
 import { BOOSTER_PRICES, DAILY_REWARD_COINS, LEVEL_REWARD_COINS } from '../../core/economy';
-import { createGame, tapStack, type GameState, type Transition } from '../../core/game';
+import {
+  canTake,
+  createGame,
+  sealLeft,
+  tapStack,
+  type GameState,
+  type Transition,
+} from '../../core/game';
 import {
   prepareLevel,
   VEILED_FROM_LEVEL,
@@ -17,7 +30,9 @@ import { finalScore, starsFor } from '../../core/score';
 import {
   completeDaily,
   completeLevel,
+  highestUnlockedLevel,
   isLevelCompleted,
+  markTipsSeen,
   payForBooster,
   homeCity,
   recordAttempt,
@@ -26,6 +41,7 @@ import {
 import { createRng } from '../../core/rng';
 import { breakStreak, chestStatus, streakAfterWin, streakBonus } from '../../core/rewards';
 import { solveLevel } from '../../core/solver';
+import { BOOSTER_UNLOCK_LEVEL, boosterUnlocked, GOLD_TILE_COINS, tipsFor } from '../../core/tips';
 import { shouldShowInterstitial } from '../../core/adPolicy';
 import { LEVEL_COUNT, levelByNumber } from '../../levels';
 import type { BoosterSource } from '../../services/analytics/AnalyticsService';
@@ -41,6 +57,7 @@ import { acquireBooster, watchRewarded } from './boosterFlow';
 import { GameView, type ViewCue } from './GameView';
 import { HintBanner } from './hints';
 import { showFailPanel, showPausePanel, showWinPanel } from './panels';
+import { showTipDialog } from './tipDialog';
 
 export type GameTarget =
   { readonly kind: 'level'; readonly number: number } | { readonly kind: 'daily' };
@@ -53,6 +70,8 @@ const HINT_SHORT_MS = 3200;
 const HINT_LONG_MS = 4500;
 const INTRO_MS = 2600;
 const INTRO_OUT_MS = 450;
+
+const FAIL_REASONS = { full: 'basket_full', cracked: 'tile_cracked', stuck: 'no_move' } as const;
 
 const CUE_FEEDBACK: Record<ViewCue, Parameters<AppContext['feedback']>> = {
   tap: ['tap', 'light'],
@@ -96,6 +115,13 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
     ...streakBonus(streakAtStart),
   };
   const streakAtStake = (): number => (frontier ? ctx.save.winStreak : 0);
+  // Boosters unlock by campaign progress; a daily follows the furthest level reached.
+  const unlockLevel = isDaily ? highestUnlockedLevel(ctx.save, LEVEL_COUNT) : definition.number;
+  const locked = (kind: BoosterKind): boolean =>
+    !ctx.save.devUnlockAll && !boosterUnlocked(kind, unlockLevel);
+  // A streak gift of a booster not yet unlocked would be a button that cannot be pressed.
+  for (const kind of BOOSTER_KINDS) if (locked(kind)) freeUses[kind] = 0;
+  let goldCollected = 0;
   const loseStreak = (): void => {
     if (frontier) ctx.update(breakStreak);
   };
@@ -155,6 +181,7 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
       h('span', { className: 'name', text: t(`booster.${kind}`) }),
       h('span', { className: 'count' }),
     );
+    if (locked(kind)) element.classList.add('locked');
     boosterButtons.set(kind, element);
     boosterBar.append(element);
   }
@@ -207,6 +234,10 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
       const owned = ctx.save.boosters[kind] + free;
       const badge = button.querySelector('.count');
       if (!badge) continue;
+      if (locked(kind)) {
+        badge.innerHTML = icon('lock');
+        continue;
+      }
       badge.textContent = owned > 0 ? String(owned) : '+';
       badge.classList.toggle('plus', owned === 0);
       badge.classList.toggle('gift', free > 0);
@@ -226,6 +257,10 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
       ctx.feedback(sound, haptic, strength);
     },
     onScore: showScore,
+    onGold: (count) => {
+      goldCollected += count;
+    },
+    goldLabel: (count) => `+${count * GOLD_TILE_COINS}`,
   });
   const resizeObserver = new ResizeObserver(() => {
     const rect = host.getBoundingClientRect();
@@ -257,7 +292,18 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
     hint.show(t('game.hintVeiled'), HINT_LONG_MS + 1500);
   }
   let dismissIntro = (): void => undefined;
-  showIntro();
+  void openLevel();
+
+  /** Cards for anything new on this board come first; the level notices follow them. */
+  async function openLevel(): Promise<void> {
+    const tips = tipsFor(definition, unlockLevel, ctx.save.seenTips);
+    for (const tip of tips) {
+      if (finished) return;
+      await showTipDialog(ctx, tip);
+      ctx.update((save) => markTipsSeen(save, [tip]));
+    }
+    if (!finished) showIntro();
+  }
 
   /** A hard level and a running streak are announced as the level opens, then fade. */
   function showIntro(): void {
@@ -358,10 +404,21 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
     release();
     if (stackUnder(event) !== stack || !canPlay()) return;
     const transition = tapStack(state, stack);
-    if (!transition) return;
+    if (!transition) {
+      explainBlocked(stack);
+      return;
+    }
     if (guide[state.moves] !== stack) guideOnTrack = false;
     commit(transition);
     updateGuide();
+  };
+  /** A sealed tile does not move: its seal wiggles and the banner says what opens it. */
+  const explainBlocked = (stack: number): void => {
+    const top = state.stacks[stack]?.at(-1);
+    if (!top || canTake(state, stack)) return;
+    view.nudgeSeal(stack);
+    ctx.feedback('danger', 'light');
+    hint.show(t('game.sealed', { n: sealLeft(state, top) }), HINT_SHORT_MS);
   };
   const onPointerCancel = (event: PointerEvent): void => {
     if (press && event.pointerId === press.pointer) release();
@@ -375,6 +432,11 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
   async function useBooster(kind: BoosterKind): Promise<void> {
     const button = boosterButtons.get(kind);
     if (finished || ctx.dialogs.isOpen || state.status !== 'playing') return;
+    if (locked(kind)) {
+      if (button) shake(button);
+      toast(ctx.root, t('booster.locked', { n: BOOSTER_UNLOCK_LEVEL[kind] }));
+      return;
+    }
     // Check before paying: a booster that would change nothing is never charged.
     if (!applyBooster(state, kind, rng)) {
       if (button) shake(button);
@@ -456,11 +518,12 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
     let streak: number | null = null;
     if (isDaily) {
       const key = dateKey(new Date());
-      reward = ctx.save.dailyCompleted.includes(key) ? 0 : DAILY_REWARD_COINS;
-      ctx.update((save) => completeDaily(save, key, DAILY_REWARD_COINS));
+      const prize = DAILY_REWARD_COINS + goldCollected * GOLD_TILE_COINS;
+      reward = ctx.save.dailyCompleted.includes(key) ? 0 : prize;
+      ctx.update((save) => completeDaily(save, key, prize));
     } else {
       const firstTime = !isLevelCompleted(ctx.save, definition.number);
-      const base = LEVEL_REWARD_COINS[definition.difficulty];
+      const base = LEVEL_REWARD_COINS[definition.difficulty] + goldCollected * GOLD_TILE_COINS;
       const before = ctx.save.coins;
       ctx.update((save) => completeLevel(save, definition.number, base));
       reward = ctx.save.coins - before;
@@ -517,14 +580,16 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
   }
 
   async function onFail(): Promise<void> {
+    const reason = state.lossReason ?? 'full';
     ctx.services.analytics.track({
       name: 'level_fail',
-      params: { level: definition.id, mode, moves: state.moves, reason: 'basket_full' },
+      params: { level: definition.id, mode, moves: state.moves, reason: FAIL_REASONS[reason] },
     });
     const price = BOOSTER_PRICES.extraSlot;
     const painted = state.paintedPerColor.reduce((sum, n) => sum + n, 0);
     const choice = await showFailPanel(ctx, {
-      canExtend: state.capacity < MAX_BASKET_CAPACITY,
+      reason,
+      canExtend: canRescue(state),
       adReady: ctx.services.ads.isReady('rewarded'),
       price,
       affordable: ctx.save.coins >= price,
@@ -551,7 +616,7 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
       }
     }
     refreshWallet();
-    const transition = source ? addExtraSlot(state) : null;
+    const transition = source ? rescue(state) : null;
     if (!source || !transition) {
       // Nothing was granted, so the loss still stands: offer the same choices again.
       await onFail();

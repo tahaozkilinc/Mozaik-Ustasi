@@ -1,5 +1,6 @@
 import type { AppContext } from '../../app/context';
 import type { CityId } from '../../core/meta';
+import type { LossReason } from '../../core/game';
 import type { MosaicSource } from '../../ui/art/mosaicArt';
 import { renderMosaicThumbnail } from '../../ui/art/mosaicArt';
 import { button } from '../../ui/components';
@@ -193,6 +194,8 @@ export function showWinPanel(ctx: AppContext, summary: WinSummary): Promise<WinC
 }
 
 export interface FailOptions {
+  /** What ended the game; the title and the offer speak to it. */
+  readonly reason: LossReason;
   readonly canExtend: boolean;
   readonly adReady: boolean;
   readonly price: number;
@@ -227,12 +230,20 @@ export function showFailPanel(ctx: AppContext, options: FailOptions): Promise<Fa
       h(
         'div',
         { className: 'stack' },
-        h('h2', { text: t('fail.title') }),
+        h('h2', {
+          text: options.reason === 'full' ? t('fail.title') : t(`fail.${options.reason}.title`),
+        }),
         // Nothing painted yet is no near miss: the ornament stands in for an empty bar.
         options.progress > 0
           ? progressBlock(ctx, options.progress)
           : h('div', { html: dividerSvg(180) }),
-        h('p', { text: options.canExtend ? t('fail.body') : t('fail.noMoreSlots') }),
+        h('p', {
+          text: !options.canExtend
+            ? t('fail.noMoreSlots')
+            : options.reason === 'full'
+              ? t('fail.body')
+              : t(`fail.${options.reason}.body`),
+        }),
         options.streak > 0
           ? h(
               'p',

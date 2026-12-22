@@ -2,6 +2,7 @@ import { BOOSTER_KINDS, type BoosterKind } from './boosters';
 import { STARTING_BOOSTERS, STARTING_COINS } from './economy';
 import { CITY_IDS, type CityId } from './meta';
 import { MAX_STARS, type LevelRecord } from './score';
+import { isTipId, type TipId } from './tips';
 
 export const SAVE_VERSION = 1;
 export const DEFAULT_VOLUME = 0.8;
@@ -27,6 +28,8 @@ export interface Settings {
   readonly skyClock: boolean;
   /** null follows the device language. */
   readonly language: string | null;
+  /** Local reminders (daily gift, full chest, a nudge after quiet days); off until asked. */
+  readonly reminders: boolean;
 }
 
 export interface FlagOverrides {
@@ -57,6 +60,10 @@ export interface SaveData {
   /** Day (0-6) of the last daily gift claimed, and the date it was claimed on. */
   readonly giftDay: number;
   readonly giftDate: string | null;
+  /** Cards already shown for special tiles and newly unlocked boosters. */
+  readonly seenTips: readonly TipId[];
+  /** The soft question about reminders was asked once; the answer lives in settings. */
+  readonly remindersAsked: boolean;
 }
 
 export interface SaveStore {
@@ -81,6 +88,7 @@ export function createDefaultSave(): SaveData {
       colorblind: false,
       skyClock: true,
       language: null,
+      reminders: false,
     },
     flagOverrides: {},
     devUnlockAll: false,
@@ -94,6 +102,8 @@ export function createDefaultSave(): SaveData {
     chestsOpened: 0,
     giftDay: -1,
     giftDate: null,
+    seenTips: [],
+    remindersAsked: false,
   };
 }
 
@@ -175,6 +185,7 @@ export function migrateSave(raw: unknown): SaveData {
       haptics: bool(settingsRaw.haptics, defaults.settings.haptics),
       colorblind: bool(settingsRaw.colorblind, defaults.settings.colorblind),
       skyClock: bool(settingsRaw.skyClock, defaults.settings.skyClock),
+      reminders: bool(settingsRaw.reminders, defaults.settings.reminders),
       language: typeof settingsRaw.language === 'string' ? settingsRaw.language : null,
     },
     flagOverrides:
@@ -196,6 +207,10 @@ export function migrateSave(raw: unknown): SaveData {
       typeof raw.giftDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.giftDate)
         ? raw.giftDate
         : null,
+    seenTips: Array.isArray(raw.seenTips)
+      ? uniqueSorted(raw.seenTips.filter(isTipId), (a, b) => a.localeCompare(b))
+      : [],
+    remindersAsked: bool(raw.remindersAsked, false),
   };
 }
 

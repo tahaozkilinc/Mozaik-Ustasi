@@ -3,6 +3,7 @@ import { BOOSTER_PRICES, PRODUCT_GRANTS, type ProductId } from './economy';
 import { activeCity, CITY_IDS, reachedCities, type CityId } from './meta';
 import type { SaveData } from './save';
 import { bestRecord, type LevelRecord } from './score';
+import type { TipId } from './tips';
 
 export function isLevelCompleted(save: SaveData, levelNumber: number): boolean {
   return save.completedLevels.includes(levelNumber);
@@ -111,4 +112,10 @@ export function homeCity(save: SaveData): CityId {
   return chosen && homeCityChoices(save).includes(chosen)
     ? chosen
     : activeCity(save.completedLevels).city;
+}
+
+export function markTipsSeen(save: SaveData, tips: readonly TipId[]): SaveData {
+  const fresh = tips.filter((tip) => !save.seenTips.includes(tip));
+  if (fresh.length === 0) return save;
+  return { ...save, seenTips: [...save.seenTips, ...fresh].sort() };
 }

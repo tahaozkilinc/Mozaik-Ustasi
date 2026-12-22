@@ -27,6 +27,23 @@ body {
   touch-action: manipulation;
 }
 
+/* El Messiri has Latin, Cyrillic and Arabic; the CJK scripts fall back to the system's
+   own sans for that language, so Han characters get their regional shapes. */
+:lang(ja) body {
+  font-family:
+    'El Messiri', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Noto Sans JP',
+    sans-serif;
+}
+
+:lang(ko) body {
+  font-family: 'El Messiri', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Noto Sans KR', sans-serif;
+}
+
+:lang(zh) body {
+  font-family:
+    'El Messiri', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+}
+
 button {
   font: inherit;
   color: inherit;
@@ -1077,6 +1094,31 @@ button {
   background: var(--green);
 }
 
+/* A booster not unlocked yet: greyed glaze with a small lock where the count would be. */
+.booster.locked {
+  background: var(--cream-deep);
+  color: color-mix(in srgb, var(--navy) 35%, transparent);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--navy) 45%, transparent);
+  border-color: color-mix(in srgb, var(--navy) 45%, transparent);
+}
+
+.booster.locked .name {
+  color: color-mix(in srgb, var(--navy) 55%, transparent);
+}
+
+.booster.locked .count {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: var(--sand-dark);
+}
+
+.booster.locked .count .icon {
+  width: 13px;
+  height: 13px;
+  color: var(--white);
+}
+
 .booster.shake,
 .icon-btn.shake {
   animation: shake 360ms ease;
@@ -1587,6 +1629,59 @@ select.select {
 .fake-ad small {
   max-width: 280px;
   opacity: 0.7;
+}
+
+/* The card that introduces a new special tile or booster. */
+.tip-card {
+  align-items: center;
+  text-align: center;
+}
+
+.tip-kicker {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--coral);
+}
+
+.tip-picture {
+  display: block;
+  margin: 0 auto;
+  animation: tip-in 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.tip-booster {
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  margin: 6px auto;
+  border: 3px solid var(--navy);
+  border-radius: 28px 24px 30px 22px / 24px 30px 22px 28px;
+  background: var(--cream-light);
+  color: var(--cobalt);
+  box-shadow: 0 5px 0 var(--navy);
+  animation: tip-in 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.tip-booster .icon {
+  width: 60px;
+  height: 60px;
+}
+
+@keyframes tip-in {
+  from {
+    transform: scale(0.6) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tip-picture,
+  .tip-booster {
+    animation: none;
+  }
 }
 
 .booster-hero {

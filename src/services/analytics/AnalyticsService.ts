@@ -12,7 +12,12 @@ export type AnalyticsEvent =
     }
   | {
       name: 'level_fail';
-      params: { level: string; mode: RevealMode; moves: number; reason: 'basket_full' };
+      params: {
+        level: string;
+        mode: RevealMode;
+        moves: number;
+        reason: 'basket_full' | 'tile_cracked' | 'no_move';
+      };
     }
   | { name: 'booster_used'; params: { level: string; booster: BoosterKind; source: BoosterSource } }
   | { name: 'ad_requested'; params: { format: AdFormat; placement: AdPlacement } }

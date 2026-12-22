@@ -1,6 +1,9 @@
 import type { TileColor } from '../../core/colors';
 import {
+  crackLeft,
   openSegments,
+  sealLeft,
+  triplesDone,
   waitingColors,
   type GameEvent,
   type GameState,
@@ -15,8 +18,20 @@ import { roundRectPath } from '../../ui/art/shapes';
 import { TileArt } from '../../ui/art/tileArt';
 import { FONT_FAMILY, mix, PALETTE, tileShades, withAlpha } from '../../ui/theme';
 import { computeGameLayout, VISIBLE_LOWER_LAYERS, type GameLayout, type Point } from './layout';
+import {
+  countdownSpot,
+  drawBuriedMarker,
+  drawCountdown,
+  drawCracks,
+  drawGoldRim,
+  drawMystery,
+  drawSeal,
+} from './markArt';
 import { Particles } from './particles';
 import { ease, quadraticPoint } from './tween';
+
+const WAX_BITS = ['#a8322a', '#d9574a'] as const;
+const GOLD_BITS = ['#e9b949', '#fff1c2'] as const;
 
 export type ViewCue =
   'tap' | 'land' | 'triple' | 'combo' | 'danger' | 'paint' | 'win' | 'fail' | 'booster';
@@ -33,6 +48,10 @@ export interface GameViewOptions {
   readonly onCue: (cue: ViewCue, strength?: number) => void;
   /** Running total of triple points this attempt, after every triple. */
   readonly onScore?: (points: number) => void;
+  /** Gold tiles finished in a triple, as they are finished. */
+  readonly onGold?: (count: number) => void;
+  /** The coin label for gold tiles, e.g. "+6 coins". */
+  readonly goldLabel?: (count: number) => string;
 }
 
 interface Popup {
@@ -60,6 +79,7 @@ interface Motion {
 interface TileSprite {
   readonly id: number;
   readonly color: number;
+  readonly gold: boolean;
   x: number;
   y: number;
   size: number;
@@ -154,6 +174,9 @@ export class GameView {
   private hintStack = -1;
   /** The stack under a finger that has not lifted yet; its top tile sinks a little. */
   private pressedStack = -1;
+  /** A sealed stack that was tapped wiggles its seal for a moment. */
+  private nudgedStack = -1;
+  private nudgeStart = -Infinity;
   private trauma = 0;
   private combo = 0;
   private best = 0;
@@ -365,6 +388,7 @@ export class GameView {
     this.now = performance.now();
     this.state = transition.state;
     for (const event of transition.events) this.applyEvent(event, previous);
+    if (triplesDone(transition.state) > triplesDone(previous)) this.burstOpenedSeals(previous);
     this.retargetBasket(false);
     const danger = this.inDanger();
     if (danger && !this.wasInDanger) {
@@ -386,6 +410,16 @@ export class GameView {
           event.color,
           this.segmentCells([event.segment]),
         );
+        this.collectGold(event.tiles);
+        return;
+      case 'cracksMended':
+        for (const tile of event.tiles)
+          this.burstAtTile(tile, [PALETTE.white, PALETTE.saffron], 10);
+        this.options.onCue('booster');
+        return;
+      case 'sealsBroken':
+        for (const tile of event.tiles) this.burstAtTile(tile, [WAX_BITS[0], WAX_BITS[1]], 14);
+        this.options.onCue('booster');
         return;
       case 'tripleWaiting':
       case 'won':
@@ -411,6 +445,7 @@ export class GameView {
         );
         const sprites = [...this.basketSprites(event.fromBasket), ...fromBoard];
         this.startGroup(sprites, event.color, this.segmentCells(event.segments));
+        this.collectGold([...event.fromBasket, ...event.fromBoard.map((entry) => entry.tile)]);
         this.kick(TRAUMA.booster);
         this.options.onCue('booster');
         return;
@@ -418,8 +453,80 @@ export class GameView {
       case 'lost':
         this.shakeStart = this.now + FLIGHT_MS;
         this.failCuePending = true;
+        if (event.reason === 'cracked') {
+          for (const stack of this.state.stacks) {
+            for (const tile of stack) {
+              if (crackLeft(this.state, tile) <= 0) {
+                this.burstAtTile(tile, [PALETTE.navy, PALETTE.sand, PALETTE.creamLight], 22);
+              }
+            }
+          }
+          this.kick(TRAUMA.danger);
+        }
         return;
     }
+  }
+
+  /** Gold tiles in a finished triple pay out: a coin label rises and the score hears it. */
+  private collectGold(tiles: readonly TileRef[]): void {
+    const gold = tiles.filter((tile) => tile.gold).length;
+    if (gold === 0 || !this.layout) return;
+    const layout = this.layout;
+    const sprite = tiles.map((tile) => this.sprites.get(tile.id)).find(Boolean);
+    const at = sprite ?? { x: layout.basket.x + layout.basket.w / 2, y: layout.basket.y };
+    this.particles.burst(at.x, at.y, [GOLD_BITS[0], GOLD_BITS[1]], 16, 260, layout.slot * 0.18);
+    this.popups.push({
+      kind: 'points',
+      text: this.options.goldLabel?.(gold) ?? `+${gold}`,
+      x: at.x,
+      y: at.y - layout.slot * 0.9,
+      start: this.now,
+      color: GOLD_BITS[0],
+    });
+    this.options.onGold?.(gold);
+  }
+
+  /** Where a board tile is drawn right now, or null when it is not on the board. */
+  private tilePoint(tile: TileRef): Point | null {
+    if (!this.layout) return null;
+    const layout = this.layout;
+    for (let index = 0; index < this.state.stacks.length; index++) {
+      const stack = this.state.stacks[index] ?? [];
+      const position = stack.findIndex((t) => t.id === tile.id);
+      if (position < 0) continue;
+      const depth = Math.min(stack.length - 1 - position, VISIBLE_LOWER_LAYERS);
+      const top = this.stackTop(layout, index);
+      return { x: top.x, y: top.y + depth * layout.peek };
+    }
+    return null;
+  }
+
+  private burstAtTile(tile: TileRef, colors: readonly string[], count: number): void {
+    const at = this.tilePoint(tile);
+    if (!at || !this.layout) return;
+    this.particles.burst(at.x, at.y, colors, count, 240, this.layout.tile * 0.16);
+  }
+
+  /** A seal that a triple just opened bursts into wax crumbs. */
+  private burstOpenedSeals(previous: GameState): void {
+    let opened = false;
+    for (const stack of this.state.stacks) {
+      for (const tile of stack) {
+        if (tile.seal === undefined) continue;
+        if (sealLeft(previous, tile) > 0 && sealLeft(this.state, tile) === 0) {
+          this.burstAtTile(tile, [WAX_BITS[0], WAX_BITS[1], PALETTE.saffron], 18);
+          opened = true;
+        }
+      }
+    }
+    if (opened) this.options.onCue('booster');
+  }
+
+  /** The player tapped a sealed stack: its seal wiggles. */
+  nudgeSeal(stack: number): void {
+    this.nudgedStack = stack;
+    this.nudgeStart = performance.now();
+    this.invalidate();
   }
 
   private segmentCells(segments: readonly number[]): number[] {
@@ -437,6 +544,7 @@ export class GameView {
     const sprite: TileSprite = {
       id: tile.id,
       color: tile.color,
+      gold: tile.gold === true,
       x: at.x,
       y: at.y,
       size,
@@ -584,7 +692,14 @@ export class GameView {
 
   private animatesContinuously(): boolean {
     if (this.state.status !== 'playing') return false;
-    return this.hintStack >= 0 || this.state.mode === 'orderedReveal' || this.inDanger();
+    if (this.hintStack >= 0 || this.state.mode === 'orderedReveal' || this.inDanger()) return true;
+    if (this.now < this.nudgeStart + 500) return true;
+    // Gold glints and an urgent countdown pulses, but only on the tiles the player can see.
+    return this.state.stacks.some((stack) =>
+      stack
+        .slice(-1 - VISIBLE_LOWER_LAYERS)
+        .some((tile) => tile.gold || crackLeft(this.state, tile) <= 3),
+    );
   }
 
   private flushSettled(): void {
@@ -838,6 +953,8 @@ export class GameView {
   private draw(): void {
     const ctx = this.ctx;
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    // The board is not mirrored for right-to-left languages, and "+2" stays "+2".
+    ctx.direction = 'ltr';
     ctx.clearRect(0, 0, this.width, this.height);
     const layout = this.layout;
     if (!layout) return;
@@ -1033,36 +1150,39 @@ export class GameView {
       for (let depth = lower; depth >= 1; depth--) {
         const below = visible[visible.length - 1 - depth];
         const name = below ? this.palette[below.color] : undefined;
-        if (name)
-          this.tiles.draw(
-            ctx,
-            name,
-            center.x,
-            center.y + depth * peek,
-            tile,
-            this.veiled ? 'veiled' : 'faded',
-            transform,
-          );
+        if (!below || !name) continue;
+        const faceDown = this.veiled || below.mystery === true;
+        const y = center.y + depth * peek;
+        this.tiles.draw(ctx, name, center.x, y, tile, faceDown ? 'veiled' : 'faded', transform);
+        if (scale > 0.5) this.drawMarks(below, center.x, y, tile, false, faceDown, -1);
       }
       const top = visible[visible.length - 1];
       const topName = top ? this.palette[top.color] : undefined;
       if (topName) {
         const pressed = index === this.pressedStack;
         const press = pressed ? PRESSED_SCALE : 1;
-        this.tiles.draw(
-          ctx,
-          topName,
-          center.x,
-          center.y + (pressed ? tile * 0.04 : 0),
-          tile,
-          'top',
-          {
-            scaleX: scale * press,
-            scaleY: scale * press,
-          },
-        );
+        const y = center.y + (pressed ? tile * 0.04 : 0);
+        this.tiles.draw(ctx, topName, center.x, y, tile, 'top', {
+          scaleX: scale * press,
+          scaleY: scale * press,
+        });
+        if (top && scale > 0.5) this.drawMarks(top, center.x, y, tile * press, true, false, index);
       }
 
+      // A cracked tile still under others shows its count on the stack's top tile, with a
+      // small chevron pointing down, so the deadline can be planned before it comes up.
+      if (scale > 0.5 && top && top.crack === undefined) {
+        let soonest = Infinity;
+        for (let depth = 1; depth <= lower; depth++) {
+          const below = visible[visible.length - 1 - depth];
+          if (below) soonest = Math.min(soonest, crackLeft(this.state, below));
+        }
+        if (soonest !== Infinity) {
+          const [x, y, r] = countdownSpot(center.x, center.y, tile);
+          drawBuriedMarker(ctx, x, y + r * 0.95, r * 0.5);
+          drawCountdown(ctx, x, y, r * 0.88, soonest, this.now);
+        }
+      }
       const hidden = visible.length - 1 - lower;
       if (hidden > 0 && scale > 0.5) {
         this.drawBadge(
@@ -1080,6 +1200,32 @@ export class GameView {
         ctx.stroke();
       }
     });
+  }
+
+  /** Gold rim, wax seal, cracks with their countdown, or the mystery question mark. */
+  private drawMarks(
+    tile: TileRef,
+    x: number,
+    y: number,
+    size: number,
+    top: boolean,
+    faceDown: boolean,
+    stack: number,
+  ): void {
+    const ctx = this.ctx;
+    if (tile.mystery && faceDown) drawMystery(ctx, x, y, size);
+    if (tile.gold && !faceDown) drawGoldRim(ctx, x, y, size, this.now, !top);
+    if (tile.crack !== undefined) {
+      const left = crackLeft(this.state, tile);
+      const severity = clamp01(1 - (left - 1) / 6);
+      drawCracks(ctx, x, y, size, tile.id, severity);
+      if (top) drawCountdown(ctx, ...countdownSpot(x, y, size), left, this.now);
+    }
+    const sealed = sealLeft(this.state, tile);
+    if (sealed > 0) {
+      const wobble = stack === this.nudgedStack ? clamp01((this.now - this.nudgeStart) / 500) : 1;
+      drawSeal(ctx, x, y, size, sealed, !top, wobble < 1 ? wobble : 0);
+    }
   }
 
   private drawEmptySocket(center: Point, tile: number): void {
@@ -1472,6 +1618,9 @@ export class GameView {
         rotation: sprite.rotation,
         alpha: isWaiting ? 0.7 : 1,
       });
+      if (sprite.gold && !sprite.grouped) {
+        drawGoldRim(ctx, sprite.x, sprite.y, sprite.size * scaleX, this.now);
+      }
       if (isWaiting) this.drawWaitingMark(layout, sprite.x, sprite.y - sprite.size * 0.58);
     }
   }
