@@ -20,7 +20,17 @@ npm run build:artifact  # claude.ai sayfası için sürüm (dist-artifact/)
 
 `build:artifact` claude.ai'da oynamak içindir: sayfa service worker'a izin vermediği için çevrimdışı katman yok, font aynı sürümüyle jsDelivr'den gelir, Capacitor yerine web davranışı kullanılır; derleme, pakete bağımlılık kodu girerse durur.
 
-Mobil paket: `npx cap add android` / `npx cap add ios`, sonra `npm run build && npx cap sync`.
+## Çevrimdışı oynamak
+
+Oyun hiçbir zaman ağa çıkmaz; internet yalnızca ilk kurulum için gerekir. Üç yol var:
+
+- **Android uygulaması (APK):** `main` dalına her gönderimde GitHub Actions bir APK üretir (Actions > Android APK > son çalışma > Artifacts > `mozaik-ustasi-android`). Zip'ten çıkan dosyayı telefona kopyalayıp açınca kurulur; "bilinmeyen kaynaklardan yükleme" izni istenir. Uygulama oyunun bütün dosyalarını içinde taşır, internet hiç gerekmez. Bu bir hata ayıklama (debug) imzalı APK'dır; Play Store için ayrı bir imza anahtarı gerekir.
+- **Web uygulaması (PWA):** GitHub Pages açılırsa (Settings > Pages > Source: GitHub Actions) `pages.yml` oyunu `https://<kullanıcı>.github.io/Mozaik-Ustasi/` adresine koyar. Telefonda bir kez açıp Ayarlar'daki "Ana ekrana ekle" düğmesiyle (iPhone'da Safari > Paylaş > Ana Ekrana Ekle) eklenen simge internetsiz açılır. Pages kapalıyken iş akışı yayınlamadan durur.
+- **Kendi sunucun:** `npm run build` çıktısı (`dist/`) herhangi bir HTTPS sunucuda aynı şekilde çalışır.
+
+Ayarlar ekranı bu cihazda çevrimdışı oynanıp oynanamayacağını yazar. claude.ai sayfası çevrimdışı çalışamaz: sayfanın kendisi internet ister ve service worker'a izin vermez.
+
+Elle Android paketi: Capacitor komut satırı Node 24 ister. `npm run build && npx cap add android && npx @capacitor/assets generate --android && npx cap sync android`, sonra `android/` klasöründe `./gradlew assembleDebug` (JDK 21 ve Android SDK gerekir). Simge ve açılış ekranı kaynakları `assets/` altında, `npm run icons` ile `public/icons/icon.svg`'den üretilir.
 
 ## Yapı
 
@@ -95,9 +105,9 @@ Müzik dosya değil: `src/services/audio/music/` her çubuğu tema verisinden o 
 - 180 seviye, 15 şehir. Her şehrin 12. seviyesi bir müze seviyesi: mozaik, o ülkenin müzelerindeki bir eserden (Truva'nın çift kulplu kadehi, Efes'in arılı sikkesi, bir İznik tabağı, bir firavun maskesi, bir İnka tuniği gibi) 13x13 çizilmiş bir yorumdur; kazanınca eserin adı ve kısa notu çıkar. Bunlar eserlerin kopyası değil, oyunun karo diline çevrilmiş yorumlarıdır.
 - Puan: her üçlü 100, kombo sürerken her basamak +50 (en çok +250); bitirmek +500, booster kullanmadan bitirmek +500. Yıldız da var: kazanmak 1, üçlü başına 110 puanın üstü 2, 150'nin üstü 3 yıldız. İkisi birden seçildi çünkü puan sıralamayı, yıldız tekrar oynamayı besliyor.
 - Sıralama listesi çevrimdışı: oyuncu 22 hayali lonca ustasıyla yarışır, sayfada bunun yerel bir liste olduğu yazar. Gerçek bir sıralama sunucu ister, prototip ağa çıkmaz.
-- Kombo süresi oyun ekranında bir kum saati olarak akar; süre bitince kum saati ters döner ve kombo sıfırlanır.
+- Kombo süresi sepetin solundaki ahşap çerçeveli kum saatinde akar; son saniyelerde kum kızarır, cam parlar ve titrer, süre bitince kum saati ters döner ve kombo sıfırlanır. Kum saatinin köşesindeki yıldız madalyon kombo sayısını gösterir; her basamağın rengi ayrı (×2 turkuaz, ×3 kobalt, ×4 safran ve dönen ışınlar, ×5 ve üstü mercan), "Kombo" yazısı da aynı renkte bir kurdele üstünde çıkar.
 - Ses ve müzik düzeyi Ayarlar'daki iki kaydırıcıyla, açma-kapama Mola panelinden de yapılır.
-- Arka plan resim dosyası değil: her şehrin dağları, suyu, tarlaları, ağaçları ve yapıları SVG olarak tam ekran boyunda boyanır, boyut değişince yeniden boyanır. Gökyüzü cihazın saatine uyar (şafak 05:30-07:30, gün batımı 17:30-19:30, sonra yıldızlı gece); Ayarlar'dan kapatılınca hep gündüzdür. Ekran görüntüleri için `?sky=dawn|day|dusk|night` adres eki kullanılabilir.
+- Arka plan resim dosyası değil: her şehrin dağları, suyu, tarlaları, ağaçları ve yapıları SVG olarak tam ekran boyunda boyanır, boyut değişince yeniden boyanır. Gökyüzü cihazın saatine uyar: güneş 40° kuzey enlemine (İstanbul, Madrid) göre gerçek konumunda durur, sabah solda doğar, öğlen yükselir, akşam sağda batar; renkler şafaktan gündüze, gün batımına ve geceye yumuşakça geçer, gece ay gerçek evresiyle görünür. Öğle vakti saatle 12:50 kabul edildi, yaz saati uygulanıyorsa bir saat sonra. Gökyüzü dört dakikada bir (güneşin yaklaşık bir derecesi) yumuşak bir geçişle yeniden boyanır. Ayarlar'dan kapatılınca hep gündüzdür. Ekran görüntüleri için `?sky=dawn|day|dusk|night` ya da `?at=18:20` adres eki kullanılabilir.
 - Geniş ekranlarda (470 px üstü) telefon sütununun iki yanında şehrin manzarası açılır.
 
 ## Bilinen eksikler
@@ -107,5 +117,5 @@ Müzik dosya değil: `src/services/audio/music/` her çubuğu tema verisinden o 
 - orderedReveal oyuncu modeli için belirgin biçimde daha zor (180 seviyede ortalama kazanma oranı klasik/sıralı: kolay 0.63/0.39, normal 0.08/0.01, zor 0.04/0.01). Tüm seviyeler iki modda da çözülebilir, ama zorluk dalgası klasik moda göre ayarlandı.
 - Zorluk gerçek oyuncu verisiyle ayarlanmadı. "Sıradan oyuncu" modeli ileriyi planlamaz, gerçek oyuncunun kazanma oranı bundan yüksek olur; zor seviyeler bu modelde normallerden çok az zor, asıl farkları uzunluk. Bantlar ve sepet hedefi `tools/levelPlan.ts` içinde.
 - es, pt, de, fr, ru, ar çevirileri ana dili konuşan biri tarafından gözden geçirilmeli.
-- iOS/Android proje klasörleri oluşturulmadı.
+- Android projesi depoda tutulmuyor, her derlemede `npx cap add android` ile yeniden üretiliyor (Capacitor yükseltmelerinde eski kalmasın diye). APK GitHub Actions'ta derleniyor ama gerçek bir telefonda denenmedi. iOS paketi yok (Xcode ve Apple hesabı gerekir).
 - Müzik kulakla dinlenerek ayarlanmadı. Her çalgının akordu ölçüldü (±3 cent), temaların ses düzeyi, sessiz anları ve taşmaları tarayıcıda çevrimdışı render edilerek ölçüldü; gerçek bir telefonda hoparlörden dinleyip çalgı tınılarını ve karışımı ince ayarlamak gerekiyor.
