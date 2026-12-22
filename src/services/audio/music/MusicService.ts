@@ -6,6 +6,8 @@ import { THEMES } from './themes';
 
 /** Music sits under the sound effects. */
 const MUSIC_VOLUME = 0.32;
+/** The settings volume the mix was balanced at. */
+const TUNED_VOLUME = 0.8;
 /** Bars are scheduled this far ahead of the clock, so a busy main thread never stutters. */
 const LOOKAHEAD_SECONDS = 0.8;
 const TICK_MS = 200;
@@ -34,6 +36,7 @@ export class MusicService {
   private noise: AudioBuffer | null = null;
   private readonly plucks = new PluckCache();
   private enabled = true;
+  private volume = TUNED_VOLUME;
   private hidden = false;
   private wanted: CityId | null = null;
   private run: Run | null = null;
@@ -45,12 +48,23 @@ export class MusicService {
     this.context = context;
     this.noise = createNoise(context);
     this.output = context.createGain();
-    this.output.gain.value = MUSIC_VOLUME;
+    this.output.gain.value = MUSIC_VOLUME * this.level;
     this.output.connect(destination);
     this.room = context.createConvolver();
     this.room.buffer = createRoom(context);
     this.room.connect(this.output);
     this.sync();
+  }
+
+  /** 0..1 from the settings; the default 0.8 plays at the volume the mix was tuned at. */
+  setVolume(volume: number): void {
+    this.volume = Math.min(1, Math.max(0, volume));
+    const node = this.output;
+    if (node) node.gain.setTargetAtTime(MUSIC_VOLUME * this.level, node.context.currentTime, 0.03);
+  }
+
+  private get level(): number {
+    return this.volume / TUNED_VOLUME;
   }
 
   setEnabled(enabled: boolean): void {

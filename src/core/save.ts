@@ -1,12 +1,24 @@
 import { BOOSTER_KINDS, type BoosterKind } from './boosters';
 import { STARTING_BOOSTERS, STARTING_COINS } from './economy';
 import { CITY_IDS, type CityId } from './meta';
+import { MAX_STARS, type LevelRecord } from './score';
 
 export const SAVE_VERSION = 1;
+export const DEFAULT_VOLUME = 0.8;
+
+/** A number in 0..1, or the fallback for anything else. */
+function unit(value: unknown, fallback: number): number {
+  return typeof value === 'number' && Number.isFinite(value)
+    ? Math.min(1, Math.max(0, value))
+    : fallback;
+}
 
 export interface Settings {
   readonly sound: boolean;
   readonly music: boolean;
+  /** 0..1; the default leaves headroom so players can also turn sound up. */
+  readonly soundVolume: number;
+  readonly musicVolume: number;
   /** Screen shake on big moments (triples, combos, a full basket). */
   readonly shake: boolean;
   readonly haptics: boolean;
@@ -34,6 +46,8 @@ export interface SaveData {
   readonly attempts: Readonly<Record<string, number>>;
   /** City shown (and heard) on the home screen; null follows the city being rebuilt. */
   readonly homeCity: CityId | null;
+  /** Best score and stars per level number, kept on this device. */
+  readonly levelRecords: Readonly<Record<string, LevelRecord>>;
 }
 
 export interface SaveStore {
@@ -51,6 +65,8 @@ export function createDefaultSave(): SaveData {
     settings: {
       sound: true,
       music: true,
+      soundVolume: DEFAULT_VOLUME,
+      musicVolume: DEFAULT_VOLUME,
       shake: true,
       haptics: true,
       colorblind: false,
@@ -63,6 +79,7 @@ export function createDefaultSave(): SaveData {
     lastInterstitialLevel: null,
     attempts: {},
     homeCity: null,
+    levelRecords: {},
   };
 }
 
@@ -104,6 +121,16 @@ export function migrateSave(raw: unknown): SaveData {
   const boosters = Object.fromEntries(
     BOOSTER_KINDS.map((kind) => [kind, count(boostersRaw[kind], defaults.boosters[kind])]),
   ) as Record<BoosterKind, number>;
+  const recordsRaw = isObject(raw.levelRecords) ? raw.levelRecords : {};
+  const levelRecords = Object.fromEntries(
+    Object.entries(recordsRaw).flatMap(([level, record]) => {
+      if (!/^\d+$/.test(level) || !isObject(record)) return [];
+      const score = count(record.score, -1);
+      const stars = count(record.stars, -1);
+      if (score < 0 || stars < 1 || stars > MAX_STARS) return [];
+      return [[level, { score, stars }]];
+    }),
+  );
   const attempts = Object.fromEntries(
     Object.entries(attemptsRaw).flatMap(([id, n]) =>
       count(n, -1) >= 0 ? [[id, count(n, 0)]] : [],
@@ -119,6 +146,8 @@ export function migrateSave(raw: unknown): SaveData {
     settings: {
       sound: bool(settingsRaw.sound, defaults.settings.sound),
       music: bool(settingsRaw.music, defaults.settings.music),
+      soundVolume: unit(settingsRaw.soundVolume, defaults.settings.soundVolume),
+      musicVolume: unit(settingsRaw.musicVolume, defaults.settings.musicVolume),
       shake: bool(settingsRaw.shake, defaults.settings.shake),
       haptics: bool(settingsRaw.haptics, defaults.settings.haptics),
       colorblind: bool(settingsRaw.colorblind, defaults.settings.colorblind),
@@ -135,6 +164,7 @@ export function migrateSave(raw: unknown): SaveData {
     homeCity: (CITY_IDS as readonly unknown[]).includes(raw.homeCity)
       ? (raw.homeCity as CityId)
       : null,
+    levelRecords,
   };
 }
 

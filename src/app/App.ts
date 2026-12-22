@@ -147,7 +147,9 @@ export class App implements AppContext {
   private applySettings(): void {
     const { settings } = this.data;
     this.services.audio.setEnabled(settings.sound);
+    this.services.audio.setVolume(settings.soundVolume);
     this.services.music.setEnabled(settings.music);
+    this.services.music.setVolume(settings.musicVolume);
     this.services.haptics.setEnabled(settings.haptics);
     document.documentElement.lang = this.language;
     document.documentElement.dir = isRightToLeft(this.language) ? 'rtl' : 'ltr';

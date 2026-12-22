@@ -29,6 +29,11 @@ const ICONS = {
     }).join('');
     return `${petals}<circle cx="16" cy="16" r="9.6" fill="currentColor"/><circle cx="16" cy="16" r="3.8" class="accent"/>`;
   })(),
+  /** A two-handled cup on a stepped foot. */
+  trophy:
+    '<path d="M10 5.5 H22 V12 Q22 19 16 19.5 Q10 19 10 12 Z" fill="currentColor"/>' +
+    stroke('M10 8 H6.5 Q6 13.5 10.5 14.5 M22 8 H25.5 Q26 13.5 21.5 14.5', 2.6) +
+    '<path d="M14.2 19 H17.8 L18.6 23.5 H13.4 Z M10.5 23.5 H21.5 V27 H10.5 Z" fill="currentColor"/>',
   /** An eight-pointed star in saffron: a run of triples. */
   spark: `<path d="M16 2.5 L19.2 10.3 L27.5 8.5 L21.7 14.8 L27.5 21.5 L19.2 19.7 L16 27.5 L12.8 19.7 L4.5 21.5 L10.3 14.8 L4.5 8.5 L12.8 10.3 Z" fill="${PALETTE.saffron}" stroke="${PALETTE.navy}" stroke-width="1.4" stroke-linejoin="round"/>`,
   coin: `<circle cx="16" cy="16" r="13" fill="${PALETTE.saffron}"/><circle cx="16" cy="16" r="10" fill="none" stroke="${PALETTE.navy}" stroke-opacity="0.35" stroke-width="1.6"/>${rosette(16, 16, 9, PALETTE.white, PALETTE.coral)}`,
@@ -56,6 +61,9 @@ const ICONS = {
   sound:
     '<path d="M5 12.5 H10 L17 6.5 V25.5 L10 19.5 H5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>' +
     stroke('M21 11.5 Q24 16 21 20.5 M24.5 8 Q30 16 24.5 24', 3),
+  soundOff:
+    '<path d="M5 12.5 H10 L17 6.5 V25.5 L10 19.5 H5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>' +
+    stroke('M21.5 12 L28.5 20 M28.5 12 L21.5 20', 3),
   music: MUSIC_NOTES,
   musicOff: MUSIC_NOTES + stroke('M5.5 5.5 L26.5 26.5', 3.2),
 } as const;

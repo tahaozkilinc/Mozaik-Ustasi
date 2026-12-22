@@ -105,6 +105,45 @@ export function toggle(
   );
 }
 
+/** A labelled 0-100 slider; `onInput` fires while dragging, `onChange` when released. */
+export function slider(
+  label: string,
+  value: number,
+  handlers: { onInput: (value: number) => void; onChange: (value: number) => void },
+  testId?: string,
+): HTMLElement {
+  const input = h('input', {
+    className: 'slider',
+    attrs: {
+      type: 'range',
+      min: '0',
+      max: '100',
+      step: '5',
+      'aria-label': label,
+      'data-testid': testId,
+    },
+  });
+  input.value = String(Math.round(value * 100));
+  const readout = h('output', { className: 'slider-value', text: `${input.value}%` });
+  const paint = (): void => {
+    input.style.setProperty('--fill', `${input.value}%`);
+    readout.textContent = `${input.value}%`;
+  };
+  paint();
+  input.addEventListener('input', () => {
+    paint();
+    handlers.onInput(Number(input.value) / 100);
+  });
+  input.addEventListener('change', () => handlers.onChange(Number(input.value) / 100));
+  return h(
+    'label',
+    { className: 'setting slider-row' },
+    h('span', { className: 'text' }, h('span', { text: label })),
+    input,
+    readout,
+  );
+}
+
 export function screenHeader(
   title: string,
   onBack: () => void,

@@ -50,6 +50,25 @@ describe('save migration', () => {
     expect(repaired.dailyCompleted).toEqual(['2026-01-01']);
   });
 
+  it('keeps volumes in range and drops broken level records', () => {
+    const save = migrateSave({
+      ...createDefaultSave(),
+      settings: { ...createDefaultSave().settings, soundVolume: 4, musicVolume: 0.25 },
+      levelRecords: {
+        '3': { score: 4200, stars: 3 },
+        '4': { score: -1, stars: 2 },
+        '5': { score: 100, stars: 9 },
+        x: { score: 100, stars: 1 },
+      },
+    });
+    expect(save.settings.soundVolume).toBe(1);
+    expect(save.settings.musicVolume).toBe(0.25);
+    expect(save.levelRecords).toEqual({ '3': { score: 4200, stars: 3 } });
+    expect(migrateSave({ ...createDefaultSave(), levelRecords: undefined }).levelRecords).toEqual(
+      {},
+    );
+  });
+
   it('memory store keeps the last saved value', () => {
     const store = new MemorySaveStore();
     const next = { ...store.load(), coins: 1 };

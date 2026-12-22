@@ -2,6 +2,8 @@ export type SoundCue =
   'tap' | 'land' | 'triple' | 'combo' | 'danger' | 'paint' | 'win' | 'fail' | 'button' | 'booster';
 
 const MASTER_VOLUME = 0.45;
+/** The settings volume the mix was balanced at. */
+const TUNED_VOLUME = 0.8;
 const PAINT_MIN_INTERVAL_MS = 45;
 
 /** Hicaz-flavoured steps (semitones above D) for the win flourish. */
@@ -20,7 +22,19 @@ export class AudioService {
   private mix: AudioNode | null = null;
   private noise: AudioBuffer | null = null;
   private enabled = true;
+  private volume = TUNED_VOLUME;
   private lastPaint = 0;
+
+  /** 0..1 from the settings; the default 0.8 plays at the volume the mix was tuned at. */
+  setVolume(volume: number): void {
+    this.volume = Math.min(1, Math.max(0, volume));
+    const node = this.master;
+    if (node) node.gain.setTargetAtTime(MASTER_VOLUME * this.level, node.context.currentTime, 0.03);
+  }
+
+  private get level(): number {
+    return this.volume / TUNED_VOLUME;
+  }
 
   setEnabled(enabled: boolean): void {
     this.enabled = enabled;
@@ -36,7 +50,7 @@ export class AudioService {
     const context = new Ctor();
     const compressor = context.createDynamicsCompressor();
     const master = context.createGain();
-    master.gain.value = MASTER_VOLUME;
+    master.gain.value = MASTER_VOLUME * this.level;
     master.connect(compressor).connect(context.destination);
     this.context = context;
     this.master = master;

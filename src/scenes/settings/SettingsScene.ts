@@ -2,7 +2,7 @@ import type { AppContext } from '../../app/context';
 import type { Scene } from '../../app/routes';
 import type { Settings } from '../../core/save';
 import { LOCALES, MESSAGES } from '../../i18n';
-import { screenHeader, toggle } from '../../ui/components';
+import { screenHeader, slider, toggle } from '../../ui/components';
 import { toast } from '../../ui/dialog';
 import { h } from '../../ui/dom';
 import { devMenu } from './devMenu';
@@ -72,6 +72,18 @@ export function createSettingsScene(ctx: AppContext): Scene {
           undefined,
           'setting-sound',
         ),
+        slider(
+          t('settings.soundVolume'),
+          settings.soundVolume,
+          {
+            onInput: (value) => ctx.services.audio.setVolume(value),
+            onChange: (value) => {
+              setSetting({ soundVolume: value });
+              ctx.feedback('button');
+            },
+          },
+          'setting-sound-volume',
+        ),
         toggle(
           t('settings.music'),
           settings.music,
@@ -81,6 +93,15 @@ export function createSettingsScene(ctx: AppContext): Scene {
           },
           t('settings.music.desc'),
           'setting-music',
+        ),
+        slider(
+          t('settings.musicVolume'),
+          settings.musicVolume,
+          {
+            onInput: (value) => ctx.services.music.setVolume(value),
+            onChange: (value) => setSetting({ musicVolume: value }),
+          },
+          'setting-music-volume',
         ),
         toggle(
           t('settings.shake'),
