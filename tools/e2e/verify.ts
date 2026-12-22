@@ -5,6 +5,9 @@ import { build, preview } from 'vite';
 import { BOOSTER_KINDS } from '../../src/core/boosters';
 import type { RevealMode } from '../../src/core/level';
 import { createDefaultSave, type SaveData } from '../../src/core/save';
+import { dateKey } from '../../src/core/daily';
+import { CHEST_REWARDS, DAILY_GIFTS } from '../../src/core/rewards';
+import { readLevels } from '../levelFiles';
 import { LOCALES } from '../../src/i18n';
 import { findLayoutProblems } from './checks';
 import {
@@ -28,6 +31,8 @@ const LOSE_LEVEL = 6;
 /** First level after which the interstitial policy may show an ad. */
 const FIRST_INTERSTITIAL_LEVEL = 21;
 const DEV_MENU_TAPS = 7;
+/** Fez is the sixth city; each city is 24 levels. */
+const FEZ_FIRST_LEVEL = 5 * 24 + 1;
 const UI_TIMEOUT_MS = 10_000;
 /** Longest screen or dialog entrance animation, so screenshots show the settled frame. */
 const ENTRANCE_MS = 450;
@@ -115,9 +120,29 @@ async function seedSave(
   change: (save: SaveData) => SaveData,
 ): Promise<void> {
   await page.goto(url);
-  const save = change(createDefaultSave());
+  // Today's gift counts as taken, so it does not open over the screen a test starts from.
+  const save = change({ ...createDefaultSave(), giftDay: 0, giftDate: dateKey(new Date()) });
   await page.evaluate((data) => localStorage.setItem('mozaik.save', data), JSON.stringify(save));
   await page.reload();
+}
+
+/** Claims the daily gift if it opened by itself (the first home screen of a session). */
+async function takeGiftIfOffered(page: Page): Promise<void> {
+  const dialog = page.getByTestId('gift-dialog');
+  const opened = await dialog.waitFor({ timeout: 1500 }).then(
+    () => true,
+    () => false,
+  );
+  if (opened) {
+    await page.getByTestId('gift-claim').click();
+    await dialog.waitFor({ state: 'detached', timeout: UI_TIMEOUT_MS });
+  }
+}
+
+/** A tap on the header's empty middle: a user gesture that starts audio and opens nothing. */
+async function tapHeader(page: Page): Promise<void> {
+  const box = await page.locator('.home-bar .wordmark').boundingBox();
+  if (box) await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
 }
 
 async function readSave(page: Page): Promise<SaveData> {
@@ -343,6 +368,7 @@ async function offlineRun(browser: Browser, url: string): Promise<void> {
   await page.getByTestId('win-home').click();
   await page.reload();
   await page.getByTestId('play').waitFor({ timeout: UI_TIMEOUT_MS });
+  await takeGiftIfOffered(page);
   const save = await readSave(page);
   const label = await page.getByTestId('play').innerText();
   record(
@@ -432,13 +458,13 @@ async function dailyRun(browser: Browser, url: string): Promise<void> {
 /** A player deep in the world tour: city choice on the home screen and music per city. */
 async function worldRun(browser: Browser, url: string): Promise<void> {
   const page = await openPage(browser, PRIMARY.options);
-  const reachedFez = Array.from({ length: 64 }, (_, i) => i + 1);
+  const reachedFez = Array.from({ length: FEZ_FIRST_LEVEL + 3 }, (_, i) => i + 1);
   await seedSave(page, url, (save) => ({ ...save, completedLevels: reachedFez }));
   await page.getByTestId('play').waitFor({ timeout: UI_TIMEOUT_MS });
   const music = (): Promise<string | null> =>
     page.evaluate(() => window.__mozaikTest?.music() ?? null);
-  // Audio may only start after a gesture; tap the quiet wordmark.
-  await page.locator('.wordmark').click();
+  // Audio may only start after a gesture; tap the header's empty middle.
+  await tapHeader(page);
   await page.waitForTimeout(300);
   record('home plays the current city', (await music()) === 'fez', String(await music()));
   await page.waitForTimeout(ENTRANCE_MS);
@@ -454,7 +480,7 @@ async function worldRun(browser: Browser, url: string): Promise<void> {
   record('home city saved', (await readSave(page)).homeCity === 'ottoman');
 
   await page.getByTestId('play').click();
-  await waitForLevel(page, 65);
+  await waitForLevel(page, FEZ_FIRST_LEVEL + 4);
   record('a level plays the music of its own city', (await music()) === 'fez');
   await page.getByTestId('pause').click();
   await page.getByTestId('pause-home').click();
@@ -465,7 +491,7 @@ async function worldRun(browser: Browser, url: string): Promise<void> {
   record('music toggle silences the music', (await music()) === null);
   record('music setting saved', (await readSave(page)).settings.music === false);
   await page.reload();
-  await page.locator('.wordmark').click();
+  await tapHeader(page);
   await page.waitForTimeout(300);
   record('music stays off after a reload', (await music()) === null);
   await page.context().close();
@@ -499,6 +525,132 @@ async function localeSweep(browser: Browser, url: string): Promise<void> {
     await shot(page, 'locales', `${locale}-booster`);
     await page.context().close();
   }
+}
+
+/**
+ * The loops that bring a player back: the daily gift on the first home screen, the star
+ * chest, the master's streak with its free boosters, the hard-level warning and the near
+ * miss on the fail panel.
+ */
+async function goalsRun(browser: Browser, url: string): Promise<void> {
+  const page = await openPage(browser, PRIMARY.options);
+  const firstHard = readLevels().find((l) => l.difficulty === 'hard')!.number;
+  const done = Array.from({ length: firstHard - 1 }, (_, i) => i + 1);
+  const threeStars = Object.fromEntries(
+    Array.from({ length: 10 }, (_, i) => [String(i + 1), { score: 1500, stars: 3 }]),
+  );
+  await page.goto(url);
+  await page.evaluate(
+    (data) => localStorage.setItem('mozaik.save', data),
+    JSON.stringify({
+      ...createDefaultSave(),
+      completedLevels: done,
+      levelRecords: threeStars,
+      winStreak: 3,
+    }),
+  );
+  await page.reload();
+  const gift = page.getByTestId('gift-dialog');
+  const giftShown = await gift.waitFor({ timeout: UI_TIMEOUT_MS }).then(
+    () => true,
+    () => false,
+  );
+  record('daily gift opens on the first home screen of the day', giftShown);
+  await page.waitForTimeout(ENTRANCE_MS);
+  await shot(page, PRIMARY.name, 'goal-gift');
+  await layoutCheck(page, 'daily gift');
+  const coins = (await readSave(page)).coins;
+  await page.getByTestId('gift-claim').click();
+  await gift.waitFor({ state: 'detached', timeout: UI_TIMEOUT_MS });
+  const afterGift = await readSave(page);
+  record(
+    'claiming the gift pays the first day',
+    afterGift.coins === coins + DAILY_GIFTS[0]!.coins && afterGift.giftDay === 0,
+    `${coins} -> ${afterGift.coins}`,
+  );
+  record(
+    'a taken gift leaves the home screen',
+    (await page.getByTestId('goal-gift').count()) === 0,
+  );
+
+  record(
+    'a hard level is marked on the play button',
+    (await page.getByTestId('play-hard').count()) === 1,
+  );
+  const chestPill = page.getByTestId('goal-chest');
+  record(
+    'a full star chest glows',
+    (await chestPill.getAttribute('class'))?.includes('ready') ?? false,
+  );
+  await page.waitForTimeout(ENTRANCE_MS);
+  await shot(page, PRIMARY.name, 'home-goals');
+  await layoutCheck(page, 'home with goals');
+  await chestPill.click();
+  await page.getByTestId('chest-open').click();
+  const afterChest = await readSave(page);
+  record(
+    'the chest pays what it showed',
+    afterChest.chestsOpened === 1 &&
+      afterChest.coins === afterGift.coins + CHEST_REWARDS[0]!.coins &&
+      afterChest.boosters.undo === afterGift.boosters.undo + 1,
+    `coins ${afterChest.coins}, undo ${afterChest.boosters.undo}`,
+  );
+  const streakText = await page.getByTestId('goal-streak').innerText();
+  record('the streak shows on the home screen', streakText.includes('3'), streakText.trim());
+
+  await page.getByTestId('play').click();
+  await waitForLevel(page, firstHard);
+  const intro = page.getByTestId('level-intro');
+  record(
+    'a hard level with a streak opens with both notices',
+    (await page.getByTestId('intro-hard').count()) === 1 &&
+      (await page.getByTestId('intro-streak').count()) === 1,
+  );
+  await shot(page, PRIMARY.name, 'level-intro');
+  await intro.waitFor({ state: 'detached', timeout: UI_TIMEOUT_MS });
+  const undoBadge = page.getByTestId('booster-undo').locator('.count');
+  record(
+    'streak boosters are added for this level',
+    (await undoBadge.innerText()) === String(afterChest.boosters.undo + 1) &&
+      ((await undoBadge.getAttribute('class')) ?? '').includes('gift'),
+    await undoBadge.innerText(),
+  );
+  const extraBadge = page.getByTestId('booster-extraSlot').locator('.count');
+  await tapStack(page, solution(firstHard, 'classic')[0]!);
+  await waitSettled(page);
+  await page.getByTestId('booster-extraSlot').click();
+  await waitSettled(page);
+  record(
+    'a gift booster is used before the stock',
+    (await readSave(page)).boosters.extraSlot === afterChest.boosters.extraSlot &&
+      (await gameState(page)).capacity === 6,
+    `badge ${await extraBadge.innerText()}`,
+  );
+
+  // Paint a little of the mosaic first, so the fail panel has a near miss to show.
+  for (const stack of solution(firstHard, 'classic').slice(1)) {
+    await tapStack(page, stack);
+    await waitSettled(page);
+    if ((await gameState(page)).paintedPerColor.some((n) => n > 0)) break;
+  }
+  await playToLose(page);
+  const fail = page.getByTestId('fail-dialog');
+  await fail.waitFor({ timeout: UI_TIMEOUT_MS });
+  record(
+    'the fail panel shows how far the mosaic got',
+    (await page.getByTestId('fail-progress').count()) === 1,
+  );
+  record(
+    'the fail panel warns about the streak',
+    (await page.getByTestId('fail-streak').count()) === 1,
+  );
+  await page.waitForTimeout(ENTRANCE_MS);
+  await shot(page, PRIMARY.name, 'fail-streak');
+  await layoutCheck(page, 'fail with streak');
+  await page.getByTestId('fail-retry').click();
+  await waitForLevel(page, firstHard);
+  record('giving up resets the streak', (await readSave(page)).winStreak === 0);
+  await page.context().close();
 }
 
 /** A finger that lands on a tile and slides off before lifting takes nothing. */
@@ -612,6 +764,7 @@ async function main(): Promise<void> {
     await worldRun(browser, url);
     await localeSweep(browser, url);
     await slideOffRun(browser, url);
+    await goalsRun(browser, url);
     await phoneBuildRun(browser);
   } catch (error) {
     record(
