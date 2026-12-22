@@ -7,6 +7,7 @@ import {
   type TileRef,
   type Transition,
 } from '../../core/game';
+import { isVeiled } from '../../core/level';
 import { isSegmentPainted } from '../../core/reveal';
 import { cellCenter, cellGeometry, drawMosaic, type MosaicSource } from '../../ui/art/mosaicArt';
 import { roundRectPath } from '../../ui/art/shapes';
@@ -134,6 +135,7 @@ export class GameView {
   private hintStack = -1;
   private trauma = 0;
   private combo = 0;
+  private best = 0;
   private lastTripleAt = -Infinity;
   private popups: Popup[] = [];
   private wasInDanger = false;
@@ -159,6 +161,11 @@ export class GameView {
     this.markPaintedCells();
   }
 
+  /** Lower tiles lie face down from Samarkand on. */
+  private get veiled(): boolean {
+    return isVeiled(this.state.level.definition);
+  }
+
   private get palette(): readonly TileColor[] {
     return this.state.level.definition.palette;
   }
@@ -178,6 +185,7 @@ export class GameView {
     this.finaleStart = null;
     this.trauma = 0;
     this.combo = 0;
+    this.best = 0;
     this.lastTripleAt = -Infinity;
     this.popups = [];
     this.wasInDanger = false;
@@ -206,6 +214,11 @@ export class GameView {
   setColorblind(enabled: boolean): void {
     this.tiles.setColorblind(enabled);
     this.invalidate();
+  }
+
+  /** Longest run of quick triples this attempt. */
+  get bestCombo(): number {
+    return this.best;
   }
 
   setHint(stackIndex: number): void {
@@ -642,6 +655,7 @@ export class GameView {
     );
     this.combo = this.now - this.lastTripleAt <= COMBO_WINDOW_MS ? this.combo + 1 : 1;
     this.lastTripleAt = this.now;
+    this.best = Math.max(this.best, this.combo);
     if (this.combo >= 2) {
       // One combo label at a time: the new count replaces the old one where it stands.
       this.popups = [];
@@ -913,7 +927,15 @@ export class GameView {
         const below = visible[visible.length - 1 - depth];
         const name = below ? this.palette[below.color] : undefined;
         if (name)
-          this.tiles.draw(ctx, name, center.x, center.y + depth * peek, tile, 'faded', transform);
+          this.tiles.draw(
+            ctx,
+            name,
+            center.x,
+            center.y + depth * peek,
+            tile,
+            this.veiled ? 'veiled' : 'faded',
+            transform,
+          );
       }
       const top = visible[visible.length - 1];
       const topName = top ? this.palette[top.color] : undefined;

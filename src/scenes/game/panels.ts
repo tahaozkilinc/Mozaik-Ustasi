@@ -15,13 +15,15 @@ export interface WinSummary {
   readonly coins: number;
   readonly city: CityId | null;
   readonly hasNext: boolean;
+  /** Longest run of quick triples, shown when there was a run at all. */
+  readonly bestCombo: number;
 }
 
 export type WinChoice = 'next' | 'home';
 export type FailChoice = 'ad' | 'coins' | 'retry' | 'home';
 export type PauseChoice = 'resume' | 'restart' | 'home';
 
-function rewardLine(iconName: 'coin' | 'city', text: string): HTMLElement {
+function rewardLine(iconName: 'coin' | 'city' | 'spark', text: string): HTMLElement {
   const line = h('div', { className: 'reward-line' });
   line.insertAdjacentHTML('beforeend', icon(iconName));
   line.append(h('span', { text }));
@@ -41,6 +43,9 @@ export function showWinPanel(ctx: AppContext, summary: WinSummary): Promise<WinC
         h('div', { html: dividerSvg(180) }),
         art,
         rewardLine('coin', t('win.coins', { n: summary.coins })),
+        summary.bestCombo >= 2
+          ? rewardLine('spark', t('win.combo', { n: summary.bestCombo }))
+          : null,
         summary.city
           ? rewardLine('city', t('win.piece', { city: t(`city.${summary.city}`) }))
           : null,

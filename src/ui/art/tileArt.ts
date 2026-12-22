@@ -4,7 +4,8 @@ import { roundRectPath } from './shapes';
 import { paintMotif } from './motifs';
 import { drawSymbol } from './symbols';
 
-export type TileVariant = 'top' | 'faded';
+/** 'veiled' is a tile lying face down: its colour is not shown. */
+export type TileVariant = 'top' | 'faded' | 'veiled';
 
 const MARGIN_RATIO = 0.14;
 const THICKNESS_RATIO = 0.1;
@@ -89,6 +90,10 @@ export class TileArt {
     margin: number,
     variant: TileVariant,
   ): void {
+    if (variant === 'veiled') {
+      this.paintVeiled(ctx, size, margin);
+      return;
+    }
     const shades = tileShades(color);
     const faded = variant === 'faded';
     const thickness = size * THICKNESS_RATIO;
@@ -156,5 +161,42 @@ export class TileArt {
       ctx.fill();
       ctx.restore();
     }
+  }
+
+  /** The unglazed back of a tile: plain fired clay with the potter's star pressed in. */
+  private paintVeiled(ctx: CanvasRenderingContext2D, size: number, margin: number): void {
+    const thickness = size * THICKNESS_RATIO;
+    const radius = size * CORNER_RATIO;
+    const x = margin;
+    const y = margin - thickness / 2;
+    const faceHeight = size - thickness;
+    ctx.fillStyle = withAlpha(PALETTE.navyDeep, 0.08);
+    roundRectPath(ctx, x + size * 0.04, y + thickness + size * 0.06, size, faceHeight, radius);
+    ctx.fill();
+    ctx.fillStyle = PALETTE.sandDark;
+    roundRectPath(ctx, x, y + thickness, size, faceHeight, radius);
+    ctx.fill();
+    ctx.fillStyle = PALETTE.sand;
+    roundRectPath(ctx, x, y, size, faceHeight, radius);
+    ctx.fill();
+    ctx.lineWidth = Math.max(1, size * 0.03);
+    ctx.strokeStyle = PALETTE.sandDark;
+    ctx.stroke();
+    const cx = x + size / 2;
+    const cy = y + faceHeight / 2;
+    const r = size * 0.16;
+    ctx.beginPath();
+    for (let i = 0; i < 16; i++) {
+      const radiusAt = i % 2 === 0 ? r : r * 0.55;
+      const angle = (Math.PI / 8) * i - Math.PI / 2;
+      const px = cx + radiusAt * Math.cos(angle);
+      const py = cy + radiusAt * Math.sin(angle);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = withAlpha(PALETTE.sandDark, 0.7);
+    ctx.lineWidth = Math.max(1, size * 0.025);
+    ctx.stroke();
   }
 }

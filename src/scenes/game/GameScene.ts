@@ -6,7 +6,12 @@ import { MAX_BASKET_CAPACITY } from '../../core/constants';
 import { dailyLevel, dateKey } from '../../core/daily';
 import { BOOSTER_PRICES, DAILY_REWARD_COINS, LEVEL_REWARD_COINS } from '../../core/economy';
 import { createGame, tapStack, type GameState, type Transition } from '../../core/game';
-import { prepareLevel, type LevelDefinition, type RevealMode } from '../../core/level';
+import {
+  prepareLevel,
+  VEILED_FROM_LEVEL,
+  type LevelDefinition,
+  type RevealMode,
+} from '../../core/level';
 import { cityOfLevel } from '../../core/meta';
 import {
   completeDaily,
@@ -187,6 +192,8 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
   else if (!isDaily && definition.number === 2) hint.show(t('game.hintBasket'), HINT_LONG_MS);
   else if (mode === 'orderedReveal' && !isDaily && definition.number <= 3) {
     hint.show(t('game.hintOrdered'), HINT_LONG_MS);
+  } else if (!isDaily && definition.number === VEILED_FROM_LEVEL) {
+    hint.show(t('game.hintVeiled'), HINT_LONG_MS + 1500);
   }
 
   // ---- state changes ---------------------------------------------------------------
@@ -305,6 +312,7 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
       coins: reward,
       city,
       hasNext,
+      bestCombo: view.bestCombo,
     });
     if (choice === 'next') {
       await maybeInterstitial();

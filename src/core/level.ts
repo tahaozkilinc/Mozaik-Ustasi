@@ -60,6 +60,13 @@ export interface LevelDefinition {
   readonly analysis: LevelAnalysis;
 }
 
+/** From Samarkand on, only the top tile of each stack shows; those below lie face down. */
+export const VEILED_FROM_LEVEL = 109;
+
+export function isVeiled(definition: LevelDefinition): boolean {
+  return definition.number >= VEILED_FROM_LEVEL;
+}
+
 export interface PreparedLevel extends RevealPlan {
   readonly definition: LevelDefinition;
   readonly width: number;
