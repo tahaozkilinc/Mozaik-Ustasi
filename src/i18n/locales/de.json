@@ -151,6 +151,7 @@
   "style.jaali": "Jaali-Gitter",
   "game.hintVeiled": "In dieser Stadt liegen die unteren Steine verdeckt: du siehst jeden erst, wenn der obere weg ist.",
   "win.combo": "Beste Combo: x{n}",
+  "win.gold": "{n} Goldsteine",
   "city.cairo": "Kairo",
   "city.isfahan": "Isfahan",
   "city.cusco": "Cusco",

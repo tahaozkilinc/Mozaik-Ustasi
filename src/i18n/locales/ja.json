@@ -151,6 +151,7 @@
   "style.jaali": "ジャーリー格子",
   "game.hintVeiled": "この都市では下の石が伏せてあります。上の石を取るまで中身は見えません。",
   "win.combo": "最高コンボ：x{n}",
+  "win.gold": "金の石 ×{n}",
   "city.cairo": "カイロ",
   "city.isfahan": "イスファハーン",
   "city.cusco": "クスコ",

@@ -151,6 +151,7 @@
   "style.jaali": "贾利格栅",
   "game.hintVeiled": "在这座城市，下层的石头是背面朝上的：拿走上面的石头才能看到下面的。",
   "win.combo": "最佳连击：x{n}",
+  "win.gold": "金石 ×{n}",
   "city.cairo": "开罗",
   "city.isfahan": "伊斯法罕",
   "city.cusco": "库斯科",

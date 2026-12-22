@@ -146,7 +146,7 @@ Müzik dosya değil: `src/services/audio/music/` her çubuğu tema verisinden o 
 - Günlük hediye: yedi günlük takvim, gün geçtikçe büyür, yedinci gün usta eli verir. Bir gün atlanırsa birinci güne döner. Hediye yalnız uygulama açıldıktan sonraki ilk ana ekranda kendiliğinden açılır, bir seviyeden dönünce açılmaz.
 - Kaybedince panel mozaiğin yüzde kaçının boyandığını gösterir; %70'in üstünde "Çok az kaldı!" der. Seri varsa vazgeçmenin onu sıfırlayacağı yazar.
 - Dünya pazarı için: dört özel taş şehir şehir tanıtıldı (her biri kendi seviyesinde tek başına, tanıtım seviyesi kendi kademesinden kolay tutuldu), boosterlar teker teker açılıyor, kaybetme sebebi panelde söyleniyor ve devam etmek o sebebi onarıyor; dil sayısı 8'den 13'e çıktı (Asya ve İtalya/Endonezya pazarları). Uzaktan bildirim, gerçek sıralama sunucusu ve uygulama içi satın alma sunucu ya da mağaza hesabı istediği için bu turda yapılmadı.
-- Seviye ve dil verisi derlemede `JSON.parse("...")` metni olarak paketleniyor: telefon bunu aynı verinin JavaScript nesnesi olarak yazılmış halinden belirgin hızlı okuyor.
+- 360 seviye ve 13 dil tek pakette (yaklaşık 1,1 MB JavaScript, sıkıştırılmış 208 KB). İşlemci 6 kat yavaşlatılınca (düşük segment telefon benzeri) oyna düğmesi yaklaşık 1,1 saniyede görünüyor; bu yüzden veriyi parça parça yükleme yapılmadı. Vite büyük JSON dosyalarını zaten `JSON.parse` metni olarak paketliyor.
 - Ana ekranda dar telefonlarda (420 px altı) üstteki "Mozaik Ustası" yazısı gizlenir; şehrin adı ve parça izi kırpılmadan kalır.
 
 ## Özel taşlar

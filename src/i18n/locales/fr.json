@@ -151,6 +151,7 @@
   "style.jaali": "Treillis jaali",
   "game.hintVeiled": "Dans cette ville, les tuiles du dessous sont face cachée : on ne les voit qu'une fois celle du dessus partie.",
   "win.combo": "Meilleur combo : x{n}",
+  "win.gold": "{n} tuiles d'or",
   "city.cairo": "Le Caire",
   "city.isfahan": "Ispahan",
   "city.cusco": "Cuzco",

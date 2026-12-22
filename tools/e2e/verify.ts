@@ -794,11 +794,15 @@ async function specialTilesRun(browser: Browser, url: string): Promise<void> {
   await page.getByTestId('win-dialog').waitFor({ timeout: UI_TIMEOUT_MS });
   const definition = readLevels().find((level) => level.number === goldLevel)!;
   const paid = (await readSave(page)).coins - coinsBefore;
+  const goldLine = (await page.getByTestId('win-gold').textContent()) ?? '';
   record(
     `L${goldLevel}: gold tiles pay ${GOLD_TILE_COINS} coins each on the win`,
-    golden > 0 && paid === LEVEL_REWARD_COINS[definition.difficulty] + golden * GOLD_TILE_COINS,
-    `${golden} gold, +${paid}`,
+    golden > 0 &&
+      paid === LEVEL_REWARD_COINS[definition.difficulty] + golden * GOLD_TILE_COINS &&
+      goldLine.includes(String(golden)),
+    `${golden} gold, +${paid}, "${goldLine}"`,
   );
+  await shot(page, device, 'gold-win');
 
   // Seal: the card comes first, then a sealed top tile refuses the tap and says why.
   const sealLevel = MARK_INTRO_LEVEL.seal;

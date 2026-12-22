@@ -546,6 +546,7 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
         palette: definition.palette,
       },
       coins: reward,
+      gold: goldCollected,
       city,
       foundation,
       streak,

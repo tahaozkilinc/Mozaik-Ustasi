@@ -151,6 +151,7 @@
   "style.jaali": "잘리 격자",
   "game.hintVeiled": "이 도시에서는 아래 돌이 뒤집혀 있어요. 위의 돌을 치워야 무엇인지 보여요.",
   "win.combo": "최고 콤보: x{n}",
+  "win.gold": "황금 돌 ×{n}",
   "city.cairo": "카이로",
   "city.isfahan": "이스파한",
   "city.cusco": "쿠스코",

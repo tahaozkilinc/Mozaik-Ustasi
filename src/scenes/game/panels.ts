@@ -17,6 +17,8 @@ export interface WinSummary {
   readonly title: string;
   readonly mosaic: MosaicSource;
   readonly coins: number;
+  /** Gold tiles finished in triples; their coins are already in `coins`. */
+  readonly gold: number;
   readonly city: CityId | null;
   /** True when this mosaic laid the piece's foundation rather than finishing it. */
   readonly foundation: boolean;
@@ -157,6 +159,9 @@ export function showWinPanel(ctx: AppContext, summary: WinSummary): Promise<WinC
           'div',
           { className: 'reward-lines' },
           rewardLine('coin', t('win.coins', { n: summary.coins })),
+          summary.gold > 0
+            ? rewardLine('coin', t('win.gold', { n: summary.gold }), 'win-gold')
+            : null,
           summary.bestCombo >= 2
             ? rewardLine('spark', t('win.combo', { n: summary.bestCombo }))
             : null,
