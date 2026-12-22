@@ -13,6 +13,7 @@ import {
   completeLevel,
   isLevelCompleted,
   payForBooster,
+  homeCity,
   recordAttempt,
 } from '../../core/profile';
 import { createRng } from '../../core/rng';
@@ -24,6 +25,8 @@ import { coinBadge, iconButton, shake, updateCoinBadge } from '../../ui/componen
 import { toast } from '../../ui/dialog';
 import { h } from '../../ui/dom';
 import { icon } from '../../ui/icons';
+import { cityPattern } from '../../ui/ornament';
+import { CITY_TONES } from '../../ui/theme';
 import { acquireBooster, watchRewarded } from './boosterFlow';
 import { GameView, type ViewCue } from './GameView';
 import { HintBanner } from './hints';
@@ -107,9 +110,20 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
     boosterButtons.set(kind, element);
     boosterBar.append(element);
   }
+  // Each level is played against its city's sky and the tile pattern its craft is known for.
+  const sceneCity = isDaily
+    ? homeCity(ctx.save)
+    : (cityOfLevel(definition.number)?.city ?? 'ottoman');
+  const tone = CITY_TONES[sceneCity];
   const element = h(
     'main',
-    { className: 'screen game' },
+    {
+      className: 'screen game',
+      attrs: {
+        'data-city': sceneCity,
+        style: `--sky:${tone.sky};--accent:${tone.accent};--game-pattern:${cityPattern(sceneCity, tone.accent)}`,
+      },
+    },
     h(
       'header',
       { className: 'game-top' },

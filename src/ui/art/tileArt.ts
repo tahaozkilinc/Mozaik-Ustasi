@@ -1,6 +1,7 @@
 import type { TileColor } from '../../core/colors';
 import { PALETTE, tileShades, withAlpha } from '../theme';
 import { roundRectPath } from './shapes';
+import { paintMotif } from './motifs';
 import { drawSymbol } from './symbols';
 
 export type TileVariant = 'top' | 'faded';
@@ -142,7 +143,7 @@ export class TileArt {
     if (this.colorblind) {
       drawSymbol(ctx, color, cx, cy, size * 0.2, faded ? shades.fadedEdge : PALETTE.white);
     } else {
-      this.paintRosette(ctx, cx, cy, size * 0.16, faded ? 0.3 : 0.5);
+      paintMotif(ctx, color, cx, cy, size * 0.2, faded ? 0.32 : 0.62);
     }
 
     if (!faded) {
@@ -155,33 +156,5 @@ export class TileArt {
       ctx.fill();
       ctx.restore();
     }
-  }
-
-  private paintRosette(
-    ctx: CanvasRenderingContext2D,
-    cx: number,
-    cy: number,
-    r: number,
-    alpha: number,
-  ): void {
-    ctx.fillStyle = withAlpha(PALETTE.white, alpha);
-    for (let i = 0; i < 4; i++) {
-      const angle = (Math.PI / 2) * i + Math.PI / 4;
-      ctx.beginPath();
-      ctx.ellipse(
-        cx + Math.cos(angle) * r * 0.62,
-        cy + Math.sin(angle) * r * 0.62,
-        r * 0.62,
-        r * 0.32,
-        angle,
-        0,
-        Math.PI * 2,
-      );
-      ctx.fill();
-    }
-    ctx.fillStyle = withAlpha(PALETTE.white, Math.min(1, alpha + 0.3));
-    ctx.beginPath();
-    ctx.arc(cx, cy, r * 0.26, 0, Math.PI * 2);
-    ctx.fill();
   }
 }

@@ -1,3 +1,4 @@
+import type { CityId } from '../core/meta';
 import { PALETTE } from './theme';
 
 const svgUrl = (svg: string): string => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
@@ -82,6 +83,149 @@ export function backgroundPattern(): string {
     <circle cx="${size}" cy="${size}" r="2" fill="${PALETTE.sand}" opacity="0.5"/>
   </svg>`;
   return svgUrl(svg);
+}
+
+type PatternName =
+  'meander' | 'guilloche' | 'seljuk' | 'iznik' | 'zellige' | 'azulejo' | 'talavera' | 'seigaiha';
+
+/** The tile pattern each city's craft is known for, used behind its levels. */
+export const CITY_PATTERN: Readonly<Record<CityId, PatternName>> = {
+  troy: 'meander',
+  ephesus: 'meander',
+  byzantium: 'guilloche',
+  konya: 'seljuk',
+  ottoman: 'iznik',
+  fez: 'zellige',
+  lisbon: 'azulejo',
+  puebla: 'talavera',
+  kyoto: 'seigaiha',
+};
+
+const LINE = `fill="none" stroke="${PALETTE.sandDark}" stroke-width="1.2" stroke-opacity="0.34"`;
+
+function patternSvg(name: PatternName, accent: string): { svg: string; size: number } {
+  const dot = (x: number, y: number, r = 1.8): string =>
+    `<circle cx="${x}" cy="${y}" r="${r}" fill="${accent}" opacity="0.22"/>`;
+  switch (name) {
+    case 'meander':
+      return {
+        size: 40,
+        svg: `<path d="M4 36 V4 H36 V32 H12 V12 H28 V24 H20" ${LINE}/>`,
+      };
+    case 'guilloche':
+      return {
+        size: 36,
+        svg:
+          (
+            [
+              [0, 0],
+              [36, 0],
+              [0, 36],
+              [36, 36],
+              [18, 18],
+            ] as const
+          )
+            .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="17" ${LINE}/>`)
+            .join('') +
+          dot(18, 0) +
+          dot(0, 18) +
+          dot(36, 18) +
+          dot(18, 36),
+      };
+    case 'seljuk':
+      return {
+        size: 48,
+        svg:
+          `<rect x="13" y="13" width="22" height="22" ${LINE}/>` +
+          `<rect x="13" y="13" width="22" height="22" transform="rotate(45 24 24)" ${LINE}/>` +
+          `<path d="M24 0 V6 M24 42 V48 M0 24 H6 M42 24 H48" ${LINE}/>` +
+          dot(24, 24, 2.4),
+      };
+    case 'iznik':
+      return {
+        size: 56,
+        svg:
+          `<polygon points="${starPoints(28, 28, 13, 8)}" ${LINE}/>` +
+          dot(28, 28, 2.2) +
+          dot(0, 0) +
+          dot(56, 0) +
+          dot(0, 56) +
+          dot(56, 56),
+      };
+    case 'zellige':
+      return {
+        size: 44,
+        svg:
+          `<polygon points="${starPoints(22, 22, 14, 8)}" ${LINE}/>` +
+          `<polygon points="${starPoints(22, 22, 7, 8)}" fill="${accent}" opacity="0.14"/>` +
+          `<rect x="-4" y="-4" width="8" height="8" transform="rotate(45 0 0)" ${LINE}/>` +
+          `<rect x="40" y="40" width="8" height="8" transform="rotate(45 44 44)" ${LINE}/>`,
+      };
+    case 'azulejo':
+      return {
+        size: 48,
+        svg:
+          `<rect x="0.5" y="0.5" width="47" height="47" ${LINE}/>` +
+          `<path d="M24 10 Q31 17 24 24 Q17 17 24 10 Z M24 38 Q31 31 24 24 Q17 31 24 38 Z M10 24 Q17 17 24 24 Q17 31 10 24 Z M38 24 Q31 17 24 24 Q31 31 38 24 Z" fill="${accent}" opacity="0.16"/>` +
+          `<path d="M0 10 A10 10 0 0 0 10 0 M38 0 A10 10 0 0 0 48 10 M48 38 A10 10 0 0 0 38 48 M10 48 A10 10 0 0 0 0 38" ${LINE}/>`,
+      };
+    case 'talavera':
+      return {
+        size: 44,
+        svg:
+          [0, 90, 180, 270]
+            .map(
+              (a) =>
+                `<ellipse cx="22" cy="13" rx="4.5" ry="8" transform="rotate(${a} 22 22)" fill="${accent}" opacity="0.16"/>`,
+            )
+            .join('') +
+          dot(22, 22, 2.6) +
+          dot(0, 0, 3) +
+          dot(44, 0, 3) +
+          dot(0, 44, 3) +
+          dot(44, 44, 3),
+      };
+    case 'seigaiha':
+      return {
+        size: 40,
+        svg: (
+          [
+            [0, 20],
+            [40, 20],
+            [20, 40],
+            [20, 0],
+            [0, 0],
+            [40, 0],
+          ] as const
+        )
+          .map(([x, y]) =>
+            [16, 11, 6]
+              .map((r) => `<path d="M${x - r} ${y} A${r} ${r} 0 0 1 ${x + r} ${y}" ${LINE}/>`)
+              .join(''),
+          )
+          .join(''),
+      };
+  }
+}
+
+function starPoints(cx: number, cy: number, r: number, tips: number): string {
+  const points: string[] = [];
+  for (let i = 0; i < tips * 2; i++) {
+    const radius = i % 2 === 0 ? r : r * 0.62;
+    const angle = (Math.PI / tips) * i;
+    points.push(
+      `${(cx + radius * Math.cos(angle)).toFixed(2)},${(cy + radius * Math.sin(angle)).toFixed(2)}`,
+    );
+  }
+  return points.join(' ');
+}
+
+/** A city's craft pattern as a CSS image, tinted with the city's accent. */
+export function cityPattern(city: CityId, accent: string): string {
+  const { svg, size } = patternSvg(CITY_PATTERN[city], accent);
+  return svgUrl(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${svg}</svg>`,
+  );
 }
 
 /** Title flourish: tapering rules with a rosette at the centre. */
