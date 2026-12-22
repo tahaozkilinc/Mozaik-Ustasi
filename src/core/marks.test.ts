@@ -196,10 +196,23 @@ describe('gold on show', () => {
       { stack: 2, depth: 3, kind: 'gold' as const },
       { stack: 3, depth: 1, kind: 'gold' as const },
     ];
-    const lifted = liftGold(marks);
+    const lifted = liftGold(marks, 4);
     const gold = lifted.filter((mark) => mark.kind === 'gold');
-    expect(gold.filter((mark) => mark.depth === 0)).toHaveLength(2);
-    expect(lifted.find((mark) => mark.stack === 1 && mark.kind === 'gold')?.depth).toBe(1);
-    expect(liftGold(lifted)).toEqual(lifted);
+    expect(gold.filter((mark) => mark.depth === 0).map((mark) => mark.stack)).toEqual([0, 2]);
+    // The sealed top keeps its seal; that stack's gold went to the first free top instead.
+    expect(lifted.filter((mark) => mark.stack === 1)).toEqual([
+      { stack: 1, depth: 0, kind: 'seal', value: 1 },
+    ]);
+    expect(gold).toHaveLength(4);
+    expect(liftGold(lifted, 4)).toEqual(lifted);
+  });
+
+  it('leaves gold buried when every top tile is taken', () => {
+    const marks = [
+      { stack: 0, depth: 0, kind: 'seal' as const, value: 2 },
+      { stack: 0, depth: 3, kind: 'gold' as const },
+      { stack: 1, depth: 0, kind: 'crack' as const, value: 9 },
+    ];
+    expect(liftGold(marks, 2)).toEqual(marks);
   });
 });

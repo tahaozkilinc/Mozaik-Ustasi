@@ -105,27 +105,32 @@ export function placeMarks(
 
   for (const tap of free((t) => t.depth >= 1).slice(0, plan.mystery)) take(tap, 'mystery');
   for (const tap of free(() => true).slice(0, plan.gold)) take(tap, 'gold');
-  return liftGold(marks);
+  return liftGold(marks, heights.size);
 }
 
 /**
- * Half the gold (rounded up) shines on top tiles from the first look, so a board that
- * promises gold shows it; the rest stays buried to be found. A buried gold tile moves up
- * its own stack to the top tile when that tile carries nothing. Uses no randomness, so it
- * can be applied again to a finished level file with the same result.
+ * Half the gold (rounded up) sits on top tiles from the start, so a player sees what gold
+ * looks like before any is dug up. A gold mark moves to the top of its own stack, or, when
+ * that top tile already carries a mark, to the first stack whose top tile is free. Gold
+ * changes no rule, so the board plays exactly the same. Deterministic and stable.
  */
-export function liftGold(marks: readonly MarkDefinition[]): MarkDefinition[] {
+export function liftGold(marks: readonly MarkDefinition[], stackCount: number): MarkDefinition[] {
   const result: { -readonly [K in keyof MarkDefinition]: MarkDefinition[K] }[] = marks.map(
     (mark) => ({ ...mark }),
   );
   const gold = result.filter((mark) => mark.kind === 'gold');
   const wanted = Math.ceil(gold.length / 2);
   let onTop = gold.filter((mark) => mark.depth === 0).length;
+  const topFree = (stack: number): boolean =>
+    !result.some((other) => other.stack === stack && other.depth === 0);
   for (const mark of gold) {
     if (onTop >= wanted) break;
     if (mark.depth === 0) continue;
-    const topTaken = result.some((other) => other.stack === mark.stack && other.depth === 0);
-    if (topTaken) continue;
+    const stack = topFree(mark.stack)
+      ? mark.stack
+      : Array.from({ length: stackCount }, (_, i) => i).find(topFree);
+    if (stack === undefined) continue;
+    mark.stack = stack;
     mark.depth = 0;
     onTop++;
   }
