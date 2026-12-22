@@ -153,6 +153,8 @@ Müzik dosya değil: `src/services/audio/music/` her çubuğu tema verisinden o 
 
 Her biri kendi seviyesinde, yalnız başına ve gösterilen bir kartla tanıtılır; kart bir kez görülünce bir daha çıkmaz.
 
+![Mühürlü taş kartı](docs/screenshots/tip-seal.png) ![Çatlak taş](docs/screenshots/crack-urgent.png) ![Altın taşlarla kazanç](docs/screenshots/gold-win.png) ![Taş kırıldı](docs/screenshots/fail-cracked.png)
+
 | Taş     | İlk seviye                  | Kural                                                                                                                                         |
 | ------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | Altın   | 26 (Efes)                   | Bir üçlüde bitince kazanınca 3 jeton daha öder. Tekrar oynanan seviyede diğer ödül gibi dörtte birine düşer.                                  |
@@ -177,5 +179,6 @@ Yalnızca telefon uygulamasında ve yalnızca oyuncu "evet" derse: beşinci sevi
 - es, pt, de, fr, it, ru, ar, ja, ko, zh, id çevirileri ana dili konuşan biri tarafından gözden geçirilmeli. Çince yalnız Basitleştirilmiş (zh); Tayvan ve Hong Kong cihazları da onu görür. Japonca, Korece ve Çince için yazı tipi cihazın kendi yazı tipine düşer (El Messiri bu alfabeleri içermez).
 - Hatırlatmalar emülatörde denenmedi; gerçek bir telefonda izin penceresi, saat ve bildirim ikonu kontrol edilmeli. Uzaktan bildirim (push) yok, sunucu gerektirir.
 - Özel taşların sayıları (altın jetonu, mühür ve çatlak sıklığı, onarımın 6 dokunuşu, booster açılış seviyeleri) tahmin; oyuncu verisiyle ayarlanmalı.
+- Mühür, oynanabilecek yığınları azalttığı için dikkatli oyuncu modeline işi kolaylaştırıyor: 75-190 arasındaki birkaç zor seviye (ör. 95, 153, 167) hedef bandın üstünde, 0,6-0,75 kazanma oranında kaldı; üretici bunlar için daha uzun aradı ama banda daha yakın bir tahta bulamadı. Yine de her bölümde zor seviyeler normallerden açıkça zor (testler bunu denetliyor). 49-216 arası ortalamalar: kolay 0,97, normal 0,73, zor 0,51; 217-360: 0,93, 0,59, 0,36.
 - Uygulamalar emülatörde ve simülatörde başlatılıyor ama gerçek bir telefonda denenmedi. iOS mağaza derlemesi otomatik değil (Apple sertifikası gerekir). Kök (root) / jailbreak tespiti ve Play Integrity / App Attest yok: bunlar bir sunucu ister ve yalnızca cihazdaki oyunu koruyacaktı.
 - Müzik kulakla dinlenerek ayarlanmadı. Her çalgının akordu ölçüldü (±3 cent), temaların ses düzeyi, sessiz anları ve taşmaları tarayıcıda çevrimdışı render edilerek ölçüldü; gerçek bir telefonda hoparlörden dinleyip çalgı tınılarını ve karışımı ince ayarlamak gerekiyor.
