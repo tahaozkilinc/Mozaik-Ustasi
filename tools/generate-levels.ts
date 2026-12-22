@@ -20,6 +20,12 @@ const CANDIDATES_PER_LEVEL = 400;
 const GOOD_ENOUGH = 3;
 /** Long levels sink the casual model below any band; past this many pressured boards, stop. */
 const PRESSURED_ENOUGH = 10;
+/**
+ * ...unless none of them comes near the band (special tiles can shift a board's feel a
+ * lot from one seed to the next): then keep looking, up to this many.
+ */
+const PRESSURED_MAX = 30;
+const NEAR_BAND = 0.04;
 const PEAK_PROBE_BUDGET = 400_000;
 /** Candidates probed after the fact when none was close enough to the band to be probed. */
 const LATE_PROBES = 60;
@@ -74,7 +80,10 @@ function generate(number: number): LevelDefinition {
     scored.push({ candidate, shortfall, distance, seed });
     const pressured = scored.filter((s) => s.shortfall === 0);
     if (pressured.filter((s) => s.distance === 0).length >= GOOD_ENOUGH) break;
-    if (pressured.length >= PRESSURED_ENOUGH) break;
+    if (pressured.length >= PRESSURED_MAX) break;
+    if (pressured.length >= PRESSURED_ENOUGH && pressured.some((s) => s.distance <= NEAR_BAND)) {
+      break;
+    }
   }
   // No board passed the probe because every one was far from the band, so none was probed.
   // Probe the closest ones now: pressure in the basket matters more than the exact band.
