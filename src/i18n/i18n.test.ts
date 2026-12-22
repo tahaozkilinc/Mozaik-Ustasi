@@ -25,8 +25,10 @@ describe('i18n', () => {
   });
 
   it('picks the first supported device language', () => {
-    expect(detectLocale(['ja-JP', 'pt-BR', 'en'])).toBe('pt');
-    expect(detectLocale(['ja'])).toBe('en');
+    expect(detectLocale(['sv-SE', 'pt-BR', 'en'])).toBe('pt');
+    expect(detectLocale(['sv'])).toBe('en');
+    expect(detectLocale(['zh-Hans-CN'])).toBe('zh');
+    expect(detectLocale(['in-ID'])).toBe('id');
     expect(detectLocale(['TR-tr'])).toBe('tr');
   });
 });
