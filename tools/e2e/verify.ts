@@ -67,6 +67,8 @@ const CURATED = new Set([
   'home-world-city',
   'tip-seal',
   'crack-urgent',
+  'gold-win',
+  'fail-cracked',
 ]);
 
 interface Outcome {
@@ -794,7 +796,7 @@ async function specialTilesRun(browser: Browser, url: string): Promise<void> {
   await page.getByTestId('win-dialog').waitFor({ timeout: UI_TIMEOUT_MS });
   const definition = readLevels().find((level) => level.number === goldLevel)!;
   const paid = (await readSave(page)).coins - coinsBefore;
-  const goldLine = (await page.getByTestId('win-gold').textContent()) ?? '';
+  const goldLine = (await page.getByTestId('win-gold').innerText()).trim();
   record(
     `L${goldLevel}: gold tiles pay ${GOLD_TILE_COINS} coins each on the win`,
     golden > 0 &&
@@ -802,7 +804,7 @@ async function specialTilesRun(browser: Browser, url: string): Promise<void> {
       goldLine.includes(String(golden)),
     `${golden} gold, +${paid}, "${goldLine}"`,
   );
-  await shot(page, device, 'gold-win');
+  await shot(page, device, 'gold-win', true);
 
   // Seal: the card comes first, then a sealed top tile refuses the tap and says why.
   const sealLevel = MARK_INTRO_LEVEL.seal;
@@ -853,7 +855,7 @@ async function specialTilesRun(browser: Browser, url: string): Promise<void> {
     const lost = await gameState(page);
     record('a crack that runs out ends the level', lost.lossReason === 'cracked');
     await page.waitForTimeout(ENTRANCE_MS);
-    await shot(page, device, 'fail-cracked');
+    await shot(page, device, 'fail-cracked', true);
     await layoutCheck(page, 'fail cracked');
     await page.getByTestId('fail-ad').click();
     await page.getByTestId('fake-ad').waitFor({ state: 'detached', timeout: UI_TIMEOUT_MS });
