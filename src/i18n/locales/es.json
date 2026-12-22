@@ -208,5 +208,7 @@
   "artifact.elephant.note": "Los elefantes engalanados aparecen a menudo en las miniaturas rajput. El museo del Palacio de la Ciudad de Jaipur expone tesoros reales.",
   "artifact.mask.note": "Las máscaras de faraón se reconocen por el tocado nemes de rayas azules y doradas; la de Tutankamón es la más famosa.",
   "artifact.medallion.note": "Las alfombras persas suelen tener un gran medallón en el centro. Teherán tiene un Museo de la Alfombra.",
-  "artifact.unku.note": "Los pequeños tocapus cuadrados de las túnicas incas eran un lenguaje de símbolos; la túnica ajedrezada con canesú rojo escalonado es un tipo famoso."
+  "artifact.unku.note": "Los pequeños tocapus cuadrados de las túnicas incas eran un lenguaje de símbolos; la túnica ajedrezada con canesú rojo escalonado es un tipo famoso.",
+  "settings.skyClock": "El cielo sigue la hora",
+  "settings.skyClock.desc": "Amanecer, día, atardecer y noche estrellada. Apagado, siempre de día."
 }

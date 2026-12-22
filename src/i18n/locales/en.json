@@ -208,5 +208,7 @@
   "artifact.elephant.note": "Elephants in festive finery often appear in Rajput miniatures. The museum of Jaipur’s City Palace shows royal treasures.",
   "artifact.mask.note": "Pharaohs’ masks are known for the blue-and-gold striped nemes headdress; Tutankhamun’s is the most famous.",
   "artifact.medallion.note": "Persian carpets often have a large medallion at their centre. Tehran has a Carpet Museum.",
-  "artifact.unku.note": "The small square tocapu signs on Inca tunics were a language of symbols; the chequered tunic with a red stepped yoke is a famous type."
+  "artifact.unku.note": "The small square tocapu signs on Inca tunics were a language of symbols; the chequered tunic with a red stepped yoke is a famous type.",
+  "settings.skyClock": "Sky follows the clock",
+  "settings.skyClock.desc": "Dawn, day, sunset and a starry night. Off keeps it daytime."
 }

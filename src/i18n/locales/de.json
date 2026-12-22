@@ -208,5 +208,7 @@
   "artifact.elephant.note": "Festlich geschmückte Elefanten erscheinen oft in Rajputen-Miniaturen. Das Museum des Stadtpalasts von Jaipur zeigt königliche Schätze.",
   "artifact.mask.note": "Pharaonenmasken erkennt man am blau-gold gestreiften Nemes-Kopftuch; die Tutanchamuns ist die berühmteste.",
   "artifact.medallion.note": "Perserteppiche haben oft ein großes Medaillon in der Mitte. In Teheran gibt es ein Teppichmuseum.",
-  "artifact.unku.note": "Die kleinen quadratischen Tocapu-Zeichen auf Inka-Tuniken waren eine Zeichensprache; die karierte Tunika mit rotem Stufenkragen ist ein berühmter Typ."
+  "artifact.unku.note": "Die kleinen quadratischen Tocapu-Zeichen auf Inka-Tuniken waren eine Zeichensprache; die karierte Tunika mit rotem Stufenkragen ist ein berühmter Typ.",
+  "settings.skyClock": "Himmel folgt der Uhrzeit",
+  "settings.skyClock.desc": "Morgen, Tag, Abendrot und Sternennacht. Aus: immer Tag."
 }

@@ -23,6 +23,8 @@ export interface Settings {
   readonly shake: boolean;
   readonly haptics: boolean;
   readonly colorblind: boolean;
+  /** The sky follows the local time: dawn, day, dusk and a starry night. Off keeps it day. */
+  readonly skyClock: boolean;
   /** null follows the device language. */
   readonly language: string | null;
 }
@@ -70,6 +72,7 @@ export function createDefaultSave(): SaveData {
       shake: true,
       haptics: true,
       colorblind: false,
+      skyClock: true,
       language: null,
     },
     flagOverrides: {},
@@ -151,6 +154,7 @@ export function migrateSave(raw: unknown): SaveData {
       shake: bool(settingsRaw.shake, defaults.settings.shake),
       haptics: bool(settingsRaw.haptics, defaults.settings.haptics),
       colorblind: bool(settingsRaw.colorblind, defaults.settings.colorblind),
+      skyClock: bool(settingsRaw.skyClock, defaults.settings.skyClock),
       language: typeof settingsRaw.language === 'string' ? settingsRaw.language : null,
     },
     flagOverrides:

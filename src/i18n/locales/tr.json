@@ -208,5 +208,7 @@
   "artifact.elephant.note": "Racput minyatürlerinde tören süsleriyle bezenmiş filler sık görülür. Jaipur’daki Şehir Sarayı’nın müzesi saray eserlerini sergiler.",
   "artifact.mask.note": "Firavun maskeleri lacivert ve altın çizgili nemes başlığıyla tanınır; en ünlüsü Tutankamon’unkidir.",
   "artifact.medallion.note": "Fars halılarının ortasında çoğu zaman büyük bir madalyon bulunur. Tahran’da bir Halı Müzesi var.",
-  "artifact.unku.note": "İnka tuniklerindeki küçük kareli tocapu desenleri bir simge diliydi; satranç desenli, kırmızı basamaklı yakalı tunik ünlü bir tiptir."
+  "artifact.unku.note": "İnka tuniklerindeki küçük kareli tocapu desenleri bir simge diliydi; satranç desenli, kırmızı basamaklı yakalı tunik ünlü bir tiptir.",
+  "settings.skyClock": "Gökyüzü saate uysun",
+  "settings.skyClock.desc": "Şafak, gündüz, gün batımı ve yıldızlı gece. Kapalıyken hep gündüz."
 }

@@ -128,6 +128,13 @@ export function createSettingsScene(ctx: AppContext): Scene {
           t('settings.colorblind.desc'),
           'setting-colorblind',
         ),
+        toggle(
+          t('settings.skyClock'),
+          settings.skyClock,
+          (value) => setSetting({ skyClock: value }),
+          t('settings.skyClock.desc'),
+          'setting-sky-clock',
+        ),
         h('label', { className: 'setting' }, h('span', { text: t('settings.language') }), language),
       ),
       ...(devUnlocked ? [devMenu(ctx, render)] : []),

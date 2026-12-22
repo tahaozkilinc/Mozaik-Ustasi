@@ -208,5 +208,7 @@
   "artifact.elephant.note": "Des éléphants parés figurent souvent dans les miniatures rajput. Le musée du City Palace de Jaipur expose des trésors royaux.",
   "artifact.mask.note": "Les masques de pharaon se reconnaissent à leur coiffe némès rayée de bleu et d’or ; celui de Toutânkhamon est le plus célèbre.",
   "artifact.medallion.note": "Les tapis persans portent souvent un grand médaillon en leur centre. Téhéran possède un musée du Tapis.",
-  "artifact.unku.note": "Les petits tocapus carrés des tuniques incas formaient un langage de signes ; la tunique en damier à empiècement rouge en gradins est un type célèbre."
+  "artifact.unku.note": "Les petits tocapus carrés des tuniques incas formaient un langage de signes ; la tunique en damier à empiècement rouge en gradins est un type célèbre.",
+  "settings.skyClock": "Le ciel suit l’heure",
+  "settings.skyClock.desc": "Aube, jour, couchant et nuit étoilée. Désactivé : toujours le jour."
 }
