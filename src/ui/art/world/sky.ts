@@ -5,13 +5,75 @@ import { CITY_TONES, mix, PALETTE as P } from '../../theme';
 export type SkyPhase = 'dawn' | 'day' | 'dusk' | 'night';
 export const SKY_PHASES: readonly SkyPhase[] = ['dawn', 'day', 'dusk', 'night'];
 
-/** Local hour (with minutes as a fraction) to phase: dawn 5:30-7:30, dusk 17:30-19:30. */
+const RAD = Math.PI / 180;
+
+/**
+ * The sun is placed for 40 degrees north (the latitude of Istanbul, Madrid and Beijing),
+ * with solar noon at 12:50 on the clock, an hour later while daylight saving is on.
+ * Close enough that the sun rises and sets on the player's screen about when it does
+ * outside their window, from Lisbon to Ankara.
+ */
+export const SUN_LATITUDE = 40;
+const SOLAR_NOON = 12 + 50 / 60;
+
+/** Whether the clock is on summer time: its offset is smaller than the year's largest. */
+function daylightSaving(date: Date): boolean {
+  const year = date.getFullYear();
+  const standard = Math.max(
+    new Date(year, 0, 1).getTimezoneOffset(),
+    new Date(year, 6, 1).getTimezoneOffset(),
+  );
+  return date.getTimezoneOffset() < standard;
+}
+
+export interface SunPosition {
+  /** Degrees above the horizon; negative once it has set. */
+  readonly elevation: number;
+  /** Degrees from noon: negative in the morning, positive in the afternoon. */
+  readonly hourAngle: number;
+  /** Hour angle of sunset on this day; sunrise is its negative. */
+  readonly sunsetAngle: number;
+  /** Elevation at noon on this day. */
+  readonly noonElevation: number;
+}
+
+export function sunPosition(date: Date): SunPosition {
+  const yearStart = new Date(date.getFullYear(), 0, 0).getTime();
+  const day = (date.getTime() - yearStart) / 86_400_000;
+  const declination = -23.44 * Math.cos(((2 * Math.PI) / 365) * (day + 10));
+  const lat = SUN_LATITUDE * RAD;
+  const dec = declination * RAD;
+  const noon = SOLAR_NOON + (daylightSaving(date) ? 1 : 0);
+  const hours = date.getHours() + date.getMinutes() / 60 + date.getSeconds() / 3600;
+  const hourAngle = (hours - noon) * 15;
+  const sinElevation =
+    Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(hourAngle * RAD);
+  const cosSunset = Math.max(-1, Math.min(1, -Math.tan(lat) * Math.tan(dec)));
+  return {
+    elevation: Math.asin(sinElevation) / RAD,
+    hourAngle: ((hourAngle + 540) % 360) - 180,
+    sunsetAngle: Math.acos(cosSunset) / RAD,
+    noonElevation: 90 - SUN_LATITUDE + declination,
+  };
+}
+
+function phaseOf(sun: SunPosition): SkyPhase {
+  if (sun.elevation < -8) return 'night';
+  if (sun.elevation < 6) return sun.hourAngle < 0 ? 'dawn' : 'dusk';
+  return 'day';
+}
+
+/** The phase of the sky at this moment, from where the sun stands. */
 export function skyPhase(date: Date): SkyPhase {
-  const hour = date.getHours() + date.getMinutes() / 60;
-  if (hour >= 5.5 && hour < 7.5) return 'dawn';
-  if (hour >= 7.5 && hour < 17.5) return 'day';
-  if (hour >= 17.5 && hour < 19.5) return 'dusk';
-  return 'night';
+  return phaseOf(sunPosition(date));
+}
+
+/** Age of the moon in its 29.53-day cycle, 0 new, 0.5 full. */
+export function moonAge(date: Date): number {
+  const newMoon = Date.UTC(2000, 0, 6, 18, 14);
+  const cycle = 29.530588;
+  const days = (date.getTime() - newMoon) / 86_400_000;
+  return (((days / cycle) % 1) + 1) % 1;
 }
 
 export interface Sky {
@@ -36,6 +98,16 @@ export interface Sky {
   readonly ink: string;
   readonly clouds: string;
   readonly cloudShade: string;
+  /** The moon is up instead of the sun. */
+  readonly moon: boolean;
+  /** Its age in the cycle (0 new, 0.5 full); absent draws a pleasant crescent. */
+  readonly moonAge?: number;
+  /** How strongly long rays fan out from a low sun, 0..1. */
+  readonly rays: number;
+  /** How many stars show, 0..1. */
+  readonly starlight: number;
+  /** Warm coral laid over the land by a low sun. */
+  readonly tint: number;
 }
 
 const NIGHT = mix(P.navyDeep, P.cobalt, 0.18);
@@ -76,6 +148,10 @@ export function skyFor(city: CityId, phase: SkyPhase): Sky {
         ink: P.navy,
         clouds: mix(P.coral, P.creamLight, 0.62),
         cloudShade: mix(P.coral, P.navy, 0.12),
+        moon: false,
+        rays: 1,
+        starlight: 0.25,
+        tint: 0.07,
       };
     case 'day':
       return {
@@ -93,6 +169,10 @@ export function skyFor(city: CityId, phase: SkyPhase): Sky {
         ink: P.navy,
         clouds: P.white,
         cloudShade: mix(P.turquoise, P.creamLight, 0.55),
+        moon: false,
+        rays: 0,
+        starlight: 0,
+        tint: 0,
       };
     case 'dusk':
       return {
@@ -110,6 +190,10 @@ export function skyFor(city: CityId, phase: SkyPhase): Sky {
         ink: P.navy,
         clouds: mix(P.coral, P.saffron, 0.55),
         cloudShade: mix(P.coral, P.navy, 0.35),
+        moon: false,
+        rays: 1,
+        starlight: 0,
+        tint: 0.12,
       };
     case 'night':
       return {
@@ -127,17 +211,81 @@ export function skyFor(city: CityId, phase: SkyPhase): Sky {
         ink: P.creamLight,
         clouds: mix(NIGHT, P.creamLight, 0.22),
         cloudShade: NIGHT,
+        moon: true,
+        rays: 0,
+        starlight: 1,
+        tint: 0,
       };
   }
 }
 
-/** Land colour seen through this light: night lays its blue over everything. */
+/** Land colour seen through this light: a low sun warms it, night lays its blue over it. */
 export function litColor(color: string, sky: Sky): string {
-  const tinted =
-    sky.phase === 'dusk'
-      ? mix(color, P.coral, 0.12)
-      : sky.phase === 'dawn'
-        ? mix(color, P.coral, 0.07)
-        : color;
-  return mix(tinted, NIGHT, sky.dark);
+  return mix(sky.tint > 0 ? mix(color, P.coral, sky.tint) : color, NIGHT, sky.dark);
+}
+
+function blend(a: Sky, b: Sky, t: number): Sky {
+  const c = (x: string, y: string): string => mix(x, y, t);
+  const n = (x: number, y: number): number => x + (y - x) * t;
+  const near = t < 0.5 ? a : b;
+  return {
+    ...near,
+    top: c(a.top, b.top),
+    mid: c(a.mid, b.mid),
+    low: c(a.low, b.low),
+    haze: c(a.haze, b.haze),
+    rim: c(a.rim, b.rim),
+    sun: c(a.sun, b.sun),
+    halo: c(a.halo, b.halo),
+    clouds: c(a.clouds, b.clouds),
+    cloudShade: c(a.cloudShade, b.cloudShade),
+    dark: n(a.dark, b.dark),
+    rays: n(a.rays, b.rays),
+    starlight: n(a.starlight, b.starlight),
+    tint: n(a.tint, b.tint),
+  };
+}
+
+/**
+ * The sky at a given moment: colours blend smoothly from night through dawn to day and
+ * back through sunset, the sun climbs from the left of the sky to noon and sets on the
+ * right, and after dark the moon crosses in its real phase.
+ */
+export function skyAt(city: CityId, date: Date): Sky {
+  const sun = sunPosition(date);
+  const e = sun.elevation;
+  const night = skyFor(city, 'night');
+  const day = skyFor(city, 'day');
+  const low = skyFor(city, sun.hourAngle < 0 ? 'dawn' : 'dusk');
+  let sky: Sky;
+  if (e <= -12) sky = night;
+  else if (e < -4) sky = blend(night, low, (e + 12) / 8);
+  else if (e < 5) sky = low;
+  else if (e < 16) sky = blend(low, day, (e - 5) / 11);
+  else sky = day;
+
+  const phase = phaseOf(sun);
+  if (e > -2) {
+    // The sun: from the left at sunrise to the right at sunset, high at noon.
+    const x = Math.max(0.04, Math.min(0.96, 0.5 + 0.42 * (sun.hourAngle / sun.sunsetAngle)));
+    const height = Math.max(0, e) / Math.max(10, sun.noonElevation);
+    const y = e >= 0 ? 0.9 - 0.7 * height : 0.9 - e * 0.03;
+    const size = 1 + 0.45 * Math.max(0, Math.min(1, 1 - e / 12));
+    return { ...sky, phase, moon: false, sunAt: { x, y }, sunSize: size };
+  }
+  // The moon crosses the night from left to right.
+  const sinceSunset = (((sun.hourAngle - sun.sunsetAngle) % 360) + 360) % 360;
+  const nightLength = Math.max(1, 360 - 2 * sun.sunsetAngle);
+  const t = Math.max(0, Math.min(1, sinceSunset / nightLength));
+  return {
+    ...sky,
+    phase,
+    moon: true,
+    moonAge: moonAge(date),
+    rays: 0,
+    sun: night.sun,
+    halo: night.halo,
+    sunAt: { x: 0.12 + 0.76 * t, y: 0.64 - 0.42 * Math.sin(Math.PI * t) },
+    sunSize: 0.8,
+  };
 }

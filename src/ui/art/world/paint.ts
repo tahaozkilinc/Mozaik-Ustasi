@@ -5,7 +5,7 @@ import { CLOUD_STYLE } from '../clouds';
 import { plantNear, plantSilhouette, plantRow, type Plant } from './flora';
 import { landmark, type LandmarkContext } from './landmarks';
 import { LANDSCAPES, type Landmark, type Landscape, type RangeLayer } from './landscapes';
-import { litColor, skyFor, type Sky, type SkyPhase } from './sky';
+import { litColor, skyAt, skyFor, type Sky, type SkyPhase } from './sky';
 import {
   heightAt,
   raiseCone,
@@ -30,6 +30,8 @@ export interface WorldOptions {
   readonly width: number;
   readonly height: number;
   readonly phase: SkyPhase;
+  /** Paint the sky of this moment (sun position, blended light) instead of the phase's. */
+  readonly at?: Date;
   readonly mode: WorldMode;
   /** Where the near land begins (the city's ground line on the home screen). */
   readonly horizon: number;
@@ -60,6 +62,16 @@ const ON_FAR: ReadonlySet<Landmark> = new Set([
   'windmills',
 ]);
 
+/** How far into the night this light is, 0 by day and 1 at full dark. */
+function nightOf(sky: Sky): number {
+  return Math.min(1, sky.dark / 0.58);
+}
+
+/** A value that eases from its day amount to its night amount as the light fades. */
+function byNight(sky: Sky, day: number, night: number): string {
+  return (day + (night - day) * nightOf(sky)).toFixed(2);
+}
+
 function aerial(depth: number): number {
   return 0.06 + 0.46 * (1 - depth) ** 1.3;
 }
@@ -73,9 +85,11 @@ interface Painted {
 export function worldSvg(city: CityId, o: WorldOptions): string {
   const id = `w${++serial}`;
   const land = LANDSCAPES[city];
-  const sky = skyFor(city, o.phase);
+  const sky = o.at ? skyAt(city, o.at) : skyFor(city, o.phase);
   const { width: w, height: h, unit: u, horizon } = o;
-  const rng = createRng(city.length * 977 + Math.round(w) * 3 + Math.round(h));
+  // The same scene for the same size, whatever the hour: only the light and the sun move.
+  const seed = city.length * 977 + Math.round(w) * 3 + Math.round(h);
+  const rng = createRng(seed);
   const defs: string[] = [];
   const out: string[] = [];
 
@@ -96,7 +110,7 @@ export function worldSvg(city: CityId, o: WorldOptions): string {
   const sunY = Math.max(40 * u, skyBottom * highSky);
   const sunR = 15 * u * sky.sunSize;
 
-  if (o.phase === 'night' || o.phase === 'dawn') out.push(stars(w, skyBottom, rng, o.phase, u));
+  if (sky.starlight > 0.04) out.push(stars(w, skyBottom, createRng(seed + 17), sky.starlight, u));
   out.push(sunOrMoon(id, defs, sky, sunX, sunY, sunR, w, skyBottom));
 
   // ---- cloud banks behind the ranges --------------------------------------------------
@@ -188,14 +202,15 @@ export function worldSvg(city: CityId, o: WorldOptions): string {
   defs.push(
     `<linearGradient id="${id}-haze" x1="0" y1="${f(horizon - 46 * u)}" x2="0" y2="${f(horizon + 4 * u)}" gradientUnits="userSpaceOnUse">` +
       `<stop offset="0" stop-color="${sky.haze}" stop-opacity="0"/>` +
-      `<stop offset="1" stop-color="${sky.haze}" stop-opacity="${o.phase === 'night' ? 0.25 : 0.42}"/>` +
+      `<stop offset="1" stop-color="${sky.haze}" stop-opacity="${byNight(sky, 0.42, 0.25)}"/>` +
       `</linearGradient>`,
   );
   out.push(
     `<rect y="${f(horizon - 46 * u)}" width="${f(w)}" height="${f(50 * u)}" fill="url(#${id}-haze)"/>`,
   );
   // At night the town's lamps warm the air above it.
-  if (o.phase === 'night' && o.mode !== 'game') {
+  const lampLight = nightOf(sky);
+  if (lampLight > 0.3 && o.mode !== 'game') {
     const lamp = mix(P.saffron, P.coral, 0.25);
     defs.push(
       `<radialGradient id="${id}-lamps" cx="0.5" cy="1" r="0.5" gradientUnits="objectBoundingBox">` +
@@ -206,7 +221,7 @@ export function worldSvg(city: CityId, o: WorldOptions): string {
     );
     const gw = o.mode === 'hero' ? w * 1.2 : w * 0.7;
     out.push(
-      `<rect x="${f(w / 2 - gw / 2)}" y="${f(horizon - 120 * u)}" width="${f(gw)}" height="${f(130 * u)}" fill="url(#${id}-lamps)"/>`,
+      `<rect x="${f(w / 2 - gw / 2)}" y="${f(horizon - 120 * u)}" width="${f(gw)}" height="${f(130 * u)}" fill="url(#${id}-lamps)" opacity="${lampLight.toFixed(2)}"/>`,
     );
   }
 
@@ -219,12 +234,12 @@ export function worldSvg(city: CityId, o: WorldOptions): string {
   // ---- light over everything ---------------------------------------------------------
   defs.push(
     `<radialGradient id="${id}-light" cx="${f(sunX)}" cy="${f(sunY)}" r="${f(Math.max(w, h) * 0.9)}" gradientUnits="userSpaceOnUse">` +
-      `<stop offset="0" stop-color="${sky.halo}" stop-opacity="${o.phase === 'night' ? 0.12 : 0.32}"/>` +
+      `<stop offset="0" stop-color="${sky.halo}" stop-opacity="${sky.moon ? 0.12 : 0.32}"/>` +
       `<stop offset="0.5" stop-color="${sky.halo}" stop-opacity="0"/>` +
       `</radialGradient>`,
     `<radialGradient id="${id}-vignette" cx="50%" cy="46%" r="75%">` +
       `<stop offset="0.6" stop-color="${P.navyDeep}" stop-opacity="0"/>` +
-      `<stop offset="1" stop-color="${P.navyDeep}" stop-opacity="${o.phase === 'night' ? 0.4 : 0.16}"/>` +
+      `<stop offset="1" stop-color="${P.navyDeep}" stop-opacity="${(0.16 + sky.dark * 0.42).toFixed(2)}"/>` +
       `</radialGradient>`,
   );
   out.push(
@@ -234,7 +249,7 @@ export function worldSvg(city: CityId, o: WorldOptions): string {
     out.push(`<rect width="${f(w)}" height="${f(h)}" fill="url(#${id}-vignette)"/>`);
 
   return (
-    `<svg class="world" data-phase="${o.phase}" viewBox="0 0 ${f(w)} ${f(h)}" width="${f(w)}" height="${f(h)}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">` +
+    `<svg class="world" data-phase="${sky.phase}" viewBox="0 0 ${f(w)} ${f(h)}" width="${f(w)}" height="${f(h)}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">` +
     `<defs>${defs.join('')}</defs>` +
     out.join('') +
     `</svg>`
@@ -243,8 +258,9 @@ export function worldSvg(city: CityId, o: WorldOptions): string {
 
 // ---- sky pieces ------------------------------------------------------------------------
 
-function stars(w: number, bottom: number, rng: Rng, phase: SkyPhase, u: number): string {
-  const count = Math.round(((w * bottom) / 2600) * (phase === 'night' ? 1 : 0.25));
+function stars(w: number, bottom: number, rng: Rng, light: number, u: number): string {
+  // Always the same stars in the same places; the light of the hour decides how many show.
+  const count = Math.round((w * bottom) / 2600);
   const items: string[] = [];
   for (let i = 0; i < count; i++) {
     const x = rng.next() * w;
@@ -252,8 +268,10 @@ function stars(w: number, bottom: number, rng: Rng, phase: SkyPhase, u: number):
     const y = rng.next() ** 1.6 * bottom * 0.85;
     const big = rng.next() < 0.08;
     const r = (big ? 1.3 : 0.45 + rng.next() * 0.5) * Math.min(1.4, Math.max(0.8, u));
-    const op = phase === 'night' ? 0.35 + rng.next() * 0.6 : 0.2 + rng.next() * 0.3;
+    const op = (0.35 + rng.next() * 0.6) * light;
     const twinkle = big || rng.next() < 0.18;
+    // Faint stars come out last.
+    if (op < 0.12) continue;
     items.push(
       `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${P.creamLight}" opacity="${op.toFixed(2)}"` +
         (twinkle
@@ -261,7 +279,7 @@ function stars(w: number, bottom: number, rng: Rng, phase: SkyPhase, u: number):
           : '') +
         `/>`,
     );
-    if (big && phase === 'night') {
+    if (big && light > 0.8) {
       items.push(
         `<path d="M${f(x - r * 4)} ${f(y)} H${f(x + r * 4)} M${f(x)} ${f(y - r * 4)} V${f(y + r * 4)}" stroke="${P.creamLight}" stroke-width="${f(r * 0.4)}" opacity="${(op * 0.5).toFixed(2)}"/>`,
       );
@@ -289,11 +307,21 @@ function sunOrMoon(
       `</radialGradient>`,
   );
   let disc: string;
-  if (sky.phase === 'night') {
-    // A crescent: the lit disc with a shadow disc cut out of it.
+  if (sky.moon) {
+    // The lit disc with a shadow disc cut out of it: waxing lit from the right, waning
+    // from the left, as seen from the north. Without a date, a pleasant crescent.
+    const age = sky.moonAge;
+    const shadow =
+      age === undefined
+        ? { dx: -r * 0.42, dy: -r * 0.22, r: r * 0.9 }
+        : {
+            dx: age < 0.5 ? -r * 2.05 * (age / 0.5) : r * 2.05 * ((1 - age) / 0.5),
+            dy: 0,
+            r: r * 1.02,
+          };
     defs.push(
       `<mask id="${id}-moon"><rect x="${f(x - r * 2)}" y="${f(y - r * 2)}" width="${f(r * 4)}" height="${f(r * 4)}" fill="#fff"/>` +
-        `<circle cx="${f(x - r * 0.42)}" cy="${f(y - r * 0.22)}" r="${f(r * 0.9)}" fill="#000"/></mask>`,
+        `<circle cx="${f(x + shadow.dx)}" cy="${f(y + shadow.dy)}" r="${f(shadow.r)}" fill="#000"/></mask>`,
     );
     disc =
       `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${sky.sun}" mask="url(#${id}-moon)"/>` +
@@ -309,7 +337,7 @@ function sunOrMoon(
   }
   // Long soft rays when the sun is low.
   let rays = '';
-  if (sky.phase === 'dawn' || sky.phase === 'dusk') {
+  if (sky.rays > 0.05) {
     const len = Math.max(w, bottom) * 1.2;
     rays = Array.from({ length: 9 }, (_, i) => {
       const a = Math.PI + (i / 8) * Math.PI * 1.0 - 0.1;
@@ -320,7 +348,7 @@ function sunOrMoon(
       const y2 = y + Math.sin(a + spread) * len;
       return `M${f(x)} ${f(y)} L${f(x1)} ${f(y1)} L${f(x2)} ${f(y2)} Z`;
     }).join(' ');
-    rays = `<path d="${rays}" fill="${sky.halo}" opacity="0.1" style="mix-blend-mode:screen"/>`;
+    rays = `<path d="${rays}" fill="${sky.halo}" opacity="${(0.1 * sky.rays).toFixed(3)}" style="mix-blend-mode:screen"/>`;
   }
   return (
     `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r * 7)}" fill="url(#${id}-halo)"/>` + rays + disc
@@ -352,7 +380,7 @@ function cloudBanks(
     const y = farTop * (0.25 + rng.next() * 0.45);
     const x = rng.next() * w;
     const len = (70 + rng.next() * 90) * u;
-    const op = sky.phase === 'night' ? 0.05 : 0.14;
+    const op = Number(byNight(sky, 0.14, 0.05));
     parts.push(
       [1, 0.7, 0.4]
         .map(
@@ -377,7 +405,7 @@ function cloudBanks(
         return `<circle cx="${f(px)}" cy="${f(baseY - pr * 0.6)}" r="${f(pr)}"/>`;
       }).join('');
       parts.push(
-        `<g fill="url(#${id}-cloud)" opacity="${sky.phase === 'night' ? 0.3 : 0.66}">${puffs}` +
+        `<g fill="url(#${id}-cloud)" opacity="${byNight(sky, 0.66, 0.3)}">${puffs}` +
           `<rect x="${f(x)}" y="${f(baseY - height * 0.4)}" width="${f(width)}" height="${f(height * 0.6)}" rx="${f(height * 0.3)}"/></g>`,
       );
     }
@@ -498,7 +526,7 @@ function range(
     }
   }
   parts.push(
-    `<path d="${ridgeLine(r)}" fill="none" stroke="${sky.rim}" stroke-width="${f(Math.max(0.8, 1.1 * u))}" stroke-linejoin="round" opacity="${((0.2 + layer.depth * 0.25) * (sky.phase === 'night' ? 0.35 : 1)).toFixed(2)}"/>`,
+    `<path d="${ridgeLine(r)}" fill="none" stroke="${sky.rim}" stroke-width="${f(Math.max(0.8, 1.1 * u))}" stroke-linejoin="round" opacity="${((0.2 + layer.depth * 0.25) * Number(byNight(sky, 1, 0.35))).toFixed(2)}"/>`,
   );
   for (const cone of layer.cones ?? []) {
     if (cone.smoke) parts.push(smoke(cone.at * w, base - cone.height * lift * u, u, sky));
@@ -523,7 +551,7 @@ function smoke(x: number, y: number, u: number, sky: Sky): string {
     const t = i / 6;
     return `<circle cx="${f(x + t * 46 * u)}" cy="${f(y - 6 * u - t * 26 * u + Math.sin(t * 5) * 3 * u)}" r="${f((3 + t * 9) * u)}"/>`;
   }).join('');
-  return `<g class="world-smoke" fill="${mix(sky.clouds, P.sandDark, 0.25)}" opacity="${sky.phase === 'night' ? 0.18 : 0.45}">${puffs}</g>`;
+  return `<g class="world-smoke" fill="${mix(sky.clouds, P.sandDark, 0.25)}" opacity="${byNight(sky, 0.45, 0.18)}">${puffs}</g>`;
 }
 
 function mistBand(
@@ -562,7 +590,7 @@ function mistBand(
   }
   return (
     `<rect y="${f(base - 22 * u)}" width="${f(w)}" height="${f(24 * u)}" fill="url(#${gid})"/>` +
-    `<g fill="url(#${gid}-gold)" opacity="${sky.phase === 'night' ? 0.2 : 0.62}">${bars.join('')}</g>`
+    `<g fill="url(#${gid}-gold)" opacity="${byNight(sky, 0.62, 0.2)}">${bars.join('')}</g>`
   );
 }
 
@@ -613,7 +641,7 @@ function water(
     glint.push(`M${f(cx - half)} ${f(y)} H${f(cx + half)}`);
   }
   parts.push(
-    `<path d="${glint.join(' ')}" stroke="${sky.rim}" stroke-width="${f(1.1 * u)}" stroke-linecap="round" opacity="${sky.phase === 'night' ? 0.35 : 0.55}"/>`,
+    `<path d="${glint.join(' ')}" stroke="${sky.rim}" stroke-width="${f(1.1 * u)}" stroke-linecap="round" opacity="${byNight(sky, 0.55, 0.35)}"/>`,
   );
   // Ripples everywhere else.
   const ripples: string[] = [];
@@ -946,7 +974,7 @@ function birds(
   rng: Rng,
   sunX: number,
 ): string {
-  if (sky.phase === 'night') return '';
+  if (nightOf(sky) > 0.6) return '';
   const color = mix(P.navy, sky.haze, 0.25);
   const cx = sunX > w / 2 ? w * 0.3 : w * 0.66;
   const cy = bottom * 0.38;

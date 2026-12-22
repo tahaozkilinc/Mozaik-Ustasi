@@ -2,18 +2,67 @@ import { describe, expect, it } from 'vitest';
 import { CITY_IDS } from '../../../core/meta';
 import { LANDSCAPES } from './landscapes';
 import { worldSvg } from './paint';
-import { SKY_PHASES, skyFor, skyPhase } from './sky';
+import { moonAge, SKY_PHASES, skyAt, skyFor, skyPhase, sunPosition } from './sky';
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
-describe('skyPhase', () => {
-  const at = (hour: number, minute = 0): Date => new Date(2026, 5, 1, hour, minute);
-  it('follows the local hour through dawn, day, dusk and night', () => {
-    expect(skyPhase(at(3))).toBe('night');
-    expect(skyPhase(at(6))).toBe('dawn');
-    expect(skyPhase(at(12))).toBe('day');
-    expect(skyPhase(at(18, 30))).toBe('dusk');
-    expect(skyPhase(at(22))).toBe('night');
+describe('the sun and the moon', () => {
+  const at = (month: number, hour: number, minute = 0): Date =>
+    new Date(2026, month, 15, hour, minute);
+
+  it('follows the local clock: night, dawn, day, dusk, night', () => {
+    expect(skyPhase(at(5, 2))).toBe('night');
+    expect(skyPhase(at(5, 13))).toBe('day');
+    expect(skyPhase(at(5, 23))).toBe('night');
+    // Somewhere between night and day, the sky passes through dawn, and later dusk.
+    const phases = new Set<string>();
+    for (let minute = 0; minute < 24 * 60; minute += 5) {
+      phases.add(skyPhase(at(5, 0, minute)));
+    }
+    expect([...phases].sort()).toEqual(['dawn', 'day', 'dusk', 'night']);
+  });
+
+  it('keeps short winter days and long summer ones', () => {
+    const daylight = (month: number): number => {
+      let minutes = 0;
+      for (let minute = 0; minute < 24 * 60; minute += 5) {
+        if (sunPosition(at(month, 0, minute)).elevation > 0) minutes += 5;
+      }
+      return minutes / 60;
+    };
+    expect(daylight(11)).toBeGreaterThan(8.5);
+    expect(daylight(11)).toBeLessThan(10);
+    expect(daylight(5)).toBeGreaterThan(14);
+    expect(daylight(5)).toBeLessThan(15.5);
+  });
+
+  it('moves the sun from the left at morning to the right in the evening', () => {
+    const morning = skyAt('ottoman', at(5, 9));
+    const noon = skyAt('ottoman', at(5, 13));
+    const evening = skyAt('ottoman', at(5, 18));
+    expect(morning.moon).toBe(false);
+    expect(morning.sunAt.x).toBeLessThan(noon.sunAt.x);
+    expect(noon.sunAt.x).toBeLessThan(evening.sunAt.x);
+    expect(noon.sunAt.y).toBeLessThan(morning.sunAt.y);
+    expect(noon.sunAt.y).toBeLessThan(evening.sunAt.y);
+  });
+
+  it('puts the moon up at night in its real phase', () => {
+    const night = skyAt('kyoto', at(5, 1));
+    expect(night.moon).toBe(true);
+    expect(night.starlight).toBe(1);
+    // 25 January 2024 was a full moon, 11 January a new one.
+    expect(moonAge(new Date(Date.UTC(2024, 0, 25, 18)))).toBeCloseTo(0.5, 1);
+    const young = moonAge(new Date(Date.UTC(2024, 0, 11, 12)));
+    expect(Math.min(young, 1 - young)).toBeLessThan(0.03);
+  });
+
+  it('blends the light instead of jumping between phases', () => {
+    const top = (minute: number): string => skyAt('troy', at(11, 0, minute)).top;
+    const changes = new Set<string>();
+    for (let minute = 16 * 60; minute < 19 * 60; minute += 10) changes.add(top(minute));
+    // An evening has many shades, not four.
+    expect(changes.size).toBeGreaterThan(8);
   });
 });
 
@@ -38,6 +87,16 @@ describe('worldSvg', () => {
           lift: 1.4,
           avoid: mode === 'backdrop' ? [[250, 650]] : undefined,
         });
+        const clock = worldSvg(city, {
+          width: 600,
+          height: 900,
+          phase,
+          at: new Date(2026, 2, 1, { dawn: 6, day: 12, dusk: 18, night: 23 }[phase], 30),
+          mode,
+          horizon: 600,
+          unit: 1.4,
+        });
+        expect(clock).not.toMatch(/NaN|undefined|Infinity/);
         expect(svg.startsWith('<svg')).toBe(true);
         expect(svg.endsWith('</svg>')).toBe(true);
         expect(svg).toContain(`data-phase="${phase}"`);
