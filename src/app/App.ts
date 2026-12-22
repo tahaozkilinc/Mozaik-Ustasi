@@ -18,6 +18,8 @@ import { LocalQueueAnalytics } from '../services/analytics/LocalQueueAnalytics';
 import { AudioService, type SoundCue } from '../services/audio/AudioService';
 import { MusicService } from '../services/audio/music/MusicService';
 import { HapticsService, type HapticCue } from '../services/haptics/HapticsService';
+import { createNotificationService } from '../services/notifications/NotificationService';
+import { planReminders } from '../core/reminders';
 import { ClosedStore } from '../services/purchase/ClosedStore';
 import { FakePurchaseService } from '../services/purchase/FakePurchaseService';
 import type { KeyValueStorage } from '../services/storage/keyValue';
@@ -70,18 +72,40 @@ export class App implements AppContext {
       audio: new AudioService(),
       music,
       haptics: new HapticsService(),
+      notifications: createNotificationService(),
     };
     this.applySettings();
     // Browsers only allow audio after a gesture; the first touch anywhere unlocks it.
     root.addEventListener('pointerdown', () => this.unlockAudio(), { capture: true });
-    document.addEventListener('visibilitychange', () =>
-      this.services.music.setHidden(document.hidden),
-    );
+    document.addEventListener('visibilitychange', () => {
+      this.services.music.setHidden(document.hidden);
+      this.planReminders(document.hidden);
+    });
     installTestHooks(this);
   }
 
   get t(): Translate {
     return this.translate;
+  }
+
+  /**
+   * Reminders are set as the player leaves and cleared when they come back, so one never
+   * fires during play and each always reflects the latest progress.
+   */
+  private planReminders(leaving: boolean): void {
+    const service = this.services.notifications;
+    if (!service.available) return;
+    const notes = leaving
+      ? planReminders(this.data, new Date()).map((reminder) => ({
+          id: reminder.id,
+          at: reminder.at,
+          title: this.t(`notify.${reminder.kind}.title`),
+          body: this.t(`notify.${reminder.kind}.body`, {
+            city: this.t(`city.${reminder.city}`),
+          }),
+        }))
+      : [];
+    void service.replaceAll(notes);
   }
 
   get locale(): Locale {

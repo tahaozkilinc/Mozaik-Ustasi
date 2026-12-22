@@ -7,12 +7,14 @@ import {
   hardenGradle,
   hardenManifest,
   NETWORK_SECURITY_CONFIG,
+  NOTIFICATION_ICON,
 } from './nativeConfig';
 import { buildVersion } from './version';
 
 const MANIFEST = 'android/app/src/main/AndroidManifest.xml';
 const GRADLE = 'android/app/build.gradle';
 const XML = 'android/app/src/main/res/xml';
+const DRAWABLE = 'android/app/src/main/res/drawable';
 
 const ads = adSetup('android', process.env);
 const version = buildVersion(process.env);
@@ -21,6 +23,8 @@ writeFileSync(GRADLE, hardenGradle(readFileSync(GRADLE, 'utf8'), version));
 mkdirSync(XML, { recursive: true });
 writeFileSync(`${XML}/network_security_config.xml`, NETWORK_SECURITY_CONFIG);
 writeFileSync(`${XML}/data_extraction_rules.xml`, DATA_EXTRACTION_RULES);
+mkdirSync(DRAWABLE, { recursive: true });
+writeFileSync(`${DRAWABLE}/ic_stat_mosaic.xml`, NOTIFICATION_ICON);
 console.log(
   `android: ${version.name} (${version.code}), ${ads.live ? 'real ads' : 'test ads'}, backups off, HTTPS only`,
 );

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Stops the build when the release APK is debuggable, allows backups or plain HTTP, lacks
-# the AdMob app id, or its page lacks the content security policy or still carries
+# the AdMob app id, asks for exact alarms, or its page lacks the content security policy or still carries
 # development tools. A store build must also be signed with the real upload key.
 set -euo pipefail
 apk="$1"
@@ -16,6 +16,9 @@ grep -Eq 'allowBackup\([^)]*\)=false' <<<"$manifest" || fail "backups are not tu
 grep -Eq 'usesCleartextTraffic\([^)]*\)=false' <<<"$manifest" || fail "plain HTTP is not turned off"
 grep -q 'networkSecurityConfig' <<<"$manifest" || fail "no network security config"
 grep -q 'com.google.android.gms.ads.APPLICATION_ID' <<<"$manifest" || fail "no AdMob app id"
+if grep -Eq 'android.permission.(SCHEDULE|USE)_EXACT_ALARM' <<<"$manifest"; then
+  fail "the app asks for exact alarms, which Google Play restricts to alarm and calendar apps"
+fi
 
 page=$(unzip -p "$apk" assets/public/index.html)
 grep -q "Content-Security-Policy" <<<"$page" || fail "the page has no content security policy"

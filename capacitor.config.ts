@@ -21,6 +21,10 @@ const config: CapacitorConfig = {
     webContentsDebuggingEnabled: debugWebView,
     allowsLinkPreview: false,
   },
+  plugins: {
+    // Reminders are scheduled on the phone; the icon is written by configure-android.ts.
+    LocalNotifications: { smallIcon: 'ic_stat_mosaic', iconColor: '#2448a2' },
+  },
   android: {
     backgroundColor: '#f3e8d2',
     allowMixedContent: false,

@@ -73,6 +73,23 @@ export const NETWORK_SECURITY_CONFIG = `<?xml version="1.0" encoding="utf-8"?>
 </network-security-config>
 `;
 
+/**
+ * The reminder's status-bar icon: Android draws it as a white silhouette, so a full-colour
+ * launcher icon would show as a blank square. An eight-pointed tile star, like the game's.
+ */
+export const NOTIFICATION_ICON = `<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,1.5L14.6,5.7L19.4,4.6L18.3,9.4L22.5,12L18.3,14.6L19.4,19.4L14.6,18.3L12,22.5L9.4,18.3L4.6,19.4L5.7,14.6L1.5,12L5.7,9.4L4.6,4.6L9.4,5.7Z M12,8.5A3.5,3.5 0,1 0,12 15.5A3.5,3.5 0,1 0,12 8.5Z"
+        android:fillType="evenOdd" />
+</vector>
+`;
+
 const BACKUP_DOMAINS = ['root', 'file', 'database', 'sharedpref', 'external'];
 const excludes = BACKUP_DOMAINS.map(
   (domain) => `        <exclude domain="${domain}" path="." />`,
@@ -102,6 +119,24 @@ export function hardenManifest(xml: string, ads: AdSetup): string {
       'android:networkSecurityConfig="@xml/network_security_config"',
     ].join('\n        '),
     'allowBackup',
+  );
+  // Reminders use inexact alarms: the exact-alarm permission the plugin asks for is for
+  // alarm and calendar apps, and Google Play restricts it for everyone else.
+  out = replaceOnce(
+    out,
+    '<manifest xmlns:android="http://schemas.android.com/apk/res/android">',
+    '<manifest xmlns:android="http://schemas.android.com/apk/res/android"\n    xmlns:tools="http://schemas.android.com/tools">',
+    'manifest root',
+  );
+  out = replaceOnce(
+    out,
+    '<uses-permission android:name="android.permission.INTERNET" />',
+    [
+      '<uses-permission android:name="android.permission.INTERNET" />',
+      '<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />',
+      '<uses-permission android:name="android.permission.USE_EXACT_ALARM" tools:node="remove" />',
+    ].join('\n    '),
+    'INTERNET permission',
   );
   out = replaceOnce(
     out,
@@ -172,6 +207,12 @@ export const TRACKING_TEXT: Record<string, string> = {
   fr: 'Votre choix décide seulement si les annonces que vous voyez sont choisies pour vous. Le jeu fonctionne de la même façon dans les deux cas.',
   ru: 'Ваш выбор определяет лишь то, будет ли реклама подбираться для вас. Игра в любом случае работает одинаково.',
   ar: 'يحدد اختيارك فقط ما إذا كانت الإعلانات التي تراها مختارة لك. تعمل اللعبة بالطريقة نفسها في الحالتين.',
+  it: 'La tua scelta decide solo se gli annunci che vedi vengono scelti per te. Il gioco funziona allo stesso modo in entrambi i casi.',
+  ja: 'この選択で変わるのは、表示される広告があなた向けに選ばれるかどうかだけです。どちらを選んでもゲームは同じように遊べます。',
+  ko: '이 선택은 보이는 광고가 나에게 맞춰 선택될지 여부만 정해요. 어느 쪽이든 게임은 똑같이 즐길 수 있어요.',
+  // Apple names the Simplified Chinese folder zh-Hans.lproj.
+  'zh-Hans': '你的选择只决定你看到的广告是否为你挑选。无论哪种选择，游戏玩法都一样。',
+  id: 'Pilihanmu hanya menentukan apakah iklan yang kamu lihat dipilih untukmu. Permainan tetap sama dalam kedua pilihan.',
 };
 
 /** Google's own SKAdNetwork id, the one AdMob requires at minimum. */
@@ -263,6 +304,9 @@ export function infoPlistStrings(locale: string): string {
   return `"NSUserTrackingUsageDescription" = "${text}";\n`;
 }
 
+/** Xcode quotes a name with a hyphen in it, like zh-Hans. */
+const pbxName = (name: string): string => (/^[\w./]+$/.test(name) ? name : `"${name}"`);
+
 const id = (n: number): string => `D0A5E1C0FFEE${n.toString(16).toUpperCase().padStart(12, '0')}`;
 
 /**
@@ -287,7 +331,7 @@ export function addInfoPlistStrings(pbxproj: string): string {
     refs
       .map(
         ({ locale, ref }) =>
-          `\t\t${ref} /* ${locale} */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ${locale}; path = ${locale}.lproj/InfoPlist.strings; sourceTree = "<group>"; };\n`,
+          `\t\t${ref} /* ${locale} */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ${pbxName(locale)}; path = ${pbxName(`${locale}.lproj/InfoPlist.strings`)}; sourceTree = "<group>"; };\n`,
       )
       .join('') + '/* End PBXFileReference section */',
     'PBXFileReference section',
@@ -320,12 +364,14 @@ ${refs.map(({ locale, ref }) => `\t\t\t\t${ref} /* ${locale} */,`).join('\n')}
   );
   return replaceOnce(
     out,
-    /knownRegions = \(\n((?:\t+[\w-]+,\n)+)/,
+    /knownRegions = \(\n((?:\t+"?[\w-]+"?,\n)+)/,
     (() => {
-      const known = /knownRegions = \(\n((?:\t+[\w-]+,\n)+)/.exec(out)?.[1] ?? '';
-      const have = new Set(known.split('\n').map((line) => line.trim().replace(/,$/, '')));
+      const known = /knownRegions = \(\n((?:\t+"?[\w-]+"?,\n)+)/.exec(out)?.[1] ?? '';
+      const have = new Set(
+        known.split('\n').map((line) => line.trim().replace(/,$/, '').replace(/"/g, '')),
+      );
       const extra = locales.filter((locale) => !have.has(locale));
-      return `knownRegions = (\n$1${extra.map((locale) => `\t\t\t\t${locale},\n`).join('')}`;
+      return `knownRegions = (\n$1${extra.map((locale) => `\t\t\t\t${pbxName(locale)},\n`).join('')}`;
     })(),
     'knownRegions',
   );

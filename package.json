@@ -26,6 +26,7 @@
     "@capacitor-community/admob": "^9.1.2",
     "@capacitor/core": "^9.2.0",
     "@capacitor/haptics": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.1",
     "@fontsource/el-messiri": "^5.3.1"
   },
   "devDependencies": {

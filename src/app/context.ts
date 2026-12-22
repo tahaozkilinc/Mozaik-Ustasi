@@ -7,6 +7,7 @@ import type { AnalyticsService } from '../services/analytics/AnalyticsService';
 import type { AudioService, SoundCue } from '../services/audio/AudioService';
 import type { MusicService } from '../services/audio/music/MusicService';
 import type { HapticCue, HapticsService } from '../services/haptics/HapticsService';
+import type { NotificationService } from '../services/notifications/NotificationService';
 import type { PurchaseService } from '../services/purchase/PurchaseService';
 import type { DialogHost } from '../ui/dialog';
 import type { Route } from './routes';
@@ -22,6 +23,7 @@ export interface Services {
   readonly audio: AudioService;
   readonly music: MusicService;
   readonly haptics: HapticsService;
+  readonly notifications: NotificationService;
 }
 
 /** Everything a scene may touch; scenes never reach for globals. */

@@ -78,6 +78,12 @@ describe('Android hardening', () => {
     expect(manifest.indexOf('APPLICATION_ID')).toBeLessThan(manifest.indexOf('</application>'));
   });
 
+  it('strips the exact-alarm permissions the reminder plugin would merge in', () => {
+    expect(manifest).toContain('xmlns:tools="http://schemas.android.com/tools"');
+    expect(manifest).toMatch(/SCHEDULE_EXACT_ALARM" tools:node="remove"/);
+    expect(manifest).toMatch(/USE_EXACT_ALARM" tools:node="remove"/);
+  });
+
   it('trusts only system certificates and backs nothing up', () => {
     expect(NETWORK_SECURITY_CONFIG).toContain('cleartextTrafficPermitted="false"');
     expect(NETWORK_SECURITY_CONFIG).toContain('<certificates src="system" />');
@@ -140,10 +146,12 @@ describe('iOS hardening', () => {
 
   it('adds one localised InfoPlist.strings per language to the Xcode project', () => {
     const locales = Object.keys(TRACKING_TEXT);
-    expect(locales).toHaveLength(8);
+    expect(locales).toHaveLength(13);
     for (const locale of locales) {
-      expect(project).toContain(`path = ${locale}.lproj/InfoPlist.strings;`);
+      const path = `${locale}.lproj/InfoPlist.strings`;
+      expect(project).toContain(`path = ${locale.includes('-') ? `"${path}"` : path};`);
     }
+    expect(project).toMatch(/knownRegions = \([^)]*"zh-Hans",/);
     expect(project).toContain('/* InfoPlist.strings in Resources */,');
     expect(project).toMatch(/knownRegions = \([^)]*\btr,[^)]*\bar,/);
     expect(addInfoPlistStrings(project)).toBe(project);

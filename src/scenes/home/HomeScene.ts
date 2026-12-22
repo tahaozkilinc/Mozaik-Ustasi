@@ -12,7 +12,7 @@ import { renderMosaicThumbnail } from '../../ui/art/mosaicArt';
 import { coinBadge, iconButton, updateCoinBadge } from '../../ui/components';
 import { chestStatus, giftStatus } from '../../core/rewards';
 import { progressBar } from '../../ui/rewards';
-import { showChestDialog, showGiftDialog, showStreakDialog } from './goals';
+import { askForReminders, showChestDialog, showGiftDialog, showStreakDialog } from './goals';
 import { h } from '../../ui/dom';
 import { icon, type IconName } from '../../ui/icons';
 import { CITY_TONES } from '../../ui/theme';
@@ -23,6 +23,8 @@ const THUMBNAIL_SIZE = 56;
  * when a player comes back from a level, and never before the first mosaic is done.
  */
 let giftOffered = false;
+/** Levels won before the game offers reminders: by then the player knows what they are for. */
+const REMINDER_ASK_AFTER = 5;
 
 function navTile(
   iconName: IconName,
@@ -248,6 +250,15 @@ export function createHomeScene(ctx: AppContext): Scene {
   ) {
     window.setTimeout(() => {
       if (element.isConnected && !ctx.dialogs.isOpen) void showGiftDialog(ctx).then(afterDialog);
+    }, 450);
+  } else if (
+    // Reminders are offered once, after a few levels, never on top of another dialog.
+    ctx.services.notifications.available &&
+    !save.remindersAsked &&
+    save.completedLevels.length >= REMINDER_ASK_AFTER
+  ) {
+    window.setTimeout(() => {
+      if (element.isConnected && !ctx.dialogs.isOpen) void askForReminders(ctx);
     }, 450);
   }
 

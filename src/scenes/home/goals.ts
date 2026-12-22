@@ -155,3 +155,36 @@ export function showStreakDialog(ctx: AppContext): Promise<void> {
     { dismissValue: undefined, testId: 'streak-dialog' },
   );
 }
+
+/**
+ * A soft question before the system's own: only a yes here leads to the phone's permission
+ * prompt, so a "not now" never burns the one system prompt the game gets.
+ */
+export async function askForReminders(ctx: AppContext): Promise<void> {
+  const { t } = ctx;
+  ctx.update((save) => ({ ...save, remindersAsked: true }));
+  const yes = await ctx.dialogs.open<boolean>(
+    ({ close }) =>
+      h(
+        'div',
+        { className: 'stack' },
+        h('div', { className: 'goal-hero', html: icon('gift') }),
+        h('h2', { text: t('reminders.askTitle') }),
+        h('p', { text: t('reminders.askBody') }),
+        button(t('reminders.allow'), () => close(true), {
+          tone: 'primary',
+          wide: true,
+          testId: 'reminders-allow',
+        }),
+        button(t('reminders.later'), () => close(false), {
+          wide: true,
+          small: true,
+          testId: 'reminders-later',
+        }),
+      ),
+    { dismissValue: false, testId: 'reminders-dialog' },
+  );
+  if (!yes) return;
+  const granted = await ctx.services.notifications.requestPermission();
+  ctx.update((save) => ({ ...save, settings: { ...save.settings, reminders: granted } }));
+}

@@ -21,6 +21,14 @@ export function createSettingsScene(ctx: AppContext): Scene {
     ctx.update((save) => ({ ...save, settings: { ...save.settings, ...change } }));
   };
 
+  /** Turning reminders on asks the phone first; a refusal leaves the switch off. */
+  const setReminders = async (value: boolean): Promise<void> => {
+    const allowed = value ? await ctx.services.notifications.requestPermission() : false;
+    setSetting({ reminders: allowed });
+    ctx.update((save) => ({ ...save, remindersAsked: true }));
+    if (value && !allowed) render();
+  };
+
   // Whether the game opens without a connection here, and the ad consent choices that
   // privacy law (GDPR and the like) requires the player to be able to change.
   let offline: OfflineStatus | null = null;
@@ -179,6 +187,17 @@ export function createSettingsScene(ctx: AppContext): Scene {
           t('settings.skyClock.desc'),
           'setting-sky-clock',
         ),
+        ...(ctx.services.notifications.available
+          ? [
+              toggle(
+                t('settings.reminders'),
+                settings.reminders,
+                (value) => void setReminders(value),
+                t('settings.reminders.desc'),
+                'setting-reminders',
+              ),
+            ]
+          : []),
         h('label', { className: 'setting' }, h('span', { text: t('settings.language') }), language),
       ),
       offlinePanel(),
