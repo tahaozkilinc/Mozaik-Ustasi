@@ -2,6 +2,7 @@ import type { BoosterKind } from './boosters';
 import { BOOSTER_PRICES, PRODUCT_GRANTS, type ProductId } from './economy';
 import { activeCity, CITY_IDS, reachedCities, type CityId } from './meta';
 import type { SaveData } from './save';
+import { bestRecord, type LevelRecord } from './score';
 
 export function isLevelCompleted(save: SaveData, levelNumber: number): boolean {
   return save.completedLevels.includes(levelNumber);
@@ -37,6 +38,29 @@ export function completeDaily(save: SaveData, dateKey: string, reward: number): 
     dailyCompleted: [...save.dailyCompleted, dateKey].sort(),
     coins: save.coins + reward,
   };
+}
+
+/** Saves a won run's score; `improved` says whether it beat the level's best score. */
+export function recordLevelScore(
+  save: SaveData,
+  levelNumber: number,
+  run: LevelRecord,
+): { save: SaveData; improved: boolean; previous: LevelRecord | undefined } {
+  const key = String(levelNumber);
+  const previous = save.levelRecords[key];
+  return {
+    save: { ...save, levelRecords: { ...save.levelRecords, [key]: bestRecord(previous, run) } },
+    improved: previous !== undefined && run.score > previous.score,
+    previous,
+  };
+}
+
+export function totalScore(save: SaveData): number {
+  return Object.values(save.levelRecords).reduce((sum, record) => sum + record.score, 0);
+}
+
+export function totalStars(save: SaveData): number {
+  return Object.values(save.levelRecords).reduce((sum, record) => sum + record.stars, 0);
 }
 
 export function recordAttempt(save: SaveData, levelId: string): SaveData {

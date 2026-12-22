@@ -2,6 +2,7 @@ import { createAlbumScene } from '../scenes/album/AlbumScene';
 import { createCitiesScene } from '../scenes/cities/CitiesScene';
 import { createGameScene } from '../scenes/game/GameScene';
 import { createHomeScene } from '../scenes/home/HomeScene';
+import { createLeaderboardScene } from '../scenes/leaderboard/LeaderboardScene';
 import { createSettingsScene } from '../scenes/settings/SettingsScene';
 import { createShopScene } from '../scenes/shop/ShopScene';
 import type { AppContext } from './context';
@@ -19,6 +20,8 @@ export function createScene(ctx: AppContext, route: Route): Scene {
       return createCitiesScene(ctx);
     case 'album':
       return createAlbumScene(ctx);
+    case 'leaderboard':
+      return createLeaderboardScene(ctx);
     case 'shop':
       return createShopScene(ctx);
     case 'settings':

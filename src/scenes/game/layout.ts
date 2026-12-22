@@ -29,6 +29,8 @@ export interface GameLayout {
   readonly basket: Rect;
   readonly slot: number;
   readonly slotCenters: readonly Point[];
+  /** The combo hourglass, left of the slots inside the basket. */
+  readonly hourglass: Rect;
 }
 
 export const VISIBLE_LOWER_LAYERS = 3;
@@ -48,6 +50,9 @@ const COLUMN_GAP_RATIO = 0.22;
 const PEEK_RATIO = 0.11;
 const EDGE_RATIO = 0.1;
 const MOSAIC_SHARE = 0.52;
+/** Hourglass width as a share of a slot, and the gap between it and the first slot. */
+const HOURGLASS_RATIO = 0.62;
+const HOURGLASS_GAP = 8;
 
 /** Vertical room one stack needs: the tile, its fired edge, and the peeking lower layers. */
 const stackFootprint = (tile: number): number =>
@@ -59,7 +64,8 @@ export function computeGameLayout(input: LayoutInput): GameLayout {
 
   const slot = Math.min(
     MAX_SLOT,
-    (innerWidth - BASKET_PAD * 2 - (capacity - 1) * SLOT_GAP) / capacity,
+    (innerWidth - BASKET_PAD * 2 - (capacity - 1) * SLOT_GAP - HOURGLASS_GAP) /
+      (capacity + HOURGLASS_RATIO),
   );
   const basketHeight = slot + BASKET_PAD * 2;
   const nextHeight = input.showNext ? NEXT_HEIGHT : 0;
@@ -109,7 +115,15 @@ export function computeGameLayout(input: LayoutInput): GameLayout {
   });
 
   const slotsWidth = capacity * slot + (capacity - 1) * SLOT_GAP;
-  const slotLeft = basket.x + (basket.w - slotsWidth) / 2;
+  const hourglassWidth = slot * HOURGLASS_RATIO;
+  const groupLeft = basket.x + (basket.w - slotsWidth - hourglassWidth - HOURGLASS_GAP) / 2;
+  const hourglass = {
+    x: groupLeft,
+    y: basket.y + BASKET_PAD,
+    w: hourglassWidth,
+    h: slot,
+  };
+  const slotLeft = groupLeft + hourglassWidth + HOURGLASS_GAP;
   const slotCenters = Array.from({ length: capacity }, (_, i) => ({
     x: slotLeft + i * (slot + SLOT_GAP) + slot / 2,
     y: basket.y + basket.h / 2,
@@ -125,5 +139,6 @@ export function computeGameLayout(input: LayoutInput): GameLayout {
     basket,
     slot,
     slotCenters,
+    hourglass,
   };
 }

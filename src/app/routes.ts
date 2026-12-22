@@ -4,6 +4,7 @@ export type Route =
   | { readonly name: 'daily' }
   | { readonly name: 'cities' }
   | { readonly name: 'album' }
+  | { readonly name: 'leaderboard' }
   | { readonly name: 'shop' }
   | { readonly name: 'settings' };
 

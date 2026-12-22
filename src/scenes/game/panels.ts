@@ -4,8 +4,10 @@ import type { MosaicSource } from '../../ui/art/mosaicArt';
 import { renderMosaicThumbnail } from '../../ui/art/mosaicArt';
 import { button } from '../../ui/components';
 import { h } from '../../ui/dom';
-import { icon } from '../../ui/icons';
+import { icon, type IconName } from '../../ui/icons';
 import { dividerSvg } from '../../ui/ornament';
+import { formatNumber } from '../../ui/format';
+import { MAX_STARS } from '../../core/score';
 
 const RESULT_ART_SIZE = 150;
 
@@ -17,6 +19,13 @@ export interface WinSummary {
   readonly hasNext: boolean;
   /** Longest run of quick triples, shown when there was a run at all. */
   readonly bestCombo: number;
+  readonly score: number;
+  readonly stars: number;
+  /** The level's best score before this run, or null on a first win. */
+  readonly previousBest: number | null;
+  readonly newBest: boolean;
+  /** A line about the museum piece the level painted. */
+  readonly museumNote: string | null;
 }
 
 export type WinChoice = 'next' | 'home';
@@ -30,6 +39,61 @@ function rewardLine(iconName: 'coin' | 'city' | 'spark', text: string): HTMLElem
   return line;
 }
 
+/** Three eight-pointed stars that light up one after another. */
+function starRow(stars: number, t: AppContext['t']): HTMLElement {
+  const row = h('div', {
+    className: 'star-row',
+    attrs: { role: 'img', 'aria-label': t('win.stars', { n: stars }), 'data-testid': 'stars' },
+  });
+  for (let i = 0; i < MAX_STARS; i++) {
+    const star = h('span', {
+      className: `star${i < stars ? ' lit' : ''}`,
+      html: icon('spark'),
+    });
+    star.style.setProperty('--delay', `${180 + i * 260}ms`);
+    row.append(star);
+  }
+  return row;
+}
+
+/** The run's score counts up; a new record or the standing best sits under it. */
+function scoreLine(ctx: AppContext, summary: WinSummary): HTMLElement {
+  const { t } = ctx;
+  const value = h('strong', {
+    className: 'win-score-value',
+    attrs: { 'data-testid': 'win-score' },
+  });
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = (n: number): void => {
+    value.textContent = formatNumber(n, ctx.locale);
+  };
+  if (reducedMotion) {
+    show(summary.score);
+  } else {
+    show(0);
+    const start = performance.now();
+    const step = (now: number): void => {
+      const t01 = Math.min(1, (now - start) / 900);
+      show(Math.round(summary.score * (1 - (1 - t01) ** 3)));
+      if (t01 < 1 && value.isConnected) requestAnimationFrame(step);
+      else show(summary.score);
+    };
+    requestAnimationFrame(step);
+  }
+  let note: string | null = null;
+  if (summary.newBest) note = t('win.newBest');
+  else if (summary.previousBest !== null) {
+    note = t('win.best', { n: formatNumber(summary.previousBest, ctx.locale) });
+  }
+  return h(
+    'div',
+    { className: 'win-score' },
+    h('span', { className: 'win-score-label', text: t('win.score') }),
+    value,
+    note ? h('small', { className: summary.newBest ? 'record' : '', text: note }) : null,
+  );
+}
+
 export function showWinPanel(ctx: AppContext, summary: WinSummary): Promise<WinChoice> {
   const { t } = ctx;
   return ctx.dialogs.open<WinChoice>(
@@ -40,8 +104,18 @@ export function showWinPanel(ctx: AppContext, summary: WinSummary): Promise<WinC
         'div',
         { className: 'stack' },
         h('h2', { text: summary.title }),
+        starRow(summary.stars, t),
         h('div', { html: dividerSvg(180) }),
         art,
+        scoreLine(ctx, summary),
+        summary.museumNote
+          ? h(
+              'p',
+              { className: 'museum-note', attrs: { 'data-testid': 'museum-note' } },
+              h('strong', { text: t('win.museum') }),
+              h('span', { text: summary.museumNote }),
+            )
+          : null,
         rewardLine('coin', t('win.coins', { n: summary.coins })),
         summary.bestCombo >= 2
           ? rewardLine('spark', t('win.combo', { n: summary.bestCombo }))
@@ -120,6 +194,45 @@ export function showFailPanel(ctx: AppContext, options: FailOptions): Promise<Fa
   );
 }
 
+/** Sound and music switches, so a player can silence the game without leaving the level. */
+function audioToggles(ctx: AppContext): HTMLElement {
+  const { t } = ctx;
+  const make = (kind: 'sound' | 'music'): HTMLElement => {
+    const on = (): boolean => ctx.save.settings[kind];
+    const iconFor = (value: boolean): IconName =>
+      kind === 'sound' ? (value ? 'sound' : 'soundOff') : value ? 'music' : 'musicOff';
+    const label = h('span', { className: 'audio-toggle-label' });
+    const glyph = h('span', { className: 'audio-toggle-icon', attrs: { 'aria-hidden': 'true' } });
+    const control = h(
+      'button',
+      {
+        className: 'audio-toggle',
+        attrs: { type: 'button', role: 'switch', 'data-testid': `pause-${kind}` },
+      },
+      glyph,
+      label,
+    );
+    const paint = (): void => {
+      const value = on();
+      glyph.innerHTML = icon(iconFor(value));
+      label.textContent = `${t(`pause.${kind}`)}: ${t(value ? 'common.on' : 'common.off')}`;
+      control.setAttribute('aria-checked', String(value));
+      control.classList.toggle('off', !value);
+    };
+    control.addEventListener('click', () => {
+      const value = !on();
+      ctx.update((save) => ({ ...save, settings: { ...save.settings, [kind]: value } }));
+      if (kind === 'sound') ctx.services.audio.setEnabled(value);
+      else ctx.services.music.setEnabled(value);
+      paint();
+      ctx.feedback('button', 'light');
+    });
+    paint();
+    return control;
+  };
+  return h('div', { className: 'audio-toggles' }, make('sound'), make('music'));
+}
+
 export function showPausePanel(ctx: AppContext): Promise<PauseChoice> {
   const { t } = ctx;
   return ctx.dialogs.open<PauseChoice>(
@@ -129,6 +242,7 @@ export function showPausePanel(ctx: AppContext): Promise<PauseChoice> {
         { className: 'stack' },
         h('h2', { text: t('game.paused') }),
         h('div', { html: dividerSvg(180) }),
+        audioToggles(ctx),
         button(t('game.resume'), () => close('resume'), {
           tone: 'primary',
           icon: 'play',

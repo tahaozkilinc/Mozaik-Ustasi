@@ -2,7 +2,7 @@ import type { AppContext } from '../../app/context';
 import type { Scene } from '../../app/routes';
 import { registerGameProbe } from '../../app/testHooks';
 import { addExtraSlot, applyBooster, BOOSTER_KINDS, type BoosterKind } from '../../core/boosters';
-import { MAX_BASKET_CAPACITY } from '../../core/constants';
+import { MAX_BASKET_CAPACITY, TRIPLE_SIZE } from '../../core/constants';
 import { dailyLevel, dateKey } from '../../core/daily';
 import { BOOSTER_PRICES, DAILY_REWARD_COINS, LEVEL_REWARD_COINS } from '../../core/economy';
 import { createGame, tapStack, type GameState, type Transition } from '../../core/game';
@@ -13,6 +13,7 @@ import {
   type RevealMode,
 } from '../../core/level';
 import { cityOfLevel } from '../../core/meta';
+import { finalScore, starsFor } from '../../core/score';
 import {
   completeDaily,
   completeLevel,
@@ -20,6 +21,7 @@ import {
   payForBooster,
   homeCity,
   recordAttempt,
+  recordLevelScore,
 } from '../../core/profile';
 import { createRng } from '../../core/rng';
 import { solveLevel } from '../../core/solver';
@@ -30,6 +32,7 @@ import { coinBadge, iconButton, shake, updateCoinBadge } from '../../ui/componen
 import { toast } from '../../ui/dialog';
 import { h } from '../../ui/dom';
 import { icon } from '../../ui/icons';
+import { formatNumber } from '../../ui/format';
 import { cityPattern } from '../../ui/ornament';
 import { CITY_TONES } from '../../ui/theme';
 import { acquireBooster, watchRewarded } from './boosterFlow';
@@ -86,12 +89,31 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
   // ---- DOM ---------------------------------------------------------------------
   const coins = coinBadge(t, ctx.save.coins);
   const isDaily = target.kind === 'daily';
+  const scoreLabel = h('span', {
+    className: 'game-score',
+    attrs: { 'data-testid': 'score', 'aria-live': 'off' },
+    text: formatNumber(0, ctx.locale),
+  });
+  const styleLabel = definition.artifact
+    ? t(`artifact.${definition.artifact}`)
+    : t(`style.${definition.style}`);
   const title = h(
     'div',
     { className: 'game-title' },
     h('strong', { text: isDaily ? t('home.daily') : t('common.levelN', { n: definition.number }) }),
-    h('span', { text: t(`style.${definition.style}`) }),
+    h(
+      'span',
+      { className: 'game-subtitle' },
+      h('span', { className: 'game-style', text: styleLabel }),
+      h('span', { className: 'game-score-wrap', html: icon('spark') }, scoreLabel),
+    ),
   );
+  const showScore = (points: number): void => {
+    scoreLabel.textContent = formatNumber(points, ctx.locale);
+    scoreLabel.classList.remove('bump');
+    void scoreLabel.offsetWidth;
+    scoreLabel.classList.add('bump');
+  };
   const canvas = h('canvas', {
     attrs: { role: 'img', 'aria-label': t('a11y.board'), 'data-testid': 'board' },
   });
@@ -165,6 +187,7 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
       const [sound, haptic] = CUE_FEEDBACK[cue];
       ctx.feedback(sound, haptic, strength);
     },
+    onScore: showScore,
   });
   const resizeObserver = new ResizeObserver(() => {
     const rect = host.getBoundingClientRect();
@@ -285,6 +308,17 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
       name: 'level_complete',
       params: { level: definition.id, mode, moves: state.moves, seconds, boosters: boostersUsed },
     });
+    const score = finalScore(view.score, boostersUsed);
+    const triples = level.tilesByColor.reduce((sum, n) => sum + n, 0) / TRIPLE_SIZE;
+    const stars = starsFor(score, triples);
+    let previousBest: number | null = null;
+    let newBest = false;
+    if (!isDaily) {
+      const result = recordLevelScore(ctx.save, definition.number, { score, stars });
+      ctx.update(() => result.save);
+      previousBest = result.previous?.score ?? null;
+      newBest = result.improved;
+    }
     let reward: number;
     let city = null;
     if (isDaily) {
@@ -313,6 +347,11 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
       city,
       hasNext,
       bestCombo: view.bestCombo,
+      score,
+      stars,
+      previousBest,
+      newBest,
+      museumNote: definition.artifact ? t(`artifact.${definition.artifact}.note`) : null,
     });
     if (choice === 'next') {
       await maybeInterstitial();

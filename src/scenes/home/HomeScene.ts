@@ -158,6 +158,7 @@ export function createHomeScene(ctx: AppContext): Scene {
       'header',
       { className: 'home-bar' },
       iconButton('gear', t('home.settings'), go({ name: 'settings' }), 'settings'),
+      iconButton('trophy', t('home.leaderboard'), go({ name: 'leaderboard' }), 'leaderboard'),
       h('span', { className: 'wordmark', text: t('app.title') }),
       musicButton,
       coinBadge(t, save.coins),

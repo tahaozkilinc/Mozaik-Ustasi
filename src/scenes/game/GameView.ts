@@ -8,6 +8,7 @@ import {
   type Transition,
 } from '../../core/game';
 import { isVeiled } from '../../core/level';
+import { triplePoints } from '../../core/score';
 import { isSegmentPainted } from '../../core/reveal';
 import { cellCenter, cellGeometry, drawMosaic, type MosaicSource } from '../../ui/art/mosaicArt';
 import { roundRectPath } from '../../ui/art/shapes';
@@ -30,9 +31,12 @@ export interface GameViewOptions {
   readonly shake: boolean;
   /** `strength` grows with the combo count for 'combo'. */
   readonly onCue: (cue: ViewCue, strength?: number) => void;
+  /** Running total of triple points this attempt, after every triple. */
+  readonly onScore?: (points: number) => void;
 }
 
 interface Popup {
+  readonly kind: 'combo' | 'points';
   readonly text: string;
   readonly x: number;
   readonly y: number;
@@ -97,6 +101,9 @@ const HINT_INSET = 14;
 /** Triples that lift off within this long of each other build a combo. */
 const COMBO_WINDOW_MS = 3200;
 const POPUP_MS = 1000;
+/** The hourglass turns over this fast once the combo window has run out. */
+const HOURGLASS_FLIP_MS = 650;
+const HOURGLASS_REFILL_MS = 220;
 /** Largest shake offset in CSS pixels, reached at full trauma. */
 const SHAKE_MAX_PX = 11;
 const SHAKE_MAX_RAD = 0.018;
@@ -136,6 +143,7 @@ export class GameView {
   private trauma = 0;
   private combo = 0;
   private best = 0;
+  private tripleTotal = 0;
   private lastTripleAt = -Infinity;
   private popups: Popup[] = [];
   private wasInDanger = false;
@@ -186,6 +194,7 @@ export class GameView {
     this.trauma = 0;
     this.combo = 0;
     this.best = 0;
+    this.tripleTotal = 0;
     this.lastTripleAt = -Infinity;
     this.popups = [];
     this.wasInDanger = false;
@@ -214,6 +223,11 @@ export class GameView {
   setColorblind(enabled: boolean): void {
     this.tiles.setColorblind(enabled);
     this.invalidate();
+  }
+
+  /** Triple points so far; the scene adds the finishing bonuses. */
+  get score(): number {
+    return this.tripleTotal;
   }
 
   /** Longest run of quick triples this attempt. */
@@ -576,7 +590,10 @@ export class GameView {
 
     const busy = this.busy();
     if (!busy) this.flushSettled();
-    const lively = this.trauma > 0 || this.popups.length > 0;
+    const lively =
+      this.trauma > 0 ||
+      this.popups.length > 0 ||
+      this.now - this.lastTripleAt < COMBO_WINDOW_MS + HOURGLASS_FLIP_MS + 100;
     if (busy || lively || this.particles.active || this.animatesContinuously()) {
       this.frame = requestAnimationFrame(this.tick);
     } else {
@@ -656,10 +673,23 @@ export class GameView {
     this.combo = this.now - this.lastTripleAt <= COMBO_WINDOW_MS ? this.combo + 1 : 1;
     this.lastTripleAt = this.now;
     this.best = Math.max(this.best, this.combo);
+    const points = triplePoints(this.combo);
+    this.tripleTotal += points;
+    this.options.onScore?.(this.tripleTotal);
+    this.popups = this.popups.filter((popup) => popup.kind !== 'points');
+    this.popups.push({
+      kind: 'points',
+      text: `+${points}`,
+      x: group.mergePoint.x + layout.slot * 0.9,
+      y: group.mergePoint.y + layout.slot * 0.1,
+      start: this.now,
+      color: shades.base,
+    });
     if (this.combo >= 2) {
       // One combo label at a time: the new count replaces the old one where it stands.
-      this.popups = [];
+      this.popups = this.popups.filter((popup) => popup.kind !== 'combo');
       this.popups.push({
+        kind: 'combo',
         text: this.options.comboLabel(this.combo),
         x: group.mergePoint.x,
         y: group.mergePoint.y - layout.slot * 0.5,
@@ -817,7 +847,7 @@ export class GameView {
       const scale = raw < 0.25 ? ease.outBack(raw / 0.25) : 1;
       const alpha = raw > 0.7 ? 1 - (raw - 0.7) / 0.3 : 1;
       const y = popup.y - ease.outCubic(raw) * layout.slot * 0.9;
-      const size = Math.round(layout.slot * 0.5);
+      const size = Math.round(layout.slot * (popup.kind === 'combo' ? 0.5 : 0.34));
       ctx.save();
       ctx.globalAlpha = alpha;
       ctx.translate(popup.x, y);
@@ -829,7 +859,7 @@ export class GameView {
       ctx.lineWidth = Math.max(3, size * 0.22);
       ctx.strokeStyle = PALETTE.navy;
       ctx.strokeText(popup.text, 0, 0);
-      ctx.fillStyle = PALETTE.saffron;
+      ctx.fillStyle = popup.kind === 'combo' ? PALETTE.saffron : PALETTE.creamLight;
       ctx.fillText(popup.text, 0, 0);
       ctx.restore();
     }
@@ -1020,7 +1050,148 @@ export class GameView {
       roundRectPath(ctx, left + 1, top + 1, size - 2, size - 2, size * 0.2);
       ctx.stroke();
     });
+    this.drawHourglass(layout);
     ctx.restore();
+  }
+
+  /**
+   * The combo window as an hourglass: sand runs while the next triple still counts as a
+   * combo, and the glass turns over the moment the time is up.
+   */
+  private hourglassState(): { top: number; angle: number; flowing: boolean; pulse: number } {
+    const elapsed = this.now - this.lastTripleAt;
+    if (elapsed < COMBO_WINDOW_MS) {
+      const refill = clamp01(elapsed / HOURGLASS_REFILL_MS);
+      return {
+        top: 1 - elapsed / COMBO_WINDOW_MS,
+        angle: 0,
+        flowing: true,
+        pulse: 1 + 0.14 * (1 - ease.outCubic(refill)),
+      };
+    }
+    if (elapsed < COMBO_WINDOW_MS + HOURGLASS_FLIP_MS) {
+      const t = (elapsed - COMBO_WINDOW_MS) / HOURGLASS_FLIP_MS;
+      return { top: 0, angle: Math.PI * ease.inOutCubic(t), flowing: false, pulse: 1 };
+    }
+    return { top: 1, angle: 0, flowing: false, pulse: 1 };
+  }
+
+  private drawHourglass(layout: GameLayout): void {
+    const ctx = this.ctx;
+    const { x, y, w, h } = layout.hourglass;
+    const { top, angle, flowing, pulse } = this.hourglassState();
+    const cx = x + w / 2;
+    const cy = y + h / 2;
+    const cap = Math.max(3, h * 0.09);
+    const bulb = h / 2 - cap - 1;
+    const half = w * 0.42;
+    const neck = Math.max(1.2, w * 0.06);
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle);
+    ctx.scale(pulse, pulse);
+    ctx.globalAlpha = flowing || angle > 0 ? 1 : 0.62;
+
+    const glass = (sign: 1 | -1): void => {
+      ctx.beginPath();
+      ctx.moveTo(-half, sign * bulb);
+      ctx.bezierCurveTo(-half, sign * bulb * 0.35, -neck, sign * bulb * 0.18, -neck, 0);
+      ctx.lineTo(neck, 0);
+      ctx.bezierCurveTo(neck, sign * bulb * 0.18, half, sign * bulb * 0.35, half, sign * bulb);
+      ctx.closePath();
+    };
+
+    // Glass.
+    for (const sign of [-1, 1] as const) {
+      glass(sign);
+      ctx.fillStyle = withAlpha(PALETTE.white, 0.5);
+      ctx.fill();
+    }
+    // Sand above: its surface sinks toward the neck as time runs out.
+    const sand = PALETTE.saffron;
+    if (top > 0.01) {
+      ctx.save();
+      glass(-1);
+      ctx.clip();
+      ctx.fillStyle = sand;
+      const surface = -bulb * Math.sqrt(top) * 0.92;
+      ctx.fillRect(-half, surface, half * 2, -surface + 0.5);
+      ctx.restore();
+    }
+    // Sand below: a mound that grows from the floor.
+    const fallen = 1 - top;
+    if (fallen > 0.01) {
+      ctx.save();
+      glass(1);
+      ctx.clip();
+      ctx.fillStyle = sand;
+      const height = bulb * Math.sqrt(fallen) * 0.9;
+      const base = bulb;
+      ctx.beginPath();
+      ctx.moveTo(-half, base);
+      ctx.lineTo(-half, base - height * 0.55);
+      ctx.quadraticCurveTo(0, base - height * 1.25, half, base - height * 0.55);
+      ctx.lineTo(half, base);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+    if (flowing && top > 0.01) {
+      ctx.strokeStyle = sand;
+      ctx.lineWidth = Math.max(1.2, neck * 0.9);
+      ctx.beginPath();
+      ctx.moveTo(0, -1);
+      ctx.lineTo(0, bulb * (1 - Math.sqrt(fallen) * 0.9 * 0.9));
+      ctx.stroke();
+    }
+    for (const sign of [-1, 1] as const) {
+      glass(sign);
+      ctx.strokeStyle = withAlpha(PALETTE.navy, 0.55);
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+    // Glint on the glass.
+    ctx.strokeStyle = withAlpha(PALETTE.white, 0.9);
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(-half * 0.62, -bulb * 0.86);
+    ctx.quadraticCurveTo(-half * 0.66, -bulb * 0.5, -half * 0.3, -bulb * 0.28);
+    ctx.stroke();
+    // Turned posts and caps.
+    ctx.strokeStyle = PALETTE.navy;
+    ctx.lineWidth = Math.max(1.6, w * 0.07);
+    ctx.beginPath();
+    ctx.moveTo(-w / 2 + ctx.lineWidth, -bulb);
+    ctx.lineTo(-w / 2 + ctx.lineWidth, bulb);
+    ctx.moveTo(w / 2 - ctx.lineWidth, -bulb);
+    ctx.lineTo(w / 2 - ctx.lineWidth, bulb);
+    ctx.stroke();
+    for (const sign of [-1, 1] as const) {
+      const capY = sign === -1 ? -h / 2 : h / 2 - cap;
+      ctx.fillStyle = PALETTE.navy;
+      roundRectPath(ctx, -w / 2, capY, w, cap, cap * 0.45);
+      ctx.fill();
+      ctx.fillStyle = withAlpha(PALETTE.saffron, 0.9);
+      ctx.fillRect(-w / 2 + 3, capY + cap * 0.35, w - 6, Math.max(1, cap * 0.22));
+    }
+    ctx.restore();
+
+    // The running count, once a combo has begun.
+    if (flowing && this.combo >= 2) {
+      const size = Math.max(11, Math.round(w * 0.42));
+      ctx.save();
+      ctx.font = `700 ${size}px ${FONT_FAMILY}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = PALETTE.navy;
+      const label = `x${this.combo}`;
+      ctx.strokeText(label, cx, y - size * 0.2);
+      ctx.fillStyle = PALETTE.saffron;
+      ctx.fillText(label, cx, y - size * 0.2);
+      ctx.restore();
+    }
   }
 
   private drawSprites(layout: GameLayout): void {

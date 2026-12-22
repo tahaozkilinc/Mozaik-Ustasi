@@ -6,6 +6,8 @@ import { LEVELS } from '../../levels';
 import { renderMosaicThumbnail } from '../../ui/art/mosaicArt';
 import { screenHeader } from '../../ui/components';
 import { h } from '../../ui/dom';
+import { icon } from '../../ui/icons';
+import { MAX_STARS } from '../../core/score';
 
 const THUMBNAIL_SIZE = 96;
 /** Thumbnails are drawn a few per frame so the screen opens instantly. */
@@ -13,6 +15,8 @@ const THUMBNAILS_PER_FRAME = 4;
 
 interface AlbumEntry {
   readonly label: string;
+  readonly stars: number;
+  readonly museum: boolean;
   readonly definition: () => LevelDefinition;
   readonly completed: boolean;
 }
@@ -22,12 +26,18 @@ export function createAlbumScene(ctx: AppContext): Scene {
   const completed = new Set(save.completedLevels);
   const entries: AlbumEntry[] = [
     ...LEVELS.map((definition) => ({
-      label: t('common.levelN', { n: definition.number }),
+      label: definition.artifact
+        ? `${t('common.levelN', { n: definition.number })} · ${t(`artifact.${definition.artifact}`)}`
+        : t('common.levelN', { n: definition.number }),
+      stars: save.levelRecords[String(definition.number)]?.stars ?? 0,
+      museum: definition.artifact !== undefined,
       definition: () => definition,
       completed: completed.has(definition.number),
     })),
     ...[...save.dailyCompleted].reverse().map((key) => ({
       label: t('album.daily', { date: key }),
+      stars: 0,
+      museum: false,
       definition: () => dailyLevel(key),
       completed: true,
     })),
@@ -41,9 +51,28 @@ export function createAlbumScene(ctx: AppContext): Scene {
     grid.append(
       h(
         'figure',
-        { className: entry.completed ? 'album-item' : 'album-item locked' },
+        {
+          className: ['album-item', entry.completed ? '' : 'locked', entry.museum ? 'museum' : '']
+            .filter(Boolean)
+            .join(' '),
+        },
         canvas,
         h('span', { text: entry.label }),
+        entry.stars > 0
+          ? h(
+              'span',
+              {
+                className: 'mini-stars',
+                attrs: { 'aria-label': t('win.stars', { n: entry.stars }) },
+              },
+              ...Array.from({ length: MAX_STARS }, (_, i) =>
+                h('span', {
+                  className: i < entry.stars ? 'mini-star lit' : 'mini-star',
+                  html: icon('spark'),
+                }),
+              ),
+            )
+          : null,
       ),
     );
     pending.push({ canvas, entry });

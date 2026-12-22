@@ -40,6 +40,11 @@ describe('game layout', () => {
           const rightmost = layout.stackCenter(board.boardColumns - 1, 0).x + layout.tile / 2;
           expect(rightmost).toBeLessThanOrEqual(layout.board.x + layout.board.w);
 
+          const firstSlot = layout.slotCenters[0]!;
+          expect(layout.hourglass.x).toBeGreaterThanOrEqual(layout.basket.x);
+          expect(layout.hourglass.x + layout.hourglass.w).toBeLessThan(
+            firstSlot.x - layout.slot / 2,
+          );
           const lastSlot = layout.slotCenters[capacity - 1]!;
           expect(lastSlot.x + layout.slot / 2).toBeLessThanOrEqual(
             layout.basket.x + layout.basket.w,
