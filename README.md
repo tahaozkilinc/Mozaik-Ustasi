@@ -1,6 +1,6 @@
 # Mozaik Ustası
 
-Tezgâhtaki taşları sepete topla, aynı renkten üç taş mozaiğin o renkteki hücrelerini boyasın. Sepet (5 yuva) dolarsa seviye biter. Her mozaik bir şehrin bir parçasını kurar: Türkiye, Fas, Portekiz, Meksika ve Japonya'dan dokuz şehir, her biri kendi müziğiyle. Tamamen çevrimdışı çalışan bir PWA; Capacitor ile mobil uygulamaya sarılmaya hazır.
+Tezgâhtaki taşları sepete topla, aynı renkten üç taş mozaiğin o renkteki hücrelerini boyasın. Sepet (5 yuva) dolarsa seviye biter. Her mozaik bir şehrin bir parçasını kurar: on bir ülkeden on beş şehir, her biri kendi müziğiyle, kendi manzarasıyla ve her şehrin sonunda bir müze eseriyle. Üçlüler puan ve yıldız kazandırır, puanlar loncanın sıralama listesine yazılır. Tamamen çevrimdışı çalışan bir PWA; Capacitor ile mobil uygulamaya sarılmaya hazır.
 
 ![Ana ekran](docs/screenshots/home-world-city.png) ![Oyun](docs/screenshots/classic-level-3-play.png)
 
@@ -9,7 +9,7 @@ Tezgâhtaki taşları sepete topla, aynı renkten üç taş mozaiğin o renkteki
 ```bash
 npm install
 npm run dev        # geliştirme sunucusu
-npm test           # Vitest: kurallar, çözücü, boosterlar, kayıt, müzik, 144 seviyenin çözülebilirliği
+npm test           # Vitest: kurallar, çözücü, boosterlar, kayıt, müzik, 180 seviyenin çözülebilirliği, puan, gökyüzü
 npm run lint       # ESLint + Prettier
 npm run build      # tip kontrolü + üretim derlemesi (dist/, sw.js dahil)
 npm run e2e        # derlemeyi mobil Chromium'da oynatır (önce npm run build)
@@ -27,9 +27,10 @@ Mobil paket: `npx cap add android` / `npx cap add ios`, sonra `npm run build && 
 ```
 src/core/       saf oyun mantığı (DOM yok): kurallar, sıralı açılma, çözücü, boosterlar,
                 seviye üretimi, ekonomi, kayıt, günlük mozaik, reklam arası kuralı
-src/levels/     data/level-001..144.json ve yükleyici
+src/levels/     data/level-001..180.json ve yükleyici
 src/scenes/     ekranlar; game/ altında canvas çizimi (GameView) ve oyun akışı (GameScene)
 src/ui/         tema (tüm renkler theme.ts), vektör çizimler, bileşenler, stiller
+                art/world/: şehirlerin manzarası (dağ, su, tarla, gökyüzü) günün saatine göre
 src/services/   AdService, PurchaseService, AnalyticsService ve yerel sahteleri; ses, titreşim, depolama
                 audio/music/: şehir temaları (themes.ts), besteci, sentezlenen çalgılar
 src/i18n/       tr, en, es, pt, de, fr, ru, ar
@@ -42,7 +43,7 @@ build/          service worker şablonu ve önbellek listesini yazan Vite eklent
 ## Seviye üretimi
 
 ```bash
-npm run levels:generate   # 144 seviyeyi yeniden üretir (uzun sürer; numara verilebilir)
+npm run levels:generate   # 180 seviyeyi yeniden üretir (uzun sürer; numara verilebilir)
 npm run levels:verify     # her seviyeyi iki modda çözer ve çözümü kurallarla yeniden oynatır
 npm run levels:solve -- 12
 ```
@@ -67,6 +68,9 @@ Zorluğun asıl ölçüsü "en düşük sepet tepe değeri": kusursuz oyunun en 
 | Semerkant       | Özbekistan | girih         | dutar ostinatosu, tanbur, nay, doira, Buzruk makamı           |
 | Delft           | Hollanda   | Delft mavisi  | carillon çanları, sokak orgu arpeji, bas, majör               |
 | Jaipur          | Hindistan  | jaali         | tanpura dem sesi, sitar (bükmeli), bansuri, tabla, Bhairav    |
+| Kahire          | Mısır      | fayans        | ud, kanun, ney, darbuka (maksum), rık, Bayati makamı          |
+| İsfahan         | İran       | Fars halısı   | setar, santur, ney, tombak, 3/4, Şur dastgahı                 |
+| Cusco           | Peru       | tocapu        | charango, quena, sikus, bombo, çıngırak, Ant pentatoniği      |
 
 Müzik dosya değil: `src/services/audio/music/` her çubuğu tema verisinden o an besteler ve WebAudio ile sentezler (telliler Karplus-Strong, nefesliler gürültülü nefesle, insan sesi formant süzgeciyle). Yazılı ezgiler her çalışta yeniden seçilip süslenir; bunlar gerçek eserlerin kopyası değil, her geleneğin dizisi, çalgısı ve usulüyle yazılmış kısa ezgiler. Türk makamları 12 eşit aralığa yuvarlanmaz, cent olarak yazılır (Hicaz'ın ikinci derecesi, Uşşak'ın yarım bemolü).
 
@@ -88,12 +92,19 @@ Müzik dosya değil: `src/services/audio/music/` her çubuğu tema verisinden o 
 - Şehir çizimleri düz kâğıt kesiği üslubunda kaldı (resim dosyası yok, hepsi SVG): üstüne taş örgüsü, gölge, su dalgası ve kültüre göre bulut eklendi; kurulmamış parçalar kesik çizgi yerine soluk silüet olarak görünür.
 - Altı rengin aynı tahtaya girdiği seviyelerde lacivert taş kobalta çok yakın kaldı; yerine İznik'in mangan moru kullanıldı.
 - Sahte mağaza fiyatları sabit USD; gerçek fiyatlar mağazadan gelecek.
+- 180 seviye, 15 şehir. Her şehrin 12. seviyesi bir müze seviyesi: mozaik, o ülkenin müzelerindeki bir eserden (Truva'nın çift kulplu kadehi, Efes'in arılı sikkesi, bir İznik tabağı, bir firavun maskesi, bir İnka tuniği gibi) 13x13 çizilmiş bir yorumdur; kazanınca eserin adı ve kısa notu çıkar. Bunlar eserlerin kopyası değil, oyunun karo diline çevrilmiş yorumlarıdır.
+- Puan: her üçlü 100, kombo sürerken her basamak +50 (en çok +250); bitirmek +500, booster kullanmadan bitirmek +500. Yıldız da var: kazanmak 1, üçlü başına 110 puanın üstü 2, 150'nin üstü 3 yıldız. İkisi birden seçildi çünkü puan sıralamayı, yıldız tekrar oynamayı besliyor.
+- Sıralama listesi çevrimdışı: oyuncu 22 hayali lonca ustasıyla yarışır, sayfada bunun yerel bir liste olduğu yazar. Gerçek bir sıralama sunucu ister, prototip ağa çıkmaz.
+- Kombo süresi oyun ekranında bir kum saati olarak akar; süre bitince kum saati ters döner ve kombo sıfırlanır.
+- Ses ve müzik düzeyi Ayarlar'daki iki kaydırıcıyla, açma-kapama Mola panelinden de yapılır.
+- Arka plan resim dosyası değil: her şehrin dağları, suyu, tarlaları, ağaçları ve yapıları SVG olarak tam ekran boyunda boyanır, boyut değişince yeniden boyanır. Gökyüzü cihazın saatine uyar (şafak 05:30-07:30, gün batımı 17:30-19:30, sonra yıldızlı gece); Ayarlar'dan kapatılınca hep gündüzdür. Ekran görüntüleri için `?sky=dawn|day|dusk|night` adres eki kullanılabilir.
+- Geniş ekranlarda (470 px üstü) telefon sütununun iki yanında şehrin manzarası açılır.
 
 ## Bilinen eksikler
 
 - Arapça metinler çevrili ve sayfa `dir="rtl"` ile açılıyor, fakat ayna düzenin (ikon yönleri, canvas içindeki "Sıradaki" şeridi) ayrıca gözden geçirilmesi gerekiyor; ayrı iş.
 - Gerçek reklam, satın alma ve analitik SDK'sı yok; olaylar yerel kuyrukta bekler, hiçbir yere gönderilmez. Sahte "satın alımları geri yükle" boş döner.
-- orderedReveal oyuncu modeli için belirgin biçimde daha zor (144 seviyede ortalama kazanma oranı klasik/sıralı: kolay 0.63/0.39, normal 0.08/0.01, zor 0.05/0.01). Tüm seviyeler iki modda da çözülebilir, ama zorluk dalgası klasik moda göre ayarlandı.
+- orderedReveal oyuncu modeli için belirgin biçimde daha zor (180 seviyede ortalama kazanma oranı klasik/sıralı: kolay 0.63/0.39, normal 0.08/0.01, zor 0.04/0.01). Tüm seviyeler iki modda da çözülebilir, ama zorluk dalgası klasik moda göre ayarlandı.
 - Zorluk gerçek oyuncu verisiyle ayarlanmadı. "Sıradan oyuncu" modeli ileriyi planlamaz, gerçek oyuncunun kazanma oranı bundan yüksek olur; zor seviyeler bu modelde normallerden çok az zor, asıl farkları uzunluk. Bantlar ve sepet hedefi `tools/levelPlan.ts` içinde.
 - es, pt, de, fr, ru, ar çevirileri ana dili konuşan biri tarafından gözden geçirilmeli.
 - iOS/Android proje klasörleri oluşturulmadı.
