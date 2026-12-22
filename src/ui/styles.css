@@ -41,17 +41,30 @@ button {
   margin-inline: auto;
 }
 
+/* Wider windows show the city's landscape around the phone column. */
+.world-backdrop {
+  display: none;
+}
+
 @media (min-width: 470px) {
   #app {
     background-color: var(--cream);
     background-image: var(--bg-pattern);
     box-shadow:
-      0 0 0 1.5px color-mix(in srgb, var(--navy) 22%, transparent),
-      0 16px 48px color-mix(in srgb, var(--navy) 18%, transparent);
+      0 0 0 1.5px color-mix(in srgb, var(--navy) 30%, transparent),
+      0 24px 70px color-mix(in srgb, var(--navy-deep) 40%, transparent),
+      0 0 0 10px color-mix(in srgb, var(--cream-light) 22%, transparent);
   }
 
   body {
     background-color: color-mix(in srgb, var(--cream) 82%, var(--navy));
+  }
+
+  .world-backdrop {
+    position: fixed;
+    inset: 0;
+    display: block;
+    overflow: hidden;
   }
 }
 
@@ -392,6 +405,8 @@ button {
 }
 
 .home-bar {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: var(--space-sm);
@@ -512,7 +527,8 @@ button {
 
 .hero-art {
   position: absolute;
-  inset: 0;
+  /* Reaches up behind the top bar, so the sky runs to the top of the screen. */
+  inset: calc(-1 * var(--home-bar-height, 52px) - env(safe-area-inset-top)) 0 0;
   z-index: 0;
   display: flex;
   flex-direction: column;
@@ -543,30 +559,99 @@ button {
   container-type: size;
 }
 
-.hero-sun {
+.hero-world {
   position: absolute;
-  top: 24%;
-  right: 8%;
-  width: min(30%, 132px);
-  height: auto;
+  inset: 0;
+  overflow: hidden;
 }
 
-/* Far ridges rise behind the city and fade into the sky, so it stands in a landscape. */
-.hero-ranges {
+.hero-world > svg,
+.game-world > svg,
+.world-backdrop > svg {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 40%;
-  width: 100%;
-  height: 58%;
+  inset: 0;
+  display: block;
 }
 
-.range-back {
-  fill: color-mix(in srgb, var(--sky) 88%, var(--sand-dark));
+/* The city takes the light of the hour: warm at dawn and dusk, blue and dim at night. */
+.home[data-phase='dawn'] .hero-land .city-art {
+  filter: sepia(0.1) saturate(1.04) brightness(0.98);
 }
 
-.range-front {
-  fill: color-mix(in srgb, var(--sky) 74%, var(--sand-dark));
+.home[data-phase='dusk'] .hero-land .city-art {
+  filter: sepia(0.2) saturate(1.08) brightness(0.9);
+}
+
+.home[data-phase='night'] .hero-land .city-art {
+  filter: brightness(0.7) saturate(0.8) sepia(0.12);
+}
+
+.home[data-phase='night'] .hero-cloud {
+  opacity: 0.22;
+}
+
+.home[data-phase='dusk'] .hero-cloud {
+  opacity: 0.7;
+}
+
+/* Text set on the sky changes ink with it. */
+.home[data-phase='night'] .home-hero,
+.home[data-phase='night'] .home-bar .wordmark {
+  color: var(--cream-light);
+}
+
+.home[data-phase='night'] .piece-track span {
+  border-color: var(--cream-light);
+}
+
+.home[data-phase='night'] .hero-country,
+.home[data-phase='dusk'] .hero-country {
+  filter: brightness(1.6) saturate(0.8);
+}
+
+.home[data-phase='dusk'] .home-hero .hero-name {
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--cream-light) 40%, transparent);
+}
+
+/* Stars twinkle; birds and volcano smoke drift. All of it stops for reduced motion. */
+.world .twinkle {
+  animation: twinkle 4.5s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.world .world-birds {
+  animation: birds-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes birds-drift {
+  to {
+    transform: translate(24px, -6px);
+  }
+}
+
+.world .world-smoke {
+  animation: smoke-drift 9s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: left bottom;
+}
+
+@keyframes smoke-drift {
+  to {
+    transform: translateX(6px) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world .twinkle,
+  .world .world-birds,
+  .world .world-smoke {
+    animation: none;
+  }
 }
 
 .hero-cloud {
@@ -813,7 +898,47 @@ button {
 
 /* Game */
 
-/* A level is played under its city's sky, on the tile pattern of its craft. */
+/* A level is played under its city's sky; the painted world sits behind everything. */
+.game-world {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* A light glaze over the world near the top keeps the title readable on any sky. */
+.game-world::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--cream-light) 42%, transparent) 0%,
+    color-mix(in srgb, var(--cream-light) 18%, transparent) 30%,
+    transparent 60%
+  );
+}
+
+.game[data-phase='night'] .game-world::after,
+.game[data-phase='dusk'] .game-world::after {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--navy-deep) 30%, transparent) 0%,
+    transparent 40%
+  );
+}
+
+.game > :not(.game-world) {
+  position: relative;
+  z-index: 1;
+}
+
+.game[data-phase='night'] .game-title,
+.game[data-phase='dusk'] .game-title {
+  color: var(--cream-light);
+}
+
 .game {
   background-color: var(--cream);
   background-image:

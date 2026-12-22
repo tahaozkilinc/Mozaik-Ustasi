@@ -33,6 +33,7 @@ import { toast } from '../../ui/dialog';
 import { h } from '../../ui/dom';
 import { icon } from '../../ui/icons';
 import { formatNumber } from '../../ui/format';
+import { mountWorld } from '../../ui/world';
 import { cityPattern } from '../../ui/ornament';
 import { CITY_TONES } from '../../ui/theme';
 import { acquireBooster, watchRewarded } from './boosterFlow';
@@ -153,6 +154,7 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
         style: `--sky:${tone.sky};--accent:${tone.accent};--game-pattern:${cityPattern(sceneCity, tone.accent)}`,
       },
     },
+    h('div', { className: 'game-world', attrs: { 'aria-hidden': 'true' } }),
     h(
       'header',
       { className: 'game-top' },
@@ -162,6 +164,22 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
     ),
     host,
     boosterBar,
+  );
+  // The level is played in its city's open air: the sky of the hour above, its mountains
+  // and water low behind the basket. The land is set far away so the board stays calm.
+  const stopWorld = mountWorld(
+    element.querySelector<HTMLElement>('.game-world')!,
+    sceneCity,
+    () => ctx.save.settings,
+    (width, height) => ({
+      mode: 'game',
+      horizon: height * 0.74,
+      unit: Math.max(0.8, Math.min(width / 400, height / 700)),
+      lift: 1.15,
+    }),
+    (phase) => {
+      element.dataset.phase = phase;
+    },
   );
 
   const refreshWallet = (): void => {
@@ -435,6 +453,7 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
       canvas.removeEventListener('pointerdown', onPointerDown);
       view.destroy();
       hint.destroy();
+      stopWorld();
       registerGameProbe(null);
     },
   };

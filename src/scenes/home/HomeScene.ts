@@ -7,6 +7,7 @@ import { highestUnlockedLevel, homeCity, isLevelCompleted } from '../../core/pro
 import { LEVEL_COUNT, levelByNumber } from '../../levels';
 import { cityArt } from '../../ui/art/cityArt';
 import { heroLand, heroSky } from './heroSky';
+import { mountWorld } from '../../ui/world';
 import { renderMosaicThumbnail } from '../../ui/art/mosaicArt';
 import { coinBadge, iconButton } from '../../ui/components';
 import { h } from '../../ui/dom';
@@ -99,10 +100,15 @@ export function createHomeScene(ctx: AppContext): Scene {
     h('div', {
       className: 'hero-art',
       html:
+        `<div class="hero-world"></div>` +
         heroSky(cityId) +
         heroLand(
-          cityId,
-          cityArt(cityId, city.pieces, { sky: false, celestial: false, locked: 'next' }),
+          cityArt(cityId, city.pieces, {
+            sky: false,
+            celestial: false,
+            locked: 'next',
+            backdrop: false,
+          }),
         ),
     }),
   );
@@ -178,5 +184,27 @@ export function createHomeScene(ctx: AppContext): Scene {
       ),
     ),
   );
-  return { element };
+  // The city's whole landscape behind it, in the light of the player's hour.
+  const worldHost = hero.querySelector<HTMLElement>('.hero-world')!;
+  const stopWorld = mountWorld(
+    worldHost,
+    cityId,
+    () => ctx.save.settings,
+    (width, height) => {
+      const unit = width / 320;
+      const cityHeight = unit * 190;
+      const horizon = height - cityHeight + unit * 158;
+      return {
+        mode: 'hero',
+        horizon,
+        unit,
+        // Mountains rise to fill a tall sky but never reach the city's name.
+        lift: Math.min(2.4, Math.max(1, (horizon - 170) / (110 * unit))),
+      };
+    },
+    (phase) => {
+      element.dataset.phase = phase;
+    },
+  );
+  return { element, destroy: stopWorld };
 }

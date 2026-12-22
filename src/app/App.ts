@@ -19,6 +19,7 @@ import { HapticsService, type HapticCue } from '../services/haptics/HapticsServi
 import { FakePurchaseService } from '../services/purchase/FakePurchaseService';
 import type { KeyValueStorage } from '../services/storage/keyValue';
 import { DialogHost } from '../ui/dialog';
+import { mountWorld } from '../ui/world';
 import { confirmFakePurchase, presentFakeAd } from '../ui/overlays';
 import type { AppContext, Services } from './context';
 import type { Route, Scene } from './routes';
@@ -33,6 +34,7 @@ export class App implements AppContext {
   private data: SaveData;
   private translate: Translate;
   private language: Locale;
+  private backdrop: { city: CityId; stop: () => void } | null = null;
 
   constructor(
     readonly root: HTMLElement,
@@ -105,6 +107,43 @@ export class App implements AppContext {
     this.root.prepend(scene.element);
     const city = this.musicFor(route);
     if (city) this.services.music.play(city);
+    this.paintBackdrop(city ?? this.backdrop?.city ?? homeCity(this.data));
+  }
+
+  /**
+   * On screens wider than the phone column, the page around it shows the city's whole
+   * landscape, so the game sits in a world instead of a grey margin.
+   */
+  private paintBackdrop(city: CityId): void {
+    if (this.backdrop?.city === city) return;
+    this.backdrop?.stop();
+    let host = document.querySelector<HTMLElement>('.world-backdrop');
+    if (!host) {
+      host = document.createElement('div');
+      host.className = 'world-backdrop';
+      host.setAttribute('aria-hidden', 'true');
+      this.root.before(host);
+    }
+    const column = (): number => this.root.getBoundingClientRect().width;
+    const stop = mountWorld(
+      host,
+      city,
+      () => this.data.settings,
+      (width, height) => {
+        const half = column() / 2 + 24;
+        return {
+          mode: 'backdrop',
+          horizon: height * 0.66,
+          unit: Math.max(1.1, height / 560),
+          lift: 1.5,
+          avoid: [[width / 2 - half, width / 2 + half]],
+        };
+      },
+      (phase) => {
+        document.body.dataset.phase = phase;
+      },
+    );
+    this.backdrop = { city, stop };
   }
 
   refresh(): void {

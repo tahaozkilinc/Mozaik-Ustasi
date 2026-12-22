@@ -930,10 +930,11 @@ export class GameView {
   private drawBoard(layout: GameLayout): void {
     const ctx = this.ctx;
     const { board, tile, peek } = layout;
-    ctx.fillStyle = withAlpha(PALETTE.sand, 0.28);
+    // A glazed tray under the stacks, so the tiles read clearly against any sky.
+    ctx.fillStyle = withAlpha(PALETTE.creamLight, 0.62);
     roundRectPath(ctx, board.x, board.y, board.w, board.h, 18);
     ctx.fill();
-    ctx.strokeStyle = withAlpha(PALETTE.sandDark, 0.5);
+    ctx.strokeStyle = withAlpha(PALETTE.sandDark, 0.6);
     ctx.lineWidth = 1.5;
     ctx.setLineDash([5, 5]);
     ctx.stroke();
