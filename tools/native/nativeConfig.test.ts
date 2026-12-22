@@ -1,0 +1,160 @@
+import { execFileSync } from 'node:child_process';
+import { describe, expect, it } from 'vitest';
+import {
+  addInfoPlistStrings,
+  adSetup,
+  DATA_EXTRACTION_RULES,
+  hardenGradle,
+  hardenInfoPlist,
+  hardenManifest,
+  infoPlistStrings,
+  NETWORK_SECURITY_CONFIG,
+  removePlistKey,
+  setPlistKey,
+  setXcodeVersion,
+  TEST_APP_IDS,
+  TRACKING_TEXT,
+} from './nativeConfig';
+
+const ASSETS = 'node_modules/@capacitor/cli/assets';
+
+/** Reads a file from the templates `npx cap add` copies, so a Capacitor upgrade is caught here. */
+function template(archive: string, path: string): string {
+  return execFileSync('tar', ['-xOzf', `${ASSETS}/${archive}`, path], { encoding: 'utf8' });
+}
+
+const LIVE = {
+  ADS_LIVE: '1',
+  VITE_ADS_LIVE: '1',
+  ADMOB_ANDROID_APP_ID: 'ca-app-pub-1234567890123456~1234567890',
+  VITE_ADMOB_ANDROID_REWARDED: 'ca-app-pub-1234567890123456/1111111111',
+  VITE_ADMOB_ANDROID_INTERSTITIAL: 'ca-app-pub-1234567890123456/2222222222',
+};
+
+describe('ad setup for native builds', () => {
+  it("uses Google's test app unless the build is a store build", () => {
+    expect(adSetup('android', {})).toEqual({ live: false, appId: TEST_APP_IDS.android });
+    expect(adSetup('android', { ...LIVE, ADS_LIVE: undefined }).live).toBe(false);
+  });
+
+  it('takes the real ids for a complete store build', () => {
+    expect(adSetup('android', LIVE)).toEqual({ live: true, appId: LIVE.ADMOB_ANDROID_APP_ID });
+  });
+
+  it('stops a store build that lacks a real id, naming what is missing', () => {
+    expect(() => adSetup('android', { ...LIVE, VITE_ADMOB_ANDROID_REWARDED: undefined })).toThrow(
+      /VITE_ADMOB_ANDROID_REWARDED/,
+    );
+    expect(() =>
+      adSetup('android', { ...LIVE, ADMOB_ANDROID_APP_ID: TEST_APP_IDS.android }),
+    ).toThrow(/ADMOB_ANDROID_APP_ID/);
+    expect(() => adSetup('ios', LIVE)).toThrow(/ADMOB_IOS_APP_ID.*VITE_ADMOB_IOS_REWARDED/);
+    expect(() => adSetup('android', { ...LIVE, VITE_ADS_LIVE: undefined })).toThrow(
+      /VITE_ADS_LIVE/,
+    );
+  });
+});
+
+describe('Android hardening', () => {
+  const manifest = hardenManifest(
+    template('android-template.tar.gz', 'app/src/main/AndroidManifest.xml'),
+    adSetup('android', {}),
+  );
+  const gradle = hardenGradle(template('android-template.tar.gz', 'app/build.gradle'), {
+    code: 42,
+    name: '1.2.3',
+  });
+
+  it('turns off backups and plain HTTP, locks portrait and sets the AdMob app', () => {
+    expect(manifest).toContain('android:allowBackup="false"');
+    expect(manifest).not.toContain('android:allowBackup="true"');
+    expect(manifest).toContain('android:dataExtractionRules="@xml/data_extraction_rules"');
+    expect(manifest).toContain('android:usesCleartextTraffic="false"');
+    expect(manifest).toContain('android:networkSecurityConfig="@xml/network_security_config"');
+    expect(manifest).toContain('android:screenOrientation="portrait"');
+    expect(manifest).toMatch(
+      new RegExp(`APPLICATION_ID"\\s+android:value="${TEST_APP_IDS.android.replace('~', '~')}"`),
+    );
+    expect(manifest.indexOf('APPLICATION_ID')).toBeLessThan(manifest.indexOf('</application>'));
+  });
+
+  it('trusts only system certificates and backs nothing up', () => {
+    expect(NETWORK_SECURITY_CONFIG).toContain('cleartextTrafficPermitted="false"');
+    expect(NETWORK_SECURITY_CONFIG).toContain('<certificates src="system" />');
+    expect(NETWORK_SECURITY_CONFIG).not.toContain('src="user"');
+    for (const part of ['cloud-backup', 'device-transfer']) {
+      const section = new RegExp(`<${part}>([\\s\\S]*?)</${part}>`).exec(
+        DATA_EXTRACTION_RULES,
+      )?.[1];
+      expect(section).toContain('<exclude domain="root" path="." />');
+    }
+  });
+
+  it('shrinks and signs the release build from the environment only', () => {
+    expect(gradle).toContain('versionCode 42');
+    expect(gradle).toContain('versionName "1.2.3"');
+    expect(gradle).toMatch(
+      /release \{\s+minifyEnabled true\s+shrinkResources true\s+debuggable false/,
+    );
+    expect(gradle).toContain('System.getenv("ANDROID_KEYSTORE_PASSWORD")');
+    expect(gradle).not.toMatch(/storePassword\s+["']/);
+  });
+
+  it('refuses a template it does not recognise', () => {
+    expect(() => hardenManifest('<manifest/>', adSetup('android', {}))).toThrow(/template changed/);
+  });
+});
+
+describe('iOS hardening', () => {
+  const plistSource = template('ios-spm-template.tar.gz', 'App/App/Info.plist');
+  const plist = hardenInfoPlist(plistSource, adSetup('ios', {}));
+  const project = addInfoPlistStrings(
+    template('ios-spm-template.tar.gz', 'App/App.xcodeproj/project.pbxproj'),
+  );
+
+  it('sets the AdMob app, the tracking prompt and portrait only, with no ATS exceptions', () => {
+    expect(plist).toContain(
+      `<key>GADApplicationIdentifier</key>\n\t<string>${TEST_APP_IDS.ios}</string>`,
+    );
+    expect(plist).toContain('<key>NSUserTrackingUsageDescription</key>');
+    expect(plist).toContain('<string>cstr6suwn9.skadnetwork</string>');
+    expect(plist).toContain('<key>ITSAppUsesNonExemptEncryption</key>\n\t<false/>');
+    expect(plist).not.toContain('NSAppTransportSecurity');
+    expect(plist).not.toContain('UIInterfaceOrientationLandscapeLeft');
+    expect(plist.match(/<key>UISupportedInterfaceOrientations<\/key>/g)).toHaveLength(1);
+    expect(plist.trimEnd().endsWith('</dict>\n</plist>')).toBe(true);
+  });
+
+  it('replaces keys in place, nested values included', () => {
+    const withAts = setPlistKey(
+      plistSource,
+      'NSAppTransportSecurity',
+      '<dict>\n\t\t<key>NSAllowsArbitraryLoads</key>\n\t\t<true/>\n\t</dict>',
+    );
+    expect(withAts).toContain('NSAllowsArbitraryLoads');
+    const cleaned = removePlistKey(withAts, 'NSAppTransportSecurity');
+    expect(cleaned).not.toContain('NSAllowsArbitraryLoads');
+    expect(cleaned).toContain('<key>UIViewControllerBasedStatusBarAppearance</key>');
+    expect(hardenInfoPlist(plist, adSetup('ios', {}))).toBe(plist);
+  });
+
+  it('adds one localised InfoPlist.strings per language to the Xcode project', () => {
+    const locales = Object.keys(TRACKING_TEXT);
+    expect(locales).toHaveLength(8);
+    for (const locale of locales) {
+      expect(project).toContain(`path = ${locale}.lproj/InfoPlist.strings;`);
+    }
+    expect(project).toContain('/* InfoPlist.strings in Resources */,');
+    expect(project).toMatch(/knownRegions = \([^)]*\btr,[^)]*\bar,/);
+    expect(addInfoPlistStrings(project)).toBe(project);
+    expect(setXcodeVersion(project, { code: 7, name: '2.0.0' })).toMatch(
+      /MARKETING_VERSION = 2\.0\.0;[\s\S]*CURRENT_PROJECT_VERSION = 7;/,
+    );
+  });
+
+  it('writes valid strings entries in every language', () => {
+    for (const locale of Object.keys(TRACKING_TEXT)) {
+      expect(infoPlistStrings(locale)).toMatch(/^"NSUserTrackingUsageDescription" = ".+";\n$/);
+    }
+  });
+});

@@ -1,0 +1,349 @@
+/*
+ * Security and ad settings for the generated Android and iOS projects. The android/ and
+ * ios/ folders are recreated by `npx cap add` on every build, so these edits run each time
+ * (tools/native/configure-*.ts) and stop the build if a template ever stops matching.
+ */
+
+export type NativePlatform = 'android' | 'ios';
+
+/** Google's sample AdMob app ids: they only ever serve test ads. */
+export const TEST_APP_IDS: Record<NativePlatform, string> = {
+  android: 'ca-app-pub-3940256099942544~3347511713',
+  ios: 'ca-app-pub-3940256099942544~1458002511',
+};
+
+const APP_ID_PATTERN = /^ca-app-pub-\d{16}~\d{10}$/;
+const UNIT_PATTERN = /^ca-app-pub-\d{16}\/\d{10}$/;
+const TEST_PUBLISHER = 'ca-app-pub-3940256099942544';
+
+export type BuildEnv = Readonly<Record<string, string | undefined>>;
+
+export interface AdSetup {
+  readonly live: boolean;
+  readonly appId: string;
+}
+
+/**
+ * A store build (ADS_LIVE=1) needs every real AdMob id for its platform and fails without
+ * them; any other build uses Google's test ids whatever secrets are present, so testers can
+ * never click real ads.
+ */
+export function adSetup(platform: NativePlatform, env: BuildEnv): AdSetup {
+  if (env.ADS_LIVE !== '1') return { live: false, appId: TEST_APP_IDS[platform] };
+  const prefix = platform === 'android' ? 'ANDROID' : 'IOS';
+  const needed: [string, RegExp][] = [
+    [`ADMOB_${prefix}_APP_ID`, APP_ID_PATTERN],
+    [`VITE_ADMOB_${prefix}_REWARDED`, UNIT_PATTERN],
+    [`VITE_ADMOB_${prefix}_INTERSTITIAL`, UNIT_PATTERN],
+  ];
+  const bad = needed
+    .filter(([name, pattern]) => {
+      const value = env[name];
+      return !value || !pattern.test(value) || value.startsWith(TEST_PUBLISHER);
+    })
+    .map(([name]) => name);
+  if (env.VITE_ADS_LIVE !== '1') bad.push('VITE_ADS_LIVE=1');
+  if (bad.length > 0) {
+    throw new Error(`A store build needs real AdMob ids; missing or malformed: ${bad.join(', ')}`);
+  }
+  return { live: true, appId: env[`ADMOB_${prefix}_APP_ID`]! };
+}
+
+function replaceOnce(
+  text: string,
+  find: string | RegExp,
+  replacement: string,
+  what: string,
+): string {
+  const found = typeof find === 'string' ? text.includes(find) : find.test(text);
+  if (!found) throw new Error(`template changed: ${what} not found`);
+  return text.replace(find, replacement);
+}
+
+// ---------------------------------------------------------------- Android
+
+/** HTTPS only, and only the system's certificate authorities: no user-installed ones. */
+export const NETWORK_SECURITY_CONFIG = `<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
+`;
+
+const BACKUP_DOMAINS = ['root', 'file', 'database', 'sharedpref', 'external'];
+const excludes = BACKUP_DOMAINS.map(
+  (domain) => `        <exclude domain="${domain}" path="." />`,
+).join('\n');
+
+/** Nothing leaves the phone in a cloud backup or a transfer to a new device (Android 12+). */
+export const DATA_EXTRACTION_RULES = `<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+${excludes}
+    </cloud-backup>
+    <device-transfer>
+${excludes}
+    </device-transfer>
+</data-extraction-rules>
+`;
+
+export function hardenManifest(xml: string, ads: AdSetup): string {
+  let out = replaceOnce(
+    xml,
+    'android:allowBackup="true"',
+    [
+      'android:allowBackup="false"',
+      'android:fullBackupContent="false"',
+      'android:dataExtractionRules="@xml/data_extraction_rules"',
+      'android:usesCleartextTraffic="false"',
+      'android:networkSecurityConfig="@xml/network_security_config"',
+    ].join('\n        '),
+    'allowBackup',
+  );
+  out = replaceOnce(
+    out,
+    'android:name=".MainActivity"',
+    'android:name=".MainActivity"\n            android:screenOrientation="portrait"',
+    'MainActivity',
+  );
+  return replaceOnce(
+    out,
+    /\n(\s*)<\/application>/,
+    `
+        <!-- AdMob: ${ads.live ? 'the real app' : "Google's test app (test ads only)"}. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${ads.appId}" />
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION"
+            android:value="true" />
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING"
+            android:value="true" />
+$1</application>`,
+    '</application>',
+  );
+}
+
+const SIGNING = `    // The upload key comes from the build environment and is never stored in the project.
+    // Without one, the release build is signed with the debug key: fine to install for
+    // testing, refused by Google Play.
+    signingConfigs {
+        upload {
+            def keystore = System.getenv("ANDROID_KEYSTORE_FILE")
+            if (keystore) {
+                storeFile file(keystore)
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {`;
+
+export function hardenGradle(gradle: string, version: { code: number; name: string }): string {
+  let out = replaceOnce(gradle, /versionCode \d+/, `versionCode ${version.code}`, 'versionCode');
+  out = replaceOnce(out, /versionName "[^"]*"/, `versionName "${version.name}"`, 'versionName');
+  out = replaceOnce(out, '    buildTypes {', SIGNING, 'buildTypes');
+  return replaceOnce(
+    out,
+    /release \{\n(\s*)minifyEnabled (true|false)/,
+    `release {
+$1minifyEnabled true
+$1shrinkResources true
+$1debuggable false
+$1signingConfig System.getenv("ANDROID_KEYSTORE_FILE") ? signingConfigs.upload : signingConfigs.debug`,
+    'release build type',
+  );
+}
+
+// ---------------------------------------------------------------- iOS
+
+/** The locales the game speaks; the tracking prompt is shown in the player's own. */
+export const TRACKING_TEXT: Record<string, string> = {
+  en: 'Your choice only decides whether the ads you see are picked for you. The game plays the same either way.',
+  tr: 'Seçimin yalnızca gördüğün reklamların sana göre seçilip seçilmeyeceğini belirler. Oyun her iki durumda da aynı oynanır.',
+  es: 'Tu elección solo decide si los anuncios que ves se eligen para ti. El juego funciona igual en ambos casos.',
+  pt: 'Sua escolha só decide se os anúncios que você vê são escolhidos para você. O jogo funciona igual nos dois casos.',
+  de: 'Deine Wahl entscheidet nur, ob die Werbung, die du siehst, für dich ausgewählt wird. Das Spiel läuft in beiden Fällen gleich.',
+  fr: 'Votre choix décide seulement si les annonces que vous voyez sont choisies pour vous. Le jeu fonctionne de la même façon dans les deux cas.',
+  ru: 'Ваш выбор определяет лишь то, будет ли реклама подбираться для вас. Игра в любом случае работает одинаково.',
+  ar: 'يحدد اختيارك فقط ما إذا كانت الإعلانات التي تراها مختارة لك. تعمل اللعبة بالطريقة نفسها في الحالتين.',
+};
+
+/** Google's own SKAdNetwork id, the one AdMob requires at minimum. */
+const SKADNETWORK_IDS = ['cstr6suwn9.skadnetwork'];
+
+function escapeXml(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/** Index just past the plist value that starts at `from` (string, true/false, array or dict). */
+function valueEnd(xml: string, from: number): number {
+  const open = /<(\w+)(\/?)>/y;
+  open.lastIndex = xml.slice(from).search(/</) + from;
+  const match = open.exec(xml);
+  if (!match) throw new Error('plist value expected');
+  if (match[2] === '/') return open.lastIndex;
+  const tag = match[1]!;
+  let depth = 1;
+  const any = new RegExp(`<(/?)${tag}>`, 'g');
+  any.lastIndex = open.lastIndex;
+  for (let next = any.exec(xml); next; next = any.exec(xml)) {
+    depth += next[1] === '/' ? -1 : 1;
+    if (depth === 0) return any.lastIndex;
+  }
+  throw new Error(`unclosed <${tag}>`);
+}
+
+/** Removes a top-level key and its value, if present. */
+export function removePlistKey(xml: string, key: string): string {
+  const marker = `<key>${key}</key>`;
+  const start = xml.indexOf(marker);
+  if (start < 0) return xml;
+  const lineStart = xml.lastIndexOf('\n', start);
+  const end = valueEnd(xml, start + marker.length);
+  return xml.slice(0, lineStart) + xml.slice(end);
+}
+
+/** Sets a top-level key, replacing any earlier value. */
+export function setPlistKey(xml: string, key: string, value: string): string {
+  const out = removePlistKey(xml, key);
+  const end = out.lastIndexOf('</dict>');
+  if (end < 0) throw new Error('plist root dict not found');
+  return `${out.slice(0, end).trimEnd()}\n\t<key>${key}</key>\n\t${value}\n${out.slice(end)}`;
+}
+
+const array = (items: string[]): string =>
+  `<array>\n${items.map((item) => `\t\t${item}`).join('\n')}\n\t</array>`;
+
+export function hardenInfoPlist(xml: string, ads: AdSetup): string {
+  let out = xml;
+  // App Transport Security stays at Apple's defaults: HTTPS only, no exceptions.
+  out = removePlistKey(out, 'NSAppTransportSecurity');
+  out = setPlistKey(out, 'GADApplicationIdentifier', `<string>${ads.appId}</string>`);
+  out = setPlistKey(
+    out,
+    'NSUserTrackingUsageDescription',
+    `<string>${escapeXml(TRACKING_TEXT.en!)}</string>`,
+  );
+  out = setPlistKey(
+    out,
+    'SKAdNetworkItems',
+    array(
+      SKADNETWORK_IDS.map(
+        (id) =>
+          `<dict>\n\t\t\t<key>SKAdNetworkIdentifier</key>\n\t\t\t<string>${id}</string>\n\t\t</dict>`,
+      ),
+    ),
+  );
+  // Only the system's HTTPS: no export-compliance paperwork needed.
+  out = setPlistKey(out, 'ITSAppUsesNonExemptEncryption', '<false/>');
+  out = setPlistKey(out, 'UIRequiresFullScreen', '<true/>');
+  out = setPlistKey(
+    out,
+    'UISupportedInterfaceOrientations',
+    array(['<string>UIInterfaceOrientationPortrait</string>']),
+  );
+  return setPlistKey(
+    out,
+    'UISupportedInterfaceOrientations~ipad',
+    array([
+      '<string>UIInterfaceOrientationPortrait</string>',
+      '<string>UIInterfaceOrientationPortraitUpsideDown</string>',
+    ]),
+  );
+}
+
+export function infoPlistStrings(locale: string): string {
+  const text = TRACKING_TEXT[locale]!.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+  return `"NSUserTrackingUsageDescription" = "${text}";\n`;
+}
+
+const id = (n: number): string => `D0A5E1C0FFEE${n.toString(16).toUpperCase().padStart(12, '0')}`;
+
+/**
+ * Adds a localised InfoPlist.strings (one per locale in TRACKING_TEXT) to the Xcode
+ * project, so Apple's tracking prompt speaks the player's language.
+ */
+export function addInfoPlistStrings(pbxproj: string): string {
+  if (pbxproj.includes('InfoPlist.strings')) return pbxproj;
+  const locales = Object.keys(TRACKING_TEXT);
+  const buildFile = id(1);
+  const group = id(2);
+  const refs = locales.map((locale, i) => ({ locale, ref: id(16 + i) }));
+  let out = replaceOnce(
+    pbxproj,
+    '/* End PBXBuildFile section */',
+    `\t\t${buildFile} /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = ${group} /* InfoPlist.strings */; };\n/* End PBXBuildFile section */`,
+    'PBXBuildFile section',
+  );
+  out = replaceOnce(
+    out,
+    '/* End PBXFileReference section */',
+    refs
+      .map(
+        ({ locale, ref }) =>
+          `\t\t${ref} /* ${locale} */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ${locale}; path = ${locale}.lproj/InfoPlist.strings; sourceTree = "<group>"; };\n`,
+      )
+      .join('') + '/* End PBXFileReference section */',
+    'PBXFileReference section',
+  );
+  out = replaceOnce(
+    out,
+    /(\n(\t+)[0-9A-F]{24} \/\* Info\.plist \*\/,)/,
+    `$1\n$2${group} /* InfoPlist.strings */,`,
+    'Info.plist in the App group',
+  );
+  out = replaceOnce(
+    out,
+    /(isa = PBXResourcesBuildPhase;\n\t+buildActionMask = \d+;\n\t+files = \(\n)/,
+    `$1\t\t\t\t${buildFile} /* InfoPlist.strings in Resources */,\n`,
+    'Resources build phase',
+  );
+  out = replaceOnce(
+    out,
+    '/* End PBXVariantGroup section */',
+    `\t\t${group} /* InfoPlist.strings */ = {
+\t\t\tisa = PBXVariantGroup;
+\t\t\tchildren = (
+${refs.map(({ locale, ref }) => `\t\t\t\t${ref} /* ${locale} */,`).join('\n')}
+\t\t\t);
+\t\t\tname = InfoPlist.strings;
+\t\t\tsourceTree = "<group>";
+\t\t};
+/* End PBXVariantGroup section */`,
+    'PBXVariantGroup section',
+  );
+  return replaceOnce(
+    out,
+    /knownRegions = \(\n((?:\t+[\w-]+,\n)+)/,
+    (() => {
+      const known = /knownRegions = \(\n((?:\t+[\w-]+,\n)+)/.exec(out)?.[1] ?? '';
+      const have = new Set(known.split('\n').map((line) => line.trim().replace(/,$/, '')));
+      const extra = locales.filter((locale) => !have.has(locale));
+      return `knownRegions = (\n$1${extra.map((locale) => `\t\t\t\t${locale},\n`).join('')}`;
+    })(),
+    'knownRegions',
+  );
+}
+
+/** Version and build number in the Xcode project. */
+export function setXcodeVersion(pbxproj: string, version: { code: number; name: string }): string {
+  let out = replaceOnce(
+    pbxproj,
+    /MARKETING_VERSION = [^;]+;/g,
+    `MARKETING_VERSION = ${version.name};`,
+    'MARKETING_VERSION',
+  );
+  out = replaceOnce(
+    out,
+    /CURRENT_PROJECT_VERSION = [^;]+;/g,
+    `CURRENT_PROJECT_VERSION = ${version.code};`,
+    'CURRENT_PROJECT_VERSION',
+  );
+  return out;
+}
