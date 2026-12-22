@@ -11,7 +11,14 @@ const CLOUD_LANES: readonly { top: number; scale: number; seconds: number; offse
 ];
 
 /** Cities set against mountains rather than rolling hills. */
-const PEAKS: ReadonlySet<CityId> = new Set(['fez', 'kyoto', 'puebla', 'ephesus']);
+const PEAKS: ReadonlySet<CityId> = new Set([
+  'fez',
+  'kyoto',
+  'puebla',
+  'ephesus',
+  'samarkand',
+  'jaipur',
+]);
 
 /** Two far ridges behind the city, tinted from the page's own sky so they sit in its air. */
 function ranges(city: CityId): string {

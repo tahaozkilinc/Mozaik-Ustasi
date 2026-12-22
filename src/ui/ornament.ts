@@ -86,7 +86,17 @@ export function backgroundPattern(): string {
 }
 
 type PatternName =
-  'meander' | 'guilloche' | 'seljuk' | 'iznik' | 'zellige' | 'azulejo' | 'talavera' | 'seigaiha';
+  | 'meander'
+  | 'guilloche'
+  | 'seljuk'
+  | 'iznik'
+  | 'zellige'
+  | 'azulejo'
+  | 'talavera'
+  | 'seigaiha'
+  | 'girih'
+  | 'delftware'
+  | 'jaali';
 
 /** The tile pattern each city's craft is known for, used behind its levels. */
 export const CITY_PATTERN: Readonly<Record<CityId, PatternName>> = {
@@ -99,6 +109,9 @@ export const CITY_PATTERN: Readonly<Record<CityId, PatternName>> = {
   lisbon: 'azulejo',
   puebla: 'talavera',
   kyoto: 'seigaiha',
+  samarkand: 'girih',
+  delft: 'delftware',
+  jaipur: 'jaali',
 };
 
 const LINE = `fill="none" stroke="${PALETTE.sandDark}" stroke-width="1.2" stroke-opacity="0.34"`;
@@ -185,6 +198,10 @@ function patternSvg(name: PatternName, accent: string): { svg: string; size: num
           dot(0, 44, 3) +
           dot(44, 44, 3),
       };
+    case 'girih':
+    case 'delftware':
+    case 'jaali':
+      return { size: 48, svg: extraPattern(name, accent) };
     case 'seigaiha':
       return {
         size: 40,
@@ -205,6 +222,39 @@ function patternSvg(name: PatternName, accent: string): { svg: string; size: num
           )
           .join(''),
       };
+  }
+}
+
+function extraPattern(name: 'girih' | 'delftware' | 'jaali', accent: string): string {
+  const dot = (x: number, y: number, r = 1.8): string =>
+    `<circle cx="${x}" cy="${y}" r="${r}" fill="${accent}" opacity="0.22"/>`;
+  switch (name) {
+    case 'girih':
+      return (
+        `<path d="M0 24 L24 0 L48 24 L24 48 Z" ${LINE}/>` +
+        `<polygon points="${starPoints(24, 24, 9, 8)}" fill="${accent}" opacity="0.14"/>` +
+        dot(0, 0) +
+        dot(48, 0) +
+        dot(0, 48) +
+        dot(48, 48)
+      );
+    case 'delftware':
+      return (
+        `<rect x="0.5" y="0.5" width="47" height="47" ${LINE}/>` +
+        `<circle cx="24" cy="24" r="13" ${LINE}/>` +
+        [0, 90, 180, 270]
+          .map(
+            (a) =>
+              `<ellipse cx="24" cy="18" rx="3" ry="6" transform="rotate(${a} 24 24)" fill="${accent}" opacity="0.16"/>`,
+          )
+          .join('') +
+        `<path d="M2 8 Q6 6 8 2 M40 2 Q42 6 46 8 M46 40 Q42 42 40 46 M8 46 Q6 42 2 40" ${LINE}/>`
+      );
+    case 'jaali':
+      return (
+        `<path d="M8 48 V22 Q8 8 24 4 Q40 8 40 22 V48" ${LINE}/>` +
+        `<path d="M12 44 L36 20 M12 20 L36 44 M12 32 L24 20 L36 32 L24 44 Z" fill="none" stroke="${accent}" stroke-width="1" stroke-opacity="0.22"/>`
+      );
   }
 }
 

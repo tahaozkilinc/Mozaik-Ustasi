@@ -139,5 +139,16 @@
   "settings.shake": "Secousse de l'écran",
   "settings.shake.desc": "L'écran tremble aux triplés, aux combos et quand le panier est presque plein.",
   "game.combo": "Combo x{n}",
-  "game.danger": "Dernière place !"
+  "game.danger": "Dernière place !",
+  "city.samarkand": "Samarcande",
+  "city.delft": "Delft",
+  "city.jaipur": "Jaipur",
+  "country.uzbekistan": "Ouzbékistan",
+  "country.netherlands": "Pays-Bas",
+  "country.india": "Inde",
+  "style.girih": "Entrelacs girih",
+  "style.delft": "Bleu de Delft",
+  "style.jaali": "Treillis jaali",
+  "game.hintVeiled": "Dans cette ville, les tuiles du dessous sont face cachée : on ne les voit qu'une fois celle du dessus partie.",
+  "win.combo": "Meilleur combo : x{n}"
 }

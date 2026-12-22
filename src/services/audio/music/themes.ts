@@ -24,6 +24,10 @@ const SCALES = {
   major: [0, 200, 400, 500, 700, 900, 1100],
   /** Miyako-bushi (in scale), the koto's usual tuning. */
   miyakoBushi: [0, 100, 500, 700, 800],
+  /** Shashmaqam's Buzruk mode, approximated: a natural minor with a bright fourth. */
+  buzruk: [0, 200, 300, 500, 700, 800, 1000],
+  /** Raag Bhairav in just intonation: flat second and sixth around a bright third. */
+  bhairav: [0, 112, 386, 498, 702, 814, 1088],
 } as const;
 
 const D3 = 146.83;
@@ -603,6 +607,191 @@ const kyoto: Theme = {
   ],
 };
 
+const samarkand: Theme = {
+  city: 'samarkand',
+  bpm: 92,
+  beatsPerBar: 4,
+  tonicHz: D3,
+  scale: SCALES.buzruk,
+  reverb: 0.32,
+  level: 1,
+  sections: [
+    { bars: 4, layers: ['dutar', 'doira'] },
+    { bars: 16, layers: ['dutar', 'doira', 'tanbur'] },
+    { bars: 8, layers: ['dutar', 'nay', 'doira'] },
+    { bars: 4, layers: ['dutar'] },
+  ],
+  layers: [
+    {
+      kind: 'ostinato',
+      name: 'dutar',
+      voice: 'oud',
+      octave: -1,
+      velocity: 0.42,
+      bars: 2,
+      notes:
+        '0:1/2 0:1/2 4:1/2 0:1/2 3:1/2 0:1/2 2:1/2 0:1/2 | 0:1/2 0:1/2 4:1/2 0:1/2 5:1/2 4:1/2 3:1/2 2:1/2 |',
+    },
+    {
+      kind: 'melody',
+      name: 'tanbur',
+      voice: 'kanun',
+      octave: 0,
+      velocity: 0.55,
+      bars: 4,
+      form: 'AABC',
+      bend: 0.2,
+      phrases: {
+        A: ['4:1 5:0.5 4:0.5 3:1 4:1 | 2:1 3:1 2:0.5 1:0.5 0:1 | 1:1 2:1 3:1 4:1 | 3:2 2:2 |'],
+        B: ['7:1 6:0.5 5:0.5 4:2 | 5:1 4:1 3:1 2:1 | 3:0.5 4:0.5 3:0.5 2:0.5 1:1 2:1 | 0:4 |'],
+        C: ['2:1 4:1 5:1 7:1 | 6:2 5:2 | 4:1 3:1 2:1 1:1 | 0:4 |'],
+      },
+    },
+    {
+      kind: 'melody',
+      name: 'nay',
+      voice: 'ney',
+      octave: 1,
+      velocity: 0.45,
+      bars: 4,
+      form: 'AB',
+      phrases: {
+        A: ['4:3 r:1 | 5:1 4:1 3:2 | 2:3 r:1 | r:4 |'],
+        B: ['3:2 4:2 | 2:2 1:2 | 0:3 r:1 | r:4 |'],
+      },
+    },
+    {
+      kind: 'pattern',
+      name: 'doira',
+      stepsPerBeat: 2,
+      bars: ['D.t.tD.t', 'D.t.D.tt'],
+      hits: {
+        D: [hit('frameLow', 0.55)],
+        t: [hit('frameHigh', 0.3), hit('jingles', 0.14)],
+      },
+    },
+  ],
+};
+
+const delft: Theme = {
+  city: 'delft',
+  bpm: 96,
+  beatsPerBar: 4,
+  tonicHz: G3,
+  scale: SCALES.major,
+  reverb: 0.42,
+  level: 1.05,
+  sections: [
+    { bars: 4, layers: ['organ', 'bass'] },
+    { bars: 16, layers: ['organ', 'bass', 'carillon'] },
+    { bars: 8, layers: ['organ', 'bass', 'carillon', 'clock'] },
+  ],
+  layers: [
+    {
+      kind: 'ostinato',
+      name: 'organ',
+      voice: 'marimba',
+      octave: 0,
+      velocity: 0.32,
+      bars: 2,
+      notes:
+        'r:1/2 2:1/2 4:1/2 2:1/2 r:1/2 2:1/2 4:1/2 2:1/2 | r:1/2 3:1/2 5:1/2 3:1/2 r:1/2 1:1/2 4:1/2 1:1/2 |',
+    },
+    {
+      kind: 'ostinato',
+      name: 'bass',
+      voice: 'bass',
+      octave: -1,
+      velocity: 0.5,
+      bars: 2,
+      notes: '0:2 4:2 | 3:2 4:2 |',
+    },
+    {
+      kind: 'melody',
+      name: 'carillon',
+      voice: 'bell',
+      octave: 1,
+      velocity: 0.42,
+      bars: 4,
+      form: 'ABAC',
+      phrases: {
+        A: ['4:1 4:1 5:1 6:1 | 7:2 6:1 5:1 | 4:1 5:1 4:1 2:1 | 4:4 |'],
+        B: ['2:1 3:1 4:2 | 5:1 4:1 3:2 | 1:1 2:1 3:1 1:1 | 0:4 |'],
+        C: ['7:1 6:1 5:1 4:1 | 5:1 6:1 7:2 | 6:1 4:1 5:1 3:1 | 4:4 |'],
+      },
+    },
+    {
+      kind: 'pattern',
+      name: 'clock',
+      stepsPerBeat: 1,
+      bars: ['x.x.', 'x.x.'],
+      hits: { x: [hit('woodblock', 0.2)] },
+    },
+  ],
+};
+
+const jaipur: Theme = {
+  city: 'jaipur',
+  bpm: 80,
+  beatsPerBar: 4,
+  tonicHz: D3,
+  scale: SCALES.bhairav,
+  reverb: 0.36,
+  level: 1.15,
+  sections: [
+    { bars: 4, layers: ['tanpura'] },
+    { bars: 16, layers: ['tanpura', 'sitar', 'tabla'] },
+    { bars: 8, layers: ['tanpura', 'bansuri', 'tabla'] },
+    { bars: 4, layers: ['tanpura', 'sitar'] },
+  ],
+  layers: [
+    {
+      kind: 'drone',
+      name: 'tanpura',
+      voice: 'drone',
+      octave: -1,
+      velocity: 0.2,
+      bars: 4,
+      degrees: [0, 4],
+    },
+    {
+      kind: 'melody',
+      name: 'sitar',
+      voice: 'kanun',
+      octave: 0,
+      velocity: 0.55,
+      bars: 4,
+      form: 'ABAC',
+      bend: 0.35,
+      phrases: {
+        A: ['0:1 1:0.5 2:0.5 3:1 4:1 | 5:1 4:0.5 5:0.5 4:1 3:1 | 2:1 1:1 2:1 1:1 | 0:4 |'],
+        B: ['4:1 5:1 6:1 7:1 | 6:1 5:1 4:2 | 3:1 4:0.5 3:0.5 2:1 1:1 | 1:2 0:2 |'],
+        C: ['7:2 6:1 5:1 | 4:1 5:1 4:1 3:1 | 2:0.5 3:0.5 2:0.5 1:0.5 0:1 1:1 | 0:4 |'],
+      },
+    },
+    {
+      kind: 'melody',
+      name: 'bansuri',
+      voice: 'ney',
+      octave: 1,
+      velocity: 0.42,
+      bars: 4,
+      form: 'AB',
+      phrases: {
+        A: ['4:3 5:1 | 4:2 3:2 | 2:3 r:1 | r:4 |'],
+        B: ['1:2 2:2 | 3:1 2:1 1:2 | 0:3 r:1 | r:4 |'],
+      },
+    },
+    {
+      kind: 'pattern',
+      name: 'tabla',
+      stepsPerBeat: 2,
+      bars: ['D.tkD.tk', 'D.tkt.tk'],
+      hits: { D: [hit('dum', 0.5)], t: [hit('tek', 0.28)], k: [hit('ka', 0.2)] },
+    },
+  ],
+};
+
 export const THEMES: Readonly<Record<CityId, Theme>> = {
   troy,
   ephesus,
@@ -613,4 +802,7 @@ export const THEMES: Readonly<Record<CityId, Theme>> = {
   lisbon,
   puebla,
   kyoto,
+  samarkand,
+  delft,
+  jaipur,
 };

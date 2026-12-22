@@ -139,5 +139,16 @@
   "settings.shake": "Ekran sarsıntısı",
   "settings.shake.desc": "Üçlülerde, kombolarda ve sepet dolarken ekran sarsılır.",
   "game.combo": "Kombo x{n}",
-  "game.danger": "Son yuva!"
+  "game.danger": "Son yuva!",
+  "city.samarkand": "Semerkant",
+  "city.delft": "Delft",
+  "city.jaipur": "Jaipur",
+  "country.uzbekistan": "Özbekistan",
+  "country.netherlands": "Hollanda",
+  "country.india": "Hindistan",
+  "style.girih": "Girih örgüsü",
+  "style.delft": "Delft mavisi",
+  "style.jaali": "Jaali kafesi",
+  "game.hintVeiled": "Bu şehirde alttaki taşlar kapalı: ne çıkacağını üsttekini alınca görürsün.",
+  "win.combo": "En iyi kombo: x{n}"
 }

@@ -139,5 +139,16 @@
   "settings.shake": "Tremor de tela",
   "settings.shake.desc": "A tela treme em trincas, combos e com o cesto quase cheio.",
   "game.combo": "Combo x{n}",
-  "game.danger": "Último espaço!"
+  "game.danger": "Último espaço!",
+  "city.samarkand": "Samarcanda",
+  "city.delft": "Delft",
+  "city.jaipur": "Jaipur",
+  "country.uzbekistan": "Uzbequistão",
+  "country.netherlands": "Países Baixos",
+  "country.india": "Índia",
+  "style.girih": "Entrelaçado girih",
+  "style.delft": "Azul de Delft",
+  "style.jaali": "Treliça jaali",
+  "game.hintVeiled": "Nesta cidade as peças de baixo estão viradas: você só vê cada uma ao tirar a de cima.",
+  "win.combo": "Melhor combo: x{n}"
 }

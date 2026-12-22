@@ -139,5 +139,16 @@
   "settings.shake": "Screen shake",
   "settings.shake.desc": "The screen shakes on triples, combos and a nearly full basket.",
   "game.combo": "Combo x{n}",
-  "game.danger": "Last slot!"
+  "game.danger": "Last slot!",
+  "city.samarkand": "Samarkand",
+  "city.delft": "Delft",
+  "city.jaipur": "Jaipur",
+  "country.uzbekistan": "Uzbekistan",
+  "country.netherlands": "Netherlands",
+  "country.india": "India",
+  "style.girih": "Girih strapwork",
+  "style.delft": "Delft blue",
+  "style.jaali": "Jaali lattice",
+  "game.hintVeiled": "In this city the lower tiles lie face down: you see each one only when the tile above is gone.",
+  "win.combo": "Best combo: x{n}"
 }

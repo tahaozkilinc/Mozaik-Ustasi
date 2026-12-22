@@ -22,6 +22,7 @@ import {
   WATER,
 } from './cityParts';
 import { cityFinish } from './cityFinish';
+import { SILK_BACKDROPS, SILK_PIECES } from './silkCities';
 import { WORLD_BACKDROPS, WORLD_PIECES } from './worldCities';
 
 /**
@@ -31,6 +32,7 @@ import { WORLD_BACKDROPS, WORLD_PIECES } from './worldCities';
  */
 const PIECES: Record<CityId, readonly string[]> = {
   ...WORLD_PIECES,
+  ...SILK_PIECES,
   troy: [
     path(
       `M18 ${GROUND} L28 122 H292 L302 ${GROUND} Z`,
@@ -347,6 +349,7 @@ const PIECES: Record<CityId, readonly string[]> = {
 
 function backdrop(city: CityId): string {
   if (city in WORLD_BACKDROPS) return WORLD_BACKDROPS[city as keyof typeof WORLD_BACKDROPS];
+  if (city in SILK_BACKDROPS) return SILK_BACKDROPS[city as keyof typeof SILK_BACKDROPS];
   const hills =
     city === 'byzantium' || city === 'ottoman'
       ? path(`M0 132 Q70 112 150 126 T320 118 V150 H0 Z`, P.creamDeep)

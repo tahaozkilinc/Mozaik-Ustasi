@@ -9,7 +9,7 @@ import { cloud, CLOUD_STYLE } from './clouds';
  * clouds drawn the way each culture draws them, and a ground the buildings sit on.
  */
 
-/** Ids must be unique in the page: the cities screen shows nine scenes at once. */
+/** Ids must be unique in the page: the cities screen shows every scene at once. */
 let serial = 0;
 
 export interface Finish {

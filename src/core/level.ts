@@ -15,6 +15,9 @@ export const MOSAIC_STYLES = [
   'azulejo',
   'talavera',
   'seigaiha',
+  'girih',
+  'delft',
+  'jaali',
 ] as const;
 export type MosaicStyle = (typeof MOSAIC_STYLES)[number];
 

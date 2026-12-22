@@ -48,6 +48,9 @@ export const CITY_TONES: Readonly<
   },
   puebla: { sky: mix(PALETTE.creamLight, PALETTE.coral, 0.16), accent: PALETTE.coral },
   kyoto: { sky: mix(PALETTE.creamLight, PALETTE.coral, 0.07), accent: TILE_HEX.aubergine },
+  samarkand: { sky: mix(PALETTE.creamLight, PALETTE.turquoise, 0.18), accent: PALETTE.turquoise },
+  delft: { sky: mix(PALETTE.creamLight, PALETTE.cobalt, 0.09), accent: PALETTE.cobalt },
+  jaipur: { sky: mix(PALETTE.creamLight, PALETTE.coral, 0.2), accent: PALETTE.saffron },
 };
 
 export const FONT_FAMILY = '"El Messiri", "Georgia", serif';

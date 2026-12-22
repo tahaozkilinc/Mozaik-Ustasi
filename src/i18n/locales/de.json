@@ -139,5 +139,16 @@
   "settings.shake": "Bildschirmwackeln",
   "settings.shake.desc": "Der Bildschirm wackelt bei Dreiern, Combos und fast vollem Korb.",
   "game.combo": "Combo x{n}",
-  "game.danger": "Letzter Platz!"
+  "game.danger": "Letzter Platz!",
+  "city.samarkand": "Samarkand",
+  "city.delft": "Delft",
+  "city.jaipur": "Jaipur",
+  "country.uzbekistan": "Usbekistan",
+  "country.netherlands": "Niederlande",
+  "country.india": "Indien",
+  "style.girih": "Girih-Bandwerk",
+  "style.delft": "Delfter Blau",
+  "style.jaali": "Jaali-Gitter",
+  "game.hintVeiled": "In dieser Stadt liegen die unteren Steine verdeckt: du siehst jeden erst, wenn der obere weg ist.",
+  "win.combo": "Beste Combo: x{n}"
 }

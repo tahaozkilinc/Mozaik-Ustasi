@@ -139,5 +139,16 @@
   "settings.shake": "Vibración de pantalla",
   "settings.shake.desc": "La pantalla tiembla con tríos, combos y la cesta casi llena.",
   "game.combo": "Combo x{n}",
-  "game.danger": "¡Último hueco!"
+  "game.danger": "¡Último hueco!",
+  "city.samarkand": "Samarcanda",
+  "city.delft": "Delft",
+  "city.jaipur": "Jaipur",
+  "country.uzbekistan": "Uzbekistán",
+  "country.netherlands": "Países Bajos",
+  "country.india": "India",
+  "style.girih": "Lacería girih",
+  "style.delft": "Azul de Delft",
+  "style.jaali": "Celosía jaali",
+  "game.hintVeiled": "En esta ciudad las fichas de abajo están boca abajo: solo ves cada una al quitar la de encima.",
+  "win.combo": "Mejor combo: x{n}"
 }

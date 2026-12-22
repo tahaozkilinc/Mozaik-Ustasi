@@ -139,5 +139,16 @@
   "settings.shake": "Тряска экрана",
   "settings.shake.desc": "Экран трясётся при тройках, комбо и почти полной корзине.",
   "game.combo": "Комбо x{n}",
-  "game.danger": "Последнее место!"
+  "game.danger": "Последнее место!",
+  "city.samarkand": "Самарканд",
+  "city.delft": "Делфт",
+  "city.jaipur": "Джайпур",
+  "country.uzbekistan": "Узбекистан",
+  "country.netherlands": "Нидерланды",
+  "country.india": "Индия",
+  "style.girih": "Орнамент гирих",
+  "style.delft": "Делфтский синий",
+  "style.jaali": "Решётка джали",
+  "game.hintVeiled": "В этом городе нижние плитки лежат рубашкой вверх: каждую видно, только когда снята верхняя.",
+  "win.combo": "Лучшее комбо: x{n}"
 }

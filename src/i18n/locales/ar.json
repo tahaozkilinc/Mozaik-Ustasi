@@ -139,5 +139,16 @@
   "settings.shake": "اهتزاز الشاشة",
   "settings.shake.desc": "تهتز الشاشة عند الثلاثيات والسلاسل وعندما تكاد السلة تمتلئ.",
   "game.combo": "سلسلة x{n}",
-  "game.danger": "آخر خانة!"
+  "game.danger": "آخر خانة!",
+  "city.samarkand": "سمرقند",
+  "city.delft": "دلفت",
+  "city.jaipur": "جايبور",
+  "country.uzbekistan": "أوزبكستان",
+  "country.netherlands": "هولندا",
+  "country.india": "الهند",
+  "style.girih": "زخرفة الكره",
+  "style.delft": "أزرق دلفت",
+  "style.jaali": "مشربية جالي",
+  "game.hintVeiled": "في هذه المدينة البلاطات السفلى مقلوبة: لا ترى كل واحدة إلا بعد رفع التي فوقها.",
+  "win.combo": "أفضل سلسلة: x{n}"
 }

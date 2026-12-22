@@ -8,6 +8,9 @@ export const CITY_IDS = [
   'lisbon',
   'puebla',
   'kyoto',
+  'samarkand',
+  'delft',
+  'jaipur',
 ] as const;
 export type CityId = (typeof CITY_IDS)[number];
 
@@ -46,7 +49,10 @@ export function activeCity(completedLevels: readonly number[]): CityProgress {
 }
 
 export const COUNTRY_OF: Readonly<
-  Record<CityId, 'turkey' | 'morocco' | 'portugal' | 'mexico' | 'japan'>
+  Record<
+    CityId,
+    'turkey' | 'morocco' | 'portugal' | 'mexico' | 'japan' | 'uzbekistan' | 'netherlands' | 'india'
+  >
 > = {
   troy: 'turkey',
   ephesus: 'turkey',
@@ -57,6 +63,9 @@ export const COUNTRY_OF: Readonly<
   lisbon: 'portugal',
   puebla: 'mexico',
   kyoto: 'japan',
+  samarkand: 'uzbekistan',
+  delft: 'netherlands',
+  jaipur: 'india',
 };
 
 /** Cities the player has arrived in: every city up to and including the one being rebuilt. */

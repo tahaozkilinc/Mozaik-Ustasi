@@ -265,6 +265,61 @@ function seigaiha(size: number, roles: number, rng: Rng): RoleGrid {
   });
 }
 
+/** Samarkand girih: a diamond lattice of strapwork around an eight-pointed star. */
+function girih(size: number, roles: number, rng: Rng): RoleGrid {
+  const half = (size - 1) / 2;
+  const period = rng.pick([4, 6]);
+  const star = half * rng.pick([0.38, 0.46]);
+  const mod = (n: number): number => ((n % period) + period) % period;
+  return forEachCell(size, ({ dx, dy, chebyshev, manhattan }) => {
+    if (chebyshev === half) return cycle(roles, 4);
+    if (chebyshev <= star * 0.45 && manhattan <= star * 0.6) return cycle(roles, 3);
+    if (chebyshev <= star * 0.72 || manhattan <= star) return cycle(roles, 2);
+    if (mod(dx + dy) === 0 || mod(dx - dy) === 0) return cycle(roles, 1);
+    if (mod(dx + dy) === period / 2 && mod(dx - dy) === period / 2) return cycle(roles, 5);
+    return 0;
+  });
+}
+
+/** Delft tile: a ruled roundel holding a flower, with an "ox-head" ornament in each corner. */
+function delft(size: number, roles: number, rng: Rng): RoleGrid {
+  const half = (size - 1) / 2;
+  const ring = half * 0.66;
+  const petals = rng.pick([4, 6]);
+  return forEachCell(size, ({ dx, dy, radius, angle, chebyshev }) => {
+    if (chebyshev === half) return cycle(roles, 4);
+    if (Math.abs(radius - ring) < 0.55) return cycle(roles, 1);
+    if (radius <= 1) return cycle(roles, 3);
+    if (radius < ring - 1 && sectorOffset(angle, petals, 0) > 1 - 0.7 * (1 - radius / ring)) {
+      return cycle(roles, 2);
+    }
+    const cx = half - Math.abs(dx);
+    const cy = half - Math.abs(dy);
+    if (cx + cy <= 3 && (cx === 1 || cy === 1)) return cycle(roles, 5);
+    return 0;
+  });
+}
+
+/** Jaipur jaali: a cusped arch screened with a pierced lattice, on a floral ground. */
+function jaali(size: number, roles: number, rng: Rng): RoleGrid {
+  const half = (size - 1) / 2;
+  const span = half * 0.62;
+  const step = rng.pick([2, 3]);
+  const mod = (n: number): number => ((n % step) + step) % step;
+  return forEachCell(size, ({ dx, dy, chebyshev }) => {
+    if (chebyshev === half) return cycle(roles, 4);
+    if (dy >= half - 2) return cycle(roles, 5);
+    const ax = Math.abs(dx);
+    // The arch: straight jambs, then sides that lean in to a point near the top.
+    const top = -half + 2 + (ax * ax) / span;
+    const inside = ax <= span && dy >= top;
+    const edge = inside && (ax >= span - 0.6 || dy - top < 1.1);
+    if (edge) return cycle(roles, 2);
+    if (inside) return mod(dx + dy) === 0 || mod(dx - dy) === 0 ? cycle(roles, 1) : 0;
+    return (ax + dy) % 3 === 0 && ax > span + 1 ? cycle(roles, 3) : 0;
+  });
+}
+
 const GENERATORS: Record<MosaicStyle, (size: number, roles: number, rng: Rng) => RoleGrid> = {
   kilim,
   roman,
@@ -275,6 +330,9 @@ const GENERATORS: Record<MosaicStyle, (size: number, roles: number, rng: Rng) =>
   azulejo,
   talavera,
   seigaiha,
+  girih,
+  delft,
+  jaali,
 };
 
 export interface MosaicPattern {
