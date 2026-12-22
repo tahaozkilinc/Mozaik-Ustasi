@@ -4,7 +4,7 @@
   "title": "Girih: Silk Road II",
   "style": "girih",
   "difficulty": "normal",
-  "palette": ["turquoise", "cobalt", "coral", "green", "saffron", "aubergine"],
+  "palette": ["turquoise", "aubergine", "saffron", "green", "coral", "cobalt"],
   "mosaic": [
     "4646464646464",
     "61...1.1...16",
@@ -24,27 +24,33 @@
     "columns": 5,
     "rows": 3,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "aubergine", "green", "aubergine", "aubergine"] },
-      { "column": 1, "row": 0, "topToBottom": ["cobalt", "turquoise", "turquoise", "turquoise", "turquoise", "green", "green"] },
-      { "column": 2, "row": 0, "topToBottom": ["cobalt", "coral", "green", "turquoise", "turquoise", "green", "aubergine"] },
-      { "column": 3, "row": 0, "topToBottom": ["saffron", "coral", "cobalt", "turquoise", "aubergine", "aubergine", "green"] },
-      { "column": 4, "row": 0, "topToBottom": ["cobalt", "turquoise", "turquoise", "turquoise", "aubergine", "green", "aubergine"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["coral", "saffron", "turquoise", "green", "aubergine", "aubergine", "aubergine"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["turquoise", "turquoise", "turquoise", "green", "green", "aubergine", "green"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["cobalt", "turquoise", "aubergine", "turquoise", "green", "aubergine", "green"] },
-      { "column": 3.5, "row": 1, "topToBottom": ["turquoise", "turquoise", "turquoise", "aubergine", "green", "green"] },
-      { "column": 0.5, "row": 2, "topToBottom": ["coral", "cobalt", "turquoise", "aubergine", "aubergine", "green", "green"] },
-      { "column": 1.5, "row": 2, "topToBottom": ["green", "cobalt", "saffron", "turquoise", "turquoise", "green", "aubergine"] },
-      { "column": 2.5, "row": 2, "topToBottom": ["coral", "cobalt", "turquoise", "aubergine", "aubergine", "turquoise", "aubergine"] },
-      { "column": 3.5, "row": 2, "topToBottom": ["coral", "cobalt", "turquoise", "turquoise", "turquoise", "green", "green"] }
+      { "column": 0.5, "row": 0, "topToBottom": ["saffron", "turquoise", "turquoise", "cobalt", "green", "green", "cobalt"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "turquoise", "green", "green", "green"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["turquoise", "turquoise", "cobalt", "green", "turquoise", "turquoise", "cobalt"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["aubergine", "turquoise", "turquoise", "turquoise", "turquoise", "green", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["turquoise", "coral", "turquoise", "turquoise", "turquoise", "green", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "saffron", "cobalt", "turquoise", "green", "cobalt", "cobalt"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "coral", "turquoise", "green", "green", "green", "cobalt"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "aubergine", "aubergine", "turquoise", "cobalt", "green"] },
+      { "column": 4, "row": 1, "topToBottom": ["green", "saffron", "saffron", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["aubergine", "aubergine", "turquoise", "green", "green", "cobalt", "green"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "turquoise", "turquoise", "cobalt", "green", "turquoise", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["aubergine", "aubergine", "coral", "turquoise", "turquoise", "cobalt", "cobalt"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["aubergine", "turquoise", "turquoise", "cobalt", "green", "green", "cobalt"] }
     ]
   },
+  "marks": [
+    { "stack": 3, "depth": 0, "kind": "seal", "value": 3 },
+    { "stack": 4, "depth": 0, "kind": "seal", "value": 5 },
+    { "stack": 6, "depth": 0, "kind": "seal", "value": 1 },
+    { "stack": 8, "depth": 1, "kind": "crack", "value": 8 }
+  ],
   "analysis": {
     "moves": 90,
     "peakBasket": 4,
     "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
-    "carefulWinRate": 0.49,
-    "estimatedSeconds": 77,
+    "carefulWinRate": 0.58,
+    "estimatedSeconds": 72,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

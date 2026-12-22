@@ -40,12 +40,21 @@
       { "column": 3.5, "row": 2, "topToBottom": ["green", "cobalt", "turquoise", "coral", "coral", "cobalt", "saffron"] }
     ]
   },
+  "marks": [
+    { "stack": 0, "depth": 1, "kind": "mystery" },
+    { "stack": 7, "depth": 2, "kind": "mystery" },
+    { "stack": 8, "depth": 0, "kind": "seal", "value": 4 },
+    { "stack": 11, "depth": 0, "kind": "seal", "value": 5 },
+    { "stack": 12, "depth": 0, "kind": "seal", "value": 3 },
+    { "stack": 13, "depth": 3, "kind": "mystery" },
+    { "stack": 13, "depth": 5, "kind": "mystery" }
+  ],
   "analysis": {
     "moves": 90,
     "peakBasket": 4,
     "heuristicWinRate": { "classic": 0.02, "orderedReveal": 0 },
-    "carefulWinRate": 0.6,
-    "estimatedSeconds": 71,
+    "carefulWinRate": 0.67,
+    "estimatedSeconds": 68,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

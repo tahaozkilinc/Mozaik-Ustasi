@@ -40,12 +40,17 @@
       { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "cobalt", "green", "cobalt", "aubergine", "cobalt"] }
     ]
   },
+  "marks": [
+    { "stack": 0, "depth": 1, "kind": "mystery" },
+    { "stack": 8, "depth": 3, "kind": "mystery" },
+    { "stack": 13, "depth": 4, "kind": "mystery" }
+  ],
   "analysis": {
     "moves": 90,
     "peakBasket": 4,
     "heuristicWinRate": { "classic": 0.06, "orderedReveal": 0 },
-    "carefulWinRate": 0.82,
-    "estimatedSeconds": 59,
+    "carefulWinRate": 0.79,
+    "estimatedSeconds": 61,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

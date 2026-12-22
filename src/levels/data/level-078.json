@@ -4,7 +4,7 @@
   "title": "Seljuk: Portal Knot II",
   "style": "seljuk",
   "difficulty": "normal",
-  "palette": ["coral", "cobalt", "aubergine", "saffron", "turquoise", "green"],
+  "palette": ["turquoise", "green", "aubergine", "saffron", "coral", "cobalt"],
   "mosaic": [
     "4...4...4...4",
     "......5......",
@@ -24,25 +24,31 @@
     "columns": 4,
     "rows": 3,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["aubergine", "aubergine", "cobalt", "cobalt", "turquoise", "green", "saffron"] },
-      { "column": 1, "row": 0, "topToBottom": ["aubergine", "cobalt", "coral", "green", "coral", "saffron"] },
-      { "column": 2, "row": 0, "topToBottom": ["cobalt", "cobalt", "green", "turquoise", "green", "saffron"] },
-      { "column": 3, "row": 0, "topToBottom": ["aubergine", "cobalt", "cobalt", "cobalt", "green", "coral", "saffron"] },
-      { "column": 0, "row": 1, "topToBottom": ["turquoise", "cobalt", "cobalt", "cobalt", "green", "turquoise", "saffron"] },
-      { "column": 1, "row": 1, "topToBottom": ["coral", "saffron"] },
-      { "column": 2, "row": 1, "topToBottom": ["aubergine", "aubergine", "turquoise", "green", "coral", "saffron"] },
-      { "column": 3, "row": 1, "topToBottom": ["cobalt", "saffron", "turquoise", "coral"] },
-      { "column": 0.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "turquoise", "cobalt", "coral"] },
-      { "column": 1.5, "row": 2, "topToBottom": ["cobalt", "turquoise", "green", "saffron", "coral"] },
-      { "column": 2.5, "row": 2, "topToBottom": ["green", "turquoise", "coral"] }
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "green", "green", "coral", "turquoise", "coral", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "green", "coral", "coral", "cobalt", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["green", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["aubergine", "green", "green", "cobalt", "cobalt", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "green", "turquoise", "cobalt"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "aubergine", "green", "saffron", "cobalt", "cobalt", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "green", "saffron", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "green", "green", "turquoise", "turquoise", "cobalt", "saffron"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["aubergine", "aubergine", "green", "green", "turquoise", "coral", "saffron"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["coral", "turquoise", "coral", "cobalt", "saffron"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["green", "green", "coral", "saffron", "saffron"] }
     ]
   },
+  "marks": [
+    { "stack": 0, "depth": 0, "kind": "gold" },
+    { "stack": 7, "depth": 1, "kind": "crack", "value": 9 },
+    { "stack": 10, "depth": 0, "kind": "seal", "value": 2 },
+    { "stack": 10, "depth": 2, "kind": "gold" }
+  ],
   "analysis": {
     "moves": 60,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.02, "orderedReveal": 0 },
-    "carefulWinRate": 0.88,
-    "estimatedSeconds": 37,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.82,
+    "estimatedSeconds": 39,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

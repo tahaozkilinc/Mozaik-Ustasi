@@ -36,12 +36,15 @@
       { "column": 4, "row": 1, "topToBottom": ["saffron", "turquoise", "coral", "coral", "coral"] }
     ]
   },
+  "marks": [
+    { "stack": 2, "depth": 0, "kind": "seal", "value": 1 }
+  ],
   "analysis": {
     "moves": 54,
     "peakBasket": 4,
     "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
-    "carefulWinRate": 0.71,
-    "estimatedSeconds": 39,
+    "carefulWinRate": 0.69,
+    "estimatedSeconds": 40,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

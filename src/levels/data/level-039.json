@@ -34,6 +34,10 @@
       { "column": 3, "row": 1, "topToBottom": ["turquoise", "green", "cobalt", "aubergine", "coral"] }
     ]
   },
+  "marks": [
+    { "stack": 1, "depth": 3, "kind": "gold" },
+    { "stack": 2, "depth": 0, "kind": "gold" }
+  ],
   "analysis": {
     "moves": 42,
     "peakBasket": 4,

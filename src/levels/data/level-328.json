@@ -4,7 +4,7 @@
   "title": "Carpet: Rosette II",
   "style": "carpet",
   "difficulty": "normal",
-  "palette": ["aubergine", "cobalt", "saffron", "coral", "turquoise", "green"],
+  "palette": ["coral", "cobalt", "saffron", "aubergine", "turquoise", "green"],
   "mosaic": [
     "5656565656565",
     "64.4.4.4.4.46",
@@ -24,25 +24,28 @@
     "columns": 5,
     "rows": 3,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["cobalt", "coral", "coral", "turquoise", "green", "green", "turquoise"] },
-      { "column": 1, "row": 0, "topToBottom": ["cobalt", "saffron", "aubergine", "aubergine", "coral", "aubergine", "green"] },
-      { "column": 2, "row": 0, "topToBottom": ["saffron", "aubergine", "aubergine", "aubergine", "aubergine", "turquoise", "turquoise"] },
-      { "column": 3, "row": 0, "topToBottom": ["aubergine", "aubergine", "aubergine", "turquoise", "turquoise", "turquoise"] },
-      { "column": 4, "row": 0, "topToBottom": ["aubergine", "aubergine", "green", "coral", "green", "turquoise", "green"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["coral", "aubergine", "turquoise", "turquoise", "green", "green", "turquoise"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["aubergine", "coral", "coral", "coral", "coral", "green", "turquoise"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["coral", "green", "aubergine", "coral", "green", "green", "turquoise"] },
-      { "column": 3.5, "row": 1, "topToBottom": ["aubergine", "aubergine", "coral", "coral", "green", "turquoise", "green"] },
-      { "column": 0.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "aubergine", "aubergine", "coral", "green", "turquoise"] },
-      { "column": 1.5, "row": 2, "topToBottom": ["cobalt", "aubergine", "turquoise", "turquoise", "turquoise", "green", "green"] },
-      { "column": 2.5, "row": 2, "topToBottom": ["saffron", "aubergine", "coral", "coral", "green", "green", "green"] },
-      { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "coral", "coral", "green", "turquoise", "turquoise", "turquoise"] }
+      { "column": 0.5, "row": 0, "topToBottom": ["coral", "coral", "aubergine", "aubergine", "turquoise", "turquoise", "green"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["coral", "saffron", "coral", "aubergine", "turquoise", "turquoise", "turquoise"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["cobalt", "coral", "coral", "coral", "coral", "green", "green"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["cobalt", "aubergine", "cobalt", "coral", "aubergine", "green", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "coral", "saffron", "coral", "green", "green", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["coral", "aubergine", "coral", "aubergine", "turquoise", "green", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "aubergine", "aubergine", "aubergine", "green", "turquoise", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "coral", "aubergine", "turquoise", "green", "green", "green"] },
+      { "column": 4, "row": 1, "topToBottom": ["coral", "green", "aubergine", "turquoise", "green", "green", "green"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["coral", "aubergine", "green", "aubergine", "aubergine", "green", "green"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "coral", "coral", "aubergine", "green", "turquoise"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["coral", "saffron", "turquoise", "aubergine", "coral", "turquoise", "green"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["aubergine", "turquoise", "turquoise", "turquoise", "green", "turquoise"] }
     ]
   },
+  "marks": [
+    { "stack": 3, "depth": 2, "kind": "crack", "value": 9 }
+  ],
   "analysis": {
     "moves": 90,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.2, "orderedReveal": 0 },
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
     "carefulWinRate": 0.75,
     "estimatedSeconds": 63,
     "verifiedModes": ["classic", "orderedReveal"]

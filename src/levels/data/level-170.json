@@ -40,12 +40,22 @@
       { "column": 3.5, "row": 2, "topToBottom": ["aubergine", "coral", "aubergine", "aubergine", "turquoise", "turquoise", "turquoise"] }
     ]
   },
+  "marks": [
+    { "stack": 0, "depth": 0, "kind": "seal", "value": 4 },
+    { "stack": 0, "depth": 2, "kind": "mystery" },
+    { "stack": 1, "depth": 1, "kind": "mystery" },
+    { "stack": 3, "depth": 0, "kind": "seal", "value": 2 },
+    { "stack": 9, "depth": 6, "kind": "mystery" },
+    { "stack": 10, "depth": 0, "kind": "seal", "value": 5 },
+    { "stack": 13, "depth": 3, "kind": "crack", "value": 30 },
+    { "stack": 13, "depth": 6, "kind": "mystery" }
+  ],
   "analysis": {
     "moves": 90,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.03, "orderedReveal": 0 },
-    "carefulWinRate": 0.85,
-    "estimatedSeconds": 58,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.8,
+    "estimatedSeconds": 61,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

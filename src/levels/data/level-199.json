@@ -40,12 +40,17 @@
       { "column": 3.5, "row": 2, "topToBottom": ["green", "aubergine", "saffron", "saffron", "saffron"] }
     ]
   },
+  "marks": [
+    { "stack": 2, "depth": 4, "kind": "mystery" },
+    { "stack": 4, "depth": 4, "kind": "mystery" },
+    { "stack": 6, "depth": 3, "kind": "mystery" }
+  ],
   "analysis": {
     "moves": 90,
     "peakBasket": 4,
     "heuristicWinRate": { "classic": 0.03, "orderedReveal": 0 },
-    "carefulWinRate": 0.75,
-    "estimatedSeconds": 63,
+    "carefulWinRate": 0.71,
+    "estimatedSeconds": 65,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

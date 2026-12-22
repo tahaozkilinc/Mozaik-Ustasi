@@ -4,45 +4,48 @@
   "title": "Seljuk: Sultan Star II",
   "style": "seljuk",
   "difficulty": "normal",
-  "palette": ["turquoise", "green", "aubergine", "saffron", "coral", "cobalt"],
+  "palette": ["green", "cobalt", "aubergine", "saffron", "coral", "turquoise"],
   "mosaic": [
-    "4...4...4...4",
-    "......5......",
+    "4...4.1.4...4",
+    ".....555.....",
     "..161616161..",
-    "..655222556..",
-    "4.152222251.4",
-    "..622333226..",
-    ".51223332215.",
-    "..622333226..",
-    "4.152222251.4",
-    "..655222556..",
+    "..652222256..",
+    "4.122232221.4",
+    ".56223332265.",
+    "1512333332151",
+    ".56223332265.",
+    "4.122232221.4",
+    "..652222256..",
     "..161616161..",
-    "......5......",
-    "4...4...4...4"
+    ".....555.....",
+    "4...4.1.4...4"
   ],
   "board": {
     "columns": 4,
     "rows": 3,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["coral", "green", "turquoise", "cobalt", "turquoise", "saffron"] },
-      { "column": 1, "row": 0, "topToBottom": ["green", "green", "green", "green", "coral", "cobalt", "cobalt"] },
-      { "column": 2, "row": 0, "topToBottom": ["aubergine", "aubergine", "green", "coral", "turquoise", "coral"] },
-      { "column": 3, "row": 0, "topToBottom": ["aubergine", "green", "green", "coral", "green", "turquoise", "saffron"] },
-      { "column": 0, "row": 1, "topToBottom": ["green", "green", "green", "green", "cobalt"] },
-      { "column": 1, "row": 1, "topToBottom": ["aubergine", "cobalt", "cobalt"] },
-      { "column": 2, "row": 1, "topToBottom": ["coral", "cobalt", "saffron", "turquoise", "saffron"] },
-      { "column": 3, "row": 1, "topToBottom": ["green", "green", "turquoise", "cobalt", "saffron", "cobalt", "saffron"] },
-      { "column": 0.5, "row": 2, "topToBottom": ["green", "green", "coral", "turquoise", "saffron"] },
-      { "column": 1.5, "row": 2, "topToBottom": ["aubergine", "green", "turquoise", "turquoise", "saffron"] },
-      { "column": 2.5, "row": 2, "topToBottom": ["aubergine", "turquoise", "coral", "coral", "turquoise", "turquoise", "saffron"] }
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "aubergine", "saffron", "coral", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise", "aubergine", "cobalt", "coral", "green", "green", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "coral", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["aubergine", "cobalt", "green", "turquoise", "saffron", "green"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "cobalt", "turquoise", "green", "green", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "green", "turquoise", "coral", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "coral", "turquoise", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["aubergine", "aubergine", "green", "coral", "green"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "aubergine", "aubergine", "cobalt", "turquoise", "coral"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["aubergine", "cobalt", "cobalt", "coral", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "turquoise", "turquoise", "green"] }
     ]
   },
+  "marks": [
+    { "stack": 8, "depth": 1, "kind": "crack", "value": 9 }
+  ],
   "analysis": {
     "moves": 63,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.06, "orderedReveal": 0.01 },
-    "carefulWinRate": 0.86,
-    "estimatedSeconds": 40,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.59,
+    "estimatedSeconds": 50,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

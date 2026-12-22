@@ -4,7 +4,7 @@
   "title": "Talavera: Market Jar II",
   "style": "talavera",
   "difficulty": "hard",
-  "palette": ["cobalt", "saffron", "coral", "green", "turquoise", "aubergine"],
+  "palette": ["cobalt", "saffron", "turquoise", "green", "coral", "aubergine"],
   "mosaic": [
     "5555555555555",
     "565.5.5.5.565",
@@ -24,29 +24,40 @@
     "columns": 5,
     "rows": 3,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["cobalt", "coral", "cobalt", "turquoise", "turquoise", "turquoise", "turquoise"] },
-      { "column": 1, "row": 0, "topToBottom": ["coral", "saffron", "turquoise", "green", "turquoise", "turquoise", "turquoise"] },
-      { "column": 2, "row": 0, "topToBottom": ["saffron", "saffron", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
-      { "column": 3, "row": 0, "topToBottom": ["coral", "cobalt", "green", "turquoise", "turquoise", "aubergine", "turquoise"] },
-      { "column": 4, "row": 0, "topToBottom": ["cobalt", "cobalt", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
-      { "column": 0, "row": 1, "topToBottom": ["saffron", "saffron", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] },
-      { "column": 1, "row": 1, "topToBottom": ["saffron", "saffron", "saffron", "saffron", "turquoise", "turquoise", "turquoise"] },
-      { "column": 2, "row": 1, "topToBottom": ["coral", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
-      { "column": 3, "row": 1, "topToBottom": ["saffron", "coral", "coral", "saffron", "turquoise", "turquoise", "turquoise"] },
-      { "column": 4, "row": 1, "topToBottom": ["coral", "saffron", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
-      { "column": 0, "row": 2, "topToBottom": ["saffron", "coral", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] },
-      { "column": 1, "row": 2, "topToBottom": ["coral", "saffron", "coral", "coral", "turquoise", "turquoise", "turquoise"] },
-      { "column": 2, "row": 2, "topToBottom": ["aubergine", "saffron", "saffron", "aubergine", "green", "turquoise", "turquoise"] },
-      { "column": 3, "row": 2, "topToBottom": ["cobalt", "coral", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] },
-      { "column": 4, "row": 2, "topToBottom": ["saffron", "saffron", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] }
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "cobalt", "turquoise", "green", "coral", "coral", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "coral", "aubergine", "coral", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "coral", "coral", "coral", "coral", "coral", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "saffron", "saffron", "coral", "coral", "coral", "coral"] },
+      { "column": 4, "row": 0, "topToBottom": ["turquoise", "saffron", "turquoise", "coral", "coral", "coral", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "coral", "saffron", "turquoise", "coral", "coral", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "saffron", "saffron", "coral", "coral", "coral", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "turquoise", "saffron", "coral", "coral", "coral", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "turquoise", "turquoise", "coral", "coral", "coral", "coral"] },
+      { "column": 4, "row": 1, "topToBottom": ["saffron", "saffron", "saffron", "green", "coral", "aubergine", "coral"] },
+      { "column": 0, "row": 2, "topToBottom": ["turquoise", "coral", "saffron", "coral", "coral", "coral", "coral"] },
+      { "column": 1, "row": 2, "topToBottom": ["saffron", "turquoise", "coral", "saffron", "coral", "coral", "coral"] },
+      { "column": 2, "row": 2, "topToBottom": ["saffron", "saffron", "green", "saffron", "coral", "coral", "coral"] },
+      { "column": 3, "row": 2, "topToBottom": ["turquoise", "cobalt", "turquoise", "coral", "coral", "coral", "coral"] },
+      { "column": 4, "row": 2, "topToBottom": ["cobalt", "saffron", "coral", "coral", "coral", "coral", "coral"] }
     ]
   },
+  "marks": [
+    { "stack": 0, "depth": 1, "kind": "crack", "value": 19 },
+    { "stack": 1, "depth": 0, "kind": "seal", "value": 2 },
+    { "stack": 4, "depth": 0, "kind": "seal", "value": 4 },
+    { "stack": 7, "depth": 1, "kind": "crack", "value": 11 },
+    { "stack": 7, "depth": 5, "kind": "mystery" },
+    { "stack": 9, "depth": 0, "kind": "seal", "value": 1 },
+    { "stack": 10, "depth": 0, "kind": "seal", "value": 5 },
+    { "stack": 10, "depth": 2, "kind": "mystery" },
+    { "stack": 11, "depth": 6, "kind": "mystery" }
+  ],
   "analysis": {
     "moves": 105,
-    "peakBasket": 5,
+    "peakBasket": 4,
     "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
-    "carefulWinRate": 0.37,
-    "estimatedSeconds": 98,
+    "carefulWinRate": 0.53,
+    "estimatedSeconds": 87,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

@@ -4,7 +4,7 @@
   "title": "Seigaiha: Maple Bridge II",
   "style": "seigaiha",
   "difficulty": "normal",
-  "palette": ["cobalt", "coral", "turquoise", "saffron", "aubergine", "green"],
+  "palette": ["aubergine", "coral", "turquoise", "cobalt", "saffron", "green"],
   "mosaic": [
     "5555555555555",
     "5344432344435",
@@ -24,28 +24,38 @@
     "columns": 5,
     "rows": 3,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["cobalt", "coral", "turquoise", "cobalt", "cobalt", "aubergine", "aubergine"] },
-      { "column": 1, "row": 0, "topToBottom": ["turquoise", "coral", "saffron", "cobalt", "aubergine", "aubergine"] },
-      { "column": 2, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "coral", "saffron", "aubergine", "aubergine"] },
-      { "column": 3, "row": 0, "topToBottom": ["cobalt", "cobalt", "turquoise", "turquoise", "coral", "aubergine"] },
-      { "column": 4, "row": 0, "topToBottom": ["green", "cobalt", "saffron", "turquoise", "turquoise", "aubergine", "aubergine"] },
-      { "column": 0, "row": 1, "topToBottom": ["saffron", "turquoise", "turquoise", "coral", "aubergine", "aubergine"] },
-      { "column": 1, "row": 1, "topToBottom": ["coral", "saffron", "cobalt", "aubergine", "saffron", "aubergine", "aubergine"] },
-      { "column": 2, "row": 1, "topToBottom": ["green", "saffron", "saffron", "aubergine", "turquoise", "saffron", "aubergine"] },
-      { "column": 3, "row": 1, "topToBottom": ["cobalt", "turquoise", "cobalt", "cobalt", "turquoise", "turquoise", "aubergine"] },
-      { "column": 4, "row": 1, "topToBottom": ["cobalt", "cobalt", "saffron", "cobalt", "turquoise", "cobalt", "aubergine"] },
-      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "aubergine", "aubergine", "aubergine"] },
-      { "column": 1.5, "row": 2, "topToBottom": ["turquoise", "cobalt", "cobalt", "aubergine", "aubergine"] },
-      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "aubergine", "aubergine", "aubergine"] },
-      { "column": 3.5, "row": 2, "topToBottom": ["green", "aubergine", "saffron", "cobalt", "cobalt", "cobalt", "turquoise"] }
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "turquoise", "turquoise", "aubergine", "aubergine", "saffron", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise", "aubergine", "aubergine", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "aubergine", "cobalt", "cobalt", "turquoise", "saffron", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["aubergine", "aubergine", "cobalt", "aubergine", "coral", "turquoise", "saffron"] },
+      { "column": 4, "row": 0, "topToBottom": ["turquoise", "turquoise", "saffron", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "coral", "cobalt", "aubergine", "saffron", "saffron", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["aubergine", "cobalt", "turquoise", "saffron", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "turquoise", "saffron", "turquoise", "aubergine", "cobalt", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["aubergine", "turquoise", "turquoise", "coral", "cobalt", "turquoise", "saffron"] },
+      { "column": 4, "row": 1, "topToBottom": ["coral", "aubergine", "aubergine", "turquoise", "aubergine", "saffron", "saffron"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["green", "green", "turquoise", "coral", "coral", "turquoise", "aubergine"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "cobalt", "cobalt", "aubergine", "aubergine", "saffron", "saffron"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["aubergine", "cobalt", "turquoise", "aubergine", "cobalt", "saffron", "saffron"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["aubergine", "turquoise", "aubergine", "saffron", "saffron", "saffron", "saffron"] }
     ]
   },
+  "marks": [
+    { "stack": 0, "depth": 0, "kind": "seal", "value": 5 },
+    { "stack": 0, "depth": 1, "kind": "mystery" },
+    { "stack": 1, "depth": 0, "kind": "gold" },
+    { "stack": 5, "depth": 0, "kind": "seal", "value": 2 },
+    { "stack": 7, "depth": 0, "kind": "seal", "value": 1 },
+    { "stack": 9, "depth": 1, "kind": "crack", "value": 9 },
+    { "stack": 9, "depth": 6, "kind": "mystery" },
+    { "stack": 13, "depth": 1, "kind": "gold" }
+  ],
   "analysis": {
     "moves": 90,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.04, "orderedReveal": 0 },
-    "carefulWinRate": 0.86,
-    "estimatedSeconds": 57,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.7,
+    "estimatedSeconds": 66,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

@@ -37,6 +37,11 @@
       { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "turquoise"] }
     ]
   },
+  "marks": [
+    { "stack": 1, "depth": 0, "kind": "gold" },
+    { "stack": 3, "depth": 2, "kind": "gold" },
+    { "stack": 9, "depth": 0, "kind": "gold" }
+  ],
   "analysis": {
     "moves": 48,
     "peakBasket": 3,

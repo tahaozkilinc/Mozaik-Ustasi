@@ -4,7 +4,7 @@
   "title": "Opus: Quincunx II",
   "style": "opus",
   "difficulty": "normal",
-  "palette": ["saffron", "cobalt", "aubergine", "turquoise", "green", "coral"],
+  "palette": ["green", "cobalt", "coral", "turquoise", "saffron", "aubergine"],
   "mosaic": [
     ".33...6...33.",
     "3443..6..3443",
@@ -24,21 +24,24 @@
     "columns": 5,
     "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["aubergine", "green", "cobalt", "aubergine", "turquoise"] },
-      { "column": 1, "row": 0, "topToBottom": ["green", "cobalt", "aubergine", "coral", "turquoise", "aubergine", "aubergine"] },
-      { "column": 2, "row": 0, "topToBottom": ["saffron", "turquoise", "aubergine", "aubergine"] },
-      { "column": 3, "row": 0, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt", "aubergine"] },
-      { "column": 4, "row": 0, "topToBottom": ["green", "green", "cobalt", "aubergine", "aubergine", "aubergine", "aubergine"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["saffron", "saffron", "saffron", "cobalt", "cobalt", "cobalt", "aubergine"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["green", "green", "cobalt", "cobalt", "cobalt", "turquoise"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["turquoise", "aubergine"] },
-      { "column": 3.5, "row": 1, "topToBottom": ["coral", "saffron", "coral", "turquoise", "aubergine"] }
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "turquoise", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "coral", "coral", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["green", "coral", "turquoise", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "green", "cobalt", "coral", "turquoise", "coral", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron", "green", "cobalt", "coral"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["saffron", "saffron", "green", "coral", "turquoise", "coral"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["saffron", "green", "cobalt", "cobalt", "aubergine", "coral"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["green", "cobalt", "cobalt", "cobalt", "coral", "aubergine", "coral"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["aubergine", "saffron", "saffron", "cobalt", "coral"] }
     ]
   },
+  "marks": [
+    { "stack": 4, "depth": 0, "kind": "seal", "value": 1 }
+  ],
   "analysis": {
     "moves": 48,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.02, "orderedReveal": 0 },
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
     "carefulWinRate": 0.78,
     "estimatedSeconds": 33,
     "verifiedModes": ["classic", "orderedReveal"]

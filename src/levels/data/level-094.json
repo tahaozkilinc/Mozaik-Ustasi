@@ -4,7 +4,7 @@
   "title": "Seljuk: Han Courtyard II",
   "style": "seljuk",
   "difficulty": "normal",
-  "palette": ["turquoise", "cobalt", "aubergine", "saffron", "coral", "green"],
+  "palette": ["turquoise", "cobalt", "aubergine", "saffron", "green", "coral"],
   "mosaic": [
     "4...4...4...4",
     "......5......",
@@ -24,26 +24,29 @@
     "columns": 4,
     "rows": 3,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["cobalt", "cobalt", "green", "coral", "green"] },
-      { "column": 1, "row": 0, "topToBottom": ["cobalt", "coral", "green", "green", "saffron", "saffron"] },
-      { "column": 2, "row": 0, "topToBottom": ["aubergine", "cobalt", "cobalt", "turquoise", "turquoise", "turquoise", "green"] },
-      { "column": 3, "row": 0, "topToBottom": ["saffron", "green", "coral", "green", "saffron"] },
-      { "column": 0, "row": 1, "topToBottom": ["aubergine", "green", "turquoise", "saffron"] },
-      { "column": 1, "row": 1, "topToBottom": ["turquoise", "turquoise"] },
-      { "column": 2, "row": 1, "topToBottom": ["cobalt", "coral", "turquoise", "cobalt", "saffron"] },
-      { "column": 3, "row": 1, "topToBottom": ["cobalt", "cobalt", "aubergine", "green", "coral", "turquoise", "saffron"] },
-      { "column": 0, "row": 2, "topToBottom": ["turquoise", "aubergine", "cobalt", "coral", "turquoise"] },
-      { "column": 1, "row": 2, "topToBottom": ["aubergine", "cobalt", "cobalt", "coral", "coral", "turquoise", "coral"] },
-      { "column": 2, "row": 2, "topToBottom": ["saffron", "cobalt", "cobalt", "coral", "cobalt", "green", "green"] },
-      { "column": 3, "row": 2, "topToBottom": ["aubergine", "coral", "green", "coral", "turquoise", "saffron"] }
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "aubergine", "cobalt", "green", "saffron", "coral", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "coral", "green", "saffron", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "turquoise", "turquoise", "green", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "green", "turquoise", "turquoise", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["aubergine", "cobalt", "cobalt", "turquoise", "turquoise", "coral", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "aubergine", "cobalt", "turquoise", "green", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "cobalt", "cobalt", "cobalt", "coral", "coral", "saffron"] },
+      { "column": 0, "row": 2, "topToBottom": ["green", "turquoise", "green"] },
+      { "column": 1, "row": 2, "topToBottom": ["saffron", "aubergine", "cobalt", "cobalt", "coral", "coral", "green"] },
+      { "column": 2, "row": 2, "topToBottom": ["cobalt", "cobalt", "cobalt", "coral", "saffron"] },
+      { "column": 3, "row": 2, "topToBottom": ["green", "green", "cobalt", "coral", "green", "turquoise", "turquoise"] }
     ]
   },
+  "marks": [
+    { "stack": 9, "depth": 1, "kind": "crack", "value": 11 }
+  ],
   "analysis": {
     "moves": 66,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
-    "carefulWinRate": 0.73,
-    "estimatedSeconds": 47,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.81,
+    "estimatedSeconds": 44,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

@@ -41,12 +41,17 @@
       { "column": 4, "row": 2, "topToBottom": ["coral", "saffron", "coral", "cobalt", "coral", "cobalt"] }
     ]
   },
+  "marks": [
+    { "stack": 3, "depth": 3, "kind": "crack", "value": 38 },
+    { "stack": 7, "depth": 0, "kind": "seal", "value": 3 },
+    { "stack": 9, "depth": 0, "kind": "seal", "value": 4 }
+  ],
   "analysis": {
     "moves": 87,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.02, "orderedReveal": 0 },
-    "carefulWinRate": 0.84,
-    "estimatedSeconds": 56,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.76,
+    "estimatedSeconds": 61,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

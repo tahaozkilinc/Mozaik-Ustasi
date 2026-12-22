@@ -38,10 +38,13 @@
       { "column": 3, "row": 2, "topToBottom": ["cobalt", "cobalt"] }
     ]
   },
+  "marks": [
+    { "stack": 1, "depth": 0, "kind": "seal", "value": 1 }
+  ],
   "analysis": {
     "moves": 66,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.04, "orderedReveal": 0 },
+    "heuristicWinRate": { "classic": 0.03, "orderedReveal": 0 },
     "carefulWinRate": 0.71,
     "estimatedSeconds": 48,
     "verifiedModes": ["classic", "orderedReveal"]

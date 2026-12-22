@@ -4,7 +4,7 @@
   "title": "Jaali: Cusped Arch II",
   "style": "jaali",
   "difficulty": "hard",
-  "palette": ["coral", "saffron", "aubergine", "turquoise", "cobalt", "green"],
+  "palette": ["coral", "saffron", "green", "turquoise", "cobalt", "aubergine"],
   "mosaic": [
     "4646464646464",
     "63.........36",
@@ -24,29 +24,38 @@
     "columns": 5,
     "rows": 3,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "cobalt", "cobalt", "turquoise", "cobalt"] },
-      { "column": 1, "row": 0, "topToBottom": ["saffron", "coral", "cobalt", "aubergine", "turquoise", "green", "green"] },
-      { "column": 2, "row": 0, "topToBottom": ["coral", "coral", "coral", "cobalt", "turquoise", "turquoise", "turquoise"] },
-      { "column": 3, "row": 0, "topToBottom": ["coral", "turquoise", "turquoise", "green", "cobalt", "turquoise", "green"] },
-      { "column": 4, "row": 0, "topToBottom": ["coral", "coral", "cobalt", "green", "green", "turquoise", "green"] },
-      { "column": 0, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt", "green", "turquoise", "green"] },
-      { "column": 1, "row": 1, "topToBottom": ["green", "cobalt", "cobalt", "green", "turquoise", "green", "turquoise"] },
-      { "column": 2, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt", "turquoise", "cobalt", "green"] },
-      { "column": 3, "row": 1, "topToBottom": ["saffron", "coral", "aubergine", "green", "cobalt", "turquoise", "turquoise"] },
-      { "column": 4, "row": 1, "topToBottom": ["coral", "coral", "aubergine", "turquoise", "turquoise", "cobalt", "green"] },
-      { "column": 0, "row": 2, "topToBottom": ["saffron", "coral", "cobalt", "aubergine", "turquoise", "aubergine", "green"] },
-      { "column": 1, "row": 2, "topToBottom": ["coral", "coral", "cobalt", "green", "turquoise", "turquoise", "green"] },
-      { "column": 2, "row": 2, "topToBottom": ["coral", "coral", "cobalt", "aubergine", "turquoise", "turquoise", "turquoise"] },
-      { "column": 3, "row": 2, "topToBottom": ["coral", "cobalt", "cobalt", "green", "cobalt", "green", "green"] },
-      { "column": 4, "row": 2, "topToBottom": ["green", "coral", "saffron", "coral", "turquoise", "green", "green"] }
+      { "column": 0, "row": 0, "topToBottom": ["coral", "cobalt", "green", "aubergine", "aubergine", "turquoise", "cobalt"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "coral", "saffron", "coral", "cobalt", "aubergine", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "turquoise", "aubergine", "aubergine", "cobalt", "aubergine", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "coral", "cobalt", "cobalt", "cobalt", "turquoise", "aubergine"] },
+      { "column": 4, "row": 0, "topToBottom": ["coral", "cobalt", "cobalt", "aubergine", "turquoise", "cobalt", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "saffron", "cobalt", "cobalt", "aubergine", "aubergine", "aubergine"] },
+      { "column": 1, "row": 1, "topToBottom": ["coral", "saffron", "cobalt", "cobalt", "turquoise", "aubergine", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "saffron", "saffron", "turquoise", "aubergine", "aubergine", "aubergine"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "cobalt", "aubergine", "aubergine", "cobalt", "turquoise", "aubergine"] },
+      { "column": 4, "row": 1, "topToBottom": ["coral", "turquoise", "turquoise", "turquoise", "aubergine", "turquoise", "turquoise"] },
+      { "column": 0, "row": 2, "topToBottom": ["saffron", "coral", "green", "green", "turquoise", "turquoise", "aubergine"] },
+      { "column": 1, "row": 2, "topToBottom": ["aubergine", "cobalt", "green", "turquoise", "turquoise", "green", "turquoise"] },
+      { "column": 2, "row": 2, "topToBottom": ["coral", "coral", "green", "cobalt", "turquoise", "cobalt", "aubergine"] },
+      { "column": 3, "row": 2, "topToBottom": ["coral", "coral", "coral", "turquoise", "cobalt", "turquoise", "aubergine"] },
+      { "column": 4, "row": 2, "topToBottom": ["turquoise", "coral", "saffron", "coral", "cobalt", "aubergine", "cobalt"] }
     ]
   },
+  "marks": [
+    { "stack": 0, "depth": 0, "kind": "seal", "value": 4 },
+    { "stack": 2, "depth": 0, "kind": "seal", "value": 5 },
+    { "stack": 2, "depth": 2, "kind": "crack", "value": 56 },
+    { "stack": 7, "depth": 0, "kind": "seal", "value": 3 },
+    { "stack": 9, "depth": 0, "kind": "seal", "value": 1 },
+    { "stack": 13, "depth": 3, "kind": "crack", "value": 60 },
+    { "stack": 14, "depth": 1, "kind": "crack", "value": 7 }
+  ],
   "analysis": {
     "moves": 105,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
-    "carefulWinRate": 0.38,
-    "estimatedSeconds": 97,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.34,
+    "estimatedSeconds": 99,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

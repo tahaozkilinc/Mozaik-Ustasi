@@ -4,7 +4,7 @@
   "title": "Tocapu: Llama Path II",
   "style": "tocapu",
   "difficulty": "normal",
-  "palette": ["coral", "saffron", "aubergine", "green", "cobalt", "turquoise"],
+  "palette": ["coral", "saffron", "green", "aubergine", "cobalt", "turquoise"],
   "mosaic": [
     "4646464646464",
     "61.1532351.16",
@@ -24,27 +24,30 @@
     "columns": 5,
     "rows": 3,
     "stacks": [
-      { "column": 0.5, "row": 0, "topToBottom": ["aubergine", "green", "green", "coral", "turquoise", "green", "turquoise"] },
-      { "column": 1.5, "row": 0, "topToBottom": ["cobalt", "turquoise", "coral", "turquoise", "turquoise", "green", "turquoise"] },
-      { "column": 2.5, "row": 0, "topToBottom": ["aubergine", "saffron", "cobalt", "green", "turquoise", "coral", "green"] },
-      { "column": 3.5, "row": 0, "topToBottom": ["cobalt", "aubergine", "coral", "saffron", "cobalt", "turquoise", "turquoise"] },
-      { "column": 0, "row": 1, "topToBottom": ["saffron", "turquoise", "cobalt", "saffron", "coral", "coral", "green"] },
-      { "column": 1, "row": 1, "topToBottom": ["green", "cobalt", "cobalt", "green", "green", "green", "green"] },
-      { "column": 2, "row": 1, "topToBottom": ["aubergine", "turquoise", "aubergine", "aubergine", "green", "turquoise"] },
-      { "column": 3, "row": 1, "topToBottom": ["turquoise", "green", "saffron", "green", "green", "coral", "coral"] },
-      { "column": 4, "row": 1, "topToBottom": ["green", "green", "aubergine", "coral", "saffron", "saffron", "green"] },
-      { "column": 0.5, "row": 2, "topToBottom": ["aubergine", "aubergine", "cobalt", "saffron", "coral", "cobalt", "green"] },
-      { "column": 1.5, "row": 2, "topToBottom": ["aubergine", "cobalt", "saffron", "saffron", "saffron", "green", "turquoise"] },
-      { "column": 2.5, "row": 2, "topToBottom": ["aubergine", "cobalt", "green", "saffron", "aubergine", "turquoise", "turquoise"] },
-      { "column": 3.5, "row": 2, "topToBottom": ["turquoise", "green", "turquoise", "cobalt", "coral", "green", "coral"] }
+      { "column": 0.5, "row": 0, "topToBottom": ["green", "saffron", "coral", "turquoise", "aubergine", "aubergine"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["turquoise", "turquoise", "cobalt", "saffron", "cobalt", "turquoise", "turquoise"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["aubergine", "saffron", "cobalt", "aubergine", "coral", "aubergine", "aubergine"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["aubergine", "aubergine", "cobalt", "aubergine", "cobalt", "green", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "aubergine", "aubergine", "saffron", "cobalt", "coral", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "aubergine", "green", "coral", "aubergine", "coral", "aubergine"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "cobalt", "saffron", "cobalt", "aubergine", "coral", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["green", "turquoise", "saffron", "aubergine", "aubergine", "aubergine", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["turquoise", "turquoise", "green", "coral", "aubergine", "coral", "turquoise"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "saffron", "saffron", "turquoise", "turquoise", "coral", "aubergine"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["coral", "turquoise", "saffron", "turquoise", "turquoise", "coral", "aubergine"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["green", "cobalt", "green", "cobalt", "green", "coral", "aubergine"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["green", "cobalt", "cobalt", "saffron", "saffron", "green", "aubergine"] }
     ]
   },
+  "marks": [
+    { "stack": 10, "depth": 1, "kind": "crack", "value": 12 }
+  ],
   "analysis": {
     "moves": 90,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
-    "carefulWinRate": 0.52,
-    "estimatedSeconds": 76,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.42,
+    "estimatedSeconds": 81,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

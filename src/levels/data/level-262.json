@@ -4,17 +4,17 @@
   "title": "Delft: Lily Panel II",
   "style": "delft",
   "difficulty": "normal",
-  "palette": ["cobalt", "turquoise", "saffron", "coral", "green", "aubergine"],
+  "palette": ["coral", "turquoise", "saffron", "aubergine", "green", "cobalt"],
   "mosaic": [
     "4646464646464",
     "655.......556",
     "45..11111..54",
     "6..11...11..6",
-    "4.11.2.2.11.4",
+    "4.11..2..11.4",
     "6.1...3...1.6",
     "4.1.23332.1.4",
     "6.1...3...1.6",
-    "4.11.2.2.11.4",
+    "4.11..2..11.4",
     "6..11...11..6",
     "45..11111..54",
     "655.......556",
@@ -24,27 +24,30 @@
     "columns": 5,
     "rows": 3,
     "stacks": [
-      { "column": 0.5, "row": 0, "topToBottom": ["turquoise", "cobalt", "cobalt", "green", "green", "coral", "aubergine"] },
-      { "column": 1.5, "row": 0, "topToBottom": ["aubergine", "aubergine", "coral", "aubergine", "aubergine", "coral", "aubergine"] },
-      { "column": 2.5, "row": 0, "topToBottom": ["turquoise", "turquoise", "cobalt", "cobalt", "aubergine", "green", "coral"] },
-      { "column": 3.5, "row": 0, "topToBottom": ["turquoise", "cobalt", "cobalt", "coral", "coral", "aubergine", "aubergine"] },
-      { "column": 0, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "coral", "coral", "aubergine"] },
-      { "column": 1, "row": 1, "topToBottom": ["coral", "cobalt", "cobalt", "cobalt", "coral", "green", "coral"] },
-      { "column": 2, "row": 1, "topToBottom": ["cobalt", "cobalt", "coral", "aubergine", "aubergine", "coral", "coral"] },
-      { "column": 3, "row": 1, "topToBottom": ["saffron", "cobalt", "green", "cobalt", "green", "aubergine", "coral"] },
-      { "column": 4, "row": 1, "topToBottom": ["coral", "saffron", "cobalt", "cobalt", "green", "aubergine", "green"] },
-      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt", "aubergine"] },
-      { "column": 1.5, "row": 2, "topToBottom": ["turquoise", "cobalt", "cobalt", "coral", "aubergine", "aubergine", "aubergine"] },
-      { "column": 2.5, "row": 2, "topToBottom": ["saffron", "cobalt", "cobalt", "coral", "aubergine", "aubergine", "coral"] },
-      { "column": 3.5, "row": 2, "topToBottom": ["saffron", "turquoise", "saffron", "coral", "coral", "green", "aubergine"] }
+      { "column": 0, "row": 0, "topToBottom": ["coral", "aubergine", "cobalt", "aubergine", "green", "cobalt", "aubergine"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "aubergine", "aubergine", "cobalt", "green", "green", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "coral", "coral", "cobalt", "aubergine", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["green", "saffron", "coral", "coral", "aubergine", "cobalt", "aubergine"] },
+      { "column": 4, "row": 0, "topToBottom": ["coral", "turquoise", "coral", "cobalt", "cobalt", "aubergine", "aubergine"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["coral", "coral", "coral", "coral", "cobalt", "cobalt", "aubergine"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["coral", "coral", "aubergine", "coral", "aubergine", "aubergine", "cobalt"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["coral", "coral", "aubergine", "cobalt", "cobalt", "green", "cobalt"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["saffron", "coral", "coral", "aubergine", "green", "aubergine", "cobalt"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["coral", "turquoise", "coral", "coral", "aubergine", "green", "aubergine"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["coral", "coral", "cobalt", "aubergine", "green", "cobalt", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["saffron", "coral", "cobalt", "coral", "green", "cobalt", "green"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["coral", "coral", "coral", "coral", "cobalt", "aubergine", "cobalt"] }
     ]
   },
+  "marks": [
+    { "stack": 3, "depth": 1, "kind": "crack", "value": 8 }
+  ],
   "analysis": {
     "moves": 90,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.05, "orderedReveal": 0 },
-    "carefulWinRate": 0.57,
-    "estimatedSeconds": 73,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.62,
+    "estimatedSeconds": 70,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

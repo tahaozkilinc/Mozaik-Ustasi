@@ -4,7 +4,7 @@
   "title": "Talavera: Paper Banner II",
   "style": "talavera",
   "difficulty": "hard",
-  "palette": ["cobalt", "saffron", "aubergine", "green", "turquoise", "coral"],
+  "palette": ["cobalt", "saffron", "coral", "green", "turquoise", "aubergine"],
   "mosaic": [
     "5555555555555",
     "565.5.5.5.565",
@@ -24,29 +24,41 @@
     "columns": 5,
     "rows": 3,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["saffron", "aubergine", "aubergine", "saffron", "turquoise", "turquoise", "turquoise"] },
-      { "column": 1, "row": 0, "topToBottom": ["cobalt", "saffron", "saffron", "saffron", "turquoise", "turquoise", "turquoise"] },
-      { "column": 2, "row": 0, "topToBottom": ["cobalt", "saffron", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
-      { "column": 3, "row": 0, "topToBottom": ["aubergine", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
-      { "column": 4, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] },
-      { "column": 0, "row": 1, "topToBottom": ["aubergine", "cobalt", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] },
-      { "column": 1, "row": 1, "topToBottom": ["aubergine", "saffron", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
-      { "column": 2, "row": 1, "topToBottom": ["coral", "aubergine", "saffron", "aubergine", "turquoise", "turquoise", "turquoise"] },
-      { "column": 3, "row": 1, "topToBottom": ["aubergine", "cobalt", "aubergine", "saffron", "turquoise", "turquoise", "turquoise"] },
-      { "column": 4, "row": 1, "topToBottom": ["cobalt", "cobalt", "saffron", "green", "turquoise", "turquoise", "turquoise"] },
-      { "column": 0, "row": 2, "topToBottom": ["saffron", "aubergine", "saffron", "turquoise", "green", "turquoise", "turquoise"] },
-      { "column": 1, "row": 2, "topToBottom": ["coral", "saffron", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] },
-      { "column": 2, "row": 2, "topToBottom": ["aubergine", "saffron", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
-      { "column": 3, "row": 2, "topToBottom": ["turquoise", "green", "turquoise", "turquoise", "turquoise", "coral", "turquoise"] },
-      { "column": 4, "row": 2, "topToBottom": ["aubergine", "saffron", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] }
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "turquoise", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "saffron", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "saffron", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "saffron", "coral", "saffron", "turquoise", "turquoise", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["turquoise", "coral", "coral", "green", "turquoise", "turquoise", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "coral", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "coral", "turquoise", "turquoise", "saffron", "turquoise", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "coral", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "coral", "aubergine", "green", "turquoise", "turquoise", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "saffron", "turquoise", "turquoise", "saffron", "turquoise", "turquoise"] },
+      { "column": 0, "row": 2, "topToBottom": ["aubergine", "cobalt", "cobalt", "coral", "turquoise", "turquoise", "aubergine"] },
+      { "column": 1, "row": 2, "topToBottom": ["coral", "saffron", "saffron", "coral", "turquoise", "turquoise", "turquoise"] },
+      { "column": 2, "row": 2, "topToBottom": ["cobalt", "cobalt", "coral", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3, "row": 2, "topToBottom": ["saffron", "saffron", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 4, "row": 2, "topToBottom": ["saffron", "turquoise", "green", "turquoise", "turquoise", "turquoise", "turquoise"] }
     ]
   },
+  "marks": [
+    { "stack": 1, "depth": 0, "kind": "seal", "value": 5 },
+    { "stack": 2, "depth": 4, "kind": "gold" },
+    { "stack": 2, "depth": 5, "kind": "mystery" },
+    { "stack": 4, "depth": 0, "kind": "seal", "value": 1 },
+    { "stack": 4, "depth": 5, "kind": "mystery" },
+    { "stack": 7, "depth": 0, "kind": "seal", "value": 2 },
+    { "stack": 7, "depth": 2, "kind": "crack", "value": 36 },
+    { "stack": 8, "depth": 0, "kind": "seal", "value": 2 },
+    { "stack": 10, "depth": 2, "kind": "crack", "value": 11 },
+    { "stack": 13, "depth": 0, "kind": "gold" }
+  ],
   "analysis": {
     "moves": 105,
     "peakBasket": 4,
     "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
-    "carefulWinRate": 0.49,
-    "estimatedSeconds": 90,
+    "carefulWinRate": 0.47,
+    "estimatedSeconds": 91,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

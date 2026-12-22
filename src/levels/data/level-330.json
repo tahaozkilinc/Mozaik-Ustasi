@@ -4,7 +4,7 @@
   "title": "Carpet: Arabesque II",
   "style": "carpet",
   "difficulty": "hard",
-  "palette": ["coral", "aubergine", "saffron", "cobalt", "turquoise", "green"],
+  "palette": ["coral", "turquoise", "saffron", "aubergine", "cobalt", "green"],
   "mosaic": [
     "5656565656565",
     "64.4.4.4.4.46",
@@ -24,29 +24,40 @@
     "columns": 5,
     "rows": 3,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["aubergine", "coral", "cobalt", "cobalt", "turquoise", "green", "green"] },
-      { "column": 1, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "coral", "green", "turquoise", "green"] },
-      { "column": 2, "row": 0, "topToBottom": ["aubergine", "coral", "cobalt", "turquoise", "green", "turquoise", "turquoise"] },
-      { "column": 3, "row": 0, "topToBottom": ["coral", "green", "coral", "cobalt", "turquoise", "turquoise", "turquoise"] },
-      { "column": 4, "row": 0, "topToBottom": ["coral", "coral", "coral", "cobalt", "turquoise", "turquoise", "green"] },
-      { "column": 0, "row": 1, "topToBottom": ["aubergine", "aubergine", "saffron", "aubergine", "coral", "coral", "coral"] },
-      { "column": 1, "row": 1, "topToBottom": ["turquoise", "cobalt", "cobalt", "green", "green", "cobalt", "green"] },
-      { "column": 2, "row": 1, "topToBottom": ["aubergine", "coral", "coral", "coral", "cobalt", "cobalt", "turquoise"] },
-      { "column": 3, "row": 1, "topToBottom": ["saffron", "coral", "coral", "cobalt", "cobalt", "cobalt", "turquoise"] },
-      { "column": 4, "row": 1, "topToBottom": ["cobalt", "coral", "coral", "coral", "green", "green", "green"] },
-      { "column": 0, "row": 2, "topToBottom": ["coral", "coral", "cobalt", "turquoise", "green", "green", "turquoise"] },
-      { "column": 1, "row": 2, "topToBottom": ["coral", "cobalt", "coral", "turquoise", "turquoise", "turquoise", "green"] },
-      { "column": 2, "row": 2, "topToBottom": ["aubergine", "aubergine", "green", "coral", "cobalt", "turquoise", "green"] },
-      { "column": 3, "row": 2, "topToBottom": ["saffron", "coral", "coral", "coral", "coral", "green", "turquoise"] },
-      { "column": 4, "row": 2, "topToBottom": ["aubergine", "coral", "coral", "cobalt", "green", "turquoise", "green"] }
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "coral", "aubergine", "green", "cobalt", "green", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "aubergine", "aubergine", "cobalt", "cobalt", "green", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "coral", "coral", "coral", "aubergine", "cobalt", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "coral", "coral", "aubergine", "green", "cobalt", "green"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron", "saffron", "coral", "green", "cobalt", "cobalt", "green"] },
+      { "column": 0, "row": 1, "topToBottom": ["turquoise", "aubergine", "coral", "cobalt", "cobalt", "cobalt", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["coral", "coral", "coral", "coral", "aubergine", "green", "cobalt"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "coral", "aubergine", "cobalt", "green", "aubergine", "cobalt"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "coral", "coral", "coral", "aubergine", "green", "cobalt"] },
+      { "column": 4, "row": 1, "topToBottom": ["coral", "saffron", "coral", "coral", "coral", "coral", "aubergine"] },
+      { "column": 0, "row": 2, "topToBottom": ["turquoise", "turquoise", "coral", "aubergine", "green", "aubergine", "cobalt"] },
+      { "column": 1, "row": 2, "topToBottom": ["saffron", "coral", "coral", "coral", "aubergine", "green", "cobalt"] },
+      { "column": 2, "row": 2, "topToBottom": ["cobalt", "saffron", "cobalt", "green", "green", "aubergine", "aubergine"] },
+      { "column": 3, "row": 2, "topToBottom": ["turquoise", "coral", "coral", "cobalt", "green", "green", "aubergine"] },
+      { "column": 4, "row": 2, "topToBottom": ["turquoise", "coral", "aubergine", "coral", "green", "cobalt", "green"] }
     ]
   },
+  "marks": [
+    { "stack": 0, "depth": 2, "kind": "crack", "value": 48 },
+    { "stack": 2, "depth": 2, "kind": "crack", "value": 39 },
+    { "stack": 2, "depth": 3, "kind": "gold" },
+    { "stack": 3, "depth": 0, "kind": "seal", "value": 2 },
+    { "stack": 8, "depth": 0, "kind": "seal", "value": 4 },
+    { "stack": 10, "depth": 0, "kind": "seal", "value": 3 },
+    { "stack": 12, "depth": 0, "kind": "gold" },
+    { "stack": 12, "depth": 1, "kind": "crack", "value": 8 },
+    { "stack": 13, "depth": 0, "kind": "seal", "value": 1 }
+  ],
   "analysis": {
     "moves": 105,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.03, "orderedReveal": 0 },
-    "carefulWinRate": 0.44,
-    "estimatedSeconds": 93,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.28,
+    "estimatedSeconds": 103,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

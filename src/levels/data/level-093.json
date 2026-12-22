@@ -38,6 +38,11 @@
       { "column": 3, "row": 2, "topToBottom": ["aubergine", "cobalt", "coral", "turquoise", "turquoise", "turquoise", "saffron"] }
     ]
   },
+  "marks": [
+    { "stack": 1, "depth": 0, "kind": "gold" },
+    { "stack": 3, "depth": 4, "kind": "gold" },
+    { "stack": 7, "depth": 0, "kind": "seal", "value": 3 }
+  ],
   "analysis": {
     "moves": 66,
     "peakBasket": 4,

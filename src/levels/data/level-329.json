@@ -39,12 +39,17 @@
       { "column": 3.5, "row": 2, "topToBottom": ["green", "coral", "coral", "turquoise", "turquoise", "turquoise", "cobalt"] }
     ]
   },
+  "marks": [
+    { "stack": 2, "depth": 0, "kind": "seal", "value": 2 },
+    { "stack": 9, "depth": 0, "kind": "seal", "value": 5 },
+    { "stack": 12, "depth": 0, "kind": "seal", "value": 1 }
+  ],
   "analysis": {
     "moves": 90,
     "peakBasket": 4,
     "heuristicWinRate": { "classic": 0.12, "orderedReveal": 0 },
-    "carefulWinRate": 0.75,
-    "estimatedSeconds": 63,
+    "carefulWinRate": 0.76,
+    "estimatedSeconds": 62,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

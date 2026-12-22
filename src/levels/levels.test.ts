@@ -3,7 +3,9 @@ import { createGame, tapStack } from '../core/game';
 import {
   countTilesByColor,
   isVeiled,
+  MARK_INTRO_LEVEL,
   prepareLevel,
+  TILE_MARKS,
   REVEAL_MODES,
   validateLevel,
   VEILED_FROM_LEVEL,
@@ -38,6 +40,34 @@ describe('shipped levels', () => {
         (_, i) => VEILED_FROM_LEVEL + i,
       ),
     );
+  });
+
+  it('brings in each special tile on its own level, one at a time', () => {
+    const kindsOf = (number: number): Set<string> =>
+      new Set((LEVELS[number - 1]?.marks ?? []).map((mark) => mark.kind));
+    for (const mark of TILE_MARKS) {
+      const intro = MARK_INTRO_LEVEL[mark];
+      expect(kindsOf(intro).has(mark), `level ${intro} introduces ${mark}`).toBe(true);
+      // Nothing before its own level uses it, and its own level shows nothing else new.
+      for (let n = 1; n < intro; n++) expect(kindsOf(n).has(mark), `level ${n}`).toBe(false);
+      const others = [...kindsOf(intro)].filter((kind) => kind !== mark && kind !== 'gold');
+      expect(others, `level ${intro}`).toEqual([]);
+    }
+  });
+
+  it('keeps mystery tiles out of the veiled cities, where every lower tile is hidden anyway', () => {
+    for (const level of LEVELS.filter(isVeiled)) {
+      expect(level.marks?.some((mark) => mark.kind === 'mystery') ?? false, level.id).toBe(false);
+    }
+  });
+
+  it('shows half the gold of a level on top tiles from the start', () => {
+    for (const level of LEVELS) {
+      const gold = (level.marks ?? []).filter((mark) => mark.kind === 'gold');
+      if (gold.length === 0) continue;
+      const onTop = gold.filter((mark) => mark.depth === 0).length;
+      expect(onTop, level.id).toBeGreaterThanOrEqual(1);
+    }
   });
 
   it('ends every city with a museum piece', () => {

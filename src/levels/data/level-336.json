@@ -40,6 +40,12 @@
       { "column": 3.5, "row": 2, "topToBottom": ["turquoise", "turquoise", "cobalt", "saffron", "saffron", "cobalt", "coral"] }
     ]
   },
+  "marks": [
+    { "stack": 0, "depth": 0, "kind": "gold" },
+    { "stack": 5, "depth": 4, "kind": "gold" },
+    { "stack": 7, "depth": 3, "kind": "gold" },
+    { "stack": 11, "depth": 0, "kind": "gold" }
+  ],
   "analysis": {
     "moves": 90,
     "peakBasket": 4,

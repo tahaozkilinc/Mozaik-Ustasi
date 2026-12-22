@@ -34,6 +34,11 @@
       { "column": 3, "row": 1, "topToBottom": ["aubergine", "green", "aubergine"] }
     ]
   },
+  "marks": [
+    { "stack": 0, "depth": 0, "kind": "gold" },
+    { "stack": 2, "depth": 0, "kind": "gold" },
+    { "stack": 5, "depth": 1, "kind": "gold" }
+  ],
   "analysis": {
     "moves": 27,
     "peakBasket": 3,

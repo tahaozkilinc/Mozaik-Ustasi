@@ -39,12 +39,15 @@
       { "column": 3.5, "row": 2, "topToBottom": ["saffron", "turquoise", "saffron", "green", "turquoise"] }
     ]
   },
+  "marks": [
+    { "stack": 9, "depth": 3, "kind": "crack", "value": 54 }
+  ],
   "analysis": {
     "moves": 75,
     "peakBasket": 4,
     "heuristicWinRate": { "classic": 0.02, "orderedReveal": 0 },
-    "carefulWinRate": 0.74,
-    "estimatedSeconds": 53,
+    "carefulWinRate": 0.68,
+    "estimatedSeconds": 56,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

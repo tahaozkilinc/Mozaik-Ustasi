@@ -4,7 +4,7 @@
   "title": "Carpet: Prayer Niche II",
   "style": "carpet",
   "difficulty": "normal",
-  "palette": ["coral", "cobalt", "saffron", "green", "turquoise", "aubergine"],
+  "palette": ["turquoise", "cobalt", "saffron", "aubergine", "coral", "green"],
   "mosaic": [
     "5656565656565",
     "64.4.4.4.4.46",
@@ -24,27 +24,33 @@
     "columns": 5,
     "rows": 3,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["green", "turquoise", "turquoise", "aubergine", "turquoise", "turquoise", "aubergine"] },
-      { "column": 1, "row": 0, "topToBottom": ["saffron", "green", "coral", "green", "aubergine", "turquoise", "aubergine"] },
-      { "column": 2, "row": 0, "topToBottom": ["coral", "green", "green", "green", "aubergine", "turquoise", "turquoise"] },
-      { "column": 3, "row": 0, "topToBottom": ["coral", "coral", "coral", "coral", "green", "turquoise", "turquoise"] },
-      { "column": 4, "row": 0, "topToBottom": ["coral", "coral", "coral", "green", "green", "aubergine", "aubergine"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt", "green", "turquoise", "green"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["green", "green", "green", "coral", "aubergine", "turquoise", "turquoise"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["aubergine", "cobalt", "green", "turquoise", "turquoise", "aubergine", "turquoise"] },
-      { "column": 3.5, "row": 1, "topToBottom": ["cobalt", "coral", "coral", "coral", "aubergine", "aubergine", "aubergine"] },
-      { "column": 0.5, "row": 2, "topToBottom": ["aubergine", "coral", "coral", "coral", "coral", "green", "aubergine"] },
-      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "coral", "green", "aubergine", "aubergine", "turquoise"] },
-      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "green", "turquoise", "turquoise", "aubergine", "turquoise", "turquoise"] },
-      { "column": 3.5, "row": 2, "topToBottom": ["coral", "coral", "coral", "aubergine", "aubergine", "aubergine", "turquoise"] }
+      { "column": 0, "row": 0, "topToBottom": ["coral", "saffron", "turquoise", "turquoise", "aubergine", "coral", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise", "aubergine", "aubergine", "aubergine", "aubergine", "coral", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "cobalt", "turquoise", "turquoise", "turquoise", "coral", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "cobalt", "aubergine", "turquoise", "aubergine", "green", "green"] },
+      { "column": 4, "row": 0, "topToBottom": ["turquoise", "turquoise", "cobalt", "aubergine", "green", "green", "green"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["turquoise", "aubergine", "coral", "coral", "coral", "green", "green"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["turquoise", "aubergine", "aubergine", "green", "green", "coral", "coral"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "turquoise", "aubergine", "green", "coral"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["saffron", "turquoise", "turquoise", "turquoise", "coral", "green", "green"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["turquoise", "aubergine", "green", "green", "green", "green"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["turquoise", "aubergine", "aubergine", "green", "green", "coral", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["turquoise", "aubergine", "aubergine", "coral", "coral", "coral", "coral"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "turquoise", "turquoise", "aubergine", "green", "coral", "coral"] }
     ]
   },
+  "marks": [
+    { "stack": 1, "depth": 0, "kind": "seal", "value": 4 },
+    { "stack": 7, "depth": 1, "kind": "crack", "value": 9 },
+    { "stack": 9, "depth": 0, "kind": "seal", "value": 2 },
+    { "stack": 12, "depth": 0, "kind": "seal", "value": 1 }
+  ],
   "analysis": {
     "moves": 90,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.08, "orderedReveal": 0 },
-    "carefulWinRate": 0.55,
-    "estimatedSeconds": 74,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.65,
+    "estimatedSeconds": 68,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

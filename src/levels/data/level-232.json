@@ -4,7 +4,7 @@
   "title": "Girih: Caravan Star II",
   "style": "girih",
   "difficulty": "normal",
-  "palette": ["turquoise", "cobalt", "saffron", "green", "coral", "aubergine"],
+  "palette": ["turquoise", "cobalt", "saffron", "aubergine", "coral", "green"],
   "mosaic": [
     "4646464646464",
     "61...1.1...16",
@@ -24,27 +24,30 @@
     "columns": 5,
     "rows": 3,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["cobalt", "cobalt", "turquoise", "turquoise", "turquoise", "green", "green"] },
-      { "column": 1, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "aubergine", "aubergine", "aubergine", "green"] },
-      { "column": 2, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "green", "turquoise", "aubergine", "green"] },
-      { "column": 3, "row": 0, "topToBottom": ["coral", "turquoise", "aubergine", "aubergine", "green", "green", "aubergine"] },
-      { "column": 4, "row": 0, "topToBottom": ["saffron", "turquoise", "turquoise", "aubergine", "turquoise", "aubergine", "aubergine"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["turquoise", "aubergine", "turquoise", "green", "green", "aubergine"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["coral", "saffron", "cobalt", "green", "aubergine", "aubergine", "green"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["saffron", "saffron", "turquoise", "green", "aubergine", "green", "green"] },
-      { "column": 3.5, "row": 1, "topToBottom": ["cobalt", "cobalt", "turquoise", "turquoise", "green", "green", "aubergine"] },
-      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "cobalt", "cobalt", "turquoise", "turquoise", "green", "aubergine"] },
-      { "column": 1.5, "row": 2, "topToBottom": ["cobalt", "turquoise", "turquoise", "aubergine", "green", "turquoise", "green"] },
-      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "green", "turquoise", "aubergine", "green", "turquoise", "aubergine"] },
-      { "column": 3.5, "row": 2, "topToBottom": ["turquoise", "saffron", "coral", "turquoise", "turquoise", "aubergine", "turquoise"] }
+      { "column": 0.5, "row": 0, "topToBottom": ["saffron", "coral", "turquoise", "turquoise", "green", "turquoise", "aubergine"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["saffron", "cobalt", "turquoise", "turquoise", "green", "aubergine", "green"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["saffron", "cobalt", "turquoise", "turquoise", "aubergine", "green", "turquoise"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["cobalt", "turquoise", "aubergine", "green", "aubergine", "turquoise", "aubergine"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "turquoise", "turquoise", "green", "aubergine", "aubergine", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["turquoise", "turquoise", "turquoise", "turquoise", "green", "green", "green"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "turquoise", "green", "aubergine", "green", "green", "green"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "turquoise", "turquoise", "green", "aubergine", "aubergine", "green"] },
+      { "column": 4, "row": 1, "topToBottom": ["green", "aubergine", "turquoise", "turquoise", "green", "aubergine", "aubergine"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "cobalt", "turquoise", "turquoise", "aubergine", "aubergine", "green"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "aubergine", "aubergine", "aubergine", "turquoise", "aubergine"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "cobalt", "green", "aubergine", "turquoise", "green"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["turquoise", "coral", "coral", "turquoise", "turquoise", "turquoise"] }
     ]
   },
+  "marks": [
+    { "stack": 8, "depth": 1, "kind": "crack", "value": 6 }
+  ],
   "analysis": {
     "moves": 90,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.09, "orderedReveal": 0 },
-    "carefulWinRate": 0.6,
-    "estimatedSeconds": 71,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.37,
+    "estimatedSeconds": 83,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

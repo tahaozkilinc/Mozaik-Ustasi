@@ -33,6 +33,10 @@
       { "column": 2.5, "row": 1, "topToBottom": ["coral", "cobalt", "cobalt", "saffron", "saffron", "aubergine"] }
     ]
   },
+  "marks": [
+    { "stack": 4, "depth": 0, "kind": "gold" },
+    { "stack": 6, "depth": 3, "kind": "gold" }
+  ],
   "analysis": {
     "moves": 36,
     "peakBasket": 4,
