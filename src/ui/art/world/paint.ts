@@ -1,0 +1,992 @@
+import type { CityId } from '../../../core/meta';
+import { createRng, type Rng } from '../../../core/rng';
+import { mix, PALETTE as P } from '../../theme';
+import { CLOUD_STYLE } from '../clouds';
+import { plantNear, plantSilhouette, plantRow, type Plant } from './flora';
+import { landmark, type LandmarkContext } from './landmarks';
+import { LANDSCAPES, type Landmark, type Landscape, type RangeLayer } from './landscapes';
+import { litColor, skyFor, type Sky, type SkyPhase } from './sky';
+import {
+  heightAt,
+  raiseCone,
+  ridge,
+  ridgeLine,
+  ridgeShape,
+  shadowFlanks,
+  snowCap,
+  type Ridge,
+} from './terrain';
+
+/*
+ * The world painter: a whole landscape as one SVG at the exact pixel size it is shown at,
+ * so ridges never stretch and the land reaches every edge on any screen. Painted back to
+ * front: sky, stars, sun or moon, cloud banks, ranges fading into the air, water with the
+ * sun's path on it, the near land, plants, birds, then light and a vignette over it all.
+ */
+
+export type WorldMode = 'hero' | 'game' | 'backdrop';
+
+export interface WorldOptions {
+  readonly width: number;
+  readonly height: number;
+  readonly phase: SkyPhase;
+  readonly mode: WorldMode;
+  /** Where the near land begins (the city's ground line on the home screen). */
+  readonly horizon: number;
+  /** Pixels per scene unit: one unit is one pixel of a 320-wide city drawing. */
+  readonly unit: number;
+  /** Bands across the width to keep landmarks out of, e.g. under the app's column. */
+  readonly avoid?: readonly (readonly [number, number])[];
+  /** Scales range heights, so mountains fill a tall sky as well as a short one. */
+  readonly lift?: number;
+}
+
+const f = (n: number): string => n.toFixed(1);
+let serial = 0;
+
+/** Which landmarks stand on which layer: the far shore, the water, or a range's crest. */
+const ON_WATER: ReadonlySet<Landmark> = new Set([
+  'sailboats',
+  'caiques',
+  'feluccas',
+  'maidenTower',
+  'bridge',
+  'waterPalace',
+]);
+const ON_FAR: ReadonlySet<Landmark> = new Set([
+  'shoreHouses',
+  'fortWall',
+  'farPyramids',
+  'windmills',
+]);
+
+function aerial(depth: number): number {
+  return 0.06 + 0.46 * (1 - depth) ** 1.3;
+}
+
+interface Painted {
+  readonly ridge: Ridge;
+  readonly color: string;
+  readonly base: number;
+}
+
+export function worldSvg(city: CityId, o: WorldOptions): string {
+  const id = `w${++serial}`;
+  const land = LANDSCAPES[city];
+  const sky = skyFor(city, o.phase);
+  const { width: w, height: h, unit: u, horizon } = o;
+  const rng = createRng(city.length * 977 + Math.round(w) * 3 + Math.round(h));
+  const defs: string[] = [];
+  const out: string[] = [];
+
+  // ---- sky ----------------------------------------------------------------------
+  const skyBottom = horizon - (land.water ? land.water.depth * u : 0);
+  defs.push(
+    `<linearGradient id="${id}-sky" x1="0" y1="0" x2="0" y2="${f(skyBottom)}" gradientUnits="userSpaceOnUse">` +
+      `<stop offset="0" stop-color="${sky.top}"/>` +
+      `<stop offset="0.58" stop-color="${sky.mid}"/>` +
+      `<stop offset="1" stop-color="${sky.low}"/>` +
+      `</linearGradient>`,
+  );
+  out.push(`<rect width="${f(w)}" height="${f(h)}" fill="url(#${id}-sky)"/>`);
+
+  const sunX = w * sky.sunAt.x;
+  // In the hero the top of the sky holds the city's name, so a high sun or moon rides lower.
+  const highSky = o.mode === 'hero' ? Math.max(sky.sunAt.y, 0.44) : sky.sunAt.y;
+  const sunY = Math.max(40 * u, skyBottom * highSky);
+  const sunR = 15 * u * sky.sunSize;
+
+  if (o.phase === 'night' || o.phase === 'dawn') out.push(stars(w, skyBottom, rng, o.phase, u));
+  out.push(sunOrMoon(id, defs, sky, sunX, sunY, sunR, w, skyBottom));
+
+  // ---- cloud banks behind the ranges --------------------------------------------------
+  const lift = o.lift ?? 1;
+  const farHeight = Math.max(
+    ...land.ranges.map((layer) =>
+      Math.max(layer.ridge.height, ...(layer.cones ?? []).map((c) => c.height)),
+    ),
+  );
+  const farTop = skyBottom - farHeight * lift * u;
+  out.push(cloudBanks(city, id, defs, sky, w, skyBottom, farTop, u, rng));
+
+  // ---- ranges --------------------------------------------------------------------
+  const painted: Painted[] = [];
+  const waterTop = land.water ? horizon - land.water.depth * u : undefined;
+  const ranges = land.ranges;
+  let waterDrawn = false;
+  ranges.forEach((layer, index) => {
+    if (land.water && !layer.beyondWater && !waterDrawn) {
+      out.push(water(id, defs, land, sky, w, waterTop!, horizon, sunX, u, painted, rng));
+      waterDrawn = true;
+      out.push(
+        landmarksOn(
+          land,
+          (k) => ON_WATER.has(k),
+          sky,
+          w,
+          u,
+          o,
+          painted.at(-1)?.ridge,
+          waterTop,
+          horizon,
+          rng,
+        ),
+      );
+    }
+    const base = layer.beyondWater && waterTop !== undefined ? waterTop + 1.5 * u : horizon + 2 * u;
+    const p = range(id, defs, layer, index, sky, w, base, u, h, lift);
+    painted.push(p.painted);
+    out.push(p.svg);
+    if (index === 0 || layer.beyondWater) {
+      out.push(
+        landmarksOn(
+          land,
+          (k) => ON_FAR.has(k),
+          sky,
+          w,
+          u,
+          o,
+          p.painted.ridge,
+          waterTop,
+          horizon,
+          rng,
+          layer.depth,
+        ),
+      );
+    }
+    if (land.mist && index < ranges.length - 1) {
+      out.push(mistBand(id, defs, sky, w, base, u, index, Math.min(...p.painted.ridge.ys)));
+    }
+  });
+  if (land.water && !waterDrawn) {
+    out.push(water(id, defs, land, sky, w, waterTop!, horizon, sunX, u, painted, rng));
+    out.push(
+      landmarksOn(land, (k) => ON_WATER.has(k), sky, w, u, o, undefined, waterTop, horizon, rng),
+    );
+  }
+  // Landmarks that stand on the nearer ranges.
+  const near = painted.at(-1);
+  if (near) {
+    out.push(
+      landmarksOn(
+        land,
+        (k) => !ON_WATER.has(k) && !ON_FAR.has(k),
+        sky,
+        w,
+        u,
+        o,
+        near.ridge,
+        waterTop,
+        horizon,
+        rng,
+        ranges.at(-1)?.depth ?? 0.6,
+      ),
+    );
+  }
+
+  // Haze where the land meets the sky.
+  defs.push(
+    `<linearGradient id="${id}-haze" x1="0" y1="${f(horizon - 46 * u)}" x2="0" y2="${f(horizon + 4 * u)}" gradientUnits="userSpaceOnUse">` +
+      `<stop offset="0" stop-color="${sky.haze}" stop-opacity="0"/>` +
+      `<stop offset="1" stop-color="${sky.haze}" stop-opacity="${o.phase === 'night' ? 0.25 : 0.42}"/>` +
+      `</linearGradient>`,
+  );
+  out.push(
+    `<rect y="${f(horizon - 46 * u)}" width="${f(w)}" height="${f(50 * u)}" fill="url(#${id}-haze)"/>`,
+  );
+  // At night the town's lamps warm the air above it.
+  if (o.phase === 'night' && o.mode !== 'game') {
+    const lamp = mix(P.saffron, P.coral, 0.25);
+    defs.push(
+      `<radialGradient id="${id}-lamps" cx="0.5" cy="1" r="0.5" gradientUnits="objectBoundingBox">` +
+        `<stop offset="0" stop-color="${lamp}" stop-opacity="0.34"/>` +
+        `<stop offset="0.55" stop-color="${lamp}" stop-opacity="0.1"/>` +
+        `<stop offset="1" stop-color="${lamp}" stop-opacity="0"/>` +
+        `</radialGradient>`,
+    );
+    const gw = o.mode === 'hero' ? w * 1.2 : w * 0.7;
+    out.push(
+      `<rect x="${f(w / 2 - gw / 2)}" y="${f(horizon - 120 * u)}" width="${f(gw)}" height="${f(130 * u)}" fill="url(#${id}-lamps)"/>`,
+    );
+  }
+
+  // ---- near land -------------------------------------------------------------------
+  out.push(nearLand(id, defs, land, sky, o, rng));
+
+  // ---- birds -------------------------------------------------------------------
+  out.push(birds(land.birds, sky, w, skyBottom, u, rng, sunX));
+
+  // ---- light over everything ---------------------------------------------------------
+  defs.push(
+    `<radialGradient id="${id}-light" cx="${f(sunX)}" cy="${f(sunY)}" r="${f(Math.max(w, h) * 0.9)}" gradientUnits="userSpaceOnUse">` +
+      `<stop offset="0" stop-color="${sky.halo}" stop-opacity="${o.phase === 'night' ? 0.12 : 0.32}"/>` +
+      `<stop offset="0.5" stop-color="${sky.halo}" stop-opacity="0"/>` +
+      `</radialGradient>`,
+    `<radialGradient id="${id}-vignette" cx="50%" cy="46%" r="75%">` +
+      `<stop offset="0.6" stop-color="${P.navyDeep}" stop-opacity="0"/>` +
+      `<stop offset="1" stop-color="${P.navyDeep}" stop-opacity="${o.phase === 'night' ? 0.4 : 0.16}"/>` +
+      `</radialGradient>`,
+  );
+  out.push(
+    `<rect width="${f(w)}" height="${f(h)}" fill="url(#${id}-light)" style="mix-blend-mode:screen"/>`,
+  );
+  if (o.mode !== 'hero')
+    out.push(`<rect width="${f(w)}" height="${f(h)}" fill="url(#${id}-vignette)"/>`);
+
+  return (
+    `<svg class="world" data-phase="${o.phase}" viewBox="0 0 ${f(w)} ${f(h)}" width="${f(w)}" height="${f(h)}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">` +
+    `<defs>${defs.join('')}</defs>` +
+    out.join('') +
+    `</svg>`
+  );
+}
+
+// ---- sky pieces ------------------------------------------------------------------------
+
+function stars(w: number, bottom: number, rng: Rng, phase: SkyPhase, u: number): string {
+  const count = Math.round(((w * bottom) / 2600) * (phase === 'night' ? 1 : 0.25));
+  const items: string[] = [];
+  for (let i = 0; i < count; i++) {
+    const x = rng.next() * w;
+    // More stars high up, fewer near the glow of the horizon.
+    const y = rng.next() ** 1.6 * bottom * 0.85;
+    const big = rng.next() < 0.08;
+    const r = (big ? 1.3 : 0.45 + rng.next() * 0.5) * Math.min(1.4, Math.max(0.8, u));
+    const op = phase === 'night' ? 0.35 + rng.next() * 0.6 : 0.2 + rng.next() * 0.3;
+    const twinkle = big || rng.next() < 0.18;
+    items.push(
+      `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${P.creamLight}" opacity="${op.toFixed(2)}"` +
+        (twinkle
+          ? ` class="twinkle" style="animation-delay:${(-rng.next() * 6).toFixed(2)}s"`
+          : '') +
+        `/>`,
+    );
+    if (big && phase === 'night') {
+      items.push(
+        `<path d="M${f(x - r * 4)} ${f(y)} H${f(x + r * 4)} M${f(x)} ${f(y - r * 4)} V${f(y + r * 4)}" stroke="${P.creamLight}" stroke-width="${f(r * 0.4)}" opacity="${(op * 0.5).toFixed(2)}"/>`,
+      );
+    }
+  }
+  return `<g class="world-stars">${items.join('')}</g>`;
+}
+
+function sunOrMoon(
+  id: string,
+  defs: string[],
+  sky: Sky,
+  x: number,
+  y: number,
+  r: number,
+  w: number,
+  bottom: number,
+): string {
+  defs.push(
+    `<radialGradient id="${id}-halo" cx="${f(x)}" cy="${f(y)}" r="${f(r * 7)}" gradientUnits="userSpaceOnUse">` +
+      `<stop offset="0" stop-color="${sky.halo}" stop-opacity="0.75"/>` +
+      `<stop offset="0.18" stop-color="${sky.halo}" stop-opacity="0.38"/>` +
+      `<stop offset="0.5" stop-color="${sky.halo}" stop-opacity="0.1"/>` +
+      `<stop offset="1" stop-color="${sky.halo}" stop-opacity="0"/>` +
+      `</radialGradient>`,
+  );
+  let disc: string;
+  if (sky.phase === 'night') {
+    // A crescent: the lit disc with a shadow disc cut out of it.
+    defs.push(
+      `<mask id="${id}-moon"><rect x="${f(x - r * 2)}" y="${f(y - r * 2)}" width="${f(r * 4)}" height="${f(r * 4)}" fill="#fff"/>` +
+        `<circle cx="${f(x - r * 0.42)}" cy="${f(y - r * 0.22)}" r="${f(r * 0.9)}" fill="#000"/></mask>`,
+    );
+    disc =
+      `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${sky.sun}" mask="url(#${id}-moon)"/>` +
+      `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${sky.sun}" opacity="0.08"/>`;
+  } else {
+    defs.push(
+      `<radialGradient id="${id}-disc" cx="45%" cy="40%" r="60%">` +
+        `<stop offset="0" stop-color="${mix(sky.sun, P.white, 0.55)}"/>` +
+        `<stop offset="1" stop-color="${sky.sun}"/>` +
+        `</radialGradient>`,
+    );
+    disc = `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="url(#${id}-disc)"/>`;
+  }
+  // Long soft rays when the sun is low.
+  let rays = '';
+  if (sky.phase === 'dawn' || sky.phase === 'dusk') {
+    const len = Math.max(w, bottom) * 1.2;
+    rays = Array.from({ length: 9 }, (_, i) => {
+      const a = Math.PI + (i / 8) * Math.PI * 1.0 - 0.1;
+      const spread = 0.035;
+      const x1 = x + Math.cos(a - spread) * len;
+      const y1 = y + Math.sin(a - spread) * len;
+      const x2 = x + Math.cos(a + spread) * len;
+      const y2 = y + Math.sin(a + spread) * len;
+      return `M${f(x)} ${f(y)} L${f(x1)} ${f(y1)} L${f(x2)} ${f(y2)} Z`;
+    }).join(' ');
+    rays = `<path d="${rays}" fill="${sky.halo}" opacity="0.1" style="mix-blend-mode:screen"/>`;
+  }
+  return (
+    `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r * 7)}" fill="url(#${id}-halo)"/>` + rays + disc
+  );
+}
+
+function cloudBanks(
+  city: CityId,
+  id: string,
+  defs: string[],
+  sky: Sky,
+  w: number,
+  bottom: number,
+  farTop: number,
+  u: number,
+  rng: Rng,
+): string {
+  const style = CLOUD_STYLE[city];
+  const parts: string[] = [];
+  defs.push(
+    `<linearGradient id="${id}-cloud" x1="0" y1="0" x2="0" y2="1">` +
+      `<stop offset="0" stop-color="${sky.clouds}"/>` +
+      `<stop offset="1" stop-color="${mix(sky.clouds, sky.cloudShade, 0.55)}"/>` +
+      `</linearGradient>`,
+  );
+  if (style === 'kasumi') return '';
+  // High wisps, each a few soft layers so it reads as vapour rather than a line.
+  for (let i = 0; i < 3; i++) {
+    const y = farTop * (0.25 + rng.next() * 0.45);
+    const x = rng.next() * w;
+    const len = (70 + rng.next() * 90) * u;
+    const op = sky.phase === 'night' ? 0.05 : 0.14;
+    parts.push(
+      [1, 0.7, 0.4]
+        .map(
+          (k) =>
+            `<ellipse cx="${f(x + (1 - k) * 8 * u)}" cy="${f(y)}" rx="${f((len / 2) * k)}" ry="${f(4 * u * k)}" fill="${sky.clouds}" opacity="${op}"/>`,
+        )
+        .join(''),
+    );
+  }
+  // A bank of heaped cloud resting behind the mountains, lit on top. Delft and Lisbon get
+  // the towering skies of the Atlantic coast.
+  const tall = city === 'delft' || city === 'lisbon' ? 1.8 : 1;
+  const baseY = Math.min(bottom - 10 * u, farTop + (bottom - farTop) * 0.45);
+  let x = -20 * u;
+  while (x < w + 20 * u) {
+    const width = (40 + rng.next() * 70) * u;
+    const height = (12 + rng.next() * 22) * u * tall;
+    if (rng.next() < 0.5) {
+      const puffs = Array.from({ length: 5 }, (_, k) => {
+        const px = x + (width * (k + 0.5)) / 5;
+        const pr = height * (0.45 + Math.sin((k / 4) * Math.PI) * 0.55) * (0.8 + rng.next() * 0.3);
+        return `<circle cx="${f(px)}" cy="${f(baseY - pr * 0.6)}" r="${f(pr)}"/>`;
+      }).join('');
+      parts.push(
+        `<g fill="url(#${id}-cloud)" opacity="${sky.phase === 'night' ? 0.3 : 0.66}">${puffs}` +
+          `<rect x="${f(x)}" y="${f(baseY - height * 0.4)}" width="${f(width)}" height="${f(height * 0.6)}" rx="${f(height * 0.3)}"/></g>`,
+      );
+    }
+    x += width * (0.7 + rng.next() * 0.6);
+  }
+  return parts.join('');
+}
+
+// ---- ranges ----------------------------------------------------------------------------
+
+function range(
+  id: string,
+  defs: string[],
+  layer: RangeLayer,
+  index: number,
+  sky: Sky,
+  w: number,
+  base: number,
+  u: number,
+  h: number,
+  lift: number,
+): { svg: string; painted: Painted } {
+  const spec = { ...layer.ridge, height: layer.ridge.height * lift };
+  let r = ridge(spec, w, base, u, Math.max(3, 4 * Math.min(1.5, u)));
+  for (const cone of layer.cones ?? []) {
+    r = raiseCone(
+      r,
+      cone.at * w,
+      base,
+      base - cone.height * lift * u,
+      (cone.width * w) / 2 + 40 * u * lift,
+    );
+  }
+  const air = aerial(layer.depth);
+  const color = litColor(mix(layer.color, sky.haze, air), sky);
+  const foot = mix(color, sky.haze, 0.35);
+  const gid = `${id}-r${index}`;
+  const top = Math.min(...r.ys);
+  defs.push(
+    `<linearGradient id="${gid}" x1="0" y1="${f(top)}" x2="0" y2="${f(base)}" gradientUnits="userSpaceOnUse">` +
+      `<stop offset="0" stop-color="${mix(color, sky.rim, 0.1)}"/>` +
+      `<stop offset="0.6" stop-color="${color}"/>` +
+      `<stop offset="1" stop-color="${foot}"/>` +
+      `</linearGradient>`,
+  );
+  const shape = ridgeShape(r, h + 2);
+  const parts: string[] = [`<path d="${shape}" fill="url(#${gid})"/>`];
+  const clip = `${gid}-clip`;
+  defs.push(`<clipPath id="${clip}"><path d="${shape}"/></clipPath>`);
+
+  // Texture inside the range.
+  const tex: string[] = [];
+  if (layer.texture === 'strata') {
+    for (let y = top + 6 * u; y < base; y += 5 * u) {
+      tex.push(
+        `M0 ${f(y)} Q${f(w * 0.3)} ${f(y - 4 * u)} ${f(w * 0.6)} ${f(y + 2 * u)} T${f(w)} ${f(y - 2 * u)}`,
+      );
+    }
+    parts.push(
+      `<path d="${tex.join(' ')}" clip-path="url(#${clip})" fill="none" stroke="${mix(color, sky.rim, 0.35)}" stroke-width="${f(1.2 * u)}" opacity="0.4"/>`,
+    );
+  } else if (layer.texture === 'terraces') {
+    for (let y = top + 10 * u; y < base; y += 3.4 * u) {
+      tex.push(`M0 ${f(y)} Q${f(w * 0.25)} ${f(y + 3 * u)} ${f(w * 0.5)} ${f(y)} T${f(w)} ${f(y)}`);
+    }
+    parts.push(
+      `<path d="${tex.join(' ')}" clip-path="url(#${clip})" fill="none" stroke="${mix(color, sky.rim, 0.3)}" stroke-width="${f(0.8 * u)}" opacity="0.45"/>`,
+    );
+  } else if (layer.texture === 'fields') {
+    const rng = createRng(index * 17 + 3);
+    for (let i = 0; i < 26; i++) {
+      const x = rng.next() * w;
+      const y = top + (base - top) * (0.35 + rng.next() * 0.6);
+      const pw = (16 + rng.next() * 30) * u;
+      const ph = (2 + rng.next() * 3) * u;
+      const tint = rng.next() < 0.5 ? mix(color, P.saffron, 0.25) : mix(color, P.green, 0.2);
+      tex.push(
+        `<rect x="${f(x)}" y="${f(y)}" width="${f(pw)}" height="${f(ph)}" fill="${tint}" opacity="0.55"/>`,
+      );
+    }
+    parts.push(`<g clip-path="url(#${clip})">${tex.join('')}</g>`);
+  } else if (layer.texture === 'groves') {
+    const rng = createRng(index * 29 + 5);
+    const dots: string[] = [];
+    for (let y = top + 8 * u; y < base + 4 * u; y += 4.5 * u) {
+      for (let x = rng.next() * 8 * u; x < w; x += (6 + rng.next() * 5) * u) {
+        if (rng.next() < 0.55)
+          dots.push(`M${f(x)} ${f(y)} a${f(1.4 * u)} ${f(1.2 * u)} 0 1 0 0.01 0`);
+      }
+    }
+    parts.push(
+      `<path d="${dots.join(' ')}" clip-path="url(#${clip})" fill="${mix(color, P.navy, 0.22)}" opacity="0.4"/>`,
+    );
+  }
+
+  // Shadowed flanks facing away from the sun, then light along the crest.
+  const flanks = shadowFlanks(r, 26 * u * (layer.ridge.kind === 'peaks' ? 1.4 : 0.8));
+  if (flanks) {
+    parts.push(
+      `<path d="${flanks}" fill="${mix(color, P.navyDeep, 0.25)}" opacity="${(0.28 + layer.depth * 0.25).toFixed(2)}"/>`,
+    );
+  }
+  if (layer.snow !== undefined || (layer.cones ?? []).some((c) => c.snow)) {
+    const height =
+      (layer.cones ?? []).reduce((m, c) => Math.max(m, c.height), layer.ridge.height) * lift;
+    const line = base - height * u * (layer.snow ?? 0.62);
+    const snow = mix(P.white, sky.haze, air * 0.5);
+    const cap = snowCap(r, line, u, index * 13 + 1);
+    if (cap) {
+      parts.push(`<path d="${cap}" fill="${litColor(snow, sky)}"/>`);
+      const capShade = shadowFlanks(r, 18 * u);
+      if (capShade) {
+        defs.push(`<clipPath id="${gid}-snow"><path d="${cap}"/></clipPath>`);
+        parts.push(
+          `<path d="${capShade}" clip-path="url(#${gid}-snow)" fill="${mix(P.cobalt, sky.haze, 0.55)}" opacity="0.4"/>`,
+        );
+      }
+    }
+  }
+  parts.push(
+    `<path d="${ridgeLine(r)}" fill="none" stroke="${sky.rim}" stroke-width="${f(Math.max(0.8, 1.1 * u))}" stroke-linejoin="round" opacity="${((0.2 + layer.depth * 0.25) * (sky.phase === 'night' ? 0.35 : 1)).toFixed(2)}"/>`,
+  );
+  for (const cone of layer.cones ?? []) {
+    if (cone.smoke) parts.push(smoke(cone.at * w, base - cone.height * lift * u, u, sky));
+  }
+  if (layer.plants) {
+    const { kind, every, size } = layer.plants;
+    const rng = createRng(index * 41 + 7);
+    const points: [number, number, number][] = [];
+    for (let x = rng.next() * every * u; x < w; x += every * u * (0.6 + rng.next() * 0.8)) {
+      const s = size * u * (0.75 + rng.next() * 0.5);
+      points.push([x, heightAt(r, x) + s * 0.18, s]);
+      if (rng.next() < 0.35)
+        points.push([x + s * 0.5, heightAt(r, x + s * 0.5) + s * 0.25, s * 0.8]);
+    }
+    parts.push(plantRow(kind, points, mix(color, P.navyDeep, 0.2 + layer.depth * 0.15)));
+  }
+  return { svg: parts.join(''), painted: { ridge: r, color, base } };
+}
+
+function smoke(x: number, y: number, u: number, sky: Sky): string {
+  const puffs = Array.from({ length: 7 }, (_, i) => {
+    const t = i / 6;
+    return `<circle cx="${f(x + t * 46 * u)}" cy="${f(y - 6 * u - t * 26 * u + Math.sin(t * 5) * 3 * u)}" r="${f((3 + t * 9) * u)}"/>`;
+  }).join('');
+  return `<g class="world-smoke" fill="${mix(sky.clouds, P.sandDark, 0.25)}" opacity="${sky.phase === 'night' ? 0.18 : 0.45}">${puffs}</g>`;
+}
+
+function mistBand(
+  id: string,
+  defs: string[],
+  sky: Sky,
+  w: number,
+  base: number,
+  u: number,
+  index: number,
+  ridgeTop: number,
+): string {
+  const gid = `${id}-mist${index}`;
+  defs.push(
+    `<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">` +
+      `<stop offset="0" stop-color="${sky.haze}" stop-opacity="0"/>` +
+      `<stop offset="1" stop-color="${sky.haze}" stop-opacity="0.6"/>` +
+      `</linearGradient>`,
+    `<linearGradient id="${gid}-gold" x1="0" y1="0" x2="0" y2="1">` +
+      `<stop offset="0" stop-color="${mix(P.saffron, P.creamLight, 0.35)}"/>` +
+      `<stop offset="1" stop-color="${mix(P.saffron, P.sandDark, 0.2)}"/>` +
+      `</linearGradient>`,
+  );
+  // Gold cloud bars, as on Kyoto folding screens, lying across the foot of the range.
+  const rng = createRng(index * 53 + 11);
+  const bars: string[] = [];
+  const y0 = ridgeTop + (base - ridgeTop) * 0.55;
+  for (let i = 0; i < 2 + Math.round(w / 500); i++) {
+    const x = rng.next() * w * 1.1 - w * 0.15;
+    const len = (90 + rng.next() * 140) * u;
+    const y = y0 + (rng.next() - 0.5) * 10 * u;
+    const th = (6 + rng.next() * 3) * u;
+    bars.push(
+      `<path d="M${f(x)} ${f(y + th)} Q${f(x - th * 0.6)} ${f(y + th / 2)} ${f(x)} ${f(y)} H${f(x + len * 0.6)} Q${f(x + len * 0.66)} ${f(y - th * 0.6)} ${f(x + len * 0.74)} ${f(y)} H${f(x + len)} Q${f(x + len + th * 0.6)} ${f(y + th / 2)} ${f(x + len)} ${f(y + th)} Z"/>`,
+    );
+  }
+  return (
+    `<rect y="${f(base - 22 * u)}" width="${f(w)}" height="${f(24 * u)}" fill="url(#${gid})"/>` +
+    `<g fill="url(#${gid}-gold)" opacity="${sky.phase === 'night' ? 0.2 : 0.62}">${bars.join('')}</g>`
+  );
+}
+
+// ---- water ------------------------------------------------------------------------------
+
+function water(
+  id: string,
+  defs: string[],
+  land: Landscape,
+  sky: Sky,
+  w: number,
+  top: number,
+  bottom: number,
+  sunX: number,
+  u: number,
+  beyond: readonly Painted[],
+  rng: Rng,
+): string {
+  const base = litColor(land.water!.color, sky);
+  const gid = `${id}-water`;
+  defs.push(
+    `<linearGradient id="${gid}" x1="0" y1="${f(top)}" x2="0" y2="${f(bottom + 30 * u)}" gradientUnits="userSpaceOnUse">` +
+      `<stop offset="0" stop-color="${mix(base, sky.low, 0.55)}"/>` +
+      `<stop offset="0.5" stop-color="${mix(base, sky.mid, 0.2)}"/>` +
+      `<stop offset="1" stop-color="${mix(base, P.navy, 0.25)}"/>` +
+      `</linearGradient>`,
+  );
+  const parts = [
+    `<rect y="${f(top)}" width="${f(w)}" height="${f(bottom - top + 60 * u)}" fill="url(#${gid})"/>`,
+  ];
+  // The far shore mirrored in still water.
+  const far = beyond.at(-1);
+  if (far) {
+    defs.push(
+      `<clipPath id="${gid}-clip"><rect y="${f(top)}" width="${f(w)}" height="${f(bottom - top + 60 * u)}"/></clipPath>`,
+    );
+    parts.push(
+      `<g clip-path="url(#${gid}-clip)" opacity="0.28"><path d="${ridgeShape(far.ridge, far.base + 400)}" fill="${far.color}" transform="translate(0 ${f(top * 2)}) scale(1 -1)"/></g>`,
+    );
+  }
+  // The sun's path: short bright strokes, wider and sparser toward the viewer.
+  const glint: string[] = [];
+  for (let y = top + 2 * u; y < bottom + 40 * u; y += 2.6 * u) {
+    const t = (y - top) / (bottom - top + 40 * u);
+    if (rng.next() < 0.25) continue;
+    const half = (4 + t * 26) * u * (0.4 + rng.next() * 0.8);
+    const cx = sunX + (rng.next() - 0.5) * (8 + t * 30) * u;
+    glint.push(`M${f(cx - half)} ${f(y)} H${f(cx + half)}`);
+  }
+  parts.push(
+    `<path d="${glint.join(' ')}" stroke="${sky.rim}" stroke-width="${f(1.1 * u)}" stroke-linecap="round" opacity="${sky.phase === 'night' ? 0.35 : 0.55}"/>`,
+  );
+  // Ripples everywhere else.
+  const ripples: string[] = [];
+  for (let i = 0; i < Math.round(w / (14 * u)); i++) {
+    const x = rng.next() * w;
+    const y = top + rng.next() * (bottom - top + 30 * u);
+    const len = (3 + rng.next() * 8) * u;
+    ripples.push(`M${f(x)} ${f(y)} h${f(len)}`);
+  }
+  parts.push(
+    `<path d="${ripples.join(' ')}" stroke="${mix(sky.rim, base, 0.3)}" stroke-width="${f(0.7 * u)}" stroke-linecap="round" opacity="0.4"/>`,
+  );
+  // A bright line where water meets the far shore.
+  parts.push(
+    `<rect y="${f(top)}" width="${f(w)}" height="${f(0.9 * u)}" fill="${sky.rim}" opacity="0.35"/>`,
+  );
+  return parts.join('');
+}
+
+function landmarksOn(
+  land: Landscape,
+  which: (k: Landmark) => boolean,
+  sky: Sky,
+  w: number,
+  u: number,
+  o: WorldOptions,
+  r: Ridge | undefined,
+  waterTop: number | undefined,
+  horizon: number,
+  rng: Rng,
+  depth = 0.3,
+): string {
+  const air = aerial(depth);
+  const color = litColor(mix(mix(P.navy, P.sandDark, 0.4), sky.haze, air), sky);
+  const light = litColor(mix(P.creamLight, sky.haze, air * 0.7), sky);
+  const ctx: LandmarkContext = {
+    width: w,
+    unit: u,
+    color,
+    light,
+    ridge: r,
+    waterTop,
+    waterBottom: horizon,
+    avoid: o.avoid,
+    seed: rng.int(1000),
+  };
+  return land.landmarks
+    .filter(which)
+    .map((k) => landmark(k, ctx))
+    .join('');
+}
+
+// ---- near land ----------------------------------------------------------------------------
+
+function nearLand(
+  id: string,
+  defs: string[],
+  land: Landscape,
+  sky: Sky,
+  o: WorldOptions,
+  rng: Rng,
+): string {
+  const { width: w, height: h, unit: u, horizon } = o;
+  if (h - horizon < 2) return '';
+  const near = litColor(land.ground, sky);
+  const far = litColor(mix(land.groundFar, sky.haze, 0.25), sky);
+  const gid = `${id}-land`;
+  defs.push(
+    `<linearGradient id="${gid}" x1="0" y1="${f(horizon)}" x2="0" y2="${f(h)}" gradientUnits="userSpaceOnUse">` +
+      `<stop offset="0" stop-color="${far}"/>` +
+      `<stop offset="1" stop-color="${mix(near, P.navyDeep, 0.08)}"/>` +
+      `</linearGradient>`,
+  );
+  // The near land rolls gently instead of meeting the sky in a ruler line.
+  const edge = ridge(
+    { kind: 'hills', height: 4, frequency: 1.4, seed: 7 },
+    w,
+    horizon + 3 * u,
+    u,
+    8,
+  );
+  const parts = [`<path d="${ridgeShape(edge, h + 2)}" fill="url(#${gid})"/>`];
+  const depth = h - horizon;
+
+  // A patchwork of fields, hedgerows and lone trees, receding to the horizon.
+  if (o.mode !== 'hero' && depth > 50 * u) parts.push(countryside(land, sky, o, rng, near));
+
+  // Stripes of flower fields, narrow far away and wide near, as fields seen in perspective.
+  if (land.fieldStripes && depth > 30 * u) {
+    let y = horizon + 6 * u;
+    let k = 0;
+    let band = 2.4 * u;
+    while (y < h) {
+      const color = litColor(land.fieldStripes[k % land.fieldStripes.length]!, sky);
+      parts.push(
+        `<path d="M0 ${f(y)} Q${f(w / 2)} ${f(y - band * 0.6)} ${f(w)} ${f(y)} V${f(y + band)} Q${f(w / 2)} ${f(y + band * 0.4)} 0 ${f(y + band)} Z" fill="${color}" opacity="0.5"/>`,
+      );
+      y += band * 2.1;
+      band *= 1.35;
+      k++;
+    }
+  }
+  // Polder canals: flat strips of sky-coloured water.
+  if (land.canals && depth > 20 * u) {
+    for (const t of [0.12, 0.34, 0.7]) {
+      const y = horizon + depth * t;
+      const th = (1 + t * 4) * u;
+      parts.push(
+        `<rect y="${f(y)}" width="${f(w)}" height="${f(th)}" fill="${mix(sky.low, P.turquoise, 0.25)}" opacity="0.85"/>`,
+      );
+      parts.push(
+        `<rect y="${f(y)}" width="${f(w)}" height="${f(th * 0.3)}" fill="${sky.rim}" opacity="0.5"/>`,
+      );
+    }
+  }
+  // Grass tufts and flowers, sparse far away and fuller near the bottom.
+  if (o.mode !== 'hero' && depth > 24 * u) {
+    const tufts: string[] = [];
+    const blooms: string[] = [];
+    const count = Math.round((w * depth) / (900 * u * u));
+    for (let i = 0; i < count; i++) {
+      const t = rng.next() ** 0.7;
+      const y = horizon + 8 * u + t * (depth - 8 * u);
+      const x = rng.next() * w;
+      const s = (1.4 + t * 5) * u;
+      tufts.push(
+        `M${f(x - s)} ${f(y)} q${f(s * 0.4)} ${f(-s * 1.6)} ${f(s * 0.6)} ${f(-s * 2.2)} q${f(0)} ${f(s * 1.4)} ${f(s * 0.4)} ${f(s * 2.2)} q${f(s * 0.3)} ${f(-s * 1.5)} ${f(s * 0.9)} ${f(-s * 1.8)} q${f(-s * 0.2)} ${f(s * 1)} ${f(0)} ${f(s * 1.8)} Z`,
+      );
+      if (rng.next() < 0.3) {
+        const c = land.flowers[rng.int(land.flowers.length)]!;
+        blooms.push(
+          `<circle cx="${f(x + s * 0.4)}" cy="${f(y - s * 1.9)}" r="${f(s * 0.32)}" fill="${litColor(c, sky)}"/>`,
+        );
+      }
+    }
+    parts.push(`<path d="${tufts.join(' ')}" fill="${mix(near, P.green, 0.35)}" opacity="0.6"/>`);
+    parts.push(blooms.join(''));
+  }
+  // Framing trees at the sides of wide scenes.
+  if (o.mode === 'backdrop' && w > 600) {
+    parts.push(framing(land, sky, o, rng));
+  }
+  return parts.join('');
+}
+
+/**
+ * Fields seen from a low hill: quads that converge on a vanishing point above the horizon,
+ * each in its own crop tone, edged with hedgerows, with trees standing alone in them and
+ * a track winding out to the horizon. Sizes follow the perspective so it reads as depth.
+ */
+function countryside(land: Landscape, sky: Sky, o: WorldOptions, rng: Rng, near: string): string {
+  const { width: w, height: h, unit: u, horizon } = o;
+  const depth = h - horizon;
+  const vx = w * (0.5 + (rng.next() - 0.5) * 0.3);
+  const vy = horizon - depth * 1.1;
+  const scale = (y: number): number => (y - vy) / (h - vy);
+  const at = (X: number, y: number): number => vx + (X - vx) * scale(y);
+  const hidden = (x: number): boolean => (o.avoid ?? []).some(([a, b]) => x > a + 20 && x < b - 20);
+  const ground = land.ground;
+  const tones = [
+    mix(ground, P.green, 0.22),
+    mix(ground, P.saffron, 0.25),
+    mix(ground, P.sandDark, 0.2),
+    mix(ground, P.green, 0.4),
+    mix(ground, P.creamLight, 0.2),
+    land.fieldStripes ? mix(ground, land.fieldStripes[0]!, 0.3) : mix(ground, P.coral, 0.12),
+  ].map((c) => litColor(c, sky));
+  const hedge = litColor(mix(mix(ground, P.navy, 0.5), P.green, 0.3), sky);
+  const rows: number[] = [];
+  let y = horizon + 6 * u;
+  let gap = 3.4 * u;
+  while (y < h) {
+    rows.push(y);
+    y += gap;
+    gap *= 1.5;
+  }
+  rows.push(h + 4);
+  const quads: string[] = [];
+  const hedges: string[] = [];
+  const furrows: string[] = [];
+  for (let i = 0; i < rows.length - 1; i++) {
+    const y0 = rows[i]!;
+    const y1 = rows[i + 1]!;
+    let X = -w * 1.5 + rng.next() * w * 0.3;
+    while (X < w * 2.5) {
+      const X1 = X + w * (0.16 + rng.next() * 0.3);
+      const a = at(X, y0);
+      const b = at(X1, y0);
+      if (b > -10 && a < w + 10) {
+        const c = at(X1, y1);
+        const d = at(X, y1);
+        const tone = tones[rng.int(tones.length)]!;
+        quads.push(
+          `<path d="M${f(a)} ${f(y0)} L${f(b)} ${f(y0)} L${f(c)} ${f(y1)} L${f(d)} ${f(y1)} Z" fill="${tone}"/>`,
+        );
+        // Furrows in the nearer fields, converging like the field edges do.
+        if (i >= rows.length - 4 && rng.next() < 0.45) {
+          const n = 5;
+          for (let k = 1; k < n; k++) {
+            const Xk = X + ((X1 - X) * k) / n;
+            furrows.push(`M${f(at(Xk, y0))} ${f(y0)} L${f(at(Xk, y1))} ${f(y1)}`);
+          }
+        }
+        // A hedge along the field's left edge, now and then.
+        if (rng.next() < 0.2) {
+          const sw = Math.max(0.8, scale(y1) * 4 * u);
+          hedges.push(
+            `<path d="M${f(a)} ${f(y0)} L${f(d)} ${f(y1)}" stroke="${hedge}" stroke-width="${f(sw)}" stroke-linecap="round" opacity="0.7"/>`,
+          );
+        }
+      }
+      X = X1;
+    }
+    // A hedgerow of little crowns along the row's far edge.
+    if (i > 0) {
+      const s0 = scale(y0);
+      const r = Math.max(0.7, s0 * 5 * u);
+      // Hedges come in runs with open gaps, a few to a row; dry land keeps fewer.
+      let bush = '';
+      let x = rng.next() * w * 0.2;
+      while (x < w) {
+        const run = w * (0.05 + rng.next() * 0.12);
+        const end = x + run;
+        for (; x < end; x += r * (1.3 + rng.next() * 0.6)) {
+          const rr = r * (0.75 + rng.next() * 0.5);
+          bush += `M${f(x - rr)} ${f(y0)} a${f(rr)} ${f(rr * 0.9)} 0 1 1 ${f(rr * 2)} 0 Z `;
+        }
+        x += w * (0.12 + rng.next() * 0.35);
+      }
+      hedges.push(`<path d="${bush}" fill="${hedge}" opacity="0.85"/>`);
+    }
+  }
+  // A track winding from the foreground to the horizon.
+  const trackColor = litColor(mix(ground, P.creamLight, 0.45), sky);
+  const steps = 16;
+  const sway = w * 0.18;
+  const trackAt = (t: number): [number, number] => {
+    const ty = h - (h - horizon - 4 * u) * (1 - (1 - t) ** 1.6);
+    const X = vx + Math.sin(t * 5.2 + 1) * sway * (1 - t * 0.5);
+    return [at(X, ty), ty];
+  };
+  const leftSide: string[] = [];
+  const rightSide: string[] = [];
+  for (let k = 0; k <= steps; k++) {
+    const [x, ty] = trackAt(k / steps);
+    const half = Math.max(0.6, scale(ty) * 14 * u);
+    leftSide.push(`${f(x - half)} ${f(ty)}`);
+    rightSide.unshift(`${f(x + half)} ${f(ty)}`);
+  }
+  const track = `<path d="M${leftSide.join(' L')} L${rightSide.join(' L')} Z" fill="${trackColor}" opacity="0.8"/>`;
+
+  // Lone trees and small groves, scaled by how far away they stand.
+  const kinds = land.framing;
+  const body = litColor(mix(P.green, P.navy, 0.35), sky);
+  const shade = litColor(mix(near, P.navyDeep, 0.35), sky);
+  const trees: { y: number; svg: string }[] = [];
+  const count = Math.round(w / (40 * u)) + 4;
+  for (let i = 0; i < count; i++) {
+    const t = rng.next() ** 1.6;
+    const ty = horizon + 8 * u + t * (depth - 30 * u);
+    const tx = rng.next() * w;
+    if (hidden(tx)) continue;
+    const size = scale(ty) * 70 * u * (0.7 + rng.next() * 0.5);
+    if (size < 3) continue;
+    const kind = kinds[rng.int(kinds.length)]!;
+    const plantBody = kind === 'olive' ? litColor(mix(P.green, P.sandDark, 0.45), sky) : body;
+    trees.push({
+      y: ty,
+      svg:
+        `<ellipse cx="${f(tx + size * 0.18)}" cy="${f(ty)}" rx="${f(size * 0.32)}" ry="${f(size * 0.06)}" fill="${shade}" opacity="0.4"/>` +
+        `<path d="${plantSilhouette(kind, tx, ty, size)}" fill="${plantBody}"/>`,
+    });
+  }
+  trees.sort((a, b) => a.y - b.y);
+  return (
+    `<g opacity="0.9">${quads.join('')}</g>` +
+    (furrows.length
+      ? `<path d="${furrows.join(' ')}" stroke="${shade}" stroke-width="${f(Math.max(0.6, u * 0.8))}" opacity="0.18"/>`
+      : '') +
+    track +
+    hedges.join('') +
+    trees.map((t) => t.svg).join('')
+  );
+}
+
+function framing(land: Landscape, sky: Sky, o: WorldOptions, rng: Rng): string {
+  const { width: w, height: h } = o;
+  const avoid = o.avoid?.[0];
+  const left = avoid ? avoid[0] : w * 0.35;
+  const right = avoid ? avoid[1] : w * 0.65;
+  const body = litColor(mix(P.green, P.navy, 0.3), sky);
+  const light = litColor(mix(P.green, P.saffron, 0.35), sky);
+  const blossom = land.blossom ? litColor(land.blossom, sky) : undefined;
+  const parts: string[] = [];
+  const place = (x: number, size: number, kind: Plant): void => {
+    const plantBody = kind === 'olive' ? litColor(mix(P.green, P.sandDark, 0.4), sky) : body;
+    const bloom =
+      kind === 'cherry' || kind === 'jacaranda' || kind === 'plane' ? blossom : undefined;
+    parts.push(plantNear(kind, x, h + size * 0.02, size, plantBody, light, bloom));
+  };
+  const kinds = land.framing;
+  // Two or three trees on each side, the biggest at the outer edge.
+  const sides: [number, number][] = [
+    [0, left],
+    [right, w],
+  ];
+  sides.forEach(([a, b], side) => {
+    const span = b - a;
+    if (span < 80) return;
+    const n = span > 420 ? 3 : 2;
+    for (let i = 0; i < n; i++) {
+      const t = side === 0 ? i / n : 1 - i / n;
+      const x =
+        a + span * (side === 0 ? 0.08 + t * 0.7 : 0.22 + (1 - t) * 0.7) + (rng.next() - 0.5) * 20;
+      const size = h * (0.42 - i * 0.09) * (0.9 + rng.next() * 0.2);
+      place(x, size, kinds[(i + side) % kinds.length]!);
+    }
+  });
+  return parts.join('');
+}
+
+// ---- birds ---------------------------------------------------------------------------------
+
+function birds(
+  kind: Landscape['birds'],
+  sky: Sky,
+  w: number,
+  bottom: number,
+  u: number,
+  rng: Rng,
+  sunX: number,
+): string {
+  if (sky.phase === 'night') return '';
+  const color = mix(P.navy, sky.haze, 0.25);
+  const cx = sunX > w / 2 ? w * 0.3 : w * 0.66;
+  const cy = bottom * 0.38;
+  const items: string[] = [];
+  if (kind === 'kites') {
+    // Paper kites, as at Jaipur's kite festival, each on its long string.
+    const colors = [P.coral, P.turquoise, P.saffron, P.cobalt];
+    for (let i = 0; i < 4; i++) {
+      const x = cx + (i - 1.5) * 34 * u + (rng.next() - 0.5) * 20 * u;
+      const y = cy + (rng.next() - 0.5) * 40 * u;
+      const s = (5 + rng.next() * 3) * u;
+      items.push(
+        `<path d="M${f(x)} ${f(y - s)} L${f(x + s * 0.8)} ${f(y)} L${f(x)} ${f(y + s)} L${f(x - s * 0.8)} ${f(y)} Z" fill="${litColor(colors[i]!, sky)}"/>` +
+          `<path d="M${f(x)} ${f(y + s)} q${f(6 * u)} ${f(18 * u)} ${f(-2 * u)} ${f(40 * u)}" fill="none" stroke="${color}" stroke-width="${f(0.5 * u)}" opacity="0.6"/>`,
+      );
+    }
+    return `<g class="world-birds">${items.join('')}</g>`;
+  }
+  if (kind === 'condor') {
+    const s = 1.6 * u;
+    return `<g class="world-birds"><path d="M${f(cx)} ${f(cy)} q${f(-14 * s)} ${f(-6 * s)} ${f(-26 * s)} ${f(-1 * s)} q${f(10 * s)} ${f(0)} ${f(16 * s)} ${f(3 * s)} q${f(5 * s)} ${f(1 * s)} ${f(10 * s)} ${f(3 * s)} q${f(5 * s)} ${f(-2 * s)} ${f(10 * s)} ${f(-3 * s)} q${f(6 * s)} ${f(-3 * s)} ${f(16 * s)} ${f(-3 * s)} q${f(-12 * s)} ${f(-5 * s)} ${f(-26 * s)} ${f(1 * s)} Z" fill="${color}"/></g>`;
+  }
+  const n = kind === 'cranes' || kind === 'storks' ? 5 : 7;
+  for (let i = 0; i < n; i++) {
+    // A loose V.
+    const side = i % 2 === 0 ? 1 : -1;
+    const rank = Math.ceil(i / 2);
+    const x = cx + side * rank * 9 * u + (rng.next() - 0.5) * 3 * u;
+    const y = cy + rank * 5 * u + (rng.next() - 0.5) * 3 * u;
+    const s = (kind === 'gulls' || kind === 'swallows' ? 3.2 : 4.2) * u * (0.85 + rng.next() * 0.3);
+    if (kind === 'cranes' || kind === 'storks' || kind === 'ibis') {
+      // Long neck, long legs, broad wings.
+      items.push(
+        `<path d="M${f(x - s * 1.6)} ${f(y - s * 0.1)} L${f(x + s * 1.4)} ${f(y)} M${f(x)} ${f(y)} q${f(-s * 0.6)} ${f(-s * 1.2)} ${f(-s * 1.4)} ${f(-s * 1.4)} M${f(x)} ${f(y)} q${f(s * 0.6)} ${f(-s * 1.1)} ${f(s * 1.5)} ${f(-s * 1.2)}" fill="none" stroke="${color}" stroke-width="${f(0.8 * u)}" stroke-linecap="round"/>`,
+      );
+    } else {
+      items.push(
+        `<path d="M${f(x - s)} ${f(y)} q${f(s * 0.5)} ${f(-s * 0.7)} ${f(s)} 0 q${f(s * 0.5)} ${f(-s * 0.7)} ${f(s)} 0" fill="none" stroke="${color}" stroke-width="${f(0.8 * u)}" stroke-linecap="round"/>`,
+      );
+    }
+  }
+  return `<g class="world-birds">${items.join('')}</g>`;
+}

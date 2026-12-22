@@ -275,6 +275,20 @@ function felucca(x: number, y: number): string {
 
 const GROUND_STRIP = rect(0, GROUND, W, H - GROUND, P.sand, 'opacity="0.55"');
 
+/** Rivers the pieces float on; kept when the page paints its own land behind the city. */
+export const RIVER_FRONT: Readonly<Partial<Record<RiverCity, string>>> = {
+  cairo: path(
+    `M0 178 Q80 174 160 177 T320 175 V${H} H0 Z`,
+    mix(P.turquoise, P.cobalt, 0.35),
+    WATER,
+  ),
+  isfahan: path(
+    `M0 176 Q80 172 160 175 T320 173 V${H} H0 Z`,
+    mix(P.turquoise, P.cobalt, 0.25),
+    WATER,
+  ),
+};
+
 export const RIVER_BACKDROPS: Record<RiverCity, string> = {
   cairo:
     // Dunes of the western desert, then the green Nile bank and the river itself.
@@ -285,7 +299,7 @@ export const RIVER_BACKDROPS: Record<RiverCity, string> = {
     ) +
     path(`M0 140 Q90 130 170 138 T320 134 V${GROUND} H0 Z`, P.creamDeep) +
     GROUND_STRIP +
-    path(`M0 178 Q80 174 160 177 T320 175 V${H} H0 Z`, mix(P.turquoise, P.cobalt, 0.35), WATER),
+    (RIVER_FRONT.cairo ?? ''),
   isfahan:
     // The bare Zagros with Mount Sofeh, then the town's poplars and the Zayandeh river.
     path(
@@ -296,7 +310,7 @@ export const RIVER_BACKDROPS: Record<RiverCity, string> = {
     path('M96 74 L104 80 L110 78 L116 84 L128 92 L100 86 Z', P.creamLight, 'opacity="0.7"') +
     path(`M0 132 Q80 122 160 128 T320 126 V${GROUND} H0 Z`, P.creamDeep) +
     GROUND_STRIP +
-    path(`M0 176 Q80 172 160 175 T320 173 V${H} H0 Z`, mix(P.turquoise, P.cobalt, 0.25), WATER),
+    (RIVER_FRONT.isfahan ?? ''),
   cusco:
     // Snow peaks of the Andes behind green slopes; the town sits in its bowl of hills.
     path(

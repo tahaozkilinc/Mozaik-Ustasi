@@ -24,7 +24,7 @@ import {
 import { cityFinish } from './cityFinish';
 import { SILK_BACKDROPS, SILK_PIECES } from './silkCities';
 import { WORLD_BACKDROPS, WORLD_PIECES } from './worldCities';
-import { RIVER_BACKDROPS, RIVER_PIECES } from './riverCities';
+import { RIVER_BACKDROPS, RIVER_FRONT, RIVER_PIECES } from './riverCities';
 
 /**
  * Cities as flat vector scenes. Each city has twelve pieces, one per completed
@@ -372,6 +372,11 @@ export interface CityArtOptions {
    * 'next' only the one to be built next, so a city in progress never looks unfinished.
    */
   readonly locked?: 'ghost' | 'next';
+  /**
+   * Draw the city's own hills and ground; off where the page paints a whole landscape
+   * behind it (the home screen). Rivers the pieces float on stay either way.
+   */
+  readonly backdrop?: boolean;
 }
 
 /** The city as an SVG string. */
@@ -380,7 +385,13 @@ export function cityArt(
   unlocked: readonly boolean[],
   options: CityArtOptions = {},
 ): string {
-  const { fresh = -1, sky = true, celestial = true, locked = 'ghost' } = options;
+  const {
+    fresh = -1,
+    sky = true,
+    celestial = true,
+    locked = 'ghost',
+    backdrop: hills = true,
+  } = options;
   const finish = cityFinish(city, CITY_IDS.indexOf(city), city === 'kyoto' ? P.coral : P.saffron);
   const nextIndex = unlocked.findIndex((built) => !built);
   // Unbuilt pieces are pale silhouettes (CSS) drawn behind everything built, so a ghost
@@ -403,9 +414,9 @@ export function cityArt(
     `<svg class="city-art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img">` +
     finish.defs +
     (sky ? rect(0, 0, W, H, P.creamLight) : '') +
-    finish.sky +
+    (hills ? finish.sky : '') +
     (celestial ? finish.celestial : '') +
-    backdrop(city) +
+    (hills ? backdrop(city) : (RIVER_FRONT[city as keyof typeof RIVER_FRONT] ?? '')) +
     finish.ground +
     ghosts +
     built +
