@@ -21,7 +21,7 @@ function pickTap(game: CompactGame, rng: Rng): number {
   let total = 0;
   for (let stack = 0; stack < game.heights.length; stack++) {
     const color = game.topColor(stack);
-    if (color < 0) continue;
+    if (color < 0 || !game.canTake(stack)) continue;
     const inBasket = game.counts[color] ?? 0;
     const open = game.isOpen(color);
     let weight: number;

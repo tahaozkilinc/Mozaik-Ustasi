@@ -27,13 +27,16 @@ const SCORE_PAIRS_UP = 400;
 const SCORE_OPEN_COLOR = 150;
 const SCORE_STARTS_COLOR = 100;
 const SCORE_BLOCKED_TRIPLE = -1000;
+/** Digging towards a cracked tile that is about to break comes before anything else. */
+const SCORE_URGENT_CRACK = 3000;
+const URGENT_SLACK = 2;
 
 /** Promising taps first: the search usually finds a line without backtracking much. */
 function orderedCandidates(game: CompactGame): number[] {
   const scored: { stack: number; score: number }[] = [];
   for (let stack = 0; stack < game.heights.length; stack++) {
     const color = game.topColor(stack);
-    if (color < 0) continue;
+    if (color < 0 || !game.canTake(stack)) continue;
     const inBasket = game.counts[color] ?? 0;
     const open = game.isOpen(color);
     let score = game.heights[stack] ?? 0;
@@ -41,6 +44,10 @@ function orderedCandidates(game: CompactGame): number[] {
     else if (inBasket > 0) score += SCORE_PAIRS_UP;
     else score += SCORE_STARTS_COLOR;
     if (open && game.mode === 'orderedReveal') score += SCORE_OPEN_COLOR;
+    if (game.hasCracks) {
+      const slack = game.slack(stack);
+      if (slack <= URGENT_SLACK) score += SCORE_URGENT_CRACK - slack * 100;
+    }
     scored.push({ stack, score });
   }
   scored.sort((a, b) => b.score - a.score || a.stack - b.stack);
@@ -70,7 +77,7 @@ export function solveLevel(level: PreparedLevel, options: SolveOptions): SolveRe
 
     for (const stack of orderedCandidates(game)) {
       const move = game.tap(stack);
-      if (move.landing <= peakLimit && !game.lost) {
+      if (move.landing <= peakLimit && (game.won || !game.doomed)) {
         path.push(move);
         if (search()) return true;
         path.pop();

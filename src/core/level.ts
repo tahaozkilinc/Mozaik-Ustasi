@@ -37,6 +37,34 @@ export interface StackDefinition {
   readonly topToBottom: readonly TileColor[];
 }
 
+/**
+ * Special tiles, introduced one per city so the game keeps teaching something new:
+ *   gold     pays coins when it is part of a finished triple
+ *   seal     cannot be taken until this many triples have been finished in the level
+ *   crack    must be taken by this tap (counted from the start), or it breaks and the
+ *            level is lost
+ *   mystery  its colour stays hidden until it is the top tile of its stack
+ */
+export const TILE_MARKS = ['gold', 'seal', 'crack', 'mystery'] as const;
+export type TileMark = (typeof TILE_MARKS)[number];
+
+export interface MarkDefinition {
+  readonly stack: number;
+  /** Position in the stack's topToBottom list. */
+  readonly depth: number;
+  readonly kind: TileMark;
+  /** seal: triples needed; crack: the last tap on which the tile can still be taken. */
+  readonly value?: number;
+}
+
+/** The marks one tile carries, as the game and the solver read them. */
+export interface TileMarks {
+  readonly gold?: boolean;
+  readonly seal?: number;
+  readonly crack?: number;
+  readonly mystery?: boolean;
+}
+
 export interface BoardDefinition {
   readonly columns: number;
   readonly rows: number;
@@ -67,11 +95,24 @@ export interface LevelDefinition {
   readonly palette: readonly TileColor[];
   readonly mosaic: readonly string[];
   readonly board: BoardDefinition;
+  /** Special tiles; left out when the level has none. */
+  readonly marks?: readonly MarkDefinition[];
   readonly analysis: LevelAnalysis;
 }
 
 /** From Samarkand (the tenth city) on, only the top tile of each stack shows. */
 export const VEILED_FROM_LEVEL = 217;
+
+/**
+ * Where each special tile first appears: the first normal level of a city, right after
+ * its easy opener, so every new city brings something new to learn.
+ */
+export const MARK_INTRO_LEVEL: Record<TileMark, number> = {
+  gold: 26,
+  seal: 50,
+  crack: 74,
+  mystery: 146,
+};
 
 export function isVeiled(definition: LevelDefinition): boolean {
   return definition.number >= VEILED_FROM_LEVEL;
@@ -84,6 +125,9 @@ export interface PreparedLevel extends RevealPlan {
   readonly cells: readonly MosaicCell[];
   /** Palette indexes, bottom to top, so the playable tile is the last element. */
   readonly initialStacks: readonly (readonly number[])[];
+  /** Marks of each tile, laid out like initialStacks; null for a plain tile. */
+  readonly initialMarks: readonly (readonly (TileMarks | null)[])[];
+  readonly hasMarks: boolean;
   readonly tilesByColor: readonly number[];
 }
 
@@ -151,6 +195,21 @@ export function validateLevel(definition: LevelDefinition): string[] {
     }
     if (stack.row < 0 || stack.row > board.rows - 1) errors.push(`stack ${index} row out of range`);
   });
+  const marked = new Set<string>();
+  for (const mark of definition.marks ?? []) {
+    const stack = board.stacks[mark.stack];
+    const where = `${mark.stack}:${mark.depth}`;
+    if (!TILE_MARKS.includes(mark.kind)) errors.push(`unknown mark '${String(mark.kind)}'`);
+    if (!stack || mark.depth < 0 || mark.depth >= stack.topToBottom.length) {
+      errors.push(`mark at ${where} is outside the board`);
+    }
+    if (marked.has(where)) errors.push(`tile ${where} has two marks`);
+    marked.add(where);
+    const needsValue = mark.kind === 'seal' || mark.kind === 'crack';
+    if (needsValue && !(Number.isInteger(mark.value) && (mark.value ?? 0) > 0)) {
+      errors.push(`${mark.kind} at ${where} needs a positive count`);
+    }
+  }
   const positions = new Set(board.stacks.map((stack) => `${stack.column}:${stack.row}`));
   if (positions.size !== board.stacks.length) errors.push('two stacks share a position');
 
@@ -186,5 +245,42 @@ export function prepareLevel(definition: LevelDefinition): PreparedLevel {
   const initialStacks = definition.board.stacks.map((stack) =>
     [...stack.topToBottom].reverse().map((color) => definition.palette.indexOf(color)),
   );
-  return { ...plan, definition, width, height, cells, initialStacks, tilesByColor };
+  const initialMarks = prepareMarks(definition);
+  return {
+    ...plan,
+    definition,
+    width,
+    height,
+    cells,
+    initialStacks,
+    initialMarks,
+    hasMarks: (definition.marks ?? []).length > 0,
+    tilesByColor,
+  };
+}
+
+function prepareMarks(definition: LevelDefinition): (TileMarks | null)[][] {
+  const marks = definition.board.stacks.map((stack) =>
+    stack.topToBottom.map((): TileMarks | null => null),
+  );
+  for (const mark of definition.marks ?? []) {
+    const stack = marks[mark.stack];
+    if (!stack) continue;
+    const bottomIndex = stack.length - 1 - mark.depth;
+    const own: Record<TileMark, TileMarks> = {
+      gold: { gold: true },
+      seal: { seal: mark.value ?? 0 },
+      crack: { crack: mark.value ?? 0 },
+      mystery: { mystery: true },
+    };
+    stack[bottomIndex] = own[mark.kind];
+  }
+  return marks;
+}
+
+/** How many of each mark a level has, for intros and tests. */
+export function countMarks(definition: LevelDefinition): Record<TileMark, number> {
+  const counts: Record<TileMark, number> = { gold: 0, seal: 0, crack: 0, mystery: 0 };
+  for (const mark of definition.marks ?? []) counts[mark.kind]++;
+  return counts;
 }

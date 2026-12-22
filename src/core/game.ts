@@ -1,9 +1,9 @@
 import { BASKET_CAPACITY, TRIPLE_SIZE } from './constants';
-import type { PreparedLevel, RevealMode } from './level';
+import type { PreparedLevel, RevealMode, TileMarks } from './level';
 import { revealWindow } from './reveal';
 import { isBasketOverflowing, resolveTriplesInPlace } from './rules';
 
-export interface TileRef {
+export interface TileRef extends TileMarks {
   readonly id: number;
   readonly color: number;
 }
@@ -16,6 +16,9 @@ export interface BasketEntry {
 
 export type GameStatus = 'playing' | 'won' | 'lost';
 
+/** full: the basket overflowed; cracked: a cracked tile was not taken in time; stuck: no tile can be taken. */
+export type LossReason = 'full' | 'cracked' | 'stuck';
+
 export interface GameState {
   readonly level: PreparedLevel;
   readonly mode: RevealMode;
@@ -26,6 +29,9 @@ export interface GameState {
   readonly paintedPerColor: readonly number[];
   readonly status: GameStatus;
   readonly moves: number;
+  /** Taps that count towards cracked tiles; undo takes one back, boosters add none. */
+  readonly ticks: number;
+  readonly lossReason?: LossReason;
   /** Tile ids in the order they entered the basket. */
   readonly placementLog: readonly number[];
 }
@@ -44,8 +50,10 @@ export type GameEvent =
       fromBasket: TileRef[];
       segments: number[];
     }
+  | { type: 'cracksMended'; tiles: TileRef[] }
+  | { type: 'sealsBroken'; tiles: TileRef[] }
   | { type: 'won' }
-  | { type: 'lost' };
+  | { type: 'lost'; reason: LossReason };
 
 export interface Transition {
   readonly state: GameState;
@@ -58,8 +66,8 @@ export function createGame(
   capacity: number = BASKET_CAPACITY,
 ): GameState {
   let nextId = 0;
-  const stacks = level.initialStacks.map((stack) =>
-    stack.map((color) => ({ id: nextId++, color })),
+  const stacks = level.initialStacks.map((stack, s) =>
+    stack.map((color, i): TileRef => ({ id: nextId++, color, ...level.initialMarks[s]?.[i] })),
   );
   return {
     level,
@@ -70,8 +78,40 @@ export function createGame(
     paintedPerColor: Array.from({ length: level.colorCount }, () => 0),
     status: 'playing',
     moves: 0,
+    ticks: 0,
     placementLog: [],
   };
+}
+
+/** Triples finished so far; seals count down against this. */
+export function triplesDone(state: Pick<GameState, 'paintedPerColor'>): number {
+  return state.paintedPerColor.reduce((sum, n) => sum + n, 0);
+}
+
+/** Triples still needed before a sealed tile can be taken (0 when it is free). */
+export function sealLeft(state: GameState, tile: TileRef): number {
+  return Math.max(0, (tile.seal ?? 0) - triplesDone(state));
+}
+
+/** Taps left before a cracked tile breaks; Infinity for a sound tile. */
+export function crackLeft(state: Pick<GameState, 'ticks'>, tile: TileRef): number {
+  return tile.crack === undefined ? Infinity : tile.crack - state.ticks;
+}
+
+/** A stack can be tapped when it has a top tile and that tile is not sealed. */
+export function canTake(state: GameState, stackIndex: number): boolean {
+  const tile = topTile(state, stackIndex);
+  return tile !== undefined && sealLeft(state, tile) === 0;
+}
+
+/** Why the game is over, or null while it can go on. Win is decided before this. */
+export function lossReasonOf(state: GameState): LossReason | null {
+  if (isBasketOverflowing(state.basket.length, state.capacity)) return 'full';
+  if (state.stacks.some((stack) => stack.some((tile) => crackLeft(state, tile) <= 0))) {
+    return 'cracked';
+  }
+  if (!state.stacks.some((_, index) => canTake(state, index))) return 'stuck';
+  return null;
 }
 
 export function topTile(state: GameState, stackIndex: number): TileRef | undefined {
@@ -152,21 +192,21 @@ export function settle(draft: GameState, events: GameEvent[], preferredColor = -
 
   if (isMosaicComplete(level, painted)) {
     events.push({ type: 'won' });
-    return { ...settled, status: 'won' };
+    return { ...settled, status: 'won', lossReason: undefined };
   }
-  const stuck = boardTileCount(settled) === 0;
-  if (isBasketOverflowing(basket.length, settled.capacity) || stuck) {
-    events.push({ type: 'lost' });
-    return { ...settled, status: 'lost' };
+  const reason = lossReasonOf(settled);
+  if (reason) {
+    events.push({ type: 'lost', reason });
+    return { ...settled, status: 'lost', lossReason: reason };
   }
-  return { ...settled, status: 'playing' };
+  return { ...settled, status: 'playing', lossReason: undefined };
 }
 
 export function tapStack(state: GameState, stackIndex: number): Transition | null {
   if (state.status !== 'playing') return null;
   const stack = state.stacks[stackIndex];
   const tile = topTile(state, stackIndex);
-  if (!stack || !tile) return null;
+  if (!stack || !tile || !canTake(state, stackIndex)) return null;
 
   const stacks = state.stacks.map((s, i) => (i === stackIndex ? s.slice(0, -1) : s));
   const basketIndex = basketInsertIndex(state.basket, tile.color);
@@ -182,6 +222,7 @@ export function tapStack(state: GameState, stackIndex: number): Transition | nul
       stacks,
       basket,
       moves: state.moves + 1,
+      ticks: state.ticks + 1,
       placementLog: [...state.placementLog, tile.id],
     },
     events,
