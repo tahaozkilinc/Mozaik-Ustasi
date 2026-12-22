@@ -1,6 +1,13 @@
 import type { LevelPlan } from '../src/core/generation/generateLevel';
+import { NO_MARKS, type MarkPlan } from '../src/core/generation/marks';
 import { ARTIFACT_OF_CITY, type ArtifactId } from '../src/core/artifacts';
-import { VEILED_FROM_LEVEL, type DifficultyTier, type MosaicStyle } from '../src/core/level';
+import {
+  MARK_INTRO_LEVEL,
+  VEILED_FROM_LEVEL,
+  type DifficultyTier,
+  type MosaicStyle,
+  type TileMark,
+} from '../src/core/level';
 import { cityOfLevel, LEVELS_PER_CITY, LEVELS_PER_PIECE } from '../src/core/meta';
 
 export const LEVEL_TOTAL = 360;
@@ -361,6 +368,50 @@ function museumFinale(number: number): ArtifactId | undefined {
   return city ? ARTIFACT_OF_CITY[city] : undefined;
 }
 
+/**
+ * Special tiles by level. A mark appears alone (gold aside) on the level that introduces
+ * it, then joins the mix and slowly grows. Easy levels and museum finales only get gold:
+ * breathers stay breathers. Mystery tiles stop where the veil starts, which hides every
+ * lower tile anyway.
+ */
+const INTRO_BAND: readonly [number, number] = [0.8, 0.97];
+
+export function marksFor(number: number, tier: DifficultyTier, museum: boolean): MarkPlan {
+  const since = (kind: TileMark): number => number - MARK_INTRO_LEVEL[kind];
+  const introduces = (Object.keys(MARK_INTRO_LEVEL) as TileMark[]).find(
+    (kind) => MARK_INTRO_LEVEL[kind] === number,
+  );
+  const gold =
+    since('gold') < 0
+      ? 0
+      : introduces === 'gold' || museum
+        ? 4
+        : tier === 'easy'
+          ? 3
+          : number % 3 === 0
+            ? 2
+            : 0;
+  if (museum || tier === 'easy' || since('gold') < 0) return { ...NO_MARKS, gold };
+  if (introduces === 'seal') return { ...NO_MARKS, gold, seals: 1, sealMax: 1 };
+  if (introduces === 'crack') return { ...NO_MARKS, gold, cracks: 1, crackSlack: 8 };
+  if (introduces === 'mystery') return { ...NO_MARKS, gold, mystery: 4 };
+
+  const plan = { ...NO_MARKS, gold };
+  if (since('seal') > 0) {
+    const growth = Math.floor(since('seal') / 48);
+    plan.seals =
+      tier === 'hard' ? Math.min(4, 2 + growth) : number % 3 === 1 ? 0 : Math.min(3, 1 + growth);
+    plan.sealMax = Math.min(5, 2 + Math.floor(since('seal') / 40));
+  }
+  if (since('crack') > 0) {
+    plan.cracks =
+      tier === 'hard' ? Math.min(3, 1 + Math.floor(since('crack') / 72)) : number % 2 === 0 ? 1 : 0;
+    plan.crackSlack = Math.max(3, 7 - Math.floor(since('crack') / 48));
+  }
+  if (since('mystery') > 0 && number < VEILED_FROM_LEVEL) plan.mystery = 2 + (number % 3);
+  return plan;
+}
+
 export function planLevel(number: number): PlannedLevel {
   const tier = WAVE[number - 1];
   if (!tier) throw new Error(`no plan for level ${number}`);
@@ -389,8 +440,12 @@ export function planLevel(number: number): PlannedLevel {
       averageDepth: depthBase + pace(number) * 0.02,
       decoyRate: tier === 'easy' ? decoyBase : Math.min(0.85, decoyBase + pace(number) * 0.004),
       ...(artifact ? { artifact } : {}),
+      marks: marksFor(number, tier, artifact !== undefined),
     },
-    winRateBand: bandsFor(number)[tier],
+    // A level that teaches a new tile is gentler than its tier, so the lesson is learnt by winning.
+    winRateBand: Object.values(MARK_INTRO_LEVEL).includes(number)
+      ? INTRO_BAND
+      : bandsFor(number)[tier],
     minPeak: number < PRESSURE_FROM_LEVEL ? 3 : MIN_PEAKS[tier],
   };
 }

@@ -65,12 +65,14 @@ export function distributeHeights(total: number, stackCount: number, rng: Rng): 
 
 /**
  * Deals a winning tap order onto stacks of fixed heights. Each stack receives a
- * subsequence top-first, so whatever the split, the order stays playable.
+ * subsequence top-first, so whatever the split, the order stays playable. When given,
+ * `placement` receives the stack each tap of the order was dealt to.
  */
 export function dealSequence(
   sequence: readonly number[],
   heights: readonly number[],
   rng: Rng,
+  placement?: number[],
 ): number[][] {
   const room = [...heights];
   const topToBottom: number[][] = heights.map(() => []);
@@ -88,6 +90,7 @@ export function dealSequence(
       }
     }
     topToBottom[chosen]?.push(color);
+    placement?.push(chosen);
     room[chosen] = (room[chosen] ?? 0) - 1;
   }
   return topToBottom;

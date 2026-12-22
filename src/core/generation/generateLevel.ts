@@ -12,6 +12,7 @@ import {
   MAX_BOARD_ROWS,
   MAX_STACK_DEPTH,
 } from './layout';
+import { NO_MARKS, placeMarks, type MarkPlan } from './marks';
 import { generatePattern } from './patterns';
 import { buildPlayableSequence } from './sequence';
 
@@ -29,6 +30,8 @@ export interface LevelPlan {
   readonly decoyRate: number;
   /** For 'museum' levels: the drawing to paint, which fixes the motif and its colours. */
   readonly artifact?: ArtifactId;
+  /** Special tiles to place; none when left out. */
+  readonly marks?: MarkPlan;
 }
 
 const MIN_STACKS = 4;
@@ -132,7 +135,9 @@ export function generateCandidate(plan: LevelPlan, seed: number): LevelDefinitio
   const stackCount = stackCountFor(sequence.length, plan.averageDepth);
   const shape = chooseBoardShape(stackCount, rng);
   const heights = distributeHeights(sequence.length, stackCount, rng);
-  const dealt = dealSequence(sequence, heights, rng);
+  const placement: number[] = [];
+  const dealt = dealSequence(sequence, heights, rng, placement);
+  const marks = placeMarks(reveal, sequence, placement, plan.marks ?? NO_MARKS, rng);
 
   return {
     id: plan.id,
@@ -152,6 +157,7 @@ export function generateCandidate(plan: LevelPlan, seed: number): LevelDefinitio
         topToBottom: (dealt[i] ?? []).map((color) => palette[color] as TileColor),
       })),
     },
+    ...(marks.length > 0 ? { marks } : {}),
     analysis: {
       moves: sequence.length,
       peakBasket: 0,

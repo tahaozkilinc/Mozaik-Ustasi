@@ -17,6 +17,12 @@ export function formatLevel(level: LevelDefinition): string {
         `      { "column": ${s.column}, "row": ${s.row}, "topToBottom": ${list(s.topToBottom)} }`,
     )
     .join(',\n');
+  const marks = (level.marks ?? [])
+    .map(
+      (m) =>
+        `    { "stack": ${m.stack}, "depth": ${m.depth}, "kind": ${q(m.kind)}${m.value ? `, "value": ${m.value}` : ''} }`,
+    )
+    .join(',\n');
   return `{
   "id": ${q(level.id)},
   "number": ${level.number},
@@ -33,7 +39,7 @@ ${level.mosaic.map((row) => `    ${q(row)}`).join(',\n')}
     "stacks": [
 ${stacks}
     ]
-  },
+  },${marks ? `\n  "marks": [\n${marks}\n  ],` : ''}
   "analysis": {
     "moves": ${a.moves},
     "peakBasket": ${a.peakBasket},

@@ -88,3 +88,34 @@ describe('playable sequences', () => {
     expect(dealt.map((s) => s.length)).toEqual([4, 3, 2]);
   });
 });
+
+describe('special tiles in generated levels', () => {
+  const marked: LevelPlan = {
+    ...basePlan,
+    triples: 18,
+    averageDepth: 5,
+    marks: { gold: 3, seals: 2, sealMax: 3, cracks: 2, crackSlack: 3, mystery: 3 },
+  };
+
+  it('keeps every candidate winnable in both modes with all marks placed', () => {
+    for (let seed = 1; seed <= 6; seed++) {
+      const candidate = generateCandidate(marked, seed);
+      const kinds = (candidate.marks ?? []).map((m) => m.kind);
+      expect(kinds.filter((k) => k === 'gold')).toHaveLength(3);
+      expect(kinds.filter((k) => k === 'mystery')).toHaveLength(3);
+      expect(kinds.filter((k) => k === 'crack').length).toBeGreaterThan(0);
+      const prepared = prepareLevel(candidate);
+      for (const mode of REVEAL_MODES) {
+        expect(
+          solveLevel(prepared, { mode, nodeBudget: 1_000_000 }).status,
+          `${seed} ${mode}`,
+        ).toBe('solved');
+      }
+    }
+  });
+
+  it('leaves a plan without marks exactly as before', () => {
+    const plain = generateCandidate(basePlan, 7);
+    expect(plain.marks).toBeUndefined();
+  });
+});
