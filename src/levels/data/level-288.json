@@ -1,0 +1,51 @@
+{
+  "id": "level-288",
+  "number": 288,
+  "title": "Museum: Painted Elephant",
+  "style": "museum",
+  "difficulty": "normal",
+  "artifact": "elephant",
+  "palette": ["saffron", "coral", "aubergine", "green", "turquoise", "cobalt"],
+  "mosaic": [
+    ".......111...",
+    "......22222..",
+    "..3333333333.",
+    ".333344444433",
+    ".353341414133",
+    ".323344444433",
+    ".33.34141413.",
+    ".3..33333333.",
+    ".3..33....33.",
+    ".33.33....33.",
+    "....33....33.",
+    "...666666666.",
+    "............."
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["aubergine", "aubergine", "aubergine", "saffron", "aubergine", "coral", "aubergine"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["aubergine", "green", "green", "green", "aubergine", "aubergine", "cobalt"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["green", "green", "coral", "green", "aubergine", "aubergine", "saffron"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["aubergine", "aubergine", "turquoise", "green", "aubergine", "aubergine", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "aubergine", "aubergine", "saffron", "aubergine", "turquoise", "aubergine"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "aubergine", "saffron", "aubergine", "coral", "aubergine", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "aubergine", "cobalt", "cobalt", "aubergine", "aubergine"] },
+      { "column": 3, "row": 1, "topToBottom": ["green", "turquoise", "aubergine", "cobalt", "aubergine", "cobalt", "aubergine"] },
+      { "column": 4, "row": 1, "topToBottom": ["saffron", "aubergine", "aubergine", "aubergine", "aubergine", "aubergine", "cobalt"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["coral", "saffron", "aubergine", "aubergine", "aubergine", "aubergine", "aubergine"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["green", "green", "green", "aubergine", "aubergine", "coral", "cobalt"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["green", "green", "saffron", "green", "aubergine", "cobalt", "aubergine"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["green", "green", "aubergine", "green", "aubergine", "saffron", "aubergine"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 5,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.52,
+    "estimatedSeconds": 75,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

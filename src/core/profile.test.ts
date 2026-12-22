@@ -70,19 +70,18 @@ describe('boosters and purchases', () => {
 });
 
 describe('cities', () => {
-  it('maps twelve levels to each city', () => {
-    expect(cityOfLevel(1)).toEqual({ city: 'troy', piece: 0 });
-    expect(cityOfLevel(12)).toEqual({ city: 'troy', piece: 11 });
-    expect(cityOfLevel(13)).toEqual({ city: 'ephesus', piece: 0 });
-    expect(cityOfLevel(60)).toEqual({ city: 'ottoman', piece: 11 });
-    expect(cityOfLevel(61)).toEqual({ city: 'fez', piece: 0 });
-    expect(cityOfLevel(108)).toEqual({ city: 'kyoto', piece: 11 });
-    expect(cityOfLevel(109)).toEqual({ city: 'samarkand', piece: 0 });
-    expect(cityOfLevel(144)).toEqual({ city: 'jaipur', piece: 11 });
-    expect(cityOfLevel(145)).toEqual({ city: 'cairo', piece: 0 });
-    expect(cityOfLevel(157)).toEqual({ city: 'isfahan', piece: 0 });
-    expect(cityOfLevel(180)).toEqual({ city: 'cusco', piece: 11 });
-    expect(cityOfLevel(181)).toBeNull();
+  it('maps 24 levels to each city, two per stone piece', () => {
+    expect(cityOfLevel(1)).toEqual({ city: 'troy', piece: 0, step: 0 });
+    expect(cityOfLevel(2)).toEqual({ city: 'troy', piece: 0, step: 1 });
+    expect(cityOfLevel(3)).toEqual({ city: 'troy', piece: 1, step: 0 });
+    expect(cityOfLevel(24)).toEqual({ city: 'troy', piece: 11, step: 1 });
+    expect(cityOfLevel(25)).toEqual({ city: 'ephesus', piece: 0, step: 0 });
+    expect(cityOfLevel(120)).toEqual({ city: 'ottoman', piece: 11, step: 1 });
+    expect(cityOfLevel(121)).toEqual({ city: 'fez', piece: 0, step: 0 });
+    expect(cityOfLevel(217)).toEqual({ city: 'samarkand', piece: 0, step: 0 });
+    expect(cityOfLevel(337)).toEqual({ city: 'cusco', piece: 0, step: 0 });
+    expect(cityOfLevel(360)).toEqual({ city: 'cusco', piece: 11, step: 1 });
+    expect(cityOfLevel(361)).toBeNull();
     expect(cityOfLevel(0)).toBeNull();
   });
 
@@ -97,18 +96,22 @@ describe('cities', () => {
     expect(homeCity(fresh)).toBe('troy');
     expect(homeCity({ ...fresh, homeCity: 'kyoto' })).toBe('troy');
 
-    const travelled = { ...fresh, completedLevels: Array.from({ length: 30 }, (_, i) => i + 1) };
+    const travelled = { ...fresh, completedLevels: Array.from({ length: 60 }, (_, i) => i + 1) };
     expect(reachedCities(travelled.completedLevels)).toEqual(['troy', 'ephesus', 'byzantium']);
     expect(homeCity(travelled)).toBe('byzantium');
     expect(homeCity({ ...travelled, homeCity: 'troy' })).toBe('troy');
     expect(homeCity({ ...fresh, devUnlockAll: true, homeCity: 'kyoto' })).toBe('kyoto');
   });
 
-  it('fills pieces as mosaics are completed', () => {
-    const progress = cityProgress([1, 2, 13]);
-    expect(progress[0]?.pieces.filter(Boolean)).toHaveLength(2);
+  it('lays a foundation with the first mosaic of a piece and finishes it with the second', () => {
+    const progress = cityProgress([1, 2, 3, 25, 26]);
+    expect(progress[0]?.pieces.filter(Boolean)).toHaveLength(1);
+    expect(progress[0]?.started.filter(Boolean)).toHaveLength(2);
+    expect(progress[0]?.started[1]).toBe(true);
+    expect(progress[0]?.pieces[1]).toBe(false);
     expect(progress[1]?.pieces[0]).toBe(true);
-    expect(activeCity(Array.from({ length: 12 }, (_, i) => i + 1)).city).toBe('ephesus');
+    expect(activeCity(Array.from({ length: 23 }, (_, i) => i + 1)).city).toBe('troy');
+    expect(activeCity(Array.from({ length: 24 }, (_, i) => i + 1)).city).toBe('ephesus');
   });
 });
 

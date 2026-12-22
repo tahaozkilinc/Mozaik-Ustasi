@@ -31,6 +31,7 @@
     "moves": 12,
     "peakBasket": 4,
     "heuristicWinRate": { "classic": 0.9, "orderedReveal": 0.94 },
+    "carefulWinRate": 1,
     "estimatedSeconds": 7,
     "verifiedModes": ["classic", "orderedReveal"]
   }

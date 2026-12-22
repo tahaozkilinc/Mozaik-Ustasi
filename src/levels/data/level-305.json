@@ -1,0 +1,50 @@
+{
+  "id": "level-305",
+  "number": 305,
+  "title": "Faience: Djed Pillar",
+  "style": "faience",
+  "difficulty": "normal",
+  "palette": ["turquoise", "saffron", "cobalt", "coral", "green", "aubergine"],
+  "mosaic": [
+    "4646464646464",
+    "6333533353336",
+    "4...1...1...4",
+    "61..11..11..6",
+    "4333533353334",
+    "6525253525256",
+    "4525233325254",
+    "6525253525256",
+    "4333533353334",
+    "61..11..11..6",
+    "4...1...1...4",
+    "6333533353336",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["cobalt", "turquoise", "green", "cobalt", "coral", "aubergine", "aubergine"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["cobalt", "green", "cobalt", "green", "aubergine", "cobalt", "aubergine"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["cobalt", "saffron", "turquoise", "green", "cobalt", "coral", "coral"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["green", "cobalt", "turquoise", "green", "coral", "coral", "aubergine"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "saffron", "aubergine", "coral", "aubergine", "coral", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "turquoise", "turquoise", "aubergine", "cobalt", "coral", "cobalt"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "green", "turquoise", "green", "aubergine", "coral", "cobalt"] },
+      { "column": 3, "row": 1, "topToBottom": ["green", "green", "turquoise", "cobalt", "cobalt", "cobalt"] },
+      { "column": 4, "row": 1, "topToBottom": ["green", "saffron", "saffron", "cobalt", "cobalt", "coral", "aubergine"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "saffron", "cobalt", "saffron", "cobalt", "aubergine"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["coral", "coral", "cobalt", "green", "aubergine", "cobalt", "aubergine"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["saffron", "green", "turquoise", "cobalt", "saffron", "aubergine", "coral"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["green", "cobalt", "turquoise", "cobalt", "green", "aubergine", "coral"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.57,
+    "estimatedSeconds": 73,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "level-208",
+  "number": 208,
+  "title": "Seigaiha: Tea House II",
+  "style": "seigaiha",
+  "difficulty": "normal",
+  "palette": ["cobalt", "coral", "turquoise", "green", "saffron", "aubergine"],
+  "mosaic": [
+    "5555555555555",
+    "5344432344435",
+    "5113111113115",
+    "5214122214125",
+    "5333311133335",
+    "5344116114435",
+    "5113166613115",
+    "5214116114125",
+    "5333311133335",
+    "5344432344435",
+    "5113111113115",
+    "5214122214125",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["green", "turquoise", "green", "cobalt", "turquoise", "saffron", "saffron"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["cobalt", "cobalt", "coral", "turquoise", "green", "coral", "saffron"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["cobalt", "cobalt", "turquoise", "turquoise", "cobalt", "saffron", "saffron"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["turquoise", "cobalt", "green", "turquoise", "saffron", "cobalt", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["aubergine", "coral", "turquoise", "cobalt", "turquoise", "cobalt", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "turquoise", "green", "turquoise", "saffron", "saffron", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "saffron", "saffron", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["aubergine", "green", "cobalt", "cobalt", "saffron", "saffron", "saffron"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "saffron", "coral", "green", "green", "cobalt", "cobalt"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["turquoise", "coral", "turquoise", "green", "saffron", "saffron"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "aubergine", "turquoise", "cobalt", "cobalt", "saffron", "saffron"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "turquoise", "coral", "turquoise", "green", "saffron", "saffron"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "turquoise", "green", "turquoise", "saffron", "cobalt", "saffron"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.82,
+    "estimatedSeconds": 59,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

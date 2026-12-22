@@ -1,0 +1,52 @@
+{
+  "id": "level-220",
+  "number": 220,
+  "title": "Girih: Strapwork II",
+  "style": "girih",
+  "difficulty": "hard",
+  "palette": ["turquoise", "cobalt", "aubergine", "green", "coral", "saffron"],
+  "mosaic": [
+    "4646464646464",
+    "61.1.1.1.1.16",
+    "4.1.5.1.5.1.4",
+    "61.1.1.1.1.16",
+    "4.5.1.2.1.5.4",
+    "61.1.232.1.16",
+    "4.1.23332.1.4",
+    "61.1.232.1.16",
+    "4.5.1.2.1.5.4",
+    "61.1.1.1.1.16",
+    "4.1.5.1.5.1.4",
+    "61.1.1.1.1.16",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "coral", "turquoise", "turquoise", "saffron", "saffron", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "coral", "turquoise", "turquoise", "turquoise", "green", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "turquoise", "saffron", "coral", "turquoise", "green", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "turquoise", "turquoise", "green", "green", "saffron", "saffron"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron", "cobalt", "cobalt", "turquoise", "cobalt", "green", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "turquoise", "turquoise", "turquoise", "saffron", "green", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "turquoise", "turquoise", "green", "saffron", "green", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "turquoise", "turquoise", "turquoise", "green", "green", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["aubergine", "cobalt", "turquoise", "turquoise", "green", "saffron", "saffron"] },
+      { "column": 4, "row": 1, "topToBottom": ["turquoise", "turquoise", "turquoise", "coral", "turquoise", "green", "saffron"] },
+      { "column": 0, "row": 2, "topToBottom": ["turquoise", "turquoise", "cobalt", "turquoise", "turquoise", "turquoise", "saffron"] },
+      { "column": 1, "row": 2, "topToBottom": ["turquoise", "turquoise", "turquoise", "turquoise", "turquoise", "saffron", "green"] },
+      { "column": 2, "row": 2, "topToBottom": ["turquoise", "turquoise", "turquoise", "turquoise", "saffron", "saffron", "green"] },
+      { "column": 3, "row": 2, "topToBottom": ["cobalt", "turquoise", "turquoise", "turquoise", "green", "turquoise", "green"] },
+      { "column": 4, "row": 2, "topToBottom": ["coral", "aubergine", "aubergine", "green", "saffron", "green", "green"] }
+    ]
+  },
+  "analysis": {
+    "moves": 105,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.02, "orderedReveal": 0 },
+    "carefulWinRate": 0.36,
+    "estimatedSeconds": 98,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

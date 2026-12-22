@@ -1,0 +1,50 @@
+{
+  "id": "level-224",
+  "number": 224,
+  "title": "Girih: Registan Gate II",
+  "style": "girih",
+  "difficulty": "normal",
+  "palette": ["turquoise", "cobalt", "saffron", "coral", "green", "aubergine"],
+  "mosaic": [
+    "4646464646464",
+    "61...1.1...16",
+    "4.1.1...1.1.4",
+    "6..1..5..1..6",
+    "4.1.1.2.1.1.4",
+    "61...232...16",
+    "4..5233325..4",
+    "61...232...16",
+    "4.1.1.2.1.1.4",
+    "6..1..5..1..6",
+    "4.1.1...1.1.4",
+    "61...1.1...16",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["cobalt", "cobalt", "coral", "turquoise", "coral", "aubergine", "aubergine"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["cobalt", "green", "turquoise", "turquoise", "coral", "coral", "aubergine"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["saffron", "saffron", "aubergine", "turquoise", "coral", "coral", "coral"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "aubergine", "coral", "coral", "aubergine"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "cobalt", "turquoise", "turquoise", "turquoise", "aubergine", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["turquoise", "turquoise", "aubergine", "aubergine", "coral", "aubergine", "aubergine"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "turquoise", "aubergine", "turquoise", "aubergine"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "cobalt", "green", "turquoise", "turquoise", "coral", "coral"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "turquoise", "turquoise", "turquoise", "aubergine", "coral", "aubergine"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "turquoise", "turquoise", "aubergine", "coral", "aubergine", "coral"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise", "aubergine"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["saffron", "cobalt", "turquoise", "turquoise", "coral", "turquoise", "aubergine"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["turquoise", "coral", "coral", "aubergine", "coral", "aubergine"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.07, "orderedReveal": 0 },
+    "carefulWinRate": 0.66,
+    "estimatedSeconds": 68,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

@@ -1,7 +1,7 @@
 {
   "id": "level-007",
   "number": 7,
-  "title": "Kilim: Star Field",
+  "title": "Kilim: Eye Medallion",
   "style": "kilim",
   "difficulty": "normal",
   "palette": ["coral", "aubergine", "saffron", "cobalt", "green"],
@@ -22,19 +22,20 @@
     "columns": 3,
     "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["coral", "aubergine", "cobalt", "cobalt", "aubergine"] },
-      { "column": 1, "row": 0, "topToBottom": ["green", "aubergine", "aubergine", "green"] },
-      { "column": 2, "row": 0, "topToBottom": ["aubergine", "saffron", "saffron", "green"] },
-      { "column": 0, "row": 1, "topToBottom": ["cobalt", "green", "green"] },
-      { "column": 1, "row": 1, "topToBottom": ["coral", "aubergine", "cobalt", "cobalt", "saffron", "saffron", "saffron"] },
-      { "column": 2, "row": 1, "topToBottom": ["saffron", "coral", "aubergine", "aubergine", "aubergine", "cobalt", "green"] }
+      { "column": 0, "row": 0, "topToBottom": ["coral", "aubergine", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "cobalt", "saffron", "aubergine", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "aubergine", "green", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "coral", "aubergine", "aubergine", "saffron", "green"] },
+      { "column": 2, "row": 1, "topToBottom": ["green", "coral", "cobalt", "aubergine", "cobalt", "cobalt", "green"] }
     ]
   },
   "analysis": {
-    "moves": 30,
+    "moves": 27,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.18, "orderedReveal": 0.02 },
-    "estimatedSeconds": 31,
+    "heuristicWinRate": { "classic": 0.08, "orderedReveal": 0 },
+    "carefulWinRate": 0.85,
+    "estimatedSeconds": 17,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

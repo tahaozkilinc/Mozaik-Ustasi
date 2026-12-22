@@ -1,0 +1,44 @@
+{
+  "id": "level-350",
+  "number": 350,
+  "title": "Tocapu: Condor II",
+  "style": "tocapu",
+  "difficulty": "easy",
+  "palette": ["coral", "green", "aubergine", "saffron"],
+  "mosaic": [
+    "1313131313131",
+    "3..2..4..2..3",
+    "1..3..1..3..1",
+    "3232424242323",
+    "1..4..1..4..1",
+    "3..2..4..2..3",
+    "1414141414141",
+    "3..2..4..2..3",
+    "1..4..1..4..1",
+    "3232424242323",
+    "1..3..1..3..1",
+    "3..2..4..2..3",
+    "1313131313131"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "green", "aubergine", "aubergine", "coral", "coral", "aubergine"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "green", "green", "aubergine", "green", "aubergine", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "green", "coral", "green", "coral", "aubergine", "aubergine"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "coral", "aubergine", "coral", "coral"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["saffron", "green", "saffron", "aubergine", "coral", "aubergine"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["green", "saffron", "green", "coral", "aubergine", "aubergine", "coral"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["coral", "saffron", "coral", "aubergine", "aubergine", "aubergine", "coral"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.37, "orderedReveal": 0.43 },
+    "carefulWinRate": 0.87,
+    "estimatedSeconds": 30,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

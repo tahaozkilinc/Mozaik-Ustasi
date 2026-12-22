@@ -65,7 +65,7 @@ export function estimateWinRate(
 const SECONDS_PER_TAP = 0.55;
 const MAX_THINKING_SECONDS_PER_TAP = 0.6;
 
-/** Rough play time: tapping speed plus extra thinking on levels the casual model fails. */
+/** Rough play time: tapping speed plus extra thinking on levels that are often lost. */
 export function estimateSeconds(moves: number, winRate: number): number {
   const thinking = MAX_THINKING_SECONDS_PER_TAP * (1 - winRate);
   return Math.round(moves * (SECONDS_PER_TAP + thinking));

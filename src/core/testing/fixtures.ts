@@ -20,6 +20,7 @@ export function makeLevel(overrides: {
       moves: 0,
       peakBasket: 0,
       heuristicWinRate: { classic: 0, orderedReveal: 0 },
+      carefulWinRate: 0,
       estimatedSeconds: 0,
       verifiedModes: [],
     },

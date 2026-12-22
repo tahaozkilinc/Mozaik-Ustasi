@@ -9,7 +9,7 @@ import {
   VEILED_FROM_LEVEL,
 } from '../core/level';
 import { artifactMosaic, ARTIFACT_OF_CITY } from '../core/artifacts';
-import { cityOfLevel } from '../core/meta';
+import { cityOfLevel, LEVELS_PER_CITY } from '../core/meta';
 import { solveLevel } from '../core/solver';
 import { LEVELS } from './index';
 
@@ -18,10 +18,12 @@ const SHORT_LEVEL_SECONDS = 45;
 const SHORT_LEVEL_WINDOW = 6;
 /** From here on a careful player must hold three loose tiles at some point on non-easy levels. */
 const PRESSURE_FROM_LEVEL = 9;
+/** Highest first-try win rate of the careful player model that still counts as hard. */
+const HARD_CEILING = 0.8;
 
 describe('shipped levels', () => {
-  it('has 180 levels numbered in order', () => {
-    expect(LEVELS).toHaveLength(180);
+  it('has 360 levels numbered in order', () => {
+    expect(LEVELS).toHaveLength(360);
     LEVELS.forEach((level, index) => {
       expect(level.number).toBe(index + 1);
       expect(level.id).toBe(`level-${String(index + 1).padStart(3, '0')}`);
@@ -29,7 +31,7 @@ describe('shipped levels', () => {
   });
 
   it('veils the lower tiles from Samarkand on', () => {
-    expect(cityOfLevel(VEILED_FROM_LEVEL)).toEqual({ city: 'samarkand', piece: 0 });
+    expect(cityOfLevel(VEILED_FROM_LEVEL)).toEqual({ city: 'samarkand', piece: 0, step: 0 });
     expect(LEVELS.filter(isVeiled).map((level) => level.number)).toEqual(
       Array.from(
         { length: LEVELS.length - VEILED_FROM_LEVEL + 1 },
@@ -41,7 +43,7 @@ describe('shipped levels', () => {
   it('ends every city with a museum piece', () => {
     const museum = LEVELS.filter((level) => level.style === 'museum');
     expect(museum.map((level) => level.number)).toEqual(
-      Array.from({ length: LEVELS.length / 12 }, (_, i) => (i + 1) * 12),
+      Array.from({ length: LEVELS.length / LEVELS_PER_CITY }, (_, i) => (i + 1) * LEVELS_PER_CITY),
     );
     for (const level of museum) {
       const city = cityOfLevel(level.number)?.city;
@@ -50,18 +52,34 @@ describe('shipped levels', () => {
     }
   });
 
-  it('makes the veiled cities the hardest stretch for a casual player', () => {
-    const meanWinRate = (from: number, to: number, tier: string): number => {
+  it('keeps easy, normal and hard apart for an attentive player in every stretch', () => {
+    const mean = (from: number, to: number, tier: string): number => {
       const rates = LEVELS.filter(
         (level) => level.number >= from && level.number <= to && level.difficulty === tier,
-      ).map((level) => level.analysis.heuristicWinRate.classic);
+      ).map((level) => level.analysis.carefulWinRate);
       return rates.reduce((sum, rate) => sum + rate, 0) / rates.length;
     };
-    expect(meanWinRate(VEILED_FROM_LEVEL, LEVELS.length, 'normal')).toBeLessThan(
-      meanWinRate(61, VEILED_FROM_LEVEL - 1, 'normal'),
-    );
-    for (const level of LEVELS.filter((l) => isVeiled(l) && l.difficulty === 'hard')) {
-      expect(level.analysis.heuristicWinRate.classic, level.id).toBeLessThanOrEqual(0.08);
+    const stretches: [number, number][] = [
+      [7, 120],
+      [121, VEILED_FROM_LEVEL - 1],
+      [VEILED_FROM_LEVEL, LEVELS.length],
+    ];
+    for (const [from, to] of stretches) {
+      expect(mean(from, to, 'easy'), `${from}-${to}`).toBeGreaterThan(mean(from, to, 'normal'));
+      expect(mean(from, to, 'normal'), `${from}-${to}`).toBeGreaterThan(
+        mean(from, to, 'hard') + 0.15,
+      );
+    }
+    // The opening teaches: every one of the first six levels is won almost always.
+    for (const level of LEVELS.slice(0, 6)) {
+      expect(level.analysis.carefulWinRate, level.id).toBeGreaterThanOrEqual(0.85);
+    }
+    // A level called hard must be one: after the first city, an attentive player loses it
+    // at least one time in five. (Lisbon's azulejo boards, mostly cobalt, sit near the top.)
+    for (const level of LEVELS.filter(
+      (l) => l.number > LEVELS_PER_CITY && l.difficulty === 'hard',
+    )) {
+      expect(level.analysis.carefulWinRate, level.id).toBeLessThanOrEqual(HARD_CEILING);
     }
   });
 
@@ -87,10 +105,12 @@ describe('shipped levels', () => {
     },
   );
 
-  it('follows the difficulty wave: a hard level is always followed by an easy one', () => {
+  it('follows the difficulty wave: a hard level is followed by a breather or the museum', () => {
     LEVELS.forEach((level, index) => {
       const next = LEVELS[index + 1];
-      if (level.difficulty === 'hard' && next) expect(next.difficulty).toBe('easy');
+      if (level.difficulty !== 'hard' || !next) return;
+      if (next.style === 'museum') expect(next.difficulty, next.id).toBe('normal');
+      else expect(next.difficulty, next.id).toBe('easy');
     });
     const hardIndexes = LEVELS.flatMap((l, i) => (l.difficulty === 'hard' ? [i] : []));
     for (let i = 1; i < hardIndexes.length; i++) {

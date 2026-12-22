@@ -1,0 +1,45 @@
+{
+  "id": "level-274",
+  "number": 274,
+  "title": "Jaali: Pink Screen II",
+  "style": "jaali",
+  "difficulty": "easy",
+  "palette": ["coral", "saffron", "green", "turquoise"],
+  "mosaic": [
+    "1111111111111",
+    "14.........41",
+    "1.....3.....1",
+    "1....333....1",
+    "14..3.2.3..41",
+    "1..3.2.2.3..1",
+    "1...2.2.2...1",
+    "14.2.2.2.2.41",
+    "1...2.2.2...1",
+    "1..2.2.2.2..1",
+    "1222222222221",
+    "1222222222221",
+    "1111111111111"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "turquoise", "saffron", "saffron", "coral", "coral", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "saffron", "saffron", "coral", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "green", "saffron", "saffron", "coral", "coral", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "turquoise", "saffron", "green", "saffron", "coral", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "saffron", "coral", "coral", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "turquoise", "coral", "coral", "coral", "coral", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "saffron", "saffron", "coral", "coral", "coral"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.34, "orderedReveal": 0.03 },
+    "carefulWinRate": 0.89,
+    "estimatedSeconds": 30,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

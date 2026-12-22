@@ -1,0 +1,46 @@
+{
+  "id": "level-211",
+  "number": 211,
+  "title": "Seigaiha: Moon Garden",
+  "style": "seigaiha",
+  "difficulty": "easy",
+  "palette": ["aubergine", "coral", "turquoise", "cobalt"],
+  "mosaic": [
+    "1111111111111",
+    "1344432344431",
+    "1113111113111",
+    "1214122214121",
+    "1333331333331",
+    "1344411144431",
+    "1113112113111",
+    "1214111114121",
+    "1333331333331",
+    "1344432344431",
+    "1113111113111",
+    "1214122214121",
+    "1111111111111"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "turquoise", "coral", "aubergine", "aubergine", "aubergine"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "aubergine", "cobalt", "turquoise", "aubergine", "aubergine", "aubergine"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "aubergine"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "coral", "aubergine", "cobalt", "aubergine", "aubergine"] },
+      { "column": 4, "row": 0, "topToBottom": ["turquoise", "cobalt", "aubergine", "coral", "aubergine"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["cobalt", "turquoise", "coral", "cobalt", "coral", "aubergine", "aubergine"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["aubergine", "turquoise", "cobalt", "turquoise", "aubergine"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["aubergine", "aubergine", "aubergine", "turquoise", "coral", "aubergine"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["aubergine", "aubergine", "turquoise", "aubergine"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.19, "orderedReveal": 0.03 },
+    "carefulWinRate": 0.91,
+    "estimatedSeconds": 29,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

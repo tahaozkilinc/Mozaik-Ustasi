@@ -1,0 +1,47 @@
+{
+  "id": "level-197",
+  "number": 197,
+  "title": "Seigaiha: Temple Bell",
+  "style": "seigaiha",
+  "difficulty": "easy",
+  "palette": ["saffron", "coral", "turquoise", "aubergine"],
+  "mosaic": [
+    "1111111111111",
+    "1344432344431",
+    "1113111113111",
+    "1214122214121",
+    "1333311133331",
+    "1344112114431",
+    "1113122213111",
+    "1214112114121",
+    "1333311133331",
+    "1344432344431",
+    "1113111113111",
+    "1214122214121",
+    "1111111111111"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "aubergine", "aubergine", "turquoise", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "coral", "coral", "saffron", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "saffron", "turquoise", "saffron", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "turquoise", "saffron", "saffron"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron", "turquoise", "aubergine", "aubergine", "turquoise", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "aubergine", "aubergine", "saffron", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "saffron", "saffron", "coral", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "turquoise", "saffron", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "coral", "saffron"] },
+      { "column": 4, "row": 1, "topToBottom": ["coral", "saffron", "turquoise", "saffron"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.44, "orderedReveal": 0.17 },
+    "carefulWinRate": 0.99,
+    "estimatedSeconds": 27,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

@@ -1,44 +1,42 @@
 {
   "id": "level-017",
   "number": 17,
-  "title": "Roman: Villa Floor",
-  "style": "roman",
+  "title": "Kilim: Nomad Tent",
+  "style": "kilim",
   "difficulty": "normal",
-  "palette": ["aubergine", "coral", "cobalt", "green", "turquoise", "saffron"],
+  "palette": ["coral", "cobalt", "saffron", "turquoise", "green", "aubergine"],
   "mosaic": [
-    "1616161616161",
-    "62.2.2.2.2.26",
-    "1.....3.....1",
-    "62...3.3...26",
-    "1...3.4.3...1",
-    "62.3.454.3.26",
-    "1.3.45554.3.1",
-    "62.3.454.3.26",
-    "1...3.4.3...1",
-    "62...3.3...26",
-    "1.....3.....1",
-    "62.2.2.2.2.26",
-    "1616161616161"
+    "3.35.5.53.3",
+    ".2...2...2.",
+    "3.4.444.4.3",
+    "5..26.62..5",
+    "..46.1.64..",
+    "524.111.425",
+    "..46.1.64..",
+    "5..26.62..5",
+    "3.4.444.4.3",
+    ".2...2...2.",
+    "3.35.5.53.3"
   ],
   "board": {
     "columns": 4,
     "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["green", "green", "coral", "coral", "saffron"] },
-      { "column": 1, "row": 0, "topToBottom": ["saffron", "turquoise", "coral", "coral", "aubergine", "aubergine", "saffron"] },
-      { "column": 2, "row": 0, "topToBottom": ["aubergine", "aubergine", "coral"] },
-      { "column": 3, "row": 0, "topToBottom": ["cobalt", "coral", "saffron"] },
-      { "column": 0, "row": 1, "topToBottom": ["cobalt", "saffron", "cobalt", "coral", "saffron", "saffron", "saffron"] },
-      { "column": 1, "row": 1, "topToBottom": ["turquoise", "aubergine"] },
-      { "column": 2, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "aubergine", "coral", "coral", "aubergine"] },
-      { "column": 3, "row": 1, "topToBottom": ["turquoise", "green", "saffron", "aubergine", "aubergine"] }
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "cobalt", "cobalt", "turquoise", "turquoise", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "cobalt", "coral", "turquoise", "turquoise", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "aubergine", "cobalt", "turquoise", "turquoise", "green", "green"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["turquoise", "cobalt", "cobalt", "saffron"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["aubergine", "aubergine", "turquoise", "turquoise", "green", "saffron"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["green", "saffron"] }
     ]
   },
   "analysis": {
-    "moves": 39,
+    "moves": 33,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.1, "orderedReveal": 0 },
-    "estimatedSeconds": 43,
+    "heuristicWinRate": { "classic": 0.06, "orderedReveal": 0.01 },
+    "carefulWinRate": 0.85,
+    "estimatedSeconds": 21,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

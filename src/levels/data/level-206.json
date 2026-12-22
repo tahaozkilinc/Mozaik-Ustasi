@@ -1,0 +1,46 @@
+{
+  "id": "level-206",
+  "number": 206,
+  "title": "Seigaiha: Bamboo Grove II",
+  "style": "seigaiha",
+  "difficulty": "easy",
+  "palette": ["cobalt", "aubergine", "turquoise", "coral"],
+  "mosaic": [
+    "1111111111111",
+    "1344432344431",
+    "1113111113111",
+    "1214122214121",
+    "1333311133331",
+    "1344112114431",
+    "1113122213111",
+    "1214112114121",
+    "1333311133331",
+    "1344432344431",
+    "1113111113111",
+    "1214122214121",
+    "1111111111111"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "coral", "cobalt", "aubergine", "aubergine", "cobalt", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "cobalt", "cobalt", "cobalt"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt"] },
+      { "column": 4, "row": 0, "topToBottom": ["aubergine", "cobalt", "turquoise", "cobalt", "cobalt", "turquoise", "cobalt"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["turquoise", "turquoise", "aubergine", "turquoise", "cobalt", "cobalt"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["coral", "turquoise", "turquoise", "coral", "cobalt"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["cobalt", "turquoise", "turquoise", "coral", "coral", "cobalt", "cobalt"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["cobalt", "coral", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.38, "orderedReveal": 0.14 },
+    "carefulWinRate": 0.97,
+    "estimatedSeconds": 27,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

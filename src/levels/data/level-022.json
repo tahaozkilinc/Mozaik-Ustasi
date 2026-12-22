@@ -1,45 +1,42 @@
 {
   "id": "level-022",
   "number": 22,
-  "title": "Roman: Library Steps",
-  "style": "roman",
+  "title": "Kilim: Wolf Track II",
+  "style": "kilim",
   "difficulty": "normal",
-  "palette": ["aubergine", "coral", "saffron", "green", "turquoise", "cobalt"],
+  "palette": ["turquoise", "aubergine", "saffron", "coral", "green", "cobalt"],
   "mosaic": [
-    "1616161616161",
-    "62.2.2.2.2.26",
-    "1.....3.....1",
-    "62...3.3...26",
-    "1...3.4.3...1",
-    "62.3.454.3.26",
-    "1.3.45554.3.1",
-    "62.3.454.3.26",
-    "1...3.4.3...1",
-    "62...3.3...26",
-    "1.....3.....1",
-    "62.2.2.2.2.26",
-    "1616161616161"
+    "3.35.5.53.3",
+    ".2...2...2.",
+    "3.4.444.4.3",
+    "5..26.62..5",
+    "..46.1.64..",
+    "524.111.425",
+    "..46.1.64..",
+    "5..26.62..5",
+    "3.4.444.4.3",
+    ".2...2...2.",
+    "3.35.5.53.3"
   ],
   "board": {
-    "columns": 5,
+    "columns": 4,
     "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["green", "coral", "aubergine", "aubergine"] },
-      { "column": 1, "row": 0, "topToBottom": ["coral", "coral", "cobalt", "cobalt"] },
-      { "column": 2, "row": 0, "topToBottom": ["coral", "saffron", "turquoise", "coral", "aubergine", "cobalt", "aubergine"] },
-      { "column": 3, "row": 0, "topToBottom": ["coral", "coral", "cobalt", "aubergine"] },
-      { "column": 4, "row": 0, "topToBottom": ["saffron", "coral", "saffron", "saffron", "cobalt", "aubergine"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["turquoise", "green", "saffron", "turquoise", "cobalt", "cobalt", "aubergine"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["green", "saffron", "aubergine", "aubergine", "aubergine", "cobalt"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["coral", "cobalt", "aubergine"] },
-      { "column": 3.5, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "aubergine"] }
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "coral", "coral", "saffron", "green", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "cobalt", "cobalt", "aubergine", "green", "green", "aubergine"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "coral", "aubergine", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["aubergine", "green"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["turquoise", "coral", "aubergine"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["turquoise", "coral", "coral", "coral", "aubergine", "saffron", "saffron"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["coral", "green", "coral", "saffron"] }
     ]
   },
   "analysis": {
-    "moves": 45,
+    "moves": 33,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.08, "orderedReveal": 0.01 },
-    "estimatedSeconds": 50,
+    "heuristicWinRate": { "classic": 0.13, "orderedReveal": 0.01 },
+    "carefulWinRate": 0.84,
+    "estimatedSeconds": 21,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

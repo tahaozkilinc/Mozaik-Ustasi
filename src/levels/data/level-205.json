@@ -1,0 +1,52 @@
+{
+  "id": "level-205",
+  "number": 205,
+  "title": "Seigaiha: Bamboo Grove",
+  "style": "seigaiha",
+  "difficulty": "hard",
+  "palette": ["cobalt", "saffron", "turquoise", "aubergine", "coral", "green"],
+  "mosaic": [
+    "5555555555555",
+    "5344432344435",
+    "5113111113115",
+    "5214122214125",
+    "5333331333335",
+    "5344411144435",
+    "5113116113115",
+    "5214111114125",
+    "5333331333335",
+    "5344432344435",
+    "5113111113115",
+    "5214122214125",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "cobalt", "aubergine", "turquoise", "aubergine", "coral", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "turquoise", "aubergine", "turquoise", "cobalt", "coral", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["green", "aubergine", "saffron", "cobalt", "coral", "cobalt", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "green", "turquoise", "cobalt", "turquoise", "saffron", "coral"] },
+      { "column": 4, "row": 0, "topToBottom": ["turquoise", "aubergine", "saffron", "cobalt", "aubergine", "coral", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "saffron", "saffron", "cobalt", "turquoise", "coral", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "green", "cobalt", "cobalt", "turquoise", "coral", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "turquoise", "cobalt", "aubergine", "coral", "coral", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "turquoise", "saffron", "aubergine", "aubergine", "coral", "coral"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "turquoise", "cobalt", "cobalt", "coral", "coral", "coral"] },
+      { "column": 0, "row": 2, "topToBottom": ["aubergine", "turquoise", "turquoise", "cobalt", "coral", "saffron", "coral"] },
+      { "column": 1, "row": 2, "topToBottom": ["cobalt", "aubergine", "aubergine", "saffron", "turquoise", "cobalt", "coral"] },
+      { "column": 2, "row": 2, "topToBottom": ["turquoise", "aubergine", "cobalt", "turquoise", "aubergine", "saffron", "coral"] },
+      { "column": 3, "row": 2, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "cobalt", "coral", "coral"] },
+      { "column": 4, "row": 2, "topToBottom": ["coral", "cobalt", "turquoise", "aubergine", "turquoise", "coral", "coral"] }
+    ]
+  },
+  "analysis": {
+    "moves": 105,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.41,
+    "estimatedSeconds": 95,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

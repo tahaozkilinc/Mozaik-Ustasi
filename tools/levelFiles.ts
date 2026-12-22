@@ -38,6 +38,7 @@ ${stacks}
     "moves": ${a.moves},
     "peakBasket": ${a.peakBasket},
     "heuristicWinRate": { "classic": ${a.heuristicWinRate.classic}, "orderedReveal": ${a.heuristicWinRate.orderedReveal} },
+    "carefulWinRate": ${a.carefulWinRate},
     "estimatedSeconds": ${a.estimatedSeconds},
     "verifiedModes": ${list(a.verifiedModes)}
   }

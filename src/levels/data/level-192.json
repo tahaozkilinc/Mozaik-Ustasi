@@ -1,0 +1,52 @@
+{
+  "id": "level-192",
+  "number": 192,
+  "title": "Museum: Talavera Jar",
+  "style": "museum",
+  "difficulty": "normal",
+  "artifact": "talaveraJar",
+  "palette": ["saffron", "cobalt", "turquoise", "coral", "green", "aubergine"],
+  "mosaic": [
+    "......1......",
+    "....22222....",
+    "...2333332...",
+    "....2...2....",
+    "...22.4.22...",
+    "..2..444..2..",
+    ".2.5..4..5.2.",
+    ".255.111.552.",
+    ".2.5..4..5.2.",
+    "..2..444..2..",
+    "...22.4.22...",
+    "....22222....",
+    "...6666666..."
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "green", "turquoise", "cobalt", "cobalt", "cobalt", "aubergine"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "cobalt", "turquoise", "cobalt", "cobalt", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "saffron", "cobalt", "cobalt", "cobalt", "aubergine"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "coral", "coral", "turquoise", "cobalt", "cobalt", "cobalt"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron", "green", "saffron", "cobalt", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "saffron", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt", "green", "cobalt", "aubergine"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "coral", "coral", "cobalt", "green", "cobalt", "aubergine"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "coral", "green", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 4, "row": 1, "topToBottom": ["green", "cobalt", "cobalt", "green", "cobalt"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["coral", "coral", "green", "cobalt", "aubergine", "cobalt", "aubergine"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["coral", "coral", "green", "turquoise", "cobalt", "aubergine"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["turquoise", "coral", "green", "green", "cobalt", "cobalt", "aubergine"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "coral", "cobalt", "turquoise", "cobalt", "green"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.86,
+    "estimatedSeconds": 57,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

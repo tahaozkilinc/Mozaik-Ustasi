@@ -1,0 +1,52 @@
+{
+  "id": "level-225",
+  "number": 225,
+  "title": "Girih: Kufic Brick",
+  "style": "girih",
+  "difficulty": "hard",
+  "palette": ["turquoise", "aubergine", "saffron", "green", "coral", "cobalt"],
+  "mosaic": [
+    "4646464646464",
+    "61...1.1...16",
+    "4.1.1...1.1.4",
+    "6..1..5..1..6",
+    "4.1.1.2.1.1.4",
+    "61...232...16",
+    "4..5233325..4",
+    "61...232...16",
+    "4.1.1.2.1.1.4",
+    "6..1..5..1..6",
+    "4.1.1...1.1.4",
+    "61...1.1...16",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "turquoise", "turquoise", "turquoise", "cobalt", "cobalt", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "turquoise", "turquoise", "turquoise", "green", "turquoise", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "turquoise", "turquoise", "turquoise", "turquoise", "cobalt", "cobalt"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "green", "turquoise", "turquoise", "green", "turquoise", "cobalt"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron", "cobalt", "turquoise", "cobalt", "green", "green", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "aubergine", "cobalt", "turquoise", "turquoise", "green", "cobalt"] },
+      { "column": 1, "row": 1, "topToBottom": ["aubergine", "turquoise", "coral", "green", "turquoise", "cobalt", "green"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "turquoise", "turquoise", "green", "green", "green", "cobalt"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "saffron", "green", "green", "turquoise", "green", "cobalt"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "turquoise", "green", "cobalt", "cobalt", "green", "green"] },
+      { "column": 0, "row": 2, "topToBottom": ["turquoise", "turquoise", "turquoise", "turquoise", "cobalt", "cobalt", "green"] },
+      { "column": 1, "row": 2, "topToBottom": ["coral", "saffron", "coral", "aubergine", "cobalt", "cobalt", "cobalt"] },
+      { "column": 2, "row": 2, "topToBottom": ["turquoise", "turquoise", "green", "cobalt", "cobalt", "green", "cobalt"] },
+      { "column": 3, "row": 2, "topToBottom": ["aubergine", "aubergine", "turquoise", "turquoise", "green", "cobalt", "green"] },
+      { "column": 4, "row": 2, "topToBottom": ["turquoise", "aubergine", "green", "green", "cobalt", "green", "green"] }
+    ]
+  },
+  "analysis": {
+    "moves": 105,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.04, "orderedReveal": 0 },
+    "carefulWinRate": 0.3,
+    "estimatedSeconds": 102,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

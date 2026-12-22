@@ -2,14 +2,15 @@
  * Generates the shipped levels. A level is written only after the solver has found a
  * win in every reveal mode. Candidates must first make perfect play use the basket slots
  * the plan asks for (a board a careful player can clear with two loose tiles at most is
- * not a puzzle), then the casual-player win rate decides how close they are to the band.
+ * not a puzzle), then the careful player's win rate decides how close they are to the band.
  *
  *   npm run levels:generate            all levels
  *   npm run levels:generate -- 7 12    only levels 7 and 12
  */
-import { analyzeLevel, measureWinRate } from '../src/core/generation/analyze';
+import { analyzeLevel } from '../src/core/generation/analyze';
 import { generateCandidate } from '../src/core/generation/generateLevel';
 import { prepareLevel } from '../src/core/level';
+import { carefulWinRate } from '../src/core/players';
 import { solveLevel } from '../src/core/solver';
 import type { LevelDefinition } from '../src/core/level';
 import { writeLevel } from './levelFiles';
@@ -20,7 +21,9 @@ const GOOD_ENOUGH = 3;
 /** Long levels sink the casual model below any band; past this many pressured boards, stop. */
 const PRESSURED_ENOUGH = 10;
 const PEAK_PROBE_BUDGET = 400_000;
-const QUICK_PLAYOUTS = 120;
+/** Candidates probed after the fact when none was close enough to the band to be probed. */
+const LATE_PROBES = 60;
+const QUICK_PLAYOUTS = 160;
 const FINAL_PLAYOUTS = 600;
 const NODE_BUDGET = 400_000;
 const SEED_STRIDE = 7919;
@@ -64,7 +67,7 @@ function generate(number: number): LevelDefinition {
     } catch {
       continue;
     }
-    const winRate = measureWinRate(candidate, QUICK_PLAYOUTS, seed).classic;
+    const winRate = carefulWinRate(prepareLevel(candidate), QUICK_PLAYOUTS, seed);
     const distance = distanceToBand(winRate, winRateBand);
     // The solver probe is the slow part; candidates far outside the band skip it.
     const shortfall = distance > 0.15 ? minPeak : peakShortfall(candidate, minPeak);
@@ -72,6 +75,16 @@ function generate(number: number): LevelDefinition {
     const pressured = scored.filter((s) => s.shortfall === 0);
     if (pressured.filter((s) => s.distance === 0).length >= GOOD_ENOUGH) break;
     if (pressured.length >= PRESSURED_ENOUGH) break;
+  }
+  // No board passed the probe because every one was far from the band, so none was probed.
+  // Probe the closest ones now: pressure in the basket matters more than the exact band.
+  if (!scored.some((s) => s.shortfall === 0)) {
+    const closest = [...scored].sort((a, b) => a.distance - b.distance).slice(0, LATE_PROBES);
+    for (const entry of closest) {
+      const index = scored.indexOf(entry);
+      scored[index] = { ...entry, shortfall: peakShortfall(entry.candidate, minPeak) };
+      if (scored.filter((s) => s.shortfall === 0).length >= GOOD_ENOUGH) break;
+    }
   }
   scored.sort((a, b) => a.shortfall - b.shortfall || a.distance - b.distance);
 
@@ -91,7 +104,7 @@ const requested = process.argv.slice(2).map(Number).filter(Number.isInteger);
 const numbers =
   requested.length > 0 ? requested : Array.from({ length: LEVEL_TOTAL }, (_, i) => i + 1);
 
-console.log('level  tier    style   tiles stacks peak  win(c)  win(o)  secs');
+console.log('level     tier    style     tiles stacks peak careful casual secs');
 for (const number of numbers) {
   const level = generate(number);
   writeLevel(level);
@@ -100,12 +113,12 @@ for (const number of numbers) {
     [
       level.id.padEnd(6),
       level.difficulty.padEnd(7),
-      level.style.padEnd(7),
+      level.style.padEnd(9),
       String(a.moves).padStart(5),
       String(level.board.stacks.length).padStart(6),
       String(a.peakBasket).padStart(4),
-      a.heuristicWinRate.classic.toFixed(2).padStart(7),
-      a.heuristicWinRate.orderedReveal.toFixed(2).padStart(7),
+      a.carefulWinRate.toFixed(2).padStart(7),
+      a.heuristicWinRate.classic.toFixed(2).padStart(6),
       String(a.estimatedSeconds).padStart(5),
     ].join(' '),
   );

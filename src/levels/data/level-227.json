@@ -1,0 +1,50 @@
+{
+  "id": "level-227",
+  "number": 227,
+  "title": "Girih: Star and Cross",
+  "style": "girih",
+  "difficulty": "normal",
+  "palette": ["cobalt", "turquoise", "saffron", "green", "coral", "aubergine"],
+  "mosaic": [
+    "4646464646464",
+    "61...1.1...16",
+    "4.1.1...1.1.4",
+    "6..1..5..1..6",
+    "4.1.1.2.1.1.4",
+    "61...232...16",
+    "4..5233325..4",
+    "61...232...16",
+    "4.1.1.2.1.1.4",
+    "6..1..5..1..6",
+    "4.1.1...1.1.4",
+    "61...1.1...16",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "green", "aubergine", "green"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["turquoise", "cobalt", "coral", "aubergine", "green", "aubergine", "green"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["turquoise", "saffron", "cobalt", "green", "green", "green", "aubergine"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["turquoise", "turquoise", "cobalt", "aubergine", "green", "green", "aubergine"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "cobalt", "cobalt", "green", "cobalt", "aubergine", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt", "aubergine", "aubergine", "green"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt", "aubergine", "green", "green"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "cobalt", "cobalt", "cobalt", "aubergine", "aubergine", "green"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "cobalt", "aubergine", "green"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["turquoise", "green", "saffron", "cobalt", "aubergine", "aubergine", "aubergine"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "green", "cobalt", "cobalt", "cobalt", "aubergine", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["turquoise", "coral", "cobalt", "aubergine", "green", "cobalt", "aubergine"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["turquoise", "saffron", "turquoise", "aubergine", "aubergine", "green"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.06, "orderedReveal": 0 },
+    "carefulWinRate": 0.62,
+    "estimatedSeconds": 70,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

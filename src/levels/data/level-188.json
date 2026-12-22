@@ -1,0 +1,51 @@
+{
+  "id": "level-188",
+  "number": 188,
+  "title": "Talavera: Courtyard Pot II",
+  "style": "talavera",
+  "difficulty": "normal",
+  "palette": ["coral", "saffron", "cobalt", "green", "turquoise", "aubergine"],
+  "mosaic": [
+    "5555555555555",
+    "56545.5.54565",
+    "556.......655",
+    "54..32.23..45",
+    "55..32.23..55",
+    "5..3..1..3..5",
+    "5533311122255",
+    "5..2..1..2..5",
+    "55..23.32..55",
+    "54..23.32..45",
+    "556.......655",
+    "56545.5.54565",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "turquoise", "turquoise", "aubergine", "cobalt", "turquoise", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "coral", "green", "turquoise", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "saffron", "green", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "turquoise", "green", "green", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["coral", "cobalt", "saffron", "green", "cobalt", "turquoise", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "cobalt", "aubergine", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["turquoise", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "saffron", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "saffron", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["saffron", "turquoise", "cobalt", "aubergine", "turquoise", "turquoise"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["cobalt", "turquoise", "green", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "saffron", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["coral", "saffron", "coral", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "turquoise", "turquoise", "turquoise", "aubergine", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.02, "orderedReveal": 0 },
+    "carefulWinRate": 0.77,
+    "estimatedSeconds": 62,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

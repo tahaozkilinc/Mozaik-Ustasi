@@ -1,41 +1,41 @@
 {
   "id": "level-011",
   "number": 11,
-  "title": "Kilim: Wolf Track",
+  "title": "Kilim: Burdock",
   "style": "kilim",
-  "difficulty": "easy",
-  "palette": ["coral", "green", "saffron", "turquoise"],
+  "difficulty": "normal",
+  "palette": ["saffron", "aubergine", "coral", "turquoise", "green"],
   "mosaic": [
-    "3.33.3.33.3",
-    "....222....",
-    "3..44.44..3",
-    "3.42.1.24.3",
-    ".24.111.42.",
-    "32.11111.23",
-    ".24.111.42.",
-    "3.42.1.24.3",
-    "3..44.44..3",
-    "....222....",
-    "3.33.3.33.3"
+    "3.35.5.53.3",
+    ".2...2...2.",
+    "3.4.444.4.3",
+    "5..22.22..5",
+    "..42.1.24..",
+    "524.111.425",
+    "..42.1.24..",
+    "5..22.22..5",
+    "3.4.444.4.3",
+    ".2...2...2.",
+    "3.35.5.53.3"
   ],
   "board": {
-    "columns": 4,
+    "columns": 3,
     "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["green", "green"] },
-      { "column": 1, "row": 0, "topToBottom": ["green", "saffron"] },
-      { "column": 2, "row": 0, "topToBottom": ["coral", "turquoise", "green", "saffron", "saffron"] },
-      { "column": 3, "row": 0, "topToBottom": ["turquoise", "saffron"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["turquoise", "green", "green"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["coral", "coral", "saffron"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["turquoise", "turquoise", "turquoise", "saffron"] }
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "turquoise", "turquoise", "green", "aubergine"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "saffron", "aubergine", "green", "coral", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "aubergine"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "aubergine", "aubergine", "turquoise", "turquoise", "coral", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "turquoise", "aubergine", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "aubergine", "turquoise", "coral", "green", "coral"] }
     ]
   },
   "analysis": {
-    "moves": 21,
-    "peakBasket": 3,
-    "heuristicWinRate": { "classic": 0.76, "orderedReveal": 0.77 },
-    "estimatedSeconds": 15,
+    "moves": 30,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.21, "orderedReveal": 0.03 },
+    "carefulWinRate": 0.95,
+    "estimatedSeconds": 17,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

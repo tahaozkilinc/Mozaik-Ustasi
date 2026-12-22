@@ -1,0 +1,52 @@
+{
+  "id": "level-201",
+  "number": 201,
+  "title": "Seigaiha: Koi Pond",
+  "style": "seigaiha",
+  "difficulty": "hard",
+  "palette": ["cobalt", "coral", "green", "aubergine", "saffron", "turquoise"],
+  "mosaic": [
+    "5555555555555",
+    "5344432344435",
+    "5113111113115",
+    "5214122214125",
+    "5333311133335",
+    "5344116114435",
+    "5113166613115",
+    "5214116114125",
+    "5333311133335",
+    "5344432344435",
+    "5113111113115",
+    "5214122214125",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "green", "coral", "cobalt", "saffron", "saffron", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "cobalt", "saffron", "green", "aubergine", "saffron", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "coral", "cobalt", "saffron", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["green", "green", "green", "coral", "aubergine", "saffron", "saffron"] },
+      { "column": 4, "row": 0, "topToBottom": ["cobalt", "coral", "aubergine", "cobalt", "saffron", "saffron", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "cobalt", "cobalt", "cobalt", "saffron", "saffron", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "green", "saffron", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "aubergine", "green", "coral", "aubergine", "green", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["aubergine", "cobalt", "aubergine", "aubergine", "aubergine", "cobalt", "saffron"] },
+      { "column": 4, "row": 1, "topToBottom": ["green", "cobalt", "cobalt", "green", "cobalt", "cobalt", "saffron"] },
+      { "column": 0, "row": 2, "topToBottom": ["saffron", "turquoise", "aubergine", "green", "coral", "saffron", "saffron"] },
+      { "column": 1, "row": 2, "topToBottom": ["aubergine", "green", "cobalt", "green", "green", "saffron", "saffron"] },
+      { "column": 2, "row": 2, "topToBottom": ["cobalt", "aubergine", "green", "green", "coral", "coral", "saffron"] },
+      { "column": 3, "row": 2, "topToBottom": ["cobalt", "cobalt", "aubergine", "green", "cobalt", "aubergine", "saffron"] },
+      { "column": 4, "row": 2, "topToBottom": ["green", "green", "cobalt", "saffron", "saffron", "aubergine", "saffron"] }
+    ]
+  },
+  "analysis": {
+    "moves": 105,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.46,
+    "estimatedSeconds": 92,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

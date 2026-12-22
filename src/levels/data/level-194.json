@@ -1,0 +1,51 @@
+{
+  "id": "level-194",
+  "number": 194,
+  "title": "Seigaiha: Small Waves II",
+  "style": "seigaiha",
+  "difficulty": "normal",
+  "palette": ["cobalt", "coral", "turquoise", "green", "saffron", "aubergine"],
+  "mosaic": [
+    "5555555555555",
+    "5344432344435",
+    "5113111113115",
+    "5214122214125",
+    "5333311133335",
+    "5344116114435",
+    "5113166613115",
+    "5214116114125",
+    "5333311133335",
+    "5344432344435",
+    "5113111113115",
+    "5214122214125",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "green", "turquoise", "cobalt", "saffron", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "turquoise", "cobalt", "cobalt", "turquoise", "cobalt", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "saffron", "saffron", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["green", "aubergine", "cobalt", "cobalt", "cobalt", "saffron"] },
+      { "column": 4, "row": 0, "topToBottom": ["turquoise", "coral", "turquoise", "turquoise", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["aubergine", "green", "coral", "green", "turquoise", "green", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["coral", "cobalt", "turquoise", "cobalt", "saffron", "saffron", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "saffron", "cobalt", "turquoise", "cobalt", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "cobalt", "coral", "saffron", "coral", "saffron"] },
+      { "column": 4, "row": 1, "topToBottom": ["aubergine", "cobalt", "turquoise", "turquoise", "cobalt", "saffron", "saffron"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["coral", "turquoise", "turquoise", "turquoise", "green", "saffron", "saffron"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["cobalt", "green", "green", "saffron", "turquoise", "saffron"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["green", "green", "cobalt", "green", "saffron", "saffron", "saffron"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "turquoise", "green", "cobalt", "turquoise", "saffron", "saffron"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.65,
+    "estimatedSeconds": 68,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

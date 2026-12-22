@@ -18,29 +18,52 @@ export const CITY_IDS = [
 export type CityId = (typeof CITY_IDS)[number];
 
 export const PIECES_PER_CITY = 12;
+/** Each stone piece takes two mosaics: the first lays its foundation, the second finishes it. */
+export const LEVELS_PER_PIECE = 2;
+export const LEVELS_PER_CITY = PIECES_PER_CITY * LEVELS_PER_PIECE;
 
 export interface CityProgress {
   readonly city: CityId;
   readonly firstLevel: number;
-  /** One stone piece per completed mosaic, in level order within the city. */
+  /** Finished stone pieces, in level order within the city. */
   readonly pieces: readonly boolean[];
+  /** Pieces whose foundation is laid (their first mosaic is done); finished ones included. */
+  readonly started: readonly boolean[];
 }
 
-export function cityOfLevel(levelNumber: number): { city: CityId; piece: number } | null {
-  const index = Math.floor((levelNumber - 1) / PIECES_PER_CITY);
+export interface LevelPlace {
+  readonly city: CityId;
+  readonly piece: number;
+  /** 0: this mosaic lays the piece's foundation; 1: it finishes the piece. */
+  readonly step: number;
+}
+
+export function cityOfLevel(levelNumber: number): LevelPlace | null {
+  const index = Math.floor((levelNumber - 1) / LEVELS_PER_CITY);
   const city = CITY_IDS[index];
   if (!city || levelNumber < 1) return null;
-  return { city, piece: (levelNumber - 1) % PIECES_PER_CITY };
+  const inCity = (levelNumber - 1) % LEVELS_PER_CITY;
+  return {
+    city,
+    piece: Math.floor(inCity / LEVELS_PER_PIECE),
+    step: inCity % LEVELS_PER_PIECE,
+  };
 }
 
 export function cityProgress(completedLevels: readonly number[]): CityProgress[] {
   const done = new Set(completedLevels);
   return CITY_IDS.map((city, index) => {
-    const firstLevel = index * PIECES_PER_CITY + 1;
+    const firstLevel = index * LEVELS_PER_CITY + 1;
+    const first = (piece: number): number => firstLevel + piece * LEVELS_PER_PIECE;
     return {
       city,
       firstLevel,
-      pieces: Array.from({ length: PIECES_PER_CITY }, (_, piece) => done.has(firstLevel + piece)),
+      pieces: Array.from({ length: PIECES_PER_CITY }, (_, piece) =>
+        Array.from({ length: LEVELS_PER_PIECE }, (__, step) => first(piece) + step).every((n) =>
+          done.has(n),
+        ),
+      ),
+      started: Array.from({ length: PIECES_PER_CITY }, (_, piece) => done.has(first(piece))),
     };
   });
 }

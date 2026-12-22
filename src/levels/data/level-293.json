@@ -1,0 +1,45 @@
+{
+  "id": "level-293",
+  "number": 293,
+  "title": "Faience: Winged Sun",
+  "style": "faience",
+  "difficulty": "easy",
+  "palette": ["saffron", "cobalt", "turquoise", "coral"],
+  "mosaic": [
+    "1111111111111",
+    "1444244424441",
+    "1...2...2...1",
+    "12..22..22..1",
+    "1444244424441",
+    "1232324232321",
+    "1232344432321",
+    "1232324232321",
+    "1444244424441",
+    "12..22..22..1",
+    "1...2...2...1",
+    "1444244424441",
+    "1111111111111"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "turquoise", "cobalt", "coral", "saffron", "saffron", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "coral", "cobalt", "saffron", "coral", "saffron", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "turquoise", "coral", "saffron", "saffron", "coral", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "cobalt", "saffron", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "coral", "saffron", "coral", "coral", "coral", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "saffron", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "coral", "saffron", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "coral", "cobalt", "saffron"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.64, "orderedReveal": 0.41 },
+    "carefulWinRate": 0.88,
+    "estimatedSeconds": 30,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

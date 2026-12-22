@@ -1,7 +1,7 @@
 {
   "id": "level-003",
   "number": 3,
-  "title": "Kilim: Running Water",
+  "title": "Kilim: Ram Horn",
   "style": "kilim",
   "difficulty": "normal",
   "palette": ["coral", "aubergine", "saffron", "turquoise"],
@@ -37,7 +37,8 @@
     "moves": 27,
     "peakBasket": 3,
     "heuristicWinRate": { "classic": 0.64, "orderedReveal": 0.53 },
-    "estimatedSeconds": 21,
+    "carefulWinRate": 1,
+    "estimatedSeconds": 15,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

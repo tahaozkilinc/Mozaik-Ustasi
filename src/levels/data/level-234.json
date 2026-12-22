@@ -1,0 +1,52 @@
+{
+  "id": "level-234",
+  "number": 234,
+  "title": "Girih: Muqarnas II",
+  "style": "girih",
+  "difficulty": "hard",
+  "palette": ["cobalt", "turquoise", "saffron", "green", "coral", "aubergine"],
+  "mosaic": [
+    "4646464646464",
+    "61...1.1...16",
+    "4.1.1...1.1.4",
+    "6..1..5..1..6",
+    "4.1.1.2.1.1.4",
+    "61...232...16",
+    "4..5233325..4",
+    "61...232...16",
+    "4.1.1.2.1.1.4",
+    "6..1..5..1..6",
+    "4.1.1...1.1.4",
+    "61...1.1...16",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "green", "aubergine", "green", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "saffron", "turquoise", "cobalt", "aubergine", "aubergine", "aubergine"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "cobalt", "cobalt", "aubergine", "green", "green", "aubergine"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "cobalt", "cobalt", "aubergine", "green", "green", "aubergine"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron", "turquoise", "cobalt", "aubergine", "green", "green", "green"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "saffron", "green", "coral", "cobalt", "cobalt", "aubergine"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "aubergine", "cobalt", "aubergine", "aubergine"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "aubergine", "aubergine", "aubergine"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "cobalt", "turquoise", "cobalt", "green", "green", "green"] },
+      { "column": 4, "row": 1, "topToBottom": ["turquoise", "cobalt", "cobalt", "aubergine", "cobalt", "aubergine", "green"] },
+      { "column": 0, "row": 2, "topToBottom": ["saffron", "cobalt", "green", "aubergine", "green", "green", "aubergine"] },
+      { "column": 1, "row": 2, "topToBottom": ["turquoise", "cobalt", "green", "cobalt", "cobalt", "green", "green"] },
+      { "column": 2, "row": 2, "topToBottom": ["cobalt", "cobalt", "aubergine", "green", "aubergine", "green", "aubergine"] },
+      { "column": 3, "row": 2, "topToBottom": ["turquoise", "turquoise", "cobalt", "green", "aubergine", "aubergine", "aubergine"] },
+      { "column": 4, "row": 2, "topToBottom": ["saffron", "coral", "cobalt", "cobalt", "green", "green", "aubergine"] }
+    ]
+  },
+  "analysis": {
+    "moves": 105,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.35,
+    "estimatedSeconds": 99,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

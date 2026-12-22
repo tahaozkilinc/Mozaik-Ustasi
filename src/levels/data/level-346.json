@@ -1,0 +1,44 @@
+{
+  "id": "level-346",
+  "number": 346,
+  "title": "Tocapu: Andes Terrace II",
+  "style": "tocapu",
+  "difficulty": "easy",
+  "palette": ["coral", "saffron", "aubergine", "green"],
+  "mosaic": [
+    "2424242424242",
+    "41...131...14",
+    "2.1.1.2.1.1.2",
+    "4..1..3..1..4",
+    "2.1.1.2.1.1.2",
+    "41...131...14",
+    "2323232323232",
+    "41...131...14",
+    "2.1.1.2.1.1.2",
+    "4..1..3..1..4",
+    "2.1.1.2.1.1.2",
+    "41...131...14",
+    "2424242424242"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "coral", "coral", "coral", "green", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "coral", "saffron", "coral", "green", "saffron", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "coral", "green", "coral", "coral", "saffron", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "aubergine", "coral", "coral", "saffron", "saffron", "saffron"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["coral", "aubergine", "coral", "green", "green", "green", "saffron"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["saffron", "aubergine", "coral", "coral", "saffron", "green", "saffron"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["aubergine", "coral", "saffron", "saffron", "green", "green", "green"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.6, "orderedReveal": 0.54 },
+    "carefulWinRate": 0.95,
+    "estimatedSeconds": 28,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

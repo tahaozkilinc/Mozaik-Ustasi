@@ -1,0 +1,51 @@
+{
+  "id": "level-216",
+  "number": 216,
+  "title": "Museum: Folding Fan",
+  "style": "museum",
+  "difficulty": "normal",
+  "artifact": "fan",
+  "palette": ["aubergine", "cobalt", "turquoise", "coral", "saffron", "green"],
+  "mosaic": [
+    ".............",
+    "...1111111...",
+    ".11232323211.",
+    "1232323232321",
+    "1222444442221",
+    ".15544444551.",
+    "..155444551..",
+    "...1555551...",
+    "....16161....",
+    ".....161.....",
+    "......1......",
+    ".....515.....",
+    "............."
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "coral", "aubergine", "turquoise", "turquoise", "aubergine", "aubergine"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "coral", "coral", "aubergine", "aubergine", "turquoise", "aubergine"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "green", "cobalt", "cobalt", "aubergine", "cobalt", "aubergine"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "green", "coral", "cobalt", "turquoise", "cobalt", "aubergine"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron", "turquoise", "saffron", "aubergine", "cobalt", "cobalt", "aubergine"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["aubergine", "aubergine", "saffron", "cobalt", "saffron", "aubergine", "aubergine"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["cobalt", "saffron", "turquoise", "cobalt", "aubergine", "aubergine", "aubergine"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["turquoise", "coral", "coral", "saffron", "coral", "aubergine", "cobalt"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["coral", "coral", "cobalt", "aubergine", "cobalt", "cobalt", "aubergine"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["coral", "saffron", "saffron", "cobalt", "turquoise", "cobalt", "aubergine"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "saffron", "turquoise", "cobalt", "aubergine", "aubergine", "aubergine"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["coral", "saffron", "saffron", "saffron", "cobalt", "aubergine"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["coral", "saffron", "green", "aubergine", "aubergine", "aubergine", "aubergine"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.75,
+    "estimatedSeconds": 63,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "level-245",
+  "number": 245,
+  "title": "Delft: Windmill Sail",
+  "style": "delft",
+  "difficulty": "easy",
+  "palette": ["turquoise", "cobalt", "saffron", "aubergine"],
+  "mosaic": [
+    "1111111111111",
+    "122.......221",
+    "12..22222..21",
+    "1..22...22..1",
+    "1.22..3..22.1",
+    "1.2...4...2.1",
+    "1.2.34443.2.1",
+    "1.2...4...2.1",
+    "1.22..3..22.1",
+    "1..22...22..1",
+    "12..22222..21",
+    "122.......221",
+    "1111111111111"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "cobalt", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "saffron", "cobalt", "cobalt", "cobalt", "turquoise", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "cobalt", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["cobalt", "turquoise", "cobalt", "cobalt", "turquoise", "cobalt", "turquoise"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["aubergine", "saffron", "cobalt", "cobalt", "cobalt", "turquoise", "turquoise"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["cobalt", "turquoise", "cobalt", "turquoise"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["aubergine", "cobalt", "cobalt", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["aubergine", "cobalt", "cobalt", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.79, "orderedReveal": 0.66 },
+    "carefulWinRate": 1,
+    "estimatedSeconds": 26,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

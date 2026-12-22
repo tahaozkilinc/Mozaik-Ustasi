@@ -156,6 +156,7 @@ export function generateCandidate(plan: LevelPlan, seed: number): LevelDefinitio
       moves: sequence.length,
       peakBasket: 0,
       heuristicWinRate: { classic: 0, orderedReveal: 0 },
+      carefulWinRate: 0,
       estimatedSeconds: 0,
       verifiedModes: [],
     },

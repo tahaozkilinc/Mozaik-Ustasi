@@ -49,6 +49,8 @@ export interface LevelAnalysis {
   /** Lowest basket fill (at the moment a tile lands) the solver could keep to. */
   readonly peakBasket: number;
   readonly heuristicWinRate: { readonly classic: number; readonly orderedReveal: number };
+  /** First-try win rate of the attentive player model (classic mode, no boosters). */
+  readonly carefulWinRate: number;
   readonly estimatedSeconds: number;
   readonly verifiedModes: readonly RevealMode[];
 }
@@ -68,8 +70,8 @@ export interface LevelDefinition {
   readonly analysis: LevelAnalysis;
 }
 
-/** From Samarkand on, only the top tile of each stack shows; those below lie face down. */
-export const VEILED_FROM_LEVEL = 109;
+/** From Samarkand (the tenth city) on, only the top tile of each stack shows. */
+export const VEILED_FROM_LEVEL = 217;
 
 export function isVeiled(definition: LevelDefinition): boolean {
   return definition.number >= VEILED_FROM_LEVEL;

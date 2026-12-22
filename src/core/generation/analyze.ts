@@ -1,4 +1,5 @@
 import { estimateSeconds, estimateWinRate } from '../analysis';
+import { carefulWinRate } from '../players';
 import { prepareLevel, REVEAL_MODES, type LevelAnalysis, type LevelDefinition } from '../level';
 import { createRng } from '../rng';
 import { findMinimumPeak, solveLevel } from '../solver';
@@ -39,6 +40,7 @@ export function analyzeLevel(
   }
   const best = findMinimumPeak(level, 'classic', undefined, options.nodeBudget);
   const winRate = measureWinRate(definition, options.playouts, options.seed);
+  const careful = carefulWinRate(level, options.playouts, options.seed);
   return {
     moves: best.moves.length,
     peakBasket: best.peak,
@@ -46,7 +48,8 @@ export function analyzeLevel(
       classic: round2(winRate.classic),
       orderedReveal: round2(winRate.orderedReveal),
     },
-    estimatedSeconds: estimateSeconds(best.moves.length, winRate.classic),
+    carefulWinRate: round2(careful),
+    estimatedSeconds: estimateSeconds(best.moves.length, careful),
     verifiedModes: [...REVEAL_MODES],
   };
 }

@@ -1,0 +1,50 @@
+{
+  "id": "level-358",
+  "number": 358,
+  "title": "Tocapu: Moon Temple II",
+  "style": "tocapu",
+  "difficulty": "normal",
+  "palette": ["coral", "turquoise", "aubergine", "green", "cobalt", "saffron"],
+  "mosaic": [
+    "2424242424242",
+    "46.5.535.5.64",
+    "2.1.1.2.1.1.2",
+    "45.6.535.6.54",
+    "2.1.1.2.1.1.2",
+    "45.5.636.5.54",
+    "2323232323232",
+    "45.5.636.5.54",
+    "2.1.1.2.1.1.2",
+    "45.6.535.6.54",
+    "2.1.1.2.1.1.2",
+    "46.5.535.5.64",
+    "2424242424242"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "cobalt", "coral", "aubergine", "green", "green", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise", "coral", "green", "coral", "saffron", "cobalt", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "cobalt", "saffron", "coral", "cobalt", "turquoise", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "turquoise", "cobalt", "green", "turquoise", "green"] },
+      { "column": 4, "row": 0, "topToBottom": ["aubergine", "aubergine", "cobalt", "saffron", "cobalt", "green", "green"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["aubergine", "coral", "saffron", "turquoise", "turquoise", "turquoise", "green"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["cobalt", "aubergine", "cobalt", "turquoise", "coral", "green", "green"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["turquoise", "turquoise", "turquoise", "green", "turquoise", "saffron", "green"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["cobalt", "aubergine", "turquoise", "cobalt", "cobalt", "saffron", "turquoise"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "turquoise", "coral", "cobalt", "turquoise", "turquoise", "green"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["cobalt", "aubergine", "aubergine", "green", "cobalt", "coral", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["coral", "turquoise", "cobalt", "green", "green", "turquoise", "turquoise"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["coral", "saffron", "cobalt", "coral", "cobalt", "turquoise", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.5,
+    "estimatedSeconds": 77,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

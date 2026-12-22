@@ -1,0 +1,45 @@
+{
+  "id": "level-317",
+  "number": 317,
+  "title": "Carpet: Shah Abbasi",
+  "style": "carpet",
+  "difficulty": "easy",
+  "palette": ["coral", "aubergine", "saffron", "cobalt"],
+  "mosaic": [
+    "2222222222222",
+    "21.1.1.1.1.12",
+    "2.2..222..2.2",
+    "21..2.2.2..12",
+    "2..2..3..2..2",
+    "212..343..212",
+    "2...34443...2",
+    "212..343..212",
+    "2..2..3..2..2",
+    "21..2.2.2..12",
+    "2.2..222..2.2",
+    "21.1.1.1.1.12",
+    "2222222222222"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "aubergine", "aubergine", "coral", "aubergine"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "aubergine", "coral", "aubergine", "aubergine"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "coral", "aubergine", "aubergine", "aubergine", "aubergine"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "aubergine", "saffron", "coral", "aubergine", "aubergine", "aubergine"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "aubergine", "coral", "aubergine", "aubergine", "aubergine", "aubergine"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "aubergine", "coral", "aubergine", "aubergine", "aubergine", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "coral", "aubergine", "aubergine"] },
+      { "column": 3, "row": 1, "topToBottom": ["aubergine", "aubergine", "coral", "aubergine", "aubergine", "aubergine", "aubergine"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.54, "orderedReveal": 0.59 },
+    "carefulWinRate": 1,
+    "estimatedSeconds": 26,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

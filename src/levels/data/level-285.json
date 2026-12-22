@@ -1,0 +1,50 @@
+{
+  "id": "level-285",
+  "number": 285,
+  "title": "Jaali: Kite Festival",
+  "style": "jaali",
+  "difficulty": "normal",
+  "palette": ["coral", "turquoise", "green", "saffron", "cobalt", "aubergine"],
+  "mosaic": [
+    "4646464646464",
+    "63.........36",
+    "4.....2.....4",
+    "6....222....6",
+    "43..21.12..34",
+    "6..211.112..6",
+    "4..1..1..1..4",
+    "63..11.11..36",
+    "4...11.11...4",
+    "6..1..1..1..6",
+    "4555555555554",
+    "6555555555556",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["coral", "coral", "coral", "aubergine", "cobalt", "saffron", "saffron"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["cobalt", "coral", "green", "green", "saffron", "saffron", "saffron"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["green", "saffron", "cobalt", "aubergine", "aubergine", "saffron"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["coral", "coral", "cobalt", "cobalt", "saffron", "aubergine", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["turquoise", "cobalt", "saffron", "saffron", "aubergine", "aubergine", "aubergine"] },
+      { "column": 1, "row": 1, "topToBottom": ["coral", "turquoise", "coral", "cobalt", "aubergine", "aubergine", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "turquoise", "coral", "cobalt", "aubergine", "saffron", "aubergine"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "turquoise", "cobalt", "saffron", "green", "cobalt", "aubergine"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "coral", "cobalt", "saffron", "aubergine", "cobalt", "aubergine"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["coral", "coral", "aubergine", "saffron", "green", "aubergine", "saffron"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["coral", "coral", "turquoise", "aubergine", "aubergine", "saffron", "saffron"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["coral", "coral", "turquoise", "cobalt", "aubergine", "saffron", "aubergine"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["aubergine", "cobalt", "cobalt", "cobalt", "cobalt", "green", "saffron"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.63,
+    "estimatedSeconds": 70,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

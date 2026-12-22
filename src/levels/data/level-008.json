@@ -1,40 +1,41 @@
 {
   "id": "level-008",
   "number": 8,
-  "title": "Kilim: Loom Border",
+  "title": "Kilim: Eye Medallion II",
   "style": "kilim",
   "difficulty": "normal",
-  "palette": ["coral", "aubergine", "saffron", "turquoise", "green"],
+  "palette": ["green", "aubergine", "saffron", "turquoise", "coral"],
   "mosaic": [
     "3.35.5.53.3",
-    ".....2.....",
-    "3...444...3",
-    "5..22.22..5",
-    "..42.1.24..",
-    "524.111.425",
-    "..42.1.24..",
-    "5..22.22..5",
-    "3...444...3",
-    ".....2.....",
+    ".2..222..2.",
+    "3.444.444.3",
+    "5.42.1.24.5",
+    ".24.111.42.",
+    "52.11111.25",
+    ".24.111.42.",
+    "5.42.1.24.5",
+    "3.444.444.3",
+    ".2..222..2.",
     "3.35.5.53.3"
   ],
   "board": {
     "columns": 3,
     "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["turquoise", "green", "turquoise", "aubergine", "saffron", "saffron"] },
-      { "column": 1, "row": 0, "topToBottom": ["aubergine", "turquoise", "aubergine", "aubergine", "aubergine"] },
-      { "column": 2, "row": 0, "topToBottom": ["coral", "aubergine", "coral", "coral", "green", "green"] },
-      { "column": 0, "row": 1, "topToBottom": ["aubergine", "green", "green", "saffron"] },
-      { "column": 1, "row": 1, "topToBottom": ["saffron", "turquoise", "green"] },
-      { "column": 2, "row": 1, "topToBottom": ["turquoise", "turquoise", "aubergine", "aubergine", "saffron", "saffron"] }
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "turquoise", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "green", "aubergine", "saffron", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "aubergine", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "green", "coral", "aubergine", "coral", "coral", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "green", "turquoise", "aubergine", "turquoise", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "turquoise", "saffron"] }
     ]
   },
   "analysis": {
-    "moves": 30,
+    "moves": 27,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.16, "orderedReveal": 0.01 },
-    "estimatedSeconds": 32,
+    "heuristicWinRate": { "classic": 0.35, "orderedReveal": 0.13 },
+    "carefulWinRate": 0.87,
+    "estimatedSeconds": 17,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

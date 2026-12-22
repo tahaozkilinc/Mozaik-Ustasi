@@ -1,0 +1,51 @@
+{
+  "id": "level-312",
+  "number": 312,
+  "title": "Museum: Pharaoh Mask",
+  "style": "museum",
+  "difficulty": "normal",
+  "artifact": "mask",
+  "palette": ["saffron", "cobalt", "aubergine", "coral", "turquoise", "green"],
+  "mosaic": [
+    "....12121....",
+    "...1211121...",
+    "..121111121..",
+    "..213414312..",
+    ".12111111121.",
+    ".21111411112.",
+    "1211144411121",
+    "2121111111212",
+    "1212555552121",
+    "2125656565212",
+    "1254545454521",
+    ".25656565652.",
+    "...5552555..."
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["coral", "aubergine", "turquoise", "cobalt", "saffron", "saffron", "cobalt"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["saffron", "turquoise", "turquoise", "aubergine", "turquoise", "cobalt", "turquoise"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["turquoise", "coral", "cobalt", "coral", "saffron", "turquoise", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "aubergine", "saffron", "cobalt", "saffron", "green", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "saffron", "saffron", "saffron", "saffron", "saffron", "cobalt"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "green", "saffron", "cobalt", "saffron", "cobalt", "cobalt"] },
+      { "column": 3, "row": 1, "topToBottom": ["green", "saffron", "saffron", "saffron", "coral", "saffron", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["turquoise", "cobalt", "green", "turquoise", "turquoise", "saffron", "cobalt"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["turquoise", "turquoise", "cobalt", "saffron", "saffron", "cobalt", "cobalt"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "saffron", "green", "coral", "cobalt", "turquoise", "saffron"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["turquoise", "saffron", "saffron", "saffron", "saffron", "turquoise", "cobalt"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["green", "saffron", "saffron", "saffron", "cobalt", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.45,
+    "estimatedSeconds": 79,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

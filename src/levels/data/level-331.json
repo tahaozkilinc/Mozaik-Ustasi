@@ -1,0 +1,45 @@
+{
+  "id": "level-331",
+  "number": 331,
+  "title": "Carpet: Prayer Niche",
+  "style": "carpet",
+  "difficulty": "easy",
+  "palette": ["cobalt", "coral", "saffron", "aubergine"],
+  "mosaic": [
+    "2222222222222",
+    "21.1.1.1.1.12",
+    "2.2..222..2.2",
+    "21..2.2.2..12",
+    "2..2..3..2..2",
+    "212..343..212",
+    "2...34443...2",
+    "212..343..212",
+    "2..2..3..2..2",
+    "21..2.2.2..12",
+    "2.2..222..2.2",
+    "21.1.1.1.1.12",
+    "2222222222222"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "coral", "coral", "coral", "coral", "coral", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "coral", "coral", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "saffron", "coral", "cobalt", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "cobalt", "coral", "coral", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["aubergine", "coral", "coral", "cobalt", "coral", "coral", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["aubergine", "saffron", "coral", "cobalt", "coral", "coral", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "coral", "cobalt", "coral", "coral", "cobalt", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["aubergine", "cobalt", "cobalt", "cobalt", "coral", "coral"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.75, "orderedReveal": 0.61 },
+    "carefulWinRate": 0.99,
+    "estimatedSeconds": 27,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

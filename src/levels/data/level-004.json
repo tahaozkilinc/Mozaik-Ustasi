@@ -1,7 +1,7 @@
 {
   "id": "level-004",
   "number": 4,
-  "title": "Kilim: Eye Medallion",
+  "title": "Kilim: Ram Horn II",
   "style": "kilim",
   "difficulty": "normal",
   "palette": ["coral", "aubergine", "saffron", "turquoise"],
@@ -37,7 +37,8 @@
     "moves": 27,
     "peakBasket": 3,
     "heuristicWinRate": { "classic": 0.73, "orderedReveal": 0.17 },
-    "estimatedSeconds": 19,
+    "carefulWinRate": 0.89,
+    "estimatedSeconds": 17,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

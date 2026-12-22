@@ -1,0 +1,45 @@
+{
+  "id": "level-265",
+  "number": 265,
+  "title": "Jaali: Lattice",
+  "style": "jaali",
+  "difficulty": "easy",
+  "palette": ["coral", "turquoise", "green", "saffron"],
+  "mosaic": [
+    "1111111111111",
+    "14.........41",
+    "1.....3.....1",
+    "1....333....1",
+    "14..32.23..41",
+    "1..322.223..1",
+    "1..2..2..2..1",
+    "14..22.22..41",
+    "1...22.22...1",
+    "1..2..2..2..1",
+    "1222222222221",
+    "1222222222221",
+    "1111111111111"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "saffron", "saffron", "turquoise", "turquoise", "coral", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "turquoise", "coral", "coral", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "turquoise", "coral", "coral", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["green", "turquoise", "turquoise", "saffron", "coral", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "green", "turquoise", "turquoise", "turquoise", "coral", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "green", "turquoise", "coral", "coral", "turquoise", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "green", "coral", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "turquoise", "turquoise", "turquoise", "coral", "coral", "coral"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.6, "orderedReveal": 0.27 },
+    "carefulWinRate": 0.92,
+    "estimatedSeconds": 29,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

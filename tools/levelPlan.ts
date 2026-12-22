@@ -1,57 +1,34 @@
 import type { LevelPlan } from '../src/core/generation/generateLevel';
 import { ARTIFACT_OF_CITY, type ArtifactId } from '../src/core/artifacts';
-import type { DifficultyTier, MosaicStyle } from '../src/core/level';
-import { cityOfLevel } from '../src/core/meta';
+import { VEILED_FROM_LEVEL, type DifficultyTier, type MosaicStyle } from '../src/core/level';
+import { cityOfLevel, LEVELS_PER_CITY, LEVELS_PER_PIECE } from '../src/core/meta';
 
-export const LEVEL_TOTAL = 180;
+export const LEVEL_TOTAL = 360;
 
-/** 2-3 normal levels, a hard one, then an easy breather; the last level is a hard finale. */
-const WAVE: readonly DifficultyTier[] = [
-  ...['easy', 'easy', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'hard'],
-  // Samarkand, Delft and Jaipur: fewer breathers, and the lower tiles are veiled.
-  ...['easy', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard'],
-  // Cairo, Isfahan and Cusco keep the veil and the tight bands.
-  ...['easy', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'hard', 'easy'],
-  ...['normal', 'normal', 'normal', 'hard'],
+/**
+ * One city is 24 mosaics. Inside it the pressure rises in small waves: two or three normal
+ * levels, a hard one, then an easy breather, and the city ends on its museum piece.
+ */
+const CITY_WAVE: readonly DifficultyTier[] = [
+  ...['easy', 'normal', 'normal', 'hard'],
+  ...['easy', 'normal', 'normal', 'normal', 'hard'],
+  ...['easy', 'normal', 'normal', 'hard'],
+  ...['easy', 'normal', 'normal', 'normal', 'hard'],
+  ...['easy', 'normal', 'normal', 'normal', 'hard', 'normal'],
 ] as DifficultyTier[];
 
-/** One city per chapter of twelve levels; each city has its own mosaic tradition. */
+/** Troy teaches: a longer run-in before the first hard level. */
+const FIRST_CITY_WAVE: readonly DifficultyTier[] = [
+  ...['easy', 'easy', 'normal', 'normal', 'easy', 'normal', 'normal', 'normal', 'hard'],
+  ...CITY_WAVE.slice(9),
+] as DifficultyTier[];
+
+const WAVE: readonly DifficultyTier[] = Array.from({ length: LEVEL_TOTAL }, (_, i) => {
+  const wave = i < CITY_WAVE.length ? FIRST_CITY_WAVE : CITY_WAVE;
+  return wave[i % CITY_WAVE.length] as DifficultyTier;
+});
+
+/** One city per chapter of 24 levels; each city has its own mosaic tradition. */
 const CHAPTER_STYLES: readonly MosaicStyle[] = [
   'kilim',
   'roman',
@@ -69,7 +46,7 @@ const CHAPTER_STYLES: readonly MosaicStyle[] = [
   'carpet',
   'tocapu',
 ];
-const LEVELS_PER_CHAPTER = 12;
+const LEVELS_PER_CHAPTER = LEVELS_PER_CITY;
 
 const MOTIF_NAMES: Record<MosaicStyle, readonly string[]> = {
   kilim: [
@@ -287,7 +264,7 @@ const MOTIF_NAMES: Record<MosaicStyle, readonly string[]> = {
 
 export interface PlannedLevel {
   readonly plan: LevelPlan;
-  /** Accepted range of the casual-player win rate in classic mode. */
+  /** Accepted range of the careful player's first-try win rate in classic mode. */
   readonly winRateBand: readonly [number, number];
   /**
    * Fewest basket slots perfect play must use at its tightest moment. At 3 a careful
@@ -296,49 +273,49 @@ export interface PlannedLevel {
   readonly minPeak: number;
 }
 
-const WIN_RATE_BANDS: Record<DifficultyTier, readonly [number, number]> = {
-  easy: [0.45, 0.9],
-  normal: [0.06, 0.35],
-  hard: [0.01, 0.12],
-};
+type Bands = Record<DifficultyTier, readonly [number, number]>;
 
-/** Between the tutorial and the full curve, so the step up is spread over a chapter. */
-const RAMP_LEVEL_BANDS: Record<DifficultyTier, readonly [number, number]> = {
-  easy: [0.55, 0.95],
-  normal: [0.15, 0.5],
-  hard: [0.05, 0.25],
-};
+/**
+ * Targets for the careful player's first try. A real player also has boosters and a
+ * "continue", so a hard level at 0.3 is a level most people finish on the second or third
+ * go, which is what makes a win feel earned without the game feeling unfair.
+ */
+const TUTORIAL_BANDS: Bands = { easy: [0.97, 1], normal: [0.88, 1], hard: [0.6, 0.85] };
+/** Troy, after the tutorial: the first hard levels are a step up, not a wall. */
+const FIRST_CITY_BANDS: Bands = { easy: [0.95, 1], normal: [0.78, 0.95], hard: [0.55, 0.78] };
+const EARLY_BANDS: Bands = { easy: [0.92, 1], normal: [0.72, 0.92], hard: [0.45, 0.68] };
+const MID_BANDS: Bands = { easy: [0.88, 1], normal: [0.58, 0.85], hard: [0.3, 0.52] };
+/** From Samarkand the lower tiles lie face down; the bands still ease a touch. */
+const LATE_BANDS: Bands = { easy: [0.82, 1], normal: [0.5, 0.78], hard: [0.22, 0.45] };
 
-const EARLY_LEVEL_BANDS: Record<DifficultyTier, readonly [number, number]> = {
-  easy: [0.75, 1],
-  normal: [0.45, 0.9],
-  hard: [0.2, 0.5],
-};
+const TUTORIAL_LIMIT = 6;
+const EARLY_LIMIT = 2 * LEVELS_PER_CITY;
+
+function bandsFor(number: number): Bands {
+  if (number <= TUTORIAL_LIMIT) return TUTORIAL_BANDS;
+  if (number <= LEVELS_PER_CITY) return FIRST_CITY_BANDS;
+  if (number <= EARLY_LIMIT) return EARLY_BANDS;
+  return number >= VEILED_FROM_LEVEL ? LATE_BANDS : MID_BANDS;
+}
 
 /** Hard levels differ from normal ones by length and a lower win band, not by peak. */
 const MIN_PEAKS: Record<DifficultyTier, number> = { easy: 3, normal: 4, hard: 4 };
 
-/** The last three cities: tighter bands than the rest, on top of the face-down lower tiles. */
-const SILK_ROAD_FROM = 109;
-const SILK_ROAD_BANDS: Record<DifficultyTier, readonly [number, number]> = {
-  easy: [0.45, 0.85],
-  normal: [0.03, 0.22],
-  hard: [0.005, 0.05],
-};
-
-/** The tutorial stretch keeps the gentle bands, then the ramp eases into the full curve. */
-const EARLY_LEVEL_LIMIT = 6;
-const RAMP_LEVEL_LIMIT = 14;
 /** Basket pressure starts a little after the tutorial, so the step is not felt at once. */
 const PRESSURE_FROM_LEVEL = 9;
 
+/**
+ * The game grew from 180 to 360 levels without getting longer per level: board size,
+ * colours, depth and decoys follow the old curve at half speed.
+ */
+const pace = (number: number): number => Math.ceil(number / LEVELS_PER_PIECE);
+
 function colorsFor(number: number, tier: DifficultyTier): number {
-  const base = number <= 2 ? 3 : number <= 5 ? 4 : number <= 10 ? 5 : 6;
+  const base = number <= 2 ? 3 : number <= 5 ? 4 : number <= 14 ? 5 : 6;
   // Easy levels are breathers: two colours fewer keeps them short and calm.
   return tier === 'easy' ? Math.max(3, base - 2) : base;
 }
 
-/** Length grows slowly: later levels get harder through tighter boards, not more tapping. */
 /** Length stops growing here: the board holds 105 tiles, and longer levels only add tapping. */
 const LENGTH_GROWTH_LIMIT = 72;
 /** 15 stacks of 7 tiles. */
@@ -346,7 +323,8 @@ const MAX_TRIPLES = 35;
 
 function triplesFor(number: number, tier: DifficultyTier): number {
   if (number === 1) return 4;
-  const base = 8 + Math.min(number, LENGTH_GROWTH_LIMIT) * 0.3;
+  if (number === 2) return 6;
+  const base = 8 + Math.min(pace(number), LENGTH_GROWTH_LIMIT) * 0.3;
   if (tier === 'easy') return Math.min(16, Math.round(base * 0.6));
   if (tier === 'hard') return Math.min(MAX_TRIPLES, Math.round(base * 1.25));
   return Math.round(base);
@@ -354,7 +332,7 @@ function triplesFor(number: number, tier: DifficultyTier): number {
 
 function gridSizeFor(number: number, tier: DifficultyTier): number {
   if (number <= 4) return 9;
-  if (tier === 'hard' || number > 16) return 13;
+  if (tier === 'hard' || number > 24) return 13;
   return 11;
 }
 
@@ -386,11 +364,13 @@ function museumFinale(number: number): ArtifactId | undefined {
 export function planLevel(number: number): PlannedLevel {
   const tier = WAVE[number - 1];
   if (!tier) throw new Error(`no plan for level ${number}`);
-  const early = number <= EARLY_LEVEL_LIMIT;
+  const early = number <= TUTORIAL_LIMIT;
   const chapter = Math.floor((number - 1) / LEVELS_PER_CHAPTER);
   const style = CHAPTER_STYLES[chapter] as MosaicStyle;
-  const motif = MOTIF_NAMES[style][(number - 1) % LEVELS_PER_CHAPTER] as string;
+  const place = cityOfLevel(number);
+  const motif = MOTIF_NAMES[style][place?.piece ?? 0] as string;
   const artifact = museumFinale(number);
+  const step = place?.step ? ' II' : '';
   // Fewer, deeper stacks leave fewer good taps on show; decoys fill the basket with strays.
   const depthBase = early ? 2.4 : { easy: 3, normal: 4.6, hard: 5.6 }[tier];
   const decoyBase = early ? 0.1 : { easy: 0.05, normal: 0.4, hard: 0.6 }[tier];
@@ -400,23 +380,17 @@ export function planLevel(number: number): PlannedLevel {
       number,
       title: artifact
         ? `Museum: ${ARTIFACT_TITLES[artifact]}`
-        : `${style[0]?.toUpperCase()}${style.slice(1)}: ${motif}`,
+        : `${style[0]?.toUpperCase()}${style.slice(1)}: ${motif}${step}`,
       style: artifact ? 'museum' : style,
       difficulty: tier,
       gridSize: artifact ? 13 : gridSizeFor(number, tier),
       colors: colorsFor(number, tier),
       triples: triplesFor(number, tier),
-      averageDepth: depthBase + number * 0.02,
-      decoyRate: tier === 'easy' ? decoyBase : Math.min(0.85, decoyBase + number * 0.004),
+      averageDepth: depthBase + pace(number) * 0.02,
+      decoyRate: tier === 'easy' ? decoyBase : Math.min(0.85, decoyBase + pace(number) * 0.004),
       ...(artifact ? { artifact } : {}),
     },
-    winRateBand: early
-      ? EARLY_LEVEL_BANDS[tier]
-      : number <= RAMP_LEVEL_LIMIT
-        ? RAMP_LEVEL_BANDS[tier]
-        : number >= SILK_ROAD_FROM
-          ? SILK_ROAD_BANDS[tier]
-          : WIN_RATE_BANDS[tier],
+    winRateBand: bandsFor(number)[tier],
     minPeak: number < PRESSURE_FROM_LEVEL ? 3 : MIN_PEAKS[tier],
   };
 }

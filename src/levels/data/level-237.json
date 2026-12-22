@@ -1,0 +1,50 @@
+{
+  "id": "level-237",
+  "number": 237,
+  "title": "Girih: Tile Cutter",
+  "style": "girih",
+  "difficulty": "normal",
+  "palette": ["turquoise", "cobalt", "coral", "green", "saffron", "aubergine"],
+  "mosaic": [
+    "4646464646464",
+    "61.1.1.1.1.16",
+    "4.1.5.1.5.1.4",
+    "61.1.1.1.1.16",
+    "4.5.1.2.1.5.4",
+    "61.1.232.1.16",
+    "4.1.23332.1.4",
+    "61.1.232.1.16",
+    "4.5.1.2.1.5.4",
+    "61.1.1.1.1.16",
+    "4.1.5.1.5.1.4",
+    "61.1.1.1.1.16",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "green", "green", "green", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "turquoise", "turquoise", "aubergine", "aubergine"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "cobalt", "turquoise", "turquoise", "aubergine", "green", "aubergine"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "turquoise", "turquoise", "turquoise", "saffron", "turquoise", "aubergine"] },
+      { "column": 4, "row": 0, "topToBottom": ["green", "turquoise", "turquoise", "turquoise", "turquoise", "green", "green"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["turquoise", "turquoise", "turquoise", "turquoise", "turquoise", "aubergine", "aubergine"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["coral", "turquoise", "saffron", "turquoise", "green", "aubergine", "aubergine"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["coral", "turquoise", "saffron", "aubergine", "green", "aubergine", "aubergine"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["coral", "cobalt", "turquoise", "saffron", "turquoise", "green", "aubergine"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["coral", "cobalt", "saffron", "saffron", "green", "turquoise", "green"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["aubergine", "turquoise", "green", "turquoise", "turquoise", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "turquoise", "aubergine", "green", "aubergine", "aubergine", "green"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["turquoise", "cobalt", "coral", "turquoise", "turquoise", "aubergine", "green"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.04, "orderedReveal": 0 },
+    "carefulWinRate": 0.7,
+    "estimatedSeconds": 66,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

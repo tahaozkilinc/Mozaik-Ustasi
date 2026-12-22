@@ -1,0 +1,52 @@
+{
+  "id": "level-191",
+  "number": 191,
+  "title": "Talavera: Puebla Star",
+  "style": "talavera",
+  "difficulty": "hard",
+  "palette": ["cobalt", "saffron", "coral", "aubergine", "turquoise", "green"],
+  "mosaic": [
+    "5555555555555",
+    "565.5.5.5.565",
+    "554...2...455",
+    "5...3.2.2...5",
+    "55.2332233.55",
+    "5...23133...5",
+    "5522211122255",
+    "5...32132...5",
+    "55.3222332.55",
+    "5...2.2.3...5",
+    "554...2...455",
+    "565.5.5.5.565",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "saffron", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "coral", "saffron", "coral", "green", "turquoise", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron", "aubergine", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "coral", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "cobalt", "coral", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["green", "cobalt", "saffron", "saffron", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "coral", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["coral", "coral", "saffron", "saffron", "turquoise", "turquoise", "turquoise"] },
+      { "column": 0, "row": 2, "topToBottom": ["saffron", "coral", "coral", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 1, "row": 2, "topToBottom": ["saffron", "saffron", "turquoise", "saffron", "turquoise", "turquoise", "turquoise"] },
+      { "column": 2, "row": 2, "topToBottom": ["saffron", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3, "row": 2, "topToBottom": ["aubergine", "cobalt", "saffron", "coral", "turquoise", "green", "turquoise"] },
+      { "column": 4, "row": 2, "topToBottom": ["saffron", "saffron", "turquoise", "aubergine", "turquoise", "turquoise", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 105,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.47,
+    "estimatedSeconds": 91,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

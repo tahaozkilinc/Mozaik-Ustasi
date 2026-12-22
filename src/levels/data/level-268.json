@@ -1,0 +1,52 @@
+{
+  "id": "level-268",
+  "number": 268,
+  "title": "Jaali: Cusped Arch II",
+  "style": "jaali",
+  "difficulty": "hard",
+  "palette": ["coral", "saffron", "aubergine", "turquoise", "cobalt", "green"],
+  "mosaic": [
+    "4646464646464",
+    "63.........36",
+    "4.....2.....4",
+    "6....222....6",
+    "43..2.1.2..34",
+    "6..2.1.1.2..6",
+    "4...1.1.1...4",
+    "63.1.1.1.1.36",
+    "4...1.1.1...4",
+    "6..1.1.1.1..6",
+    "4555555555554",
+    "6555555555556",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "cobalt", "cobalt", "turquoise", "cobalt"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "coral", "cobalt", "aubergine", "turquoise", "green", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "coral", "coral", "cobalt", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "turquoise", "turquoise", "green", "cobalt", "turquoise", "green"] },
+      { "column": 4, "row": 0, "topToBottom": ["coral", "coral", "cobalt", "green", "green", "turquoise", "green"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt", "green", "turquoise", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "cobalt", "cobalt", "green", "turquoise", "green", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt", "turquoise", "cobalt", "green"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "coral", "aubergine", "green", "cobalt", "turquoise", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["coral", "coral", "aubergine", "turquoise", "turquoise", "cobalt", "green"] },
+      { "column": 0, "row": 2, "topToBottom": ["saffron", "coral", "cobalt", "aubergine", "turquoise", "aubergine", "green"] },
+      { "column": 1, "row": 2, "topToBottom": ["coral", "coral", "cobalt", "green", "turquoise", "turquoise", "green"] },
+      { "column": 2, "row": 2, "topToBottom": ["coral", "coral", "cobalt", "aubergine", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3, "row": 2, "topToBottom": ["coral", "cobalt", "cobalt", "green", "cobalt", "green", "green"] },
+      { "column": 4, "row": 2, "topToBottom": ["green", "coral", "saffron", "coral", "turquoise", "green", "green"] }
+    ]
+  },
+  "analysis": {
+    "moves": 105,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.38,
+    "estimatedSeconds": 97,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

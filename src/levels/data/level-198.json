@@ -1,0 +1,51 @@
+{
+  "id": "level-198",
+  "number": 198,
+  "title": "Seigaiha: Temple Bell II",
+  "style": "seigaiha",
+  "difficulty": "normal",
+  "palette": ["cobalt", "coral", "turquoise", "aubergine", "saffron", "green"],
+  "mosaic": [
+    "5555555555555",
+    "5344432344435",
+    "5113111113115",
+    "5214122214125",
+    "5333331333335",
+    "5344411144435",
+    "5113116113115",
+    "5214111114125",
+    "5333331333335",
+    "5344432344435",
+    "5113111113115",
+    "5214122214125",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "turquoise", "cobalt", "aubergine", "saffron", "saffron", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "turquoise", "turquoise", "cobalt", "cobalt", "saffron", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["green", "green", "turquoise", "turquoise", "coral", "saffron", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "aubergine", "turquoise", "cobalt", "cobalt", "cobalt", "saffron"] },
+      { "column": 4, "row": 0, "topToBottom": ["cobalt", "aubergine", "turquoise", "turquoise", "saffron", "saffron", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "saffron", "turquoise", "saffron", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "turquoise", "aubergine", "cobalt", "cobalt", "turquoise", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "cobalt", "turquoise", "aubergine", "turquoise", "saffron", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "aubergine", "cobalt", "saffron"] },
+      { "column": 4, "row": 1, "topToBottom": ["coral", "turquoise"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["aubergine", "coral", "saffron", "aubergine", "cobalt", "aubergine", "saffron"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["turquoise", "cobalt", "aubergine", "saffron", "saffron"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["coral", "cobalt", "aubergine", "aubergine", "turquoise", "saffron", "saffron"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["turquoise", "cobalt", "coral", "cobalt", "saffron", "saffron", "saffron"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.04, "orderedReveal": 0 },
+    "carefulWinRate": 0.58,
+    "estimatedSeconds": 72,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

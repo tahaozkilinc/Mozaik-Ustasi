@@ -1,0 +1,50 @@
+{
+  "id": "level-247",
+  "number": 247,
+  "title": "Delft: Tulip Vase",
+  "style": "delft",
+  "difficulty": "normal",
+  "palette": ["cobalt", "saffron", "turquoise", "aubergine", "green", "coral"],
+  "mosaic": [
+    "4646464646464",
+    "655.......556",
+    "45..11111..54",
+    "6..11...11..6",
+    "4.11.2.2.11.4",
+    "6.1...3...1.6",
+    "4.1.23332.1.4",
+    "6.1...3...1.6",
+    "4.11.2.2.11.4",
+    "6..11...11..6",
+    "45..11111..54",
+    "655.......556",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["turquoise", "turquoise", "cobalt", "cobalt", "green", "coral", "aubergine"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["saffron", "saffron", "cobalt", "green", "green", "green", "aubergine"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["saffron", "cobalt", "cobalt", "coral", "aubergine", "green", "coral"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["aubergine", "cobalt", "cobalt", "cobalt", "cobalt", "coral", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "cobalt", "turquoise", "cobalt", "aubergine", "aubergine", "aubergine"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "turquoise", "green", "aubergine", "aubergine", "aubergine"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "aubergine", "coral", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt", "turquoise", "coral", "coral"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "cobalt", "aubergine", "coral", "green", "green", "coral"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "cobalt", "cobalt", "aubergine", "coral", "aubergine", "coral"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "coral", "aubergine", "aubergine", "coral", "aubergine", "coral"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "coral", "coral", "aubergine", "green", "aubergine"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["turquoise", "cobalt", "coral", "aubergine", "aubergine", "coral", "coral"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.05, "orderedReveal": 0 },
+    "carefulWinRate": 0.65,
+    "estimatedSeconds": 68,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

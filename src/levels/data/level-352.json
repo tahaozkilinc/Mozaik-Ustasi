@@ -1,0 +1,50 @@
+{
+  "id": "level-352",
+  "number": 352,
+  "title": "Tocapu: Llama Path II",
+  "style": "tocapu",
+  "difficulty": "normal",
+  "palette": ["coral", "saffron", "aubergine", "green", "cobalt", "turquoise"],
+  "mosaic": [
+    "4646464646464",
+    "61.1532351.16",
+    "4.1.42224.1.4",
+    "61.1532351.16",
+    "4545464645454",
+    "632363.363236",
+    "42224.3.42224",
+    "632363.363236",
+    "4545464645454",
+    "61.1532351.16",
+    "4.1.42224.1.4",
+    "61.1532351.16",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["aubergine", "green", "green", "coral", "turquoise", "green", "turquoise"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["cobalt", "turquoise", "coral", "turquoise", "turquoise", "green", "turquoise"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["aubergine", "saffron", "cobalt", "green", "turquoise", "coral", "green"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["cobalt", "aubergine", "coral", "saffron", "cobalt", "turquoise", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "turquoise", "cobalt", "saffron", "coral", "coral", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "cobalt", "cobalt", "green", "green", "green", "green"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "turquoise", "aubergine", "aubergine", "green", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "green", "saffron", "green", "green", "coral", "coral"] },
+      { "column": 4, "row": 1, "topToBottom": ["green", "green", "aubergine", "coral", "saffron", "saffron", "green"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["aubergine", "aubergine", "cobalt", "saffron", "coral", "cobalt", "green"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["aubergine", "cobalt", "saffron", "saffron", "saffron", "green", "turquoise"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["aubergine", "cobalt", "green", "saffron", "aubergine", "turquoise", "turquoise"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["turquoise", "green", "turquoise", "cobalt", "coral", "green", "coral"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.52,
+    "estimatedSeconds": 76,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

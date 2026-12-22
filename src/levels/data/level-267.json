@@ -1,0 +1,50 @@
+{
+  "id": "level-267",
+  "number": 267,
+  "title": "Jaali: Cusped Arch",
+  "style": "jaali",
+  "difficulty": "normal",
+  "palette": ["green", "saffron", "coral", "turquoise", "cobalt", "aubergine"],
+  "mosaic": [
+    "4646464646464",
+    "63.........36",
+    "4.....2.....4",
+    "6....222....6",
+    "43..2.1.2..34",
+    "6..2.1.1.2..6",
+    "4...1.1.1...4",
+    "63.1.1.1.1.36",
+    "4...1.1.1...4",
+    "6..1.1.1.1..6",
+    "4555555555554",
+    "6555555555556",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["green", "cobalt", "aubergine", "turquoise", "coral", "turquoise"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "turquoise", "coral", "turquoise", "cobalt"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["green", "green", "aubergine", "cobalt", "cobalt", "turquoise", "turquoise"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["coral", "saffron", "green", "cobalt", "coral", "turquoise", "aubergine"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "cobalt", "aubergine", "cobalt", "aubergine", "turquoise", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "green", "cobalt", "cobalt", "turquoise", "turquoise", "aubergine"] },
+      { "column": 2, "row": 1, "topToBottom": ["green", "cobalt", "cobalt", "cobalt", "turquoise", "aubergine", "cobalt"] },
+      { "column": 3, "row": 1, "topToBottom": ["green", "green", "cobalt", "turquoise", "turquoise", "aubergine", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["saffron", "green", "cobalt", "turquoise", "turquoise", "aubergine", "aubergine"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["coral", "green", "saffron", "coral", "turquoise", "aubergine", "aubergine"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "saffron", "green", "cobalt", "aubergine", "aubergine", "aubergine"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["green", "cobalt", "aubergine", "aubergine", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["green", "green", "cobalt", "aubergine", "aubergine", "aubergine", "aubergine"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.54,
+    "estimatedSeconds": 75,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}
