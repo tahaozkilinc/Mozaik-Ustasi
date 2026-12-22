@@ -1,0 +1,51 @@
+{
+  "id": "level-144",
+  "number": 144,
+  "title": "Jaali: Palace of Winds",
+  "style": "jaali",
+  "difficulty": "hard",
+  "palette": ["green", "saffron", "coral", "turquoise", "cobalt", "aubergine"],
+  "mosaic": [
+    "4646464646464",
+    "63.........36",
+    "4.....2.....4",
+    "6....222....6",
+    "43..2.1.2..34",
+    "6..2.1.1.2..6",
+    "4...1.1.1...4",
+    "63.1.1.1.1.36",
+    "4...1.1.1...4",
+    "6..1.1.1.1..6",
+    "4555555555554",
+    "6555555555556",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["green", "cobalt", "coral", "cobalt", "aubergine", "aubergine", "aubergine"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "cobalt", "turquoise", "aubergine", "aubergine", "turquoise", "aubergine"] },
+      { "column": 2, "row": 0, "topToBottom": ["green", "turquoise", "aubergine", "cobalt", "cobalt", "cobalt", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["green", "green", "saffron", "turquoise", "turquoise", "aubergine", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["green", "saffron", "cobalt", "aubergine", "cobalt", "turquoise", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "saffron", "coral", "cobalt", "coral", "turquoise", "aubergine"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "green", "cobalt", "turquoise", "turquoise", "turquoise", "aubergine"] },
+      { "column": 2, "row": 1, "topToBottom": ["green", "saffron", "green", "cobalt", "cobalt", "aubergine", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["green", "saffron", "saffron", "cobalt", "cobalt", "aubergine", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["green", "green", "green", "cobalt", "aubergine", "aubergine", "turquoise"] },
+      { "column": 0, "row": 2, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt", "cobalt", "aubergine", "turquoise"] },
+      { "column": 1, "row": 2, "topToBottom": ["turquoise", "green", "cobalt", "cobalt", "aubergine", "turquoise", "turquoise"] },
+      { "column": 2, "row": 2, "topToBottom": ["saffron", "coral", "cobalt", "turquoise", "aubergine", "aubergine", "turquoise"] },
+      { "column": 3, "row": 2, "topToBottom": ["green", "green", "cobalt", "coral", "aubergine", "coral", "aubergine"] },
+      { "column": 4, "row": 2, "topToBottom": ["green", "green", "cobalt", "turquoise", "aubergine", "turquoise", "aubergine"] }
+    ]
+  },
+  "analysis": {
+    "moves": 105,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.03, "orderedReveal": 0 },
+    "estimatedSeconds": 119,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

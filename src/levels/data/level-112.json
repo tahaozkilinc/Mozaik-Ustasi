@@ -1,0 +1,51 @@
+{
+  "id": "level-112",
+  "number": 112,
+  "title": "Girih: Registan Gate",
+  "style": "girih",
+  "difficulty": "hard",
+  "palette": ["turquoise", "cobalt", "saffron", "green", "aubergine", "coral"],
+  "mosaic": [
+    "4646464646464",
+    "61...1.1...16",
+    "4.1.1...1.1.4",
+    "6..1..5..1..6",
+    "4.1.1.2.1.1.4",
+    "61...232...16",
+    "4..5233325..4",
+    "61...232...16",
+    "4.1.1.2.1.1.4",
+    "6..1..5..1..6",
+    "4.1.1...1.1.4",
+    "61...1.1...16",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "cobalt", "green", "green", "coral", "coral", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "turquoise", "aubergine", "turquoise", "coral", "green", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "cobalt", "green", "turquoise", "turquoise", "green", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "turquoise", "turquoise", "coral", "coral", "coral", "green"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron", "cobalt", "turquoise", "turquoise", "turquoise", "green", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "turquoise", "turquoise", "turquoise", "coral", "green", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "turquoise", "coral", "green", "coral", "coral", "green"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "turquoise", "turquoise", "turquoise", "green", "green", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "green", "green", "turquoise", "green", "green", "coral"] },
+      { "column": 4, "row": 1, "topToBottom": ["saffron", "turquoise", "aubergine", "green", "coral", "coral", "green"] },
+      { "column": 0, "row": 2, "topToBottom": ["cobalt", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise", "coral"] },
+      { "column": 1, "row": 2, "topToBottom": ["aubergine", "saffron", "turquoise", "coral", "turquoise", "coral", "green"] },
+      { "column": 2, "row": 2, "topToBottom": ["cobalt", "turquoise", "turquoise", "turquoise", "coral", "turquoise", "green"] },
+      { "column": 3, "row": 2, "topToBottom": ["saffron", "turquoise", "green", "coral", "green", "green", "green"] },
+      { "column": 4, "row": 2, "topToBottom": ["green", "turquoise", "coral", "coral", "green", "coral", "coral"] }
+    ]
+  },
+  "analysis": {
+    "moves": 105,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.07, "orderedReveal": 0 },
+    "estimatedSeconds": 117,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

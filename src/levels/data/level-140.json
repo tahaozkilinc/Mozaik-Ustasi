@@ -1,0 +1,44 @@
+{
+  "id": "level-140",
+  "number": 140,
+  "title": "Jaali: Elephant Gate",
+  "style": "jaali",
+  "difficulty": "easy",
+  "palette": ["turquoise", "saffron", "green", "coral"],
+  "mosaic": [
+    "1111111111111",
+    "14.........41",
+    "1.....3.....1",
+    "1....333....1",
+    "14..3.2.3..41",
+    "1..3.2.2.3..1",
+    "1...2.2.2...1",
+    "14.2.2.2.2.41",
+    "1...2.2.2...1",
+    "1..2.2.2.2..1",
+    "1222222222221",
+    "1222222222221",
+    "1111111111111"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["green", "green", "coral", "turquoise", "turquoise", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "saffron", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "saffron", "turquoise", "turquoise", "saffron", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "coral", "saffron", "saffron", "saffron", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "turquoise", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "saffron", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.65, "orderedReveal": 0.46 },
+    "estimatedSeconds": 36,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

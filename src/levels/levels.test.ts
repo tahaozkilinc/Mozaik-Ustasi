@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { createGame, tapStack } from '../core/game';
-import { countTilesByColor, prepareLevel, REVEAL_MODES, validateLevel } from '../core/level';
+import {
+  countTilesByColor,
+  isVeiled,
+  prepareLevel,
+  REVEAL_MODES,
+  validateLevel,
+  VEILED_FROM_LEVEL,
+} from '../core/level';
+import { cityOfLevel } from '../core/meta';
 import { solveLevel } from '../core/solver';
 import { LEVELS } from './index';
 
@@ -11,12 +19,34 @@ const SHORT_LEVEL_WINDOW = 6;
 const PRESSURE_FROM_LEVEL = 9;
 
 describe('shipped levels', () => {
-  it('has 108 levels numbered in order', () => {
-    expect(LEVELS).toHaveLength(108);
+  it('has 144 levels numbered in order', () => {
+    expect(LEVELS).toHaveLength(144);
     LEVELS.forEach((level, index) => {
       expect(level.number).toBe(index + 1);
       expect(level.id).toBe(`level-${String(index + 1).padStart(3, '0')}`);
     });
+  });
+
+  it('veils the lower tiles only in the last three cities', () => {
+    expect(cityOfLevel(VEILED_FROM_LEVEL)).toEqual({ city: 'samarkand', piece: 0 });
+    expect(LEVELS.filter(isVeiled).map((level) => level.number)).toEqual(
+      Array.from({ length: 36 }, (_, i) => VEILED_FROM_LEVEL + i),
+    );
+  });
+
+  it('makes the last three cities the hardest stretch for a casual player', () => {
+    const meanWinRate = (from: number, to: number, tier: string): number => {
+      const rates = LEVELS.filter(
+        (level) => level.number >= from && level.number <= to && level.difficulty === tier,
+      ).map((level) => level.analysis.heuristicWinRate.classic);
+      return rates.reduce((sum, rate) => sum + rate, 0) / rates.length;
+    };
+    expect(meanWinRate(VEILED_FROM_LEVEL, 144, 'normal')).toBeLessThan(
+      meanWinRate(61, VEILED_FROM_LEVEL - 1, 'normal'),
+    );
+    for (const level of LEVELS.filter((l) => isVeiled(l) && l.difficulty === 'hard')) {
+      expect(level.analysis.heuristicWinRate.classic, level.id).toBeLessThanOrEqual(0.08);
+    }
   });
 
   it.each(LEVELS.map((level) => [level.id, level] as const))('%s is well formed', (_, level) => {

@@ -1,7 +1,7 @@
 import type { LevelPlan } from '../src/core/generation/generateLevel';
 import type { DifficultyTier, MosaicStyle } from '../src/core/level';
 
-export const LEVEL_TOTAL = 108;
+export const LEVEL_TOTAL = 144;
 
 /** 2-3 normal levels, a hard one, then an easy breather; the last level is a hard finale. */
 const WAVE: readonly DifficultyTier[] = [
@@ -29,6 +29,15 @@ const WAVE: readonly DifficultyTier[] = [
   ...['normal', 'normal', 'hard', 'easy'],
   ...['normal', 'normal', 'hard', 'easy'],
   ...['normal', 'normal', 'hard'],
+  // Samarkand, Delft and Jaipur: fewer breathers, and the lower tiles are veiled.
+  ...['easy', 'normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'normal', 'hard'],
 ] as DifficultyTier[];
 
 /** One city per chapter of twelve levels; each city has its own mosaic tradition. */
@@ -42,6 +51,9 @@ const CHAPTER_STYLES: readonly MosaicStyle[] = [
   'azulejo',
   'talavera',
   'seigaiha',
+  'girih',
+  'delft',
+  'jaali',
 ];
 const LEVELS_PER_CHAPTER = 12;
 
@@ -172,6 +184,48 @@ const MOTIF_NAMES: Record<MosaicStyle, readonly string[]> = {
     'Pagoda',
     'Great Wave',
   ],
+  girih: [
+    'Five Points',
+    'Strapwork',
+    'Turquoise Dome',
+    'Registan Gate',
+    'Kufic Brick',
+    'Star and Cross',
+    'Observatory',
+    'Caravan Star',
+    'Muqarnas',
+    'Silk Road',
+    'Tile Cutter',
+    'Blue City',
+  ],
+  delft: [
+    'Ox Head',
+    'Spider Corner',
+    'Windmill Sail',
+    'Tulip Vase',
+    'Canal Ring',
+    'Blue Roundel',
+    'Ship Tile',
+    'Pomegranate',
+    'Star Corner',
+    'Fishing Boat',
+    'Lily Panel',
+    'Golden Age',
+  ],
+  jaali: [
+    'Lattice',
+    'Cusped Arch',
+    'Lotus',
+    'Peacock Eye',
+    'Pink Screen',
+    'Marigold',
+    'Sun Window',
+    'Elephant Gate',
+    'Star Jaali',
+    'Mirror Hall',
+    'Kite Festival',
+    'Palace of Winds',
+  ],
 };
 
 export interface PlannedLevel {
@@ -206,6 +260,14 @@ const EARLY_LEVEL_BANDS: Record<DifficultyTier, readonly [number, number]> = {
 
 /** Hard levels differ from normal ones by length and a lower win band, not by peak. */
 const MIN_PEAKS: Record<DifficultyTier, number> = { easy: 3, normal: 4, hard: 4 };
+
+/** The last three cities: tighter bands than the rest, on top of the face-down lower tiles. */
+const SILK_ROAD_FROM = 109;
+const SILK_ROAD_BANDS: Record<DifficultyTier, readonly [number, number]> = {
+  easy: [0.45, 0.85],
+  normal: [0.03, 0.22],
+  hard: [0.005, 0.05],
+};
 
 /** The tutorial stretch keeps the gentle bands, then the ramp eases into the full curve. */
 const EARLY_LEVEL_LIMIT = 6;
@@ -266,7 +328,9 @@ export function planLevel(number: number): PlannedLevel {
       ? EARLY_LEVEL_BANDS[tier]
       : number <= RAMP_LEVEL_LIMIT
         ? RAMP_LEVEL_BANDS[tier]
-        : WIN_RATE_BANDS[tier],
+        : number >= SILK_ROAD_FROM
+          ? SILK_ROAD_BANDS[tier]
+          : WIN_RATE_BANDS[tier],
     minPeak: number < PRESSURE_FROM_LEVEL ? 3 : MIN_PEAKS[tier],
   };
 }

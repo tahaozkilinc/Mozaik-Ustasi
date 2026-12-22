@@ -1,0 +1,49 @@
+{
+  "id": "level-116",
+  "number": 116,
+  "title": "Girih: Caravan Star",
+  "style": "girih",
+  "difficulty": "normal",
+  "palette": ["turquoise", "cobalt", "green", "saffron", "coral", "aubergine"],
+  "mosaic": [
+    "4646464646464",
+    "61...1.1...16",
+    "4.1.1...1.1.4",
+    "6..1..5..1..6",
+    "4.1.1.2.1.1.4",
+    "61...232...16",
+    "4..5233325..4",
+    "61...232...16",
+    "4.1.1.2.1.1.4",
+    "6..1..5..1..6",
+    "4.1.1...1.1.4",
+    "61...1.1...16",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "green", "saffron", "aubergine", "saffron", "turquoise", "aubergine"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "aubergine", "turquoise", "aubergine", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["green", "green", "turquoise", "turquoise", "saffron", "aubergine", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "turquoise", "aubergine", "turquoise", "turquoise", "aubergine", "aubergine"] },
+      { "column": 4, "row": 0, "topToBottom": ["cobalt", "turquoise", "turquoise", "saffron", "saffron", "saffron", "aubergine"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["turquoise", "turquoise", "turquoise", "aubergine", "saffron", "aubergine", "saffron"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["aubergine", "cobalt", "coral", "turquoise", "aubergine", "saffron", "aubergine"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["cobalt", "coral", "turquoise", "turquoise", "turquoise", "aubergine", "saffron"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["green", "turquoise", "saffron", "turquoise", "saffron", "aubergine"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["cobalt", "coral", "cobalt", "turquoise", "saffron", "aubergine", "aubergine"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["turquoise", "green", "aubergine", "turquoise", "saffron", "saffron", "aubergine"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "turquoise", "turquoise", "turquoise", "turquoise", "saffron"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["green", "turquoise", "turquoise", "saffron", "saffron", "saffron", "aubergine"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.06, "orderedReveal": 0 },
+    "estimatedSeconds": 100,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}
