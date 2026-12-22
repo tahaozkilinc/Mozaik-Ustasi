@@ -53,7 +53,10 @@ export function createCitiesScene(ctx: AppContext): Scene {
           attrs: { 'data-testid': `city-${city.city}` },
         },
         h('div', {
-          html: cityArt(city.city, city.pieces, { locked: reached ? 'next' : 'ghost' }),
+          html: cityArt(city.city, city.pieces, {
+            locked: reached ? 'next' : 'ghost',
+            started: city.started,
+          }),
         }),
         h(
           'div',

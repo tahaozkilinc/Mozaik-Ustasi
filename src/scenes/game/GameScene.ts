@@ -24,6 +24,7 @@ import {
   recordLevelScore,
 } from '../../core/profile';
 import { createRng } from '../../core/rng';
+import { breakStreak, chestStatus, streakAfterWin, streakBonus } from '../../core/rewards';
 import { solveLevel } from '../../core/solver';
 import { shouldShowInterstitial } from '../../core/adPolicy';
 import { LEVEL_COUNT, levelByNumber } from '../../levels';
@@ -50,6 +51,8 @@ const GUIDED_LEVELS = 2;
 const GUIDED_MOVES = 3;
 const HINT_SHORT_MS = 3200;
 const HINT_LONG_MS = 4500;
+const INTRO_MS = 2600;
+const INTRO_OUT_MS = 450;
 
 const CUE_FEEDBACK: Record<ViewCue, Parameters<AppContext['feedback']>> = {
   tap: ['tap', 'light'],
@@ -80,6 +83,22 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
   let boostersUsed = 0;
   let finished = false;
   const startedAt = performance.now();
+  const isDaily = target.kind === 'daily';
+  // A new campaign level carries the master's streak: free boosters for this level only,
+  // and leaving or failing it puts the streak at stake.
+  const frontier = !isDaily && !isLevelCompleted(ctx.save, definition.number);
+  const streakAtStart = frontier ? ctx.save.winStreak : 0;
+  const freeUses: Record<BoosterKind, number> = {
+    undo: 0,
+    shuffle: 0,
+    extraSlot: 0,
+    masterHand: 0,
+    ...streakBonus(streakAtStart),
+  };
+  const streakAtStake = (): number => (frontier ? ctx.save.winStreak : 0);
+  const loseStreak = (): void => {
+    if (frontier) ctx.update(breakStreak);
+  };
 
   ctx.update((save) => recordAttempt(save, definition.id));
   ctx.services.analytics.track({
@@ -89,7 +108,6 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
 
   // ---- DOM ---------------------------------------------------------------------
   const coins = coinBadge(t, ctx.save.coins);
-  const isDaily = target.kind === 'daily';
   const scoreLabel = h('span', {
     className: 'game-score',
     attrs: { 'data-testid': 'score', 'aria-live': 'off' },
@@ -185,11 +203,13 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
   const refreshWallet = (): void => {
     updateCoinBadge(coins, ctx.save.coins);
     for (const [kind, button] of boosterButtons) {
-      const owned = ctx.save.boosters[kind];
+      const free = freeUses[kind];
+      const owned = ctx.save.boosters[kind] + free;
       const badge = button.querySelector('.count');
       if (!badge) continue;
       badge.textContent = owned > 0 ? String(owned) : '+';
       badge.classList.toggle('plus', owned === 0);
+      badge.classList.toggle('gift', free > 0);
     }
   };
   refreshWallet();
@@ -236,12 +256,65 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
   } else if (!isDaily && definition.number === VEILED_FROM_LEVEL) {
     hint.show(t('game.hintVeiled'), HINT_LONG_MS + 1500);
   }
+  let dismissIntro = (): void => undefined;
+  showIntro();
+
+  /** A hard level and a running streak are announced as the level opens, then fade. */
+  function showIntro(): void {
+    const hard = !isDaily && definition.difficulty === 'hard';
+    if (!hard && streakAtStart === 0) return;
+    const card = h('div', {
+      className: `level-intro${hard ? ' hard' : ''}`,
+      attrs: { 'data-testid': 'level-intro', 'aria-live': 'polite' },
+    });
+    if (hard) {
+      card.append(
+        h(
+          'div',
+          { className: 'intro-hard', attrs: { 'data-testid': 'intro-hard' } },
+          h('strong', { text: t('game.hard') }),
+          h('small', { text: t('game.hardSub') }),
+        ),
+      );
+    }
+    if (streakAtStart > 0) {
+      const gifts = h('span', { className: 'intro-gifts' });
+      for (const kind of BOOSTER_KINDS) {
+        if (freeUses[kind] > 0) gifts.insertAdjacentHTML('beforeend', icon(kind));
+      }
+      card.append(
+        h(
+          'div',
+          { className: 'intro-streak', attrs: { 'data-testid': 'intro-streak' } },
+          h('span', { className: 'intro-flame', html: icon('flame') }),
+          h(
+            'span',
+            { className: 'intro-streak-text' },
+            h('strong', { text: t('streak.banner', { n: streakAtStart }) }),
+            h('small', { text: t('streak.gift') }),
+          ),
+          gifts,
+        ),
+      );
+    }
+    host.append(card);
+    // It leaves on its own, or as soon as the player starts: the notice never waits on them.
+    let gone = false;
+    dismissIntro = (): void => {
+      if (gone) return;
+      gone = true;
+      card.classList.add('leaving');
+      window.setTimeout(() => card.remove(), INTRO_OUT_MS);
+    };
+    window.setTimeout(dismissIntro, INTRO_MS);
+  }
 
   // ---- state changes ---------------------------------------------------------------
   const commit = (transition: Transition): void => {
     const previous = state;
     state = transition.state;
     view.apply(transition, previous);
+    if (previous.moves === 0 && state.moves > 0) dismissIntro();
     if (definition.number === 1 && !isDaily) {
       if (previous.moves === 0 && state.moves === 1) hint.hide();
       if (
@@ -308,7 +381,13 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
       toast(ctx.root, t('booster.notNow'));
       return;
     }
-    const source = await acquireBooster(ctx, kind);
+    let source: BoosterSource | null;
+    if (freeUses[kind] > 0) {
+      freeUses[kind]--;
+      source = 'streak_gift';
+    } else {
+      source = await acquireBooster(ctx, kind);
+    }
     refreshWallet();
     if (!source) return;
     const transition = applyBooster(state, kind, rng);
@@ -330,7 +409,9 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
   async function pause(): Promise<void> {
     if (finished || ctx.dialogs.isOpen) return;
     ctx.feedback('button', 'light');
-    const choice = await showPausePanel(ctx);
+    const atStake = state.moves > 0 ? streakAtStake() : 0;
+    const choice = await showPausePanel(ctx, atStake);
+    if (choice !== 'resume' && atStake > 0) loseStreak();
     if (choice === 'restart') ctx.navigate(currentRoute());
     else if (choice === 'home') ctx.navigate({ name: 'home' });
   }
@@ -371,6 +452,8 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
     }
     let reward: number;
     let city = null;
+    let foundation = false;
+    let streak: number | null = null;
     if (isDaily) {
       const key = dateKey(new Date());
       reward = ctx.save.dailyCompleted.includes(key) ? 0 : DAILY_REWARD_COINS;
@@ -381,7 +464,13 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
       const before = ctx.save.coins;
       ctx.update((save) => completeLevel(save, definition.number, base));
       reward = ctx.save.coins - before;
-      city = firstTime ? (cityOfLevel(definition.number)?.city ?? null) : null;
+      const place = cityOfLevel(definition.number);
+      city = firstTime ? (place?.city ?? null) : null;
+      foundation = place?.step === 0;
+      if (firstTime) {
+        ctx.update((save) => streakAfterWin(save, true));
+        streak = ctx.save.winStreak;
+      }
     }
     refreshWallet();
     const hasNext = !isDaily && definition.number < LEVEL_COUNT;
@@ -395,6 +484,9 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
       },
       coins: reward,
       city,
+      foundation,
+      streak,
+      chest: isDaily ? null : chestStatus(ctx.save),
       hasNext,
       bestCombo: view.bestCombo,
       score,
@@ -430,17 +522,22 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
       params: { level: definition.id, mode, moves: state.moves, reason: 'basket_full' },
     });
     const price = BOOSTER_PRICES.extraSlot;
+    const painted = state.paintedPerColor.reduce((sum, n) => sum + n, 0);
     const choice = await showFailPanel(ctx, {
       canExtend: state.capacity < MAX_BASKET_CAPACITY,
       adReady: ctx.services.ads.isReady('rewarded'),
       price,
       affordable: ctx.save.coins >= price,
+      progress: level.segments.length > 0 ? painted / level.segments.length : 0,
+      streak: streakAtStake(),
     });
     if (choice === 'retry') {
+      loseStreak();
       ctx.navigate(currentRoute());
       return;
     }
     if (choice === 'home') {
+      loseStreak();
       ctx.navigate({ name: 'home' });
       return;
     }

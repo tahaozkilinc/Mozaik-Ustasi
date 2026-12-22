@@ -2,7 +2,7 @@ import type { BoosterKind } from '../../core/boosters';
 import type { RevealMode } from '../../core/level';
 import type { AdFormat, AdPlacement } from '../ads/AdService';
 
-export type BoosterSource = 'inventory' | 'coins' | 'rewarded_ad';
+export type BoosterSource = 'inventory' | 'coins' | 'rewarded_ad' | 'streak_gift';
 
 export type AnalyticsEvent =
   | { name: 'level_start'; params: { level: string; mode: RevealMode; attempt: number } }

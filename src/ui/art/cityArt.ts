@@ -377,6 +377,11 @@ export interface CityArtOptions {
    * behind it (the home screen). Rivers the pieces float on stay either way.
    */
   readonly backdrop?: boolean;
+  /**
+   * Pieces whose foundation is laid (their first of two mosaics is done). An unfinished
+   * piece that is started shows its lower half built, rising out of its own silhouette.
+   */
+  readonly started?: readonly boolean[];
 }
 
 /** The city as an SVG string. */
@@ -391,6 +396,7 @@ export function cityArt(
     celestial = true,
     locked = 'ghost',
     backdrop: hills = true,
+    started = [],
   } = options;
   const finish = cityFinish(city, CITY_IDS.indexOf(city), city === 'kyoto' ? P.coral : P.saffron);
   const nextIndex = unlocked.findIndex((built) => !built);
@@ -403,9 +409,14 @@ export function cityArt(
       return `<g class="piece ${locked === 'next' ? 'next' : 'locked'}">${markup}</g>`;
     })
     .join('');
+  const halfClip = `half-${city}`;
   const built = PIECES[city]
     .map((markup, index) => {
-      if (!unlocked[index]) return '';
+      if (!unlocked[index]) {
+        if (!started[index]) return '';
+        // Foundation laid: the lower half stands, the rest is still the pale plan.
+        return `<g class="piece half" clip-path="url(#${halfClip})"><g ${finish.lift}>${finish.dress(markup)}</g></g>`;
+      }
       const state = index === fresh ? 'fresh' : 'open';
       return `<g class="piece ${state}" ${finish.lift}>${finish.dress(markup)}</g>`;
     })
@@ -413,6 +424,7 @@ export function cityArt(
   return (
     `<svg class="city-art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img">` +
     finish.defs +
+    `<defs><clipPath id="${halfClip}" clipPathUnits="objectBoundingBox"><rect x="-0.1" y="0.5" width="1.2" height="0.6"/></clipPath></defs>` +
     (sky ? rect(0, 0, W, H, P.creamLight) : '') +
     (hills ? finish.sky : '') +
     (celestial ? finish.celestial : '') +

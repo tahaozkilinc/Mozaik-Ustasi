@@ -126,6 +126,7 @@ export function applyTheme(root: HTMLElement): void {
     '--coral': PALETTE.coral,
     '--coral-dark': mix(PALETTE.coral, PALETTE.navyDeep, 0.4),
     '--green': PALETTE.green,
+    '--aubergine': TILE_HEX.aubergine,
     '--saffron': PALETTE.saffron,
     '--saffron-dark': mix(PALETTE.saffron, PALETTE.navyDeep, 0.4),
     '--white': PALETTE.white,

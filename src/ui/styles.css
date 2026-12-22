@@ -1118,9 +1118,9 @@ button {
 
 .result-art {
   display: block;
-  width: 150px;
-  height: 150px;
-  margin: 0 auto var(--space-md);
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
 }
 
 .reward-line {
@@ -1842,4 +1842,513 @@ select.select {
   margin: 6px 0 0;
   font-size: 1.05rem;
   text-align: center;
+}
+
+/* Goals: the daily gift, the star chest and the master's streak. Rewards are always shown
+   before they are taken; nothing here is left to chance. */
+
+@media (max-width: 419px) {
+  /* The city's name is the headline on a phone; the wordmark only crowded the bar. */
+  .home-bar .wordmark {
+    visibility: hidden;
+  }
+}
+
+.home-goals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.home-goals:empty {
+  display: none;
+}
+
+.goal-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 4px 11px 4px 5px;
+  border: 2px solid var(--navy);
+  border-radius: 20px;
+  background: var(--cream-light);
+  color: var(--navy);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--navy);
+  cursor: pointer;
+  transition: transform 90ms ease-out;
+}
+
+.goal-pill:active {
+  transform: translateY(2px);
+}
+
+.goal-pill .icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+.goal-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.goal-pill .progress-bar {
+  width: 58px;
+  height: 6px;
+}
+
+.goal-pill.ready {
+  background: var(--saffron);
+  animation: goal-glow 1.6s ease-in-out infinite;
+}
+
+/* The button stays put so it is easy to hit; the chest inside it wiggles and the edge glows. */
+.goal-pill.ready .icon {
+  animation: goal-ready 1.6s ease-in-out infinite;
+}
+
+@keyframes goal-glow {
+  50% {
+    box-shadow:
+      0 3px 0 var(--navy),
+      0 0 0 5px rgba(255, 255, 255, 0.55);
+  }
+}
+
+.goal-pill.ready .progress-fill {
+  background: var(--coral);
+}
+
+@keyframes goal-ready {
+  40% {
+    transform: scale(1.12) rotate(-8deg);
+  }
+  60% {
+    transform: scale(1.12) rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goal-pill.ready,
+  .goal-pill.ready .icon {
+    animation: none;
+  }
+}
+
+.progress-bar {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 10px;
+  border: 1.5px solid var(--navy);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--navy) 10%, var(--cream-light));
+}
+
+.progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--share, 0) * 100%);
+  background: var(--turquoise);
+  transition: width 600ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+[dir='rtl'] .progress-fill {
+  inset: 0 0 0 auto;
+}
+
+/* The play tile turns aubergine for a hard level and wears a flame tag. */
+.play-tile {
+  position: relative;
+}
+
+.play-tile.hard {
+  background: var(--aubergine);
+}
+
+.play-tile.hard .play-go {
+  color: var(--aubergine);
+}
+
+.play-tag {
+  position: absolute;
+  top: -12px;
+  inset-inline-end: 64px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px 2px 4px;
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+  background: var(--cream-light);
+  color: var(--navy);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.play-tag .icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Half a stone piece on the track: its foundation is laid. */
+.piece-track span.half {
+  background: linear-gradient(to top, var(--accent) 50%, transparent 50%);
+  opacity: 0.85;
+}
+
+/* Gift boosters from the streak wear a green badge. */
+.booster .count.gift {
+  background: var(--green);
+}
+
+/* The level opens with its news: a hard level, a running streak. */
+.level-intro {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: min(320px, calc(100% - 40px));
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: intro-in 520ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.level-intro.leaving {
+  animation: intro-out 420ms ease-in forwards;
+}
+
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-18px) scale(0.9);
+  }
+}
+
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-12px) scale(0.96);
+  }
+}
+
+.intro-hard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 16px 9px;
+  border: 2px solid var(--navy);
+  border-radius: 14px;
+  background: var(--aubergine);
+  color: var(--white);
+  box-shadow: 0 4px 0 var(--navy);
+  text-align: center;
+}
+
+.intro-hard strong {
+  font-size: var(--text-xl);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.intro-hard small {
+  font-size: var(--text-sm);
+  opacity: 0.92;
+}
+
+.intro-streak {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 2px solid var(--navy);
+  border-radius: 14px;
+  background: var(--cream-light);
+  box-shadow: 0 4px 0 var(--navy);
+}
+
+.intro-flame .icon {
+  width: 34px;
+  height: 34px;
+}
+
+.intro-streak-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.intro-streak-text strong {
+  font-size: var(--text-md);
+}
+
+.intro-streak-text small {
+  font-size: var(--text-xs);
+  opacity: 0.8;
+}
+
+.intro-gifts {
+  display: flex;
+  gap: 4px;
+  color: var(--green);
+}
+
+.intro-gifts .icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* Win panel: rewards in a compact block, the chest filling below them. */
+.reward-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.reward-lines .reward-line {
+  margin-bottom: 0;
+  font-size: var(--text-md);
+}
+
+.reward-lines .reward-line .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.chest-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 2px dashed color-mix(in srgb, var(--navy) 40%, transparent);
+  border-radius: 12px;
+}
+
+.chest-line > .icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+}
+
+.chest-line-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.chest-line.ready {
+  border-style: solid;
+  border-color: var(--navy);
+  background: color-mix(in srgb, var(--saffron) 35%, transparent);
+}
+
+/* Fail panel: how close it was. */
+.fail-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.fail-progress .almost {
+  font-size: var(--text-lg);
+  color: var(--coral);
+}
+
+.fail-progress .progress-bar {
+  height: 14px;
+}
+
+.fail-progress .progress-fill {
+  background: var(--saffron);
+}
+
+.streak-warning {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--coral) 14%, transparent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: start;
+}
+
+.streak-warning .icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+
+.panel p.streak-warning {
+  margin: 0;
+  text-align: start;
+}
+
+/* Goal dialogs */
+.goal-hero {
+  display: grid;
+  place-items: center;
+}
+
+.goal-hero .icon {
+  width: 72px;
+  height: 72px;
+}
+
+.goal-hero.ready .icon {
+  animation: goal-ready 1.4s ease-in-out infinite;
+}
+
+.reward-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.reward-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 5px;
+  border: 2px solid var(--navy);
+  border-radius: 16px;
+  background: var(--cream-light);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.reward-chip .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.reward-chip.booster-chip .icon {
+  color: var(--cobalt);
+}
+
+.chips-title {
+  margin: 0;
+  font-size: var(--text-sm);
+  letter-spacing: 1.4px;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.chest-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.gift-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.gift-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 1px 4px;
+  border: 2px solid color-mix(in srgb, var(--navy) 35%, transparent);
+  border-radius: 10px;
+  font-size: 10px;
+}
+
+.gift-day small {
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.gift-day b {
+  min-height: 13px;
+  font-size: 11px;
+}
+
+.gift-glyph .icon {
+  width: 22px;
+  height: 22px;
+  color: var(--cobalt);
+}
+
+.gift-day.today {
+  border-color: var(--navy);
+  background: var(--saffron);
+  box-shadow: 0 3px 0 var(--navy);
+}
+
+.gift-day.claimed {
+  opacity: 0.55;
+}
+
+.gift-day .tick {
+  position: absolute;
+  top: -6px;
+  inset-inline-end: -4px;
+  width: 18px;
+  height: 18px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--white);
+}
+
+.streak-tiers {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.streak-tier {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border: 2px solid color-mix(in srgb, var(--navy) 30%, transparent);
+  border-radius: 12px;
+}
+
+.streak-tier.current {
+  border-color: var(--navy);
+  background: color-mix(in srgb, var(--saffron) 40%, transparent);
+}
+
+.streak-tier-gifts {
+  display: flex;
+  gap: 6px;
+  color: var(--green);
+}
+
+.streak-tier-gifts .icon {
+  width: 24px;
+  height: 24px;
 }

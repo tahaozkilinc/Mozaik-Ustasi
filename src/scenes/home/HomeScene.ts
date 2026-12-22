@@ -9,12 +9,20 @@ import { cityArt } from '../../ui/art/cityArt';
 import { heroLand, heroSky } from './heroSky';
 import { mountWorld } from '../../ui/world';
 import { renderMosaicThumbnail } from '../../ui/art/mosaicArt';
-import { coinBadge, iconButton } from '../../ui/components';
+import { coinBadge, iconButton, updateCoinBadge } from '../../ui/components';
+import { chestStatus, giftStatus } from '../../core/rewards';
+import { progressBar } from '../../ui/rewards';
+import { showChestDialog, showGiftDialog, showStreakDialog } from './goals';
 import { h } from '../../ui/dom';
 import { icon, type IconName } from '../../ui/icons';
 import { CITY_TONES } from '../../ui/theme';
 
 const THUMBNAIL_SIZE = 56;
+/**
+ * The daily gift opens by itself only on the first home screen after the app starts, not
+ * when a player comes back from a level, and never before the first mosaic is done.
+ */
+let giftOffered = false;
 
 function navTile(
   iconName: IconName,
@@ -34,10 +42,16 @@ function navTile(
   return element;
 }
 
-/** Twelve small tiles, one per stone piece: glazed when earned, bare when not. */
-function pieceTrack(pieces: readonly boolean[], label: string): HTMLElement {
+/** Twelve small tiles, one per stone piece: glazed when built, half glazed on its foundation. */
+function pieceTrack(
+  pieces: readonly boolean[],
+  started: readonly boolean[],
+  label: string,
+): HTMLElement {
   const track = h('div', { className: 'piece-track', attrs: { role: 'img', 'aria-label': label } });
-  for (const earned of pieces) track.append(h('span', { className: earned ? 'on' : '' }));
+  pieces.forEach((built, index) => {
+    track.append(h('span', { className: built ? 'on' : started[index] ? 'half' : '' }));
+  });
   return track;
 }
 
@@ -93,7 +107,7 @@ export function createHomeScene(ctx: AppContext): Scene {
       h(
         'span',
         { className: 'hero-progress' },
-        pieceTrack(city.pieces, progressText),
+        pieceTrack(city.pieces, city.started, progressText),
         h('small', { text: `${done}/${PIECES_PER_CITY}` }),
       ),
     ),
@@ -108,6 +122,7 @@ export function createHomeScene(ctx: AppContext): Scene {
             celestial: false,
             locked: 'next',
             backdrop: false,
+            started: city.started,
           }),
         ),
     }),
@@ -115,6 +130,7 @@ export function createHomeScene(ctx: AppContext): Scene {
 
   const next = highestUnlockedLevel(save, LEVEL_COUNT);
   const allDone = isLevelCompleted(save, LEVEL_COUNT) && next === LEVEL_COUNT;
+  const nextHard = !allDone && levelByNumber(next)?.difficulty === 'hard';
   const thumbnail = h('canvas', { className: 'play-thumb', attrs: { 'aria-hidden': 'true' } });
   const definition = levelByNumber(next);
   if (definition) {
@@ -134,7 +150,7 @@ export function createHomeScene(ctx: AppContext): Scene {
   const play = h(
     'button',
     {
-      className: 'play-tile',
+      className: nextHard ? 'play-tile hard' : 'play-tile',
       attrs: { type: 'button', 'data-testid': 'play' },
       on: { click: go({ name: 'level', number: next }) },
     },
@@ -147,6 +163,93 @@ export function createHomeScene(ctx: AppContext): Scene {
     ),
   );
   play.insertAdjacentHTML('beforeend', `<span class="play-go">${icon('play')}</span>`);
+  if (nextHard) {
+    play.append(
+      h('span', {
+        className: 'play-tag',
+        attrs: { 'data-testid': 'play-hard' },
+        html: icon('flame'),
+      }),
+    );
+    play.querySelector('.play-tag')?.append(h('span', { text: t('home.hard') }));
+  }
+
+  // Goals above the play button: today's gift, the star chest and the master's streak.
+  // They appear once the first mosaic is done, so a new player sees only the play button.
+  const coins = coinBadge(t, save.coins);
+  const goals = h('div', { className: 'home-goals' });
+  const pill = (
+    iconName: Parameters<typeof icon>[0],
+    label: string,
+    testId: string,
+    onClick: () => void,
+    extra?: HTMLElement,
+    className = '',
+  ): HTMLElement => {
+    const element = h('button', {
+      className: `goal-pill ${className}`,
+      attrs: { type: 'button', 'data-testid': testId, 'aria-label': label },
+      html: icon(iconName),
+      on: { click: onClick },
+    });
+    element.append(
+      h('span', { className: 'goal-text' }, h('span', { text: label }), extra ?? null),
+    );
+    return element;
+  };
+  const afterDialog = (): void => {
+    updateCoinBadge(coins, ctx.save.coins);
+    renderGoals();
+  };
+  const renderGoals = (): void => {
+    goals.replaceChildren();
+    const s = ctx.save;
+    if (s.completedLevels.length === 0) return;
+    if (giftStatus(s, dateKey(new Date())).available) {
+      goals.append(
+        pill(
+          'gift',
+          t('gift.title'),
+          'goal-gift',
+          () => void showGiftDialog(ctx).then(afterDialog),
+          undefined,
+          'ready',
+        ),
+      );
+    }
+    const chest = chestStatus(s);
+    const chestLabel = t('chest.progress', { n: chest.stars, total: chest.needed });
+    goals.append(
+      pill(
+        'chest',
+        `${chest.stars}/${chest.needed}`,
+        'goal-chest',
+        () => void showChestDialog(ctx).then(afterDialog),
+        progressBar(chest.stars, chest.needed, chestLabel),
+        chest.ready ? 'ready' : '',
+      ),
+    );
+    if (s.winStreak > 0) {
+      goals.append(
+        pill('flame', t('home.streak', { n: s.winStreak }), 'goal-streak', () => {
+          ctx.feedback('button', 'light');
+          void showStreakDialog(ctx);
+        }),
+      );
+    }
+  };
+  renderGoals();
+  const firstHome = !giftOffered;
+  giftOffered = true;
+  if (
+    firstHome &&
+    save.completedLevels.length > 0 &&
+    giftStatus(save, dateKey(new Date())).available
+  ) {
+    window.setTimeout(() => {
+      if (element.isConnected && !ctx.dialogs.isOpen) void showGiftDialog(ctx).then(afterDialog);
+    }, 450);
+  }
 
   const today = new Date();
   const dailyDone = save.dailyCompleted.includes(dateKey(today));
@@ -167,12 +270,13 @@ export function createHomeScene(ctx: AppContext): Scene {
       iconButton('trophy', t('home.leaderboard'), go({ name: 'leaderboard' }), 'leaderboard'),
       h('span', { className: 'wordmark', text: t('app.title') }),
       musicButton,
-      coinBadge(t, save.coins),
+      coins,
     ),
     hero,
     h(
       'div',
       { className: 'home-deck' },
+      goals,
       play,
       h(
         'nav',

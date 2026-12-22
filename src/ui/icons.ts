@@ -57,6 +57,12 @@ const ICONS = {
     '<rect x="6.5" y="14" width="19" height="14" rx="3.5" fill="currentColor"/>' +
     stroke('M10.5 14 V10.5 Q10.5 5 16 5 Q21.5 5 21.5 10.5 V14', 3.4) +
     '<circle cx="16" cy="20.5" r="2.2" class="accent"/>',
+  /** A flame in coral with a saffron heart: the master's streak. */
+  flame: `<path d="M16 2.8 Q17.4 8.6 22.2 12.2 Q26.6 15.8 26 21 Q25 28.6 16 29 Q7 28.6 6.2 21.2 Q5.8 16.4 9.4 12.6 Q10.2 15.8 12.6 16.6 Q11.8 9.4 16 2.8 Z" fill="${PALETTE.coral}" stroke="${PALETTE.navy}" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 15.5 Q17.6 19 20 20.8 Q21.8 22.4 21.2 24.6 Q20.2 27.4 16 27.5 Q11.8 27.4 11 24.6 Q10.4 21.8 13.4 19.6 Q15.2 18.2 16 15.5 Z" fill="${PALETTE.saffron}"/>`,
+  /** A wooden chest with a brass lock: stars fill it. */
+  chest: `<path d="M4.5 14.5 H27.5 V25 Q27.5 27.5 25 27.5 H7 Q4.5 27.5 4.5 25 Z" fill="${PALETTE.coral}" stroke="${PALETTE.navy}" stroke-width="1.6" stroke-linejoin="round"/><path d="M4.5 14.5 Q4.5 6 12 5.5 H20 Q27.5 6 27.5 14.5 Z" fill="${PALETTE.coral}" stroke="${PALETTE.navy}" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 6.2 V27.5 M22.5 6.2 V27.5" stroke="${PALETTE.saffron}" stroke-width="2.4"/><rect x="12.6" y="11.6" width="6.8" height="7.6" rx="1.6" fill="${PALETTE.saffron}" stroke="${PALETTE.navy}" stroke-width="1.4"/><circle cx="16" cy="15" r="1.3" fill="${PALETTE.navy}"/>`,
+  /** A wrapped gift with a bow: the daily gift. */
+  gift: `<rect x="5.5" y="13" width="21" height="14.5" rx="2" fill="${PALETTE.turquoise}" stroke="${PALETTE.navy}" stroke-width="1.6"/><rect x="4" y="10" width="24" height="5.5" rx="1.6" fill="${PALETTE.turquoise}" stroke="${PALETTE.navy}" stroke-width="1.6"/><rect x="14" y="10" width="4" height="17.5" fill="${PALETTE.saffron}"/><path d="M16 10 Q11 2.5 7.6 5.6 Q5.6 8.2 10 10 Z M16 10 Q21 2.5 24.4 5.6 Q26.4 8.2 22 10 Z" fill="${PALETTE.saffron}" stroke="${PALETTE.navy}" stroke-width="1.4" stroke-linejoin="round"/>`,
   restart: `${stroke('M24.5 12 A9.5 9.5 0 1 0 25.5 19')}<path d="M27.5 4.5 V13.5 H18.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>`,
   sound:
     '<path d="M5 12.5 H10 L17 6.5 V25.5 L10 19.5 H5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>' +

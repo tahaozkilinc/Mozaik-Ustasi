@@ -8,14 +8,25 @@ import { icon, type IconName } from '../../ui/icons';
 import { dividerSvg } from '../../ui/ornament';
 import { formatNumber } from '../../ui/format';
 import { MAX_STARS } from '../../core/score';
+import { progressBar } from '../../ui/rewards';
 
-const RESULT_ART_SIZE = 150;
+const RESULT_ART_SIZE = 120;
 
 export interface WinSummary {
   readonly title: string;
   readonly mosaic: MosaicSource;
   readonly coins: number;
   readonly city: CityId | null;
+  /** True when this mosaic laid the piece's foundation rather than finishing it. */
+  readonly foundation: boolean;
+  /** The master's streak after this win, when the win added to it. */
+  readonly streak: number | null;
+  /** Star chest progress after this win; campaign levels only. */
+  readonly chest: {
+    readonly stars: number;
+    readonly needed: number;
+    readonly ready: boolean;
+  } | null;
   readonly hasNext: boolean;
   /** Longest run of quick triples, shown when there was a run at all. */
   readonly bestCombo: number;
@@ -32,10 +43,35 @@ export type WinChoice = 'next' | 'home';
 export type FailChoice = 'ad' | 'coins' | 'retry' | 'home';
 export type PauseChoice = 'resume' | 'restart' | 'home';
 
-function rewardLine(iconName: 'coin' | 'city' | 'spark', text: string): HTMLElement {
-  const line = h('div', { className: 'reward-line' });
+function rewardLine(iconName: IconName, text: string, testId?: string): HTMLElement {
+  const line = h('div', {
+    className: 'reward-line',
+    attrs: testId ? { 'data-testid': testId } : {},
+  });
   line.insertAdjacentHTML('beforeend', icon(iconName));
   line.append(h('span', { text }));
+  return line;
+}
+
+/** The star chest filling up, with its count; full, it says to open it at home. */
+function chestLine(ctx: AppContext, chest: NonNullable<WinSummary['chest']>): HTMLElement {
+  const { t } = ctx;
+  const label = chest.ready
+    ? t('win.chestReady')
+    : t('win.chest', { n: chest.stars, total: chest.needed });
+  const line = h('div', {
+    className: `chest-line${chest.ready ? ' ready' : ''}`,
+    attrs: { 'data-testid': 'win-chest' },
+    html: icon('chest'),
+  });
+  line.append(
+    h(
+      'div',
+      { className: 'chest-line-text' },
+      h('span', { text: label }),
+      progressBar(chest.stars, chest.needed, label),
+    ),
+  );
   return line;
 }
 
@@ -116,13 +152,26 @@ export function showWinPanel(ctx: AppContext, summary: WinSummary): Promise<WinC
               h('span', { text: summary.museumNote }),
             )
           : null,
-        rewardLine('coin', t('win.coins', { n: summary.coins })),
-        summary.bestCombo >= 2
-          ? rewardLine('spark', t('win.combo', { n: summary.bestCombo }))
-          : null,
-        summary.city
-          ? rewardLine('city', t('win.piece', { city: t(`city.${summary.city}`) }))
-          : null,
+        h(
+          'div',
+          { className: 'reward-lines' },
+          rewardLine('coin', t('win.coins', { n: summary.coins })),
+          summary.bestCombo >= 2
+            ? rewardLine('spark', t('win.combo', { n: summary.bestCombo }))
+            : null,
+          summary.streak !== null
+            ? rewardLine('flame', t('win.streak', { n: summary.streak }), 'win-streak')
+            : null,
+          summary.city
+            ? rewardLine(
+                'city',
+                t(summary.foundation ? 'win.foundation' : 'win.piece', {
+                  city: t(`city.${summary.city}`),
+                }),
+              )
+            : null,
+        ),
+        summary.chest ? chestLine(ctx, summary.chest) : null,
         summary.hasNext
           ? button(t('common.next'), () => close('next'), {
               tone: 'primary',
@@ -148,6 +197,27 @@ export interface FailOptions {
   readonly adReady: boolean;
   readonly price: number;
   readonly affordable: boolean;
+  /** Share of the mosaic painted, 0..1. */
+  readonly progress: number;
+  /** The streak that giving up would lose; 0 when there is none at stake. */
+  readonly streak: number;
+}
+
+/** From this share on, the fail panel tells the player how close they were. */
+const ALMOST_DONE = 0.7;
+
+/** How much of the mosaic was painted: a near miss is a reason to continue. */
+function progressBlock(ctx: AppContext, progress: number): HTMLElement {
+  const { t } = ctx;
+  const percent = Math.round(progress * 100);
+  const label = t('fail.progress', { n: percent });
+  return h(
+    'div',
+    { className: 'fail-progress', attrs: { 'data-testid': 'fail-progress' } },
+    progress >= ALMOST_DONE ? h('strong', { className: 'almost', text: t('fail.almost') }) : null,
+    h('span', { text: label }),
+    progressBar(percent, 100, label),
+  );
 }
 
 export function showFailPanel(ctx: AppContext, options: FailOptions): Promise<FailChoice> {
@@ -158,8 +228,19 @@ export function showFailPanel(ctx: AppContext, options: FailOptions): Promise<Fa
         'div',
         { className: 'stack' },
         h('h2', { text: t('fail.title') }),
-        h('div', { html: dividerSvg(180) }),
+        // Nothing painted yet is no near miss: the ornament stands in for an empty bar.
+        options.progress > 0
+          ? progressBlock(ctx, options.progress)
+          : h('div', { html: dividerSvg(180) }),
         h('p', { text: options.canExtend ? t('fail.body') : t('fail.noMoreSlots') }),
+        options.streak > 0
+          ? h(
+              'p',
+              { className: 'streak-warning', attrs: { 'data-testid': 'fail-streak' } },
+              h('span', { html: icon('flame') }),
+              h('span', { text: t('fail.streak', { n: options.streak }) }),
+            )
+          : null,
         options.canExtend
           ? button(t('fail.continueAd'), () => close('ad'), {
               tone: 'secondary',
@@ -233,7 +314,8 @@ function audioToggles(ctx: AppContext): HTMLElement {
   return h('div', { className: 'audio-toggles' }, make('sound'), make('music'));
 }
 
-export function showPausePanel(ctx: AppContext): Promise<PauseChoice> {
+/** `streakAtStake` is the streak that leaving the level now would lose (0 for none). */
+export function showPausePanel(ctx: AppContext, streakAtStake = 0): Promise<PauseChoice> {
   const { t } = ctx;
   return ctx.dialogs.open<PauseChoice>(
     ({ close }) =>
@@ -243,6 +325,14 @@ export function showPausePanel(ctx: AppContext): Promise<PauseChoice> {
         h('h2', { text: t('game.paused') }),
         h('div', { html: dividerSvg(180) }),
         audioToggles(ctx),
+        streakAtStake > 0
+          ? h(
+              'p',
+              { className: 'streak-warning', attrs: { 'data-testid': 'pause-streak' } },
+              h('span', { html: icon('flame') }),
+              h('span', { text: t('pause.streak', { n: streakAtStake }) }),
+            )
+          : null,
         button(t('game.resume'), () => close('resume'), {
           tone: 'primary',
           icon: 'play',

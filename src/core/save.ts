@@ -50,6 +50,13 @@ export interface SaveData {
   readonly homeCity: CityId | null;
   /** Best score and stars per level number, kept on this device. */
   readonly levelRecords: Readonly<Record<string, LevelRecord>>;
+  /** New levels won in a row; the next new level starts with free boosters. */
+  readonly winStreak: number;
+  /** Star chests opened so far; the next one fills from the stars beyond them. */
+  readonly chestsOpened: number;
+  /** Day (0-6) of the last daily gift claimed, and the date it was claimed on. */
+  readonly giftDay: number;
+  readonly giftDate: string | null;
 }
 
 export interface SaveStore {
@@ -83,6 +90,10 @@ export function createDefaultSave(): SaveData {
     attempts: {},
     homeCity: null,
     levelRecords: {},
+    winStreak: 0,
+    chestsOpened: 0,
+    giftDay: -1,
+    giftDate: null,
   };
 }
 
@@ -178,6 +189,13 @@ export function migrateSave(raw: unknown): SaveData {
       ? (raw.homeCity as CityId)
       : null,
     levelRecords,
+    winStreak: count(raw.winStreak, 0),
+    chestsOpened: count(raw.chestsOpened, 0),
+    giftDay: typeof raw.giftDay === 'number' && raw.giftDay >= 0 ? count(raw.giftDay, 0) % 7 : -1,
+    giftDate:
+      typeof raw.giftDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.giftDate)
+        ? raw.giftDate
+        : null,
   };
 }
 
