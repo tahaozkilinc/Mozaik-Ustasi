@@ -214,8 +214,9 @@
   "settings.offline": "Juego sin conexión",
   "settings.offline.ready": "Listo: se abre sin internet.",
   "settings.offline.preparing": "Preparando; basta con abrirlo una vez con internet.",
-  "settings.offline.unavailable": "Sin conexión no funciona en esta página; usa la app o el sitio del juego.",
+  "settings.offline.unavailable": "Esta versión no funciona sin conexión; usa la app del teléfono.",
   "settings.offline.app": "App: no necesita internet.",
-  "settings.install": "Añadir al inicio",
-  "settings.install.ios": "En Safari, toca Compartir y luego Añadir a pantalla de inicio; el icono abre el juego sin conexión."
+  "settings.adPrivacy": "Privacidad de anuncios",
+  "settings.adPrivacy.open": "Cambiar",
+  "shop.closed": "La tienda abrirá pronto. Gana monedas y potenciadores jugando y viendo anuncios."
 }

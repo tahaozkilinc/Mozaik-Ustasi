@@ -9,6 +9,7 @@
   "include": [
     "tools/e2e",
     "tools/levelFiles.ts",
+    "src/env.d.ts",
     "src/app/testHooks.ts",
     "src/app/routes.ts",
     "src/core",

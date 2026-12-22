@@ -2,7 +2,7 @@ import type { FeatureFlags } from '../config/flags';
 import type { SaveData } from '../core/save';
 import type { Locale, Translate } from '../i18n';
 import type { FakeAdService } from '../services/ads/FakeAdService';
-import type { AdService } from '../services/ads/AdService';
+import type { AdPrivacy, AdService } from '../services/ads/AdService';
 import type { AnalyticsService } from '../services/analytics/AnalyticsService';
 import type { AudioService, SoundCue } from '../services/audio/AudioService';
 import type { MusicService } from '../services/audio/music/MusicService';
@@ -13,8 +13,10 @@ import type { Route } from './routes';
 
 export interface Services {
   readonly ads: AdService;
-  /** The fake backend itself, for the developer menu's "no fill" switch. */
-  readonly fakeAds: FakeAdService;
+  /** The fake backend itself, for the developer menu's "no fill" switch; null in the phone build. */
+  readonly fakeAds: FakeAdService | null;
+  /** Ad consent choices the player can revisit; null where no ads load. */
+  readonly adPrivacy: AdPrivacy | null;
   readonly purchases: PurchaseService;
   readonly analytics: AnalyticsService;
   readonly audio: AudioService;

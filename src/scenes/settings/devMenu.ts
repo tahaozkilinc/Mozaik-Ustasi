@@ -36,13 +36,17 @@ export function devMenu(ctx: AppContext, rerender: () => void): HTMLElement {
       undefined,
       'dev-unlock-all',
     ),
-    toggle(
-      t('dev.adsReady'),
-      fakeAds.simulatedReadiness,
-      (value) => fakeAds.setSimulatedReady(value),
-      undefined,
-      'dev-ads-ready',
-    ),
+    ...(fakeAds
+      ? [
+          toggle(
+            t('dev.adsReady'),
+            fakeAds.simulatedReadiness,
+            (value) => fakeAds.setSimulatedReady(value),
+            undefined,
+            'dev-ads-ready',
+          ),
+        ]
+      : []),
     button(
       t('dev.addCoins'),
       () => {

@@ -5,14 +5,7 @@ import { LOCALES, MESSAGES } from '../../i18n';
 import { screenHeader, slider, toggle } from '../../ui/components';
 import { toast } from '../../ui/dialog';
 import { h } from '../../ui/dom';
-import {
-  canInstall,
-  install,
-  needsShareMenu,
-  offlineStatus,
-  onInstallChange,
-  type OfflineStatus,
-} from '../../services/offline/install';
+import { offlineStatus, type OfflineStatus } from '../../services/offline/offlineStatus';
 import { devMenu } from './devMenu';
 
 const DEV_UNLOCK_TAPS = 7;
@@ -28,36 +21,39 @@ export function createSettingsScene(ctx: AppContext): Scene {
     ctx.update((save) => ({ ...save, settings: { ...save.settings, ...change } }));
   };
 
-  // Whether the game opens without a connection here, and a way to put it on the home screen.
+  // Whether the game opens without a connection here, and the ad consent choices that
+  // privacy law (GDPR and the like) requires the player to be able to change.
   let offline: OfflineStatus | null = null;
+  const { adPrivacy } = ctx.services;
   const offlinePanel = (): HTMLElement => {
     const status = offline ?? 'preparing';
     const note = h('small', {
       text: t(`settings.offline.${status}`),
       attrs: { 'data-testid': 'offline-status', 'data-status': status },
     });
-    const row = h(
-      'div',
-      { className: 'setting' },
-      h('span', { className: 'text' }, h('span', { text: t('settings.offline') }), note),
+    const panel = h(
+      'section',
+      { className: 'panel list offline-panel' },
+      h(
+        'div',
+        { className: 'setting' },
+        h('span', { className: 'text' }, h('span', { text: t('settings.offline') }), note),
+      ),
     );
-    if (canInstall()) {
-      row.append(
-        h('button', {
-          className: 'btn btn-small',
-          text: t('settings.install'),
-          attrs: { type: 'button', 'data-testid': 'install' },
-          on: {
-            click: () => {
-              void install().then(() => render());
-            },
-          },
-        }),
+    if (adPrivacy?.optionsRequired()) {
+      panel.append(
+        h(
+          'div',
+          { className: 'setting' },
+          h('span', { text: t('settings.adPrivacy') }),
+          h('button', {
+            className: 'btn btn-small',
+            text: t('settings.adPrivacy.open'),
+            attrs: { type: 'button', 'data-testid': 'ad-privacy' },
+            on: { click: () => void adPrivacy.showOptions().then(() => render()) },
+          }),
+        ),
       );
-    }
-    const panel = h('section', { className: 'panel list offline-panel' }, row);
-    if (status !== 'app' && status !== 'unavailable' && needsShareMenu()) {
-      panel.append(h('p', { className: 'hint', text: t('settings.install.ios') }));
     }
     return panel;
   };
@@ -65,7 +61,7 @@ export function createSettingsScene(ctx: AppContext): Scene {
     offline = status;
     render();
   });
-  const stopInstallWatch = onInstallChange(() => render());
+  const stopPrivacyWatch = adPrivacy?.onChange(() => render()) ?? (() => undefined);
 
   const render = (): void => {
     const { settings } = ctx.save;
@@ -94,7 +90,8 @@ export function createSettingsScene(ctx: AppContext): Scene {
       text: t('settings.version', { v: __APP_VERSION__ }),
       on: {
         click: () => {
-          if (devUnlocked) return;
+          // The phone build has no developer menu to unlock.
+          if (__NATIVE__ || devUnlocked) return;
           taps++;
           if (taps < DEV_UNLOCK_TAPS) return;
           devUnlocked = true;
@@ -185,7 +182,7 @@ export function createSettingsScene(ctx: AppContext): Scene {
         h('label', { className: 'setting' }, h('span', { text: t('settings.language') }), language),
       ),
       offlinePanel(),
-      ...(devUnlocked ? [devMenu(ctx, render)] : []),
+      ...(!__NATIVE__ && devUnlocked ? [devMenu(ctx, render)] : []),
       version,
     );
   };
@@ -197,5 +194,5 @@ export function createSettingsScene(ctx: AppContext): Scene {
     screenHeader(t('settings.title'), () => ctx.navigate({ name: 'home' }), t('common.back')),
     body,
   );
-  return { element, destroy: stopInstallWatch };
+  return { element, destroy: stopPrivacyWatch };
 }

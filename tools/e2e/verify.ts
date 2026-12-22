@@ -1,7 +1,7 @@
-import { copyFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium, devices, type Browser, type BrowserContextOptions, type Page } from 'playwright';
-import { preview } from 'vite';
+import { build, preview } from 'vite';
 import { BOOSTER_KINDS } from '../../src/core/boosters';
 import type { RevealMode } from '../../src/core/level';
 import { createDefaultSave, type SaveData } from '../../src/core/save';
@@ -101,6 +101,11 @@ async function openPage(
   await context.addInitScript(() => localStorage.setItem('mozaik.testHooks', '1'));
   const page = await context.newPage();
   page.on('pageerror', (error) => record('no page errors', false, String(error)));
+  page.on('console', (message) => {
+    if (message.type() === 'error' && /Content Security Policy/i.test(message.text())) {
+      record('no content security policy violations', false, message.text());
+    }
+  });
   return page;
 }
 
@@ -496,9 +501,68 @@ async function localeSweep(browser: Browser, url: string): Promise<void> {
   }
 }
 
+const PHONE_DIR = 'artifacts/phone-dist';
+
+/** The phone bundle (vite --mode native) carries none of the development tools. */
+async function phoneBuildRun(browser: Browser): Promise<void> {
+  await build({
+    mode: 'native',
+    logLevel: 'warn',
+    build: { outDir: PHONE_DIR, emptyOutDir: true },
+  });
+  const html = readFileSync(join(PHONE_DIR, 'index.html'), 'utf8');
+  record(
+    'phone build: content security policy first in the page',
+    /<head>\s*<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;;/.test(
+      html,
+    ),
+  );
+  record('phone build: no service worker', !existsSync(join(PHONE_DIR, 'sw.js')));
+  const server = await preview({
+    mode: 'native',
+    build: { outDir: PHONE_DIR },
+    preview: { port: PORT + 1, strictPort: true },
+    logLevel: 'warn',
+  });
+  try {
+    // openPage sets the storage flag that turns test hooks on in the web build.
+    const page = await openPage(browser, PRIMARY.options);
+    await page.goto(`http://localhost:${PORT + 1}/`);
+    await page.getByTestId('play').waitFor({ timeout: UI_TIMEOUT_MS });
+    record(
+      'phone build: no test hooks, even when asked for',
+      await page.evaluate(() => window.__mozaikTest === undefined),
+    );
+    await page.getByTestId('settings').click();
+    for (let i = 0; i < DEV_MENU_TAPS; i++) await page.getByTestId('version').click();
+    await page.waitForTimeout(ENTRANCE_MS);
+    record('phone build: no developer menu', (await page.getByTestId('dev-menu').count()) === 0);
+    record(
+      'phone build: says it plays offline',
+      (await page.getByTestId('offline-status').getAttribute('data-status')) === 'app',
+    );
+    await page.getByTestId('back').click();
+    await page.getByTestId('shop').click();
+    await page.getByTestId('shop-closed').waitFor({ timeout: UI_TIMEOUT_MS });
+    record(
+      'phone build: nothing for sale before real billing',
+      (await page.locator('[data-testid^=buy-]').count()) === 0,
+    );
+    await shot(page, 'phone', 'shop-closed');
+    await page.context().close();
+  } finally {
+    await server.close();
+    rmSync(PHONE_DIR, { recursive: true, force: true });
+  }
+}
+
 async function main(): Promise<void> {
   if (!existsSync('dist/index.html')) throw new Error('run npm run build first');
   rmSync(OUT_DIR, { recursive: true, force: true });
+  record(
+    'web build: content security policy in the page',
+    readFileSync('dist/index.html', 'utf8').includes('http-equiv="Content-Security-Policy"'),
+  );
   const server = await preview({ preview: { port: PORT, strictPort: true }, logLevel: 'warn' });
   const url = `http://localhost:${PORT}/`;
   const browser = await chromium.launch();
@@ -511,6 +575,7 @@ async function main(): Promise<void> {
     await dailyRun(browser, url);
     await worldRun(browser, url);
     await localeSweep(browser, url);
+    await phoneBuildRun(browser);
   } catch (error) {
     record(
       'scenario finished',

@@ -214,8 +214,9 @@
   "settings.offline": "اللعب دون اتصال",
   "settings.offline.ready": "جاهز: يعمل دون إنترنت.",
   "settings.offline.preparing": "قيد التجهيز؛ يكفي فتحه مرة واحدة مع الإنترنت.",
-  "settings.offline.unavailable": "لا يعمل دون اتصال في هذه الصفحة؛ استخدم التطبيق أو موقع اللعبة.",
+  "settings.offline.unavailable": "هذه النسخة لا تعمل دون اتصال؛ استخدم تطبيق الهاتف.",
   "settings.offline.app": "التطبيق: لا يحتاج إلى إنترنت.",
-  "settings.install": "أضف للشاشة الرئيسية",
-  "settings.install.ios": "في سفاري، اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية؛ تفتح الأيقونة اللعبة دون اتصال."
+  "settings.adPrivacy": "خصوصية الإعلانات",
+  "settings.adPrivacy.open": "تغيير",
+  "shop.closed": "المتجر يفتح قريبًا. اكسب العملات والمعززات باللعب ومشاهدة الإعلانات."
 }

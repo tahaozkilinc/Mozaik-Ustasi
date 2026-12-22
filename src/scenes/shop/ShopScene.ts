@@ -22,9 +22,32 @@ export function createShopScene(ctx: AppContext): Scene {
   const coins = coinBadge(t, ctx.save.coins);
   const list = h('div', { className: 'list' });
   let products: readonly StoreProduct[] = [];
+  let loaded = false;
   let busy = false;
 
+  const fairNote = h('p', { className: 'fair-note', text: t('shop.fair') });
+  const restoreButton = button(t('shop.restore'), () => void restore(), {
+    wide: true,
+    small: true,
+    testId: 'restore',
+  });
+
   const render = (): void => {
+    const closed = loaded && products.length === 0;
+    fairNote.hidden = closed;
+    restoreButton.hidden = closed;
+    if (closed) {
+      // The phone build sells nothing until App Store / Google Play billing is connected.
+      list.replaceChildren(
+        h('p', {
+          className: 'panel fair-note',
+          text: t('shop.closed'),
+          attrs: { 'data-testid': 'shop-closed' },
+        }),
+      );
+      updateCoinBadge(coins, ctx.save.coins);
+      return;
+    }
     list.replaceChildren(
       ...products.map((product) => {
         const available = canBuyProduct(ctx.save, product.id);
@@ -68,8 +91,9 @@ export function createShopScene(ctx: AppContext): Scene {
     render();
   }
 
-  void ctx.services.purchases.products().then((loaded) => {
-    products = loaded;
+  void ctx.services.purchases.products().then((available) => {
+    products = available;
+    loaded = true;
     render();
   });
 
@@ -77,17 +101,7 @@ export function createShopScene(ctx: AppContext): Scene {
     'main',
     { className: 'screen' },
     screenHeader(t('shop.title'), () => ctx.navigate({ name: 'home' }), t('common.back'), coins),
-    h(
-      'div',
-      { className: 'screen-body' },
-      list,
-      h('p', { className: 'fair-note', text: t('shop.fair') }),
-      button(t('shop.restore'), () => void restore(), {
-        wide: true,
-        small: true,
-        testId: 'restore',
-      }),
-    ),
+    h('div', { className: 'screen-body' }, list, fairNote, restoreButton),
   );
   return { element };
 }

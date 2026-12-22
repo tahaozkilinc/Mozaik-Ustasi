@@ -214,8 +214,9 @@
   "settings.offline": "Çevrimdışı oyun",
   "settings.offline.ready": "Hazır: internet olmadan da açılır.",
   "settings.offline.preparing": "Hazırlanıyor; bir kez internetle açılması yeter.",
-  "settings.offline.unavailable": "Bu sayfada çevrimdışı çalışmaz; uygulamayı ya da oyunun kendi sitesini kullan.",
+  "settings.offline.unavailable": "Bu sürüm çevrimdışı çalışmaz; telefon uygulamasını kullan.",
   "settings.offline.app": "Uygulama: internet gerekmez.",
-  "settings.install": "Ana ekrana ekle",
-  "settings.install.ios": "Safari'de Paylaş'a, sonra Ana Ekrana Ekle'ye dokun; oyun simgesinden internetsiz açılır."
+  "settings.adPrivacy": "Reklam gizlilik seçenekleri",
+  "settings.adPrivacy.open": "Değiştir",
+  "shop.closed": "Mağaza yakında açılacak. Altın ve güçlendiricileri oynayarak ve reklam izleyerek kazanabilirsin."
 }

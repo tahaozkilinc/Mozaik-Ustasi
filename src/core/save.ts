@@ -104,6 +104,15 @@ const uniqueSorted = <T>(values: T[], compare: (a: T, b: T) => number): T[] =>
  * Accepts anything that came out of storage and returns a valid save. Unknown or broken
  * fields fall back to defaults one by one, so a single bad value never wipes progress.
  */
+/**
+ * The phone build ignores what only the developer menu or the stand-in store can set, so
+ * editing the saved data cannot unlock every level or switch ads off. When real billing
+ * arrives, "remove ads" must come back from the store's own receipts, not from here.
+ */
+export function lockDevState(save: SaveData): SaveData {
+  return { ...save, devUnlockAll: false, flagOverrides: {}, adsRemoved: false };
+}
+
 export function migrateSave(raw: unknown): SaveData {
   const defaults = createDefaultSave();
   if (!isObject(raw) || raw.version !== SAVE_VERSION) return defaults;

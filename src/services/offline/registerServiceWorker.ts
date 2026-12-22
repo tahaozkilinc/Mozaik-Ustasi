@@ -6,7 +6,7 @@ import { Capacitor } from '@capacitor/core';
  * only keep serving an old version after an update).
  */
 export function registerServiceWorker(): void {
-  if (!import.meta.env.PROD || import.meta.env.MODE === 'artifact') return;
+  if (__NATIVE__ || !import.meta.env.PROD || import.meta.env.MODE === 'artifact') return;
   if (Capacitor.isNativePlatform()) return;
   if (!('serviceWorker' in navigator)) return;
   const register = (): void => {

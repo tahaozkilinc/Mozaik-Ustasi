@@ -214,8 +214,9 @@
   "settings.offline": "Jeu hors ligne",
   "settings.offline.ready": "Prêt : il s’ouvre sans internet.",
   "settings.offline.preparing": "Préparation ; il suffit de l’ouvrir une fois en ligne.",
-  "settings.offline.unavailable": "Pas hors ligne sur cette page ; utilisez l’appli ou le site du jeu.",
+  "settings.offline.unavailable": "Cette version ne marche pas hors ligne ; utilisez l’appli mobile.",
   "settings.offline.app": "Appli : pas besoin d’internet.",
-  "settings.install": "Écran d’accueil",
-  "settings.install.ios": "Dans Safari, touchez Partager puis « Sur l’écran d’accueil » ; l’icône ouvre le jeu hors ligne."
+  "settings.adPrivacy": "Confidentialité des annonces",
+  "settings.adPrivacy.open": "Modifier",
+  "shop.closed": "La boutique ouvre bientôt. Gagnez pièces et bonus en jouant et en regardant des pubs."
 }

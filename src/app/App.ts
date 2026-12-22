@@ -1,7 +1,7 @@
 import { resolveFlags, type FeatureFlags } from '../config/flags';
 import { cityOfLevel, type CityId } from '../core/meta';
 import { homeCity } from '../core/profile';
-import type { SaveData, SaveStore } from '../core/save';
+import { lockDevState, type SaveData, type SaveStore } from '../core/save';
 import {
   createTranslator,
   detectLocale,
@@ -11,11 +11,14 @@ import {
   type Translate,
 } from '../i18n';
 import { FakeAdService } from '../services/ads/FakeAdService';
+import { createNativeAds } from '../services/ads/nativeAds';
+import { NoAdService } from '../services/ads/NoAdService';
 import { TrackedAdService } from '../services/ads/TrackedAdService';
 import { LocalQueueAnalytics } from '../services/analytics/LocalQueueAnalytics';
 import { AudioService, type SoundCue } from '../services/audio/AudioService';
 import { MusicService } from '../services/audio/music/MusicService';
 import { HapticsService, type HapticCue } from '../services/haptics/HapticsService';
+import { ClosedStore } from '../services/purchase/ClosedStore';
 import { FakePurchaseService } from '../services/purchase/FakePurchaseService';
 import type { KeyValueStorage } from '../services/storage/keyValue';
 import { DialogHost } from '../ui/dialog';
@@ -41,21 +44,31 @@ export class App implements AppContext {
     private readonly store: SaveStore,
     storage: KeyValueStorage,
   ) {
-    this.data = store.load();
+    this.data = __NATIVE__ ? lockDevState(store.load()) : store.load();
     this.language = this.resolveLocale();
     this.translate = createTranslator(this.language);
     this.dialogs = new DialogHost(root);
     const analytics = new LocalQueueAnalytics(storage);
-    const fakeAds = new FakeAdService(() => presentFakeAd(root, this.t));
+    const music = new MusicService();
+    // The phone build talks to AdMob and sells nothing until real billing is connected;
+    // the stand-in ad and purchase dialogs exist only in the web build.
+    const fakeAds = __NATIVE__ ? null : new FakeAdService(() => presentFakeAd(root, this.t));
+    const native = __NATIVE__
+      ? createNativeAds({
+          onOpen: () => music.setHidden(true),
+          onClose: () => music.setHidden(document.hidden),
+        })
+      : null;
     this.services = {
-      ads: new TrackedAdService(fakeAds, analytics),
+      ads: new TrackedAdService(native?.ads ?? fakeAds ?? new NoAdService(), analytics),
       fakeAds,
-      purchases: new FakePurchaseService((product) =>
-        confirmFakePurchase(this.dialogs, this.t, product),
-      ),
+      adPrivacy: native?.privacy ?? null,
+      purchases: __NATIVE__
+        ? new ClosedStore()
+        : new FakePurchaseService((product) => confirmFakePurchase(this.dialogs, this.t, product)),
       analytics,
       audio: new AudioService(),
-      music: new MusicService(),
+      music,
       haptics: new HapticsService(),
     };
     this.applySettings();

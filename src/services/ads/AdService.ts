@@ -7,3 +7,12 @@ export interface AdService {
   isReady(format: AdFormat): boolean;
   show(format: AdFormat, placement: AdPlacement): Promise<AdResult>;
 }
+
+/** The consent choices privacy law requires the player to be able to revisit. */
+export interface AdPrivacy {
+  /** True when the player's region requires a way back into the consent choices. */
+  optionsRequired(): boolean;
+  showOptions(): Promise<void>;
+  /** Called whenever optionsRequired() may have changed. */
+  onChange(listener: () => void): () => void;
+}

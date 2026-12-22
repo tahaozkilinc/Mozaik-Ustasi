@@ -214,8 +214,9 @@
   "settings.offline": "Offline spielen",
   "settings.offline.ready": "Bereit: startet auch ohne Internet.",
   "settings.offline.preparing": "Wird vorbereitet; einmal mit Internet öffnen genügt.",
-  "settings.offline.unavailable": "Auf dieser Seite nicht offline; nutze die App oder die Seite des Spiels.",
+  "settings.offline.unavailable": "Diese Version läuft nicht offline; nutze die Handy-App.",
   "settings.offline.app": "App: kein Internet nötig.",
-  "settings.install": "Zum Startbildschirm",
-  "settings.install.ios": "In Safari auf Teilen, dann „Zum Home-Bildschirm“ tippen; das Symbol startet das Spiel offline."
+  "settings.adPrivacy": "Werbe-Datenschutz",
+  "settings.adPrivacy.open": "Ändern",
+  "shop.closed": "Der Shop öffnet bald. Münzen und Booster gibt es fürs Spielen und Werbung ansehen."
 }

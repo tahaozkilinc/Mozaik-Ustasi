@@ -214,8 +214,9 @@
   "settings.offline": "Jogo offline",
   "settings.offline.ready": "Pronto: abre sem internet.",
   "settings.offline.preparing": "Preparando; basta abrir uma vez com internet.",
-  "settings.offline.unavailable": "Nesta página não funciona offline; use o app ou o site do jogo.",
+  "settings.offline.unavailable": "Esta versão não funciona offline; use o app do celular.",
   "settings.offline.app": "App: não precisa de internet.",
-  "settings.install": "Adicionar à tela inicial",
-  "settings.install.ios": "No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início; o ícone abre o jogo offline."
+  "settings.adPrivacy": "Privacidade dos anúncios",
+  "settings.adPrivacy.open": "Alterar",
+  "shop.closed": "A loja abre em breve. Ganhe moedas e reforços jogando e assistindo a anúncios."
 }

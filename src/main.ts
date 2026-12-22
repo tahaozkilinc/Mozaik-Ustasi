@@ -4,7 +4,6 @@ import '@fontsource/el-messiri/600.css';
 import '@fontsource/el-messiri/700.css';
 import './ui/styles.css';
 import { App } from './app/App';
-import { listenForInstall } from './services/offline/install';
 import { registerServiceWorker } from './services/offline/registerServiceWorker';
 import { browserStorage } from './services/storage/keyValue';
 import { StorageSaveStore } from './services/storage/storageSaveStore';
@@ -29,7 +28,6 @@ async function main(): Promise<void> {
   applyTheme(document.documentElement);
   applyOrnaments(document.documentElement);
   registerServiceWorker();
-  listenForInstall();
   await loadCanvasFonts().catch(() => undefined);
   const storage = browserStorage();
   new App(root, new StorageSaveStore(storage), storage).start();

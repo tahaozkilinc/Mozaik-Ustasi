@@ -214,8 +214,9 @@
   "settings.offline": "Offline play",
   "settings.offline.ready": "Ready: it opens without internet.",
   "settings.offline.preparing": "Getting ready; it needs to open online once.",
-  "settings.offline.unavailable": "Not offline on this page; use the app or the game’s own site.",
+  "settings.offline.unavailable": "This version does not work offline; use the phone app.",
   "settings.offline.app": "App: no internet needed.",
-  "settings.install": "Add to home screen",
-  "settings.install.ios": "In Safari, tap Share, then Add to Home Screen; the icon opens the game offline."
+  "settings.adPrivacy": "Ad privacy choices",
+  "settings.adPrivacy.open": "Change",
+  "shop.closed": "The shop opens soon. Earn coins and boosters by playing and watching ads."
 }

@@ -44,8 +44,9 @@ interface HookSource {
   };
 }
 
-/** Exposed in dev builds, or in production when the E2E runner sets a storage flag. */
+/** Exposed in dev builds, or in the web build when the E2E runner sets a storage flag; never in the phone build. */
 export function installTestHooks(app: HookSource): void {
+  if (__NATIVE__) return;
   let enabled = import.meta.env.DEV;
   try {
     enabled ||= localStorage.getItem(TEST_HOOKS_KEY) === '1';
