@@ -151,7 +151,7 @@
   "style.jaali": "Grata jaali",
   "game.hintVeiled": "In questa città le pietre di sotto sono coperte: vedi ognuna solo quando quella sopra è sparita.",
   "win.combo": "Combo migliore: x{n}",
-  "win.gold": "{n} pietre d'oro",
+  "win.gold": "{n} pietre d'oro (+{coins} incluse)",
   "city.cairo": "Il Cairo",
   "city.isfahan": "Isfahan",
   "city.cusco": "Cusco",

@@ -10,6 +10,7 @@ import { dividerSvg } from '../../ui/ornament';
 import { formatNumber } from '../../ui/format';
 import { MAX_STARS } from '../../core/score';
 import { progressBar } from '../../ui/rewards';
+import { GOLD_TILE_COINS } from '../../core/tips';
 
 const RESULT_ART_SIZE = 120;
 
@@ -160,7 +161,11 @@ export function showWinPanel(ctx: AppContext, summary: WinSummary): Promise<WinC
           { className: 'reward-lines' },
           rewardLine('coin', t('win.coins', { n: summary.coins })),
           summary.gold > 0
-            ? rewardLine('coin', t('win.gold', { n: summary.gold }), 'win-gold')
+            ? rewardLine(
+                'coin',
+                t('win.gold', { n: summary.gold, coins: summary.gold * GOLD_TILE_COINS }),
+                'win-gold',
+              )
             : null,
           summary.bestCombo >= 2
             ? rewardLine('spark', t('win.combo', { n: summary.bestCombo }))

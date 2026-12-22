@@ -151,7 +151,7 @@
   "style.jaali": "Kisi jaali",
   "game.hintVeiled": "Di kota ini batu bagian bawah tertelungkup: kamu baru melihatnya setelah batu di atasnya diambil.",
   "win.combo": "Kombo terbaik: x{n}",
-  "win.gold": "{n} batu emas",
+  "win.gold": "{n} batu emas (+{coins} termasuk)",
   "city.cairo": "Kairo",
   "city.isfahan": "Isfahan",
   "city.cusco": "Cusco",

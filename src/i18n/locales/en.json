@@ -151,7 +151,7 @@
   "style.jaali": "Jaali lattice",
   "game.hintVeiled": "In this city the lower tiles lie face down: you see each one only when the tile above is gone.",
   "win.combo": "Best combo: x{n}",
-  "win.gold": "{n} gold tiles",
+  "win.gold": "{n} gold tiles (+{coins} included)",
   "city.cairo": "Cairo",
   "city.isfahan": "Isfahan",
   "city.cusco": "Cusco",

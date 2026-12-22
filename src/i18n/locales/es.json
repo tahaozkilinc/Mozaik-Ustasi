@@ -151,7 +151,7 @@
   "style.jaali": "Celosía jaali",
   "game.hintVeiled": "En esta ciudad las fichas de abajo están boca abajo: solo ves cada una al quitar la de encima.",
   "win.combo": "Mejor combo: x{n}",
-  "win.gold": "{n} fichas de oro",
+  "win.gold": "{n} fichas de oro (+{coins} incluidas)",
   "city.cairo": "El Cairo",
   "city.isfahan": "Isfahán",
   "city.cusco": "Cusco",
