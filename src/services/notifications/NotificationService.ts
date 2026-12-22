@@ -64,6 +64,10 @@ export class NativeNotificationService implements NotificationService {
           title: note.title,
           body: note.body,
           schedule: { at: note.at, allowWhileIdle: false },
+          // Inexact on purpose: the app has no exact-alarm permission (see the Android
+          // build), and asking for an exact one would send the player to system settings.
+          isExactNotification: false,
+          smallIcon: 'ic_stat_mosaic',
         })),
       });
     } catch {
