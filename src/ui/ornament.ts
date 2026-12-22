@@ -96,7 +96,10 @@ type PatternName =
   | 'seigaiha'
   | 'girih'
   | 'delftware'
-  | 'jaali';
+  | 'jaali'
+  | 'lotus'
+  | 'boteh'
+  | 'chakana';
 
 /** The tile pattern each city's craft is known for, used behind its levels. */
 export const CITY_PATTERN: Readonly<Record<CityId, PatternName>> = {
@@ -112,6 +115,9 @@ export const CITY_PATTERN: Readonly<Record<CityId, PatternName>> = {
   samarkand: 'girih',
   delft: 'delftware',
   jaipur: 'jaali',
+  cairo: 'lotus',
+  isfahan: 'boteh',
+  cusco: 'chakana',
 };
 
 const LINE = `fill="none" stroke="${PALETTE.sandDark}" stroke-width="1.2" stroke-opacity="0.34"`;
@@ -202,6 +208,39 @@ function patternSvg(name: PatternName, accent: string): { svg: string; size: num
     case 'delftware':
     case 'jaali':
       return { size: 48, svg: extraPattern(name, accent) };
+    case 'lotus':
+      // An Egyptian frieze of open lotus flowers and closed buds.
+      return {
+        size: 48,
+        svg:
+          `<path d="M0 40 H48" ${LINE}/>` +
+          `<path d="M12 40 V30 M12 30 Q4 26 6 16 Q10 24 12 30 Q14 24 18 16 Q20 26 12 30 M12 30 Q12 20 12 12" ${LINE}/>` +
+          `<path d="M36 40 V28 M36 28 Q31 24 33 18 Q36 14 39 18 Q41 24 36 28" ${LINE}/>` +
+          dot(36, 22) +
+          dot(12, 34, 1.4),
+      };
+    case 'boteh':
+      // The Persian paisley: a teardrop with a curled tip, set in alternate rows.
+      return {
+        size: 48,
+        svg:
+          `<path d="M14 22 Q4 22 4 14 Q4 4 14 4 Q22 4 20 12 Q18 8 14 10 Q10 12 12 16 Q16 22 24 18 Q22 22 14 22 Z" ${LINE}/>` +
+          `<path d="M38 46 Q28 46 28 38 Q28 28 38 28 Q46 28 44 36 Q42 32 38 34 Q34 36 36 40 Q40 46 48 42 Q46 46 38 46 Z" ${LINE}/>` +
+          dot(12, 14) +
+          dot(36, 38),
+      };
+    case 'chakana':
+      // The Andean stepped cross, with its round hole at the centre.
+      return {
+        size: 40,
+        svg:
+          `<path d="M16 4 H24 V10 H30 V16 H36 V24 H30 V30 H24 V36 H16 V30 H10 V24 H4 V16 H10 V10 H16 Z" ${LINE}/>` +
+          `<circle cx="20" cy="20" r="3.4" ${LINE}/>` +
+          dot(0, 0) +
+          dot(40, 40) +
+          dot(40, 0) +
+          dot(0, 40),
+      };
     case 'seigaiha':
       return {
         size: 40,

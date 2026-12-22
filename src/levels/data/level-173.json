@@ -1,0 +1,49 @@
+{
+  "id": "level-173",
+  "number": 173,
+  "title": "Tocapu: Andes Terrace",
+  "style": "tocapu",
+  "difficulty": "normal",
+  "palette": ["coral", "saffron", "aubergine", "green", "cobalt", "turquoise"],
+  "mosaic": [
+    "5555555555555",
+    "5.1.62.26.1.5",
+    "51115.2.51115",
+    "5.1.62.26.1.5",
+    "5656555556565",
+    "52.2543452.25",
+    "5.2.53335.2.5",
+    "52.2543452.25",
+    "5656555556565",
+    "5.1.62.26.1.5",
+    "51115.2.51115",
+    "5.1.62.26.1.5",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "saffron", "saffron", "coral", "cobalt", "cobalt", "cobalt"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "turquoise", "saffron", "coral", "cobalt", "cobalt", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "green", "turquoise", "cobalt", "turquoise", "cobalt", "cobalt"] },
+      { "column": 4, "row": 0, "topToBottom": ["green", "coral", "cobalt", "turquoise", "coral", "cobalt", "cobalt"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "turquoise", "cobalt", "cobalt"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "coral", "turquoise", "saffron", "cobalt"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["turquoise", "aubergine", "cobalt", "cobalt", "coral", "saffron", "cobalt"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["cobalt", "cobalt", "saffron", "saffron", "turquoise", "coral", "cobalt"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "turquoise", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["green", "coral", "saffron", "cobalt", "coral", "cobalt", "cobalt"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "turquoise", "saffron", "coral", "coral", "coral", "cobalt"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["aubergine", "saffron", "turquoise", "turquoise", "cobalt", "cobalt", "cobalt"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.03, "orderedReveal": 0 },
+    "estimatedSeconds": 102,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

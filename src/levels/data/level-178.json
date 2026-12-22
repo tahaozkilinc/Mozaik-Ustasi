@@ -1,0 +1,49 @@
+{
+  "id": "level-178",
+  "number": 178,
+  "title": "Tocapu: Rainbow",
+  "style": "tocapu",
+  "difficulty": "normal",
+  "palette": ["coral", "saffron", "aubergine", "turquoise", "cobalt", "green"],
+  "mosaic": [
+    "5555555555555",
+    "5.1.62.26.1.5",
+    "51115.2.51115",
+    "5.1.62.26.1.5",
+    "5656555556565",
+    "52.2543452.25",
+    "5.2.53335.2.5",
+    "52.2543452.25",
+    "5656555556565",
+    "5.1.62.26.1.5",
+    "51115.2.51115",
+    "5.1.62.26.1.5",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "cobalt", "green", "saffron", "coral", "cobalt", "cobalt"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "cobalt", "green", "saffron", "coral", "cobalt", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "cobalt", "green", "green", "cobalt", "cobalt", "cobalt"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "cobalt", "saffron", "cobalt", "coral", "cobalt", "cobalt"] },
+      { "column": 4, "row": 0, "topToBottom": ["cobalt", "green", "coral", "green", "cobalt", "cobalt", "cobalt"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["green", "cobalt", "coral", "saffron", "cobalt", "coral", "cobalt"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["saffron", "coral", "saffron", "green", "saffron", "cobalt", "cobalt"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["aubergine", "cobalt", "green", "green", "cobalt", "cobalt", "cobalt"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["cobalt", "cobalt", "coral", "coral", "cobalt", "cobalt", "cobalt"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["turquoise", "cobalt", "aubergine", "saffron", "coral", "cobalt", "coral"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "saffron", "saffron", "cobalt", "cobalt", "cobalt"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["turquoise", "saffron", "green", "coral", "cobalt", "cobalt", "cobalt"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["aubergine", "green", "cobalt", "cobalt", "cobalt", "cobalt"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.07, "orderedReveal": 0 },
+    "estimatedSeconds": 100,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

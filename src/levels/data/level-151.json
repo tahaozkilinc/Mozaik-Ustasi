@@ -1,0 +1,49 @@
+{
+  "id": "level-151",
+  "number": 151,
+  "title": "Faience: Broad Collar",
+  "style": "faience",
+  "difficulty": "normal",
+  "palette": ["turquoise", "cobalt", "coral", "saffron", "green", "aubergine"],
+  "mosaic": [
+    "4646464646464",
+    "6335335335336",
+    "4..1..1..1..4",
+    "61.11.11.11.6",
+    "4335335335334",
+    "6525253525256",
+    "4525233325254",
+    "6525253525256",
+    "4335335335334",
+    "61.11.11.11.6",
+    "4..1..1..1..4",
+    "6335335335336",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "coral", "cobalt", "turquoise", "saffron", "aubergine", "aubergine"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "coral", "green", "turquoise", "coral", "saffron", "aubergine"] },
+      { "column": 2, "row": 0, "topToBottom": ["green", "green", "green", "coral", "coral", "aubergine", "aubergine"] },
+      { "column": 3, "row": 0, "topToBottom": ["green", "coral", "turquoise", "coral", "coral", "aubergine", "saffron"] },
+      { "column": 4, "row": 0, "topToBottom": ["coral", "coral", "turquoise", "coral", "aubergine", "saffron", "aubergine"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["turquoise", "coral", "green", "coral", "saffron", "saffron"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["coral", "saffron", "green", "green", "green", "saffron", "saffron"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["turquoise", "green", "coral", "green", "coral", "aubergine", "aubergine"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["turquoise", "green", "green", "coral", "turquoise", "green", "aubergine"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["cobalt", "turquoise", "green", "turquoise", "coral", "turquoise", "saffron"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["cobalt", "coral", "turquoise", "green", "coral", "saffron", "coral"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["green", "cobalt", "aubergine", "aubergine", "saffron", "aubergine", "saffron"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "saffron", "coral", "cobalt", "coral", "saffron", "aubergine"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "estimatedSeconds": 103,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

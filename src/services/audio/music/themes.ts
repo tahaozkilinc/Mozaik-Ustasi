@@ -28,6 +28,12 @@ const SCALES = {
   buzruk: [0, 200, 300, 500, 700, 800, 1000],
   /** Raag Bhairav in just intonation: flat second and sixth around a bright third. */
   bhairav: [0, 112, 386, 498, 702, 814, 1088],
+  /** Maqam Bayati: the neutral second, three quarters of a tone above the tonic. */
+  bayati: [0, 150, 300, 500, 700, 800, 1000],
+  /** Dastgah Shur, approximated: a low (koron) second and a low sixth. */
+  shur: [0, 140, 300, 500, 700, 840, 1000],
+  /** The Andean pentatonic, major form, as played on quena and charango. */
+  andean: [0, 200, 400, 700, 900],
 } as const;
 
 const D3 = 146.83;
@@ -36,6 +42,7 @@ const D4 = 293.66;
 const A2 = 110;
 const A3 = 220;
 const G3 = 196;
+const C3 = 130.81;
 
 const troy: Theme = {
   city: 'troy',
@@ -792,6 +799,217 @@ const jaipur: Theme = {
   ],
 };
 
+const cairo: Theme = {
+  city: 'cairo',
+  bpm: 100,
+  beatsPerBar: 4,
+  tonicHz: D3,
+  scale: SCALES.bayati,
+  reverb: 0.34,
+  level: 1.05,
+  sections: [
+    { bars: 4, layers: ['oud', 'darbuka'] },
+    { bars: 16, layers: ['oud', 'darbuka', 'kanun', 'riq'] },
+    { bars: 8, layers: ['oud', 'ney', 'darbuka'] },
+    { bars: 4, layers: ['oud', 'kanun'] },
+  ],
+  layers: [
+    {
+      kind: 'ostinato',
+      name: 'oud',
+      voice: 'oud',
+      octave: -1,
+      velocity: 0.44,
+      bars: 2,
+      notes: '0:1 0:1/2 1:1/2 2:1 1:1/2 0:1/2 | 0:1 3:1/2 2:1/2 1:1 0:1 |',
+    },
+    {
+      kind: 'melody',
+      name: 'kanun',
+      voice: 'kanun',
+      octave: 0,
+      velocity: 0.52,
+      bars: 4,
+      form: 'AABA',
+      bend: 0.25,
+      phrases: {
+        A: ['2:1 3:0.5 2:0.5 1:1 2:1 | 3:1 4:1 3:0.5 2:0.5 1:1 | 2:1 1:0.5 0:0.5 1:2 | 0:4 |'],
+        B: ['4:1 5:1 6:0.5 5:0.5 4:1 | 3:1 4:1 3:1 2:1 | 1:1 2:0.5 1:0.5 0:2 | 0:4 |'],
+      },
+    },
+    {
+      kind: 'melody',
+      name: 'ney',
+      voice: 'ney',
+      octave: 1,
+      velocity: 0.42,
+      bars: 4,
+      form: 'AB',
+      bend: 0.3,
+      phrases: {
+        A: ['4:3 3:1 | 2:2 3:1 2:1 | 1:3 r:1 | r:4 |'],
+        B: ['3:2 2:1 1:1 | 2:2 1:1 0:1 | 0:3 r:1 | r:4 |'],
+      },
+    },
+    {
+      kind: 'pattern',
+      name: 'darbuka',
+      stepsPerBeat: 2,
+      // Maqsum: dum tek . tek dum . tek .
+      bars: ['DT.TD.T.', 'DTkTD.Tk'],
+      hits: { D: [hit('dum', 0.55)], T: [hit('tek', 0.32)], k: [hit('ka', 0.18)] },
+    },
+    {
+      kind: 'pattern',
+      name: 'riq',
+      stepsPerBeat: 2,
+      bars: ['..j...j.', '..j.j.j.'],
+      hits: { j: [hit('jingles', 0.18)] },
+    },
+  ],
+};
+
+const isfahan: Theme = {
+  city: 'isfahan',
+  bpm: 76,
+  beatsPerBar: 3,
+  tonicHz: E3,
+  scale: SCALES.shur,
+  reverb: 0.4,
+  level: 1.05,
+  sections: [
+    { bars: 4, layers: ['setar', 'drone'] },
+    { bars: 12, layers: ['setar', 'drone', 'santur', 'tombak'] },
+    { bars: 12, layers: ['drone', 'ney', 'santur', 'tombak'] },
+    { bars: 4, layers: ['setar', 'drone'] },
+  ],
+  layers: [
+    {
+      kind: 'drone',
+      name: 'drone',
+      voice: 'drone',
+      octave: -1,
+      velocity: 0.16,
+      bars: 4,
+      degrees: [0, 4],
+    },
+    {
+      kind: 'ostinato',
+      name: 'setar',
+      voice: 'oud',
+      octave: -1,
+      velocity: 0.36,
+      bars: 2,
+      notes: '0:1/2 2:1/2 1:1/2 0:1/2 1:1 | 2:1/2 3:1/2 2:1/2 1:1/2 0:1 |',
+    },
+    {
+      kind: 'melody',
+      name: 'santur',
+      voice: 'kanun',
+      octave: 1,
+      velocity: 0.46,
+      bars: 4,
+      form: 'ABAC',
+      bend: 0.15,
+      phrases: {
+        A: ['2:0.5 3:0.5 2:0.5 1:0.5 2:1 | 3:1 4:1 3:1 | 2:0.5 1:0.5 2:1 1:1 | 0:3 |'],
+        B: ['4:1 5:0.5 4:0.5 3:1 | 4:1 3:1 2:1 | 1:1 2:1 1:1 | 1:1 0:2 |'],
+        C: ['5:1 6:1 5:1 | 4:0.5 5:0.5 4:1 3:1 | 2:1 3:0.5 2:0.5 1:1 | 0:3 |'],
+      },
+    },
+    {
+      kind: 'melody',
+      name: 'ney',
+      voice: 'ney',
+      octave: 1,
+      velocity: 0.44,
+      bars: 4,
+      form: 'AB',
+      bend: 0.35,
+      phrases: {
+        A: ['3:2 2:1 | 3:3 | 2:1 1:1 2:1 | 1:3 |'],
+        B: ['2:2 1:1 | 0:3 | 1:1 2:1 1:1 | 0:3 |'],
+      },
+    },
+    {
+      kind: 'pattern',
+      name: 'tombak',
+      stepsPerBeat: 2,
+      bars: ['D.tkt.', 'D.t.tk'],
+      hits: { D: [hit('dum', 0.5)], t: [hit('tek', 0.28)], k: [hit('ka', 0.16)] },
+    },
+  ],
+};
+
+const cusco: Theme = {
+  city: 'cusco',
+  bpm: 108,
+  beatsPerBar: 4,
+  tonicHz: C3 * 1.5,
+  scale: SCALES.andean,
+  reverb: 0.3,
+  level: 1,
+  sections: [
+    { bars: 4, layers: ['charango', 'bombo'] },
+    { bars: 16, layers: ['charango', 'bombo', 'quena'] },
+    { bars: 8, layers: ['charango', 'bombo', 'sikus', 'shakers'] },
+    { bars: 4, layers: ['charango', 'quena'] },
+  ],
+  layers: [
+    {
+      kind: 'ostinato',
+      name: 'charango',
+      voice: 'guitar',
+      octave: 0,
+      velocity: 0.34,
+      bars: 2,
+      // A huayno strum: long, short-short.
+      notes: '0:1 2:1/2 4:1/2 0:1 2:1/2 4:1/2 | 3:1 1:1/2 3:1/2 2:1 0:1/2 2:1/2 |',
+    },
+    {
+      kind: 'melody',
+      name: 'quena',
+      voice: 'shakuhachi',
+      octave: 1,
+      velocity: 0.48,
+      bars: 4,
+      form: 'AABA',
+      bend: 0.1,
+      phrases: {
+        A: ['4:1 3:0.5 2:0.5 3:1 2:1 | 1:1 2:0.5 1:0.5 0:2 | 1:1 2:1 3:1 4:1 | 2:4 |'],
+        B: ['5:1 4:1 3:1 4:1 | 5:1.5 4:0.5 3:2 | 2:1 3:0.5 2:0.5 1:1 2:1 | 0:4 |'],
+      },
+    },
+    {
+      kind: 'melody',
+      name: 'sikus',
+      voice: 'ney',
+      octave: 1,
+      velocity: 0.38,
+      bars: 4,
+      form: 'AB',
+      phrases: {
+        A: ['2:1 2:1 3:1 2:1 | 1:2 0:2 | 1:1 1:1 2:1 1:1 | 0:4 |'],
+        B: ['4:1 4:1 3:1 2:1 | 3:2 2:2 | 1:1 2:1 1:1 0:1 | 0:4 |'],
+      },
+    },
+    {
+      kind: 'pattern',
+      name: 'bombo',
+      stepsPerBeat: 2,
+      bars: ['D..dD.d.', 'D..dD.dd'],
+      hits: { D: [hit('frameLow', 0.6)], d: [hit('frameLow', 0.3)] },
+    },
+    {
+      kind: 'pattern',
+      name: 'shakers',
+      stepsPerBeat: 2,
+      bars: ['.s.s.s.s', '.s.s.sss'],
+      hits: { s: [hit('jingles', 0.12)] },
+    },
+  ],
+};
+
 export const THEMES: Readonly<Record<CityId, Theme>> = {
   troy,
   ephesus,
@@ -805,4 +1023,7 @@ export const THEMES: Readonly<Record<CityId, Theme>> = {
   samarkand,
   delft,
   jaipur,
+  cairo,
+  isfahan,
+  cusco,
 };

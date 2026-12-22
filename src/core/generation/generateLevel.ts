@@ -1,3 +1,4 @@
+import { artifactMosaic, type ArtifactId } from '../artifacts';
 import type { TileColor } from '../colors';
 import { BASKET_CAPACITY, TRIPLE_SIZE } from '../constants';
 import { parseMosaic, type DifficultyTier, type LevelDefinition, type MosaicStyle } from '../level';
@@ -26,6 +27,8 @@ export interface LevelPlan {
   readonly triples: number;
   readonly averageDepth: number;
   readonly decoyRate: number;
+  /** For 'museum' levels: the drawing to paint, which fixes the motif and its colours. */
+  readonly artifact?: ArtifactId;
 }
 
 const MIN_STACKS = 4;
@@ -44,6 +47,10 @@ const STYLE_PALETTES: Record<MosaicStyle, readonly TileColor[]> = {
   girih: ['turquoise', 'cobalt', 'saffron', 'green', 'coral', 'aubergine'],
   delft: ['cobalt', 'turquoise', 'saffron', 'aubergine', 'green', 'coral'],
   jaali: ['coral', 'saffron', 'green', 'turquoise', 'cobalt', 'aubergine'],
+  faience: ['turquoise', 'cobalt', 'saffron', 'coral', 'green', 'aubergine'],
+  carpet: ['coral', 'cobalt', 'saffron', 'aubergine', 'turquoise', 'green'],
+  tocapu: ['coral', 'saffron', 'aubergine', 'green', 'cobalt', 'turquoise'],
+  museum: ['cobalt', 'turquoise', 'coral', 'green', 'aubergine', 'saffron'],
 };
 
 function choosePalette(style: MosaicStyle, count: number, rng: Rng): TileColor[] {
@@ -99,8 +106,11 @@ function stackCountFor(totalTiles: number, averageDepth: number): number {
  */
 export function generateCandidate(plan: LevelPlan, seed: number): LevelDefinition {
   const rng = createRng(seed);
-  const pattern = generatePattern(plan.style, plan.gridSize, plan.colors, rng);
-  const palette = choosePalette(plan.style, pattern.colorCount, rng);
+  const drawing = plan.artifact ? artifactMosaic(plan.artifact) : null;
+  const pattern = drawing
+    ? { rows: drawing.rows, colorCount: drawing.palette.length }
+    : generatePattern(plan.style, plan.gridSize, plan.colors, rng);
+  const palette = drawing ? drawing.palette : choosePalette(plan.style, pattern.colorCount, rng);
   const cells = parseMosaic(pattern.rows, palette.length);
   const cellCounts = palette.map((_, color) => cells.filter((c) => c.color === color).length);
   const triplesByColor = allocateTriples(cellCounts, plan.triples);
@@ -130,6 +140,7 @@ export function generateCandidate(plan: LevelPlan, seed: number): LevelDefinitio
     title: plan.title,
     style: plan.style,
     difficulty: plan.difficulty,
+    ...(plan.artifact ? { artifact: plan.artifact } : {}),
     palette,
     mosaic: pattern.rows,
     board: {

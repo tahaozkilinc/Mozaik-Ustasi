@@ -1,3 +1,4 @@
+import { ARTIFACT_IDS, type ArtifactId } from './artifacts';
 import { isTileColor, type TileColor } from './colors';
 import { TRIPLE_SIZE } from './constants';
 import { buildRevealPlan, GROUND_COLOR, type MosaicCell, type RevealPlan } from './reveal';
@@ -18,6 +19,11 @@ export const MOSAIC_STYLES = [
   'girih',
   'delft',
   'jaali',
+  'faience',
+  'carpet',
+  'tocapu',
+  /** A museum piece drawn as a pixel mosaic; the level names it in `artifact`. */
+  'museum',
 ] as const;
 export type MosaicStyle = (typeof MOSAIC_STYLES)[number];
 
@@ -53,6 +59,8 @@ export interface LevelDefinition {
   readonly title: string;
   readonly style: MosaicStyle;
   readonly difficulty: DifficultyTier;
+  /** The museum piece a 'museum' level draws. */
+  readonly artifact?: ArtifactId;
   /** Digit n in the mosaic rows refers to palette[n - 1]. */
   readonly palette: readonly TileColor[];
   readonly mosaic: readonly string[];
@@ -111,6 +119,13 @@ export function validateLevel(definition: LevelDefinition): string[] {
   palette.forEach((color) => {
     if (!isTileColor(color)) errors.push(`unknown colour '${String(color)}'`);
   });
+
+  if ((definition.style === 'museum') !== (definition.artifact !== undefined)) {
+    errors.push('museum levels, and only they, name an artifact');
+  }
+  if (definition.artifact !== undefined && !ARTIFACT_IDS.includes(definition.artifact)) {
+    errors.push(`unknown artifact '${String(definition.artifact)}'`);
+  }
 
   const width = mosaic[0]?.length ?? 0;
   if (width === 0) errors.push('mosaic is empty');

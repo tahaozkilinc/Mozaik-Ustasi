@@ -22,7 +22,7 @@ export function formatLevel(level: LevelDefinition): string {
   "number": ${level.number},
   "title": ${q(level.title)},
   "style": ${q(level.style)},
-  "difficulty": ${q(level.difficulty)},
+  "difficulty": ${q(level.difficulty)},${level.artifact ? `\n  "artifact": ${q(level.artifact)},` : ''}
   "palette": ${list(level.palette)},
   "mosaic": [
 ${level.mosaic.map((row) => `    ${q(row)}`).join(',\n')}

@@ -23,17 +23,20 @@ const basePlan: LevelPlan = {
 };
 
 describe('patterns', () => {
-  it.each(MOSAIC_STYLES)('%s yields square rows with consecutive digits', (style) => {
-    for (const size of [9, 11, 13]) {
-      const pattern = generatePattern(style, size, 5, createRng(size));
-      expect(pattern.rows).toHaveLength(size);
-      for (const row of pattern.rows)
-        expect(row).toMatch(new RegExp(`^[.1-${pattern.colorCount}]{${size}}$`));
-      for (let digit = 1; digit <= pattern.colorCount; digit++) {
-        expect(pattern.rows.join('')).toContain(String(digit));
+  it.each(MOSAIC_STYLES.filter((style) => style !== 'museum'))(
+    '%s yields square rows with consecutive digits',
+    (style) => {
+      for (const size of [9, 11, 13]) {
+        const pattern = generatePattern(style, size, 5, createRng(size));
+        expect(pattern.rows).toHaveLength(size);
+        for (const row of pattern.rows)
+          expect(row).toMatch(new RegExp(`^[.1-${pattern.colorCount}]{${size}}$`));
+        for (let digit = 1; digit <= pattern.colorCount; digit++) {
+          expect(pattern.rows.join('')).toContain(String(digit));
+        }
       }
-    }
-  });
+    },
+  );
 });
 
 describe('triple allocation', () => {

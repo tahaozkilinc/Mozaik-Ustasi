@@ -320,6 +320,84 @@ function jaali(size: number, roles: number, rng: Rng): RoleGrid {
   });
 }
 
+/** Egyptian faience: registers of lotus and bud under a winged sun disk. */
+function faience(size: number, roles: number, rng: Rng): RoleGrid {
+  const half = (size - 1) / 2;
+  const period = rng.pick([3, 4]);
+  const mod = (n: number): number => ((n % period) + period) % period;
+  return forEachCell(size, ({ dx, dy, radius, chebyshev }) => {
+    if (chebyshev === half) return cycle(roles, 4);
+    const ady = Math.abs(dy);
+    if (radius <= 1.2) return cycle(roles, 3);
+    if (ady <= 1) return Math.abs(dx) % 2 === 0 ? cycle(roles, 2) : cycle(roles, 5);
+    const local = (ady - 2) % 3;
+    const column = mod(dx + half);
+    if (local === 0) return column === 0 ? cycle(roles, 5) : cycle(roles, 3);
+    if (local === 1) return column <= 1 ? cycle(roles, 1) : 0;
+    return column === 0 ? cycle(roles, 1) : 0;
+  });
+}
+
+/** Persian carpet: a stepped medallion with pendants, corner spandrels and a guarded border. */
+function carpet(size: number, roles: number, rng: Rng): RoleGrid {
+  const half = (size - 1) / 2;
+  const reach = half - 1.5;
+  const corner = rng.pick([2, 3]);
+  return forEachCell(size, ({ dx, dy, manhattan, chebyshev }) => {
+    if (chebyshev === half) return cycle(roles, 5);
+    if (chebyshev === half - 1) return manhattan % 2 === 0 ? cycle(roles, 4) : 0;
+    if (manhattan <= reach * 0.3) return cycle(roles, 3);
+    if (manhattan <= reach * 0.62) return cycle(roles, 2);
+    if (Math.round(manhattan) === Math.round(reach)) return cycle(roles, 1);
+    if (dx === 0 && Math.abs(dy) <= half - 2) return cycle(roles, 1);
+    if (half - 1 - Math.abs(dx) + (half - 1 - Math.abs(dy)) <= corner) return cycle(roles, 1);
+    if (Math.abs(dx) % 3 === 1 && Math.abs(dy) % 3 === 1 && manhattan > reach) {
+      return cycle(roles, 4);
+    }
+    return 0;
+  });
+}
+
+/** Andean tocapu: square blocks, each holding one small sign, between ruled lines. */
+function tocapu(size: number, roles: number, rng: Rng): RoleGrid {
+  const half = (size - 1) / 2;
+  // Blocks must tile the grid exactly: 13 cells take 3x3 blocks, 11 take 4x4.
+  const fitting = [3, 4, 5].filter((c) => (size - 1) % (c + 1) === 0);
+  const cell = rng.pick(fitting.length > 0 ? fitting : [3]);
+  const step = cell + 1;
+  const shift = rng.int(4);
+  return forEachCell(size, ({ dx, dy }) => {
+    const x = dx + half;
+    const y = dy + half;
+    if (x % step === 0 || y % step === 0) return cycle(roles, 5);
+    const bx = Math.floor(x / step);
+    const by = Math.floor(y / step);
+    const blocks = Math.floor((size - 1) / step);
+    const mx = Math.min(bx, blocks - 1 - bx);
+    const my = Math.min(by, blocks - 1 - by);
+    const sign = (mx + my + shift) % 4;
+    const lx = (x % step) - 1;
+    const ly = (y % step) - 1;
+    const mid = (cell - 1) / 2;
+    const onCross = Math.abs(lx - mid) < 0.6 || Math.abs(ly - mid) < 0.6;
+    switch (sign) {
+      case 0:
+        return onCross ? cycle(roles, 1) : 0;
+      case 1:
+        return (lx + ly) % 2 === 0 ? cycle(roles, 2) : 0;
+      case 2:
+        return Math.abs(lx - mid) + Math.abs(ly - mid) <= mid ? cycle(roles, 3) : cycle(roles, 4);
+      default:
+        return lx === ly || lx + ly === cell - 1 ? cycle(roles, 4) : 0;
+    }
+  });
+}
+
+/** Museum levels draw a fixed picture; see artifacts.ts. */
+function museum(): RoleGrid {
+  throw new Error('museum mosaics come from their artifact drawing');
+}
+
 const GENERATORS: Record<MosaicStyle, (size: number, roles: number, rng: Rng) => RoleGrid> = {
   kilim,
   roman,
@@ -333,6 +411,10 @@ const GENERATORS: Record<MosaicStyle, (size: number, roles: number, rng: Rng) =>
   girih,
   delft,
   jaali,
+  faience,
+  carpet,
+  tocapu,
+  museum,
 };
 
 export interface MosaicPattern {

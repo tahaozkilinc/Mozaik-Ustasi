@@ -79,7 +79,10 @@ describe('cities', () => {
     expect(cityOfLevel(108)).toEqual({ city: 'kyoto', piece: 11 });
     expect(cityOfLevel(109)).toEqual({ city: 'samarkand', piece: 0 });
     expect(cityOfLevel(144)).toEqual({ city: 'jaipur', piece: 11 });
-    expect(cityOfLevel(145)).toBeNull();
+    expect(cityOfLevel(145)).toEqual({ city: 'cairo', piece: 0 });
+    expect(cityOfLevel(157)).toEqual({ city: 'isfahan', piece: 0 });
+    expect(cityOfLevel(180)).toEqual({ city: 'cusco', piece: 11 });
+    expect(cityOfLevel(181)).toBeNull();
     expect(cityOfLevel(0)).toBeNull();
   });
 

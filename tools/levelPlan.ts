@@ -1,7 +1,9 @@
 import type { LevelPlan } from '../src/core/generation/generateLevel';
+import { ARTIFACT_OF_CITY, type ArtifactId } from '../src/core/artifacts';
 import type { DifficultyTier, MosaicStyle } from '../src/core/level';
+import { cityOfLevel } from '../src/core/meta';
 
-export const LEVEL_TOTAL = 144;
+export const LEVEL_TOTAL = 180;
 
 /** 2-3 normal levels, a hard one, then an easy breather; the last level is a hard finale. */
 const WAVE: readonly DifficultyTier[] = [
@@ -38,6 +40,15 @@ const WAVE: readonly DifficultyTier[] = [
   ...['normal', 'normal', 'normal', 'hard', 'easy'],
   ...['normal', 'normal', 'hard', 'easy'],
   ...['normal', 'normal', 'normal', 'hard'],
+  // Cairo, Isfahan and Cusco keep the veil and the tight bands.
+  ...['easy', 'normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'hard', 'easy'],
+  ...['normal', 'normal', 'normal', 'hard'],
 ] as DifficultyTier[];
 
 /** One city per chapter of twelve levels; each city has its own mosaic tradition. */
@@ -54,6 +65,9 @@ const CHAPTER_STYLES: readonly MosaicStyle[] = [
   'girih',
   'delft',
   'jaali',
+  'faience',
+  'carpet',
+  'tocapu',
 ];
 const LEVELS_PER_CHAPTER = 12;
 
@@ -226,6 +240,49 @@ const MOTIF_NAMES: Record<MosaicStyle, readonly string[]> = {
     'Kite Festival',
     'Palace of Winds',
   ],
+  faience: [
+    'Lotus Bud',
+    'Papyrus',
+    'Winged Sun',
+    'Scarab',
+    'Nile Blue',
+    'Ankh',
+    'Broad Collar',
+    'Faience Hippo',
+    'Djed Pillar',
+    'Cartouche',
+    'Temple Frieze',
+    'Golden Disk',
+  ],
+  carpet: [
+    'Herati',
+    'Boteh',
+    'Shah Abbasi',
+    'Garden Carpet',
+    'Vase Carpet',
+    'Hunting Scene',
+    'Cloud Band',
+    'Rosette',
+    'Arabesque',
+    'Prayer Niche',
+    'Four Gardens',
+    'Medallion',
+  ],
+  tocapu: [
+    'Chakana',
+    'Step Fret',
+    'Inca Key',
+    'Sun Gate',
+    'Andes Terrace',
+    'Quipu',
+    'Condor',
+    'Llama Path',
+    'Puma',
+    'Rainbow',
+    'Moon Temple',
+    'Royal Tunic',
+  ],
+  museum: [],
 };
 
 export interface PlannedLevel {
@@ -301,6 +358,31 @@ function gridSizeFor(number: number, tier: DifficultyTier): number {
   return 11;
 }
 
+const ARTIFACT_TITLES: Record<ArtifactId, string> = {
+  depas: 'Depas Cup',
+  beeCoin: 'Bee Coin',
+  peacock: 'Peacock Mosaic',
+  eagle: 'Double-Headed Eagle',
+  iznikPlate: 'Iznik Dish',
+  lantern: 'Brass Lantern',
+  caravel: 'Caravel Panel',
+  talaveraJar: 'Talavera Jar',
+  fan: 'Folding Fan',
+  astrolabe: 'Astrolabe',
+  tulipVase: 'Tulip Vase',
+  elephant: 'Painted Elephant',
+  mask: 'Pharaoh Mask',
+  medallion: 'Carpet Medallion',
+  unku: 'Inca Tunic',
+};
+
+/** Each city ends on a museum piece: its last level paints an object from its museums. */
+function museumFinale(number: number): ArtifactId | undefined {
+  if (number % LEVELS_PER_CHAPTER !== 0) return undefined;
+  const city = cityOfLevel(number)?.city;
+  return city ? ARTIFACT_OF_CITY[city] : undefined;
+}
+
 export function planLevel(number: number): PlannedLevel {
   const tier = WAVE[number - 1];
   if (!tier) throw new Error(`no plan for level ${number}`);
@@ -308,6 +390,7 @@ export function planLevel(number: number): PlannedLevel {
   const chapter = Math.floor((number - 1) / LEVELS_PER_CHAPTER);
   const style = CHAPTER_STYLES[chapter] as MosaicStyle;
   const motif = MOTIF_NAMES[style][(number - 1) % LEVELS_PER_CHAPTER] as string;
+  const artifact = museumFinale(number);
   // Fewer, deeper stacks leave fewer good taps on show; decoys fill the basket with strays.
   const depthBase = early ? 2.4 : { easy: 3, normal: 4.6, hard: 5.6 }[tier];
   const decoyBase = early ? 0.1 : { easy: 0.05, normal: 0.4, hard: 0.6 }[tier];
@@ -315,14 +398,17 @@ export function planLevel(number: number): PlannedLevel {
     plan: {
       id: `level-${String(number).padStart(3, '0')}`,
       number,
-      title: `${style[0]?.toUpperCase()}${style.slice(1)}: ${motif}`,
-      style,
+      title: artifact
+        ? `Museum: ${ARTIFACT_TITLES[artifact]}`
+        : `${style[0]?.toUpperCase()}${style.slice(1)}: ${motif}`,
+      style: artifact ? 'museum' : style,
       difficulty: tier,
-      gridSize: gridSizeFor(number, tier),
+      gridSize: artifact ? 13 : gridSizeFor(number, tier),
       colors: colorsFor(number, tier),
       triples: triplesFor(number, tier),
       averageDepth: depthBase + number * 0.02,
       decoyRate: tier === 'easy' ? decoyBase : Math.min(0.85, decoyBase + number * 0.004),
+      ...(artifact ? { artifact } : {}),
     },
     winRateBand: early
       ? EARLY_LEVEL_BANDS[tier]

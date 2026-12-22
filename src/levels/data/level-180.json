@@ -1,0 +1,52 @@
+{
+  "id": "level-180",
+  "number": 180,
+  "title": "Museum: Inca Tunic",
+  "style": "museum",
+  "difficulty": "hard",
+  "artifact": "unku",
+  "palette": ["coral", "saffron", "aubergine", "green", "turquoise", "cobalt"],
+  "mosaic": [
+    ".1111...1111.",
+    ".21111.11112.",
+    ".32111111123.",
+    ".23211111232.",
+    ".32321112323.",
+    ".23232123232.",
+    ".32323232323.",
+    ".23232323232.",
+    ".32323232323.",
+    ".23232323232.",
+    ".45454545454.",
+    ".54545454545.",
+    ".66666666666."
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "aubergine", "cobalt", "turquoise", "saffron", "saffron", "cobalt"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "coral", "saffron", "coral", "saffron", "coral", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "saffron", "aubergine", "coral", "cobalt", "green", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "saffron", "saffron", "aubergine", "aubergine", "saffron", "cobalt"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron", "aubergine", "aubergine", "aubergine", "green", "coral", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "saffron", "aubergine", "coral", "saffron", "coral", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "aubergine", "green", "saffron", "aubergine", "coral", "cobalt"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "aubergine", "green", "green", "aubergine", "coral", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["aubergine", "saffron", "saffron", "aubergine", "saffron", "green", "coral"] },
+      { "column": 4, "row": 1, "topToBottom": ["coral", "saffron", "aubergine", "aubergine", "coral", "turquoise", "coral"] },
+      { "column": 0, "row": 2, "topToBottom": ["aubergine", "aubergine", "saffron", "saffron", "aubergine", "turquoise", "aubergine"] },
+      { "column": 1, "row": 2, "topToBottom": ["coral", "saffron", "green", "saffron", "coral", "green", "cobalt"] },
+      { "column": 2, "row": 2, "topToBottom": ["aubergine", "coral", "saffron", "coral", "coral", "aubergine", "cobalt"] },
+      { "column": 3, "row": 2, "topToBottom": ["aubergine", "saffron", "aubergine", "saffron", "turquoise", "cobalt", "turquoise"] },
+      { "column": 4, "row": 2, "topToBottom": ["saffron", "saffron", "aubergine", "green", "turquoise", "coral", "turquoise"] }
+    ]
+  },
+  "analysis": {
+    "moves": 105,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "estimatedSeconds": 121,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

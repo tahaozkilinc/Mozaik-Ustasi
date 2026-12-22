@@ -8,6 +8,7 @@ import {
   validateLevel,
   VEILED_FROM_LEVEL,
 } from '../core/level';
+import { artifactMosaic, ARTIFACT_OF_CITY } from '../core/artifacts';
 import { cityOfLevel } from '../core/meta';
 import { solveLevel } from '../core/solver';
 import { LEVELS } from './index';
@@ -19,29 +20,44 @@ const SHORT_LEVEL_WINDOW = 6;
 const PRESSURE_FROM_LEVEL = 9;
 
 describe('shipped levels', () => {
-  it('has 144 levels numbered in order', () => {
-    expect(LEVELS).toHaveLength(144);
+  it('has 180 levels numbered in order', () => {
+    expect(LEVELS).toHaveLength(180);
     LEVELS.forEach((level, index) => {
       expect(level.number).toBe(index + 1);
       expect(level.id).toBe(`level-${String(index + 1).padStart(3, '0')}`);
     });
   });
 
-  it('veils the lower tiles only in the last three cities', () => {
+  it('veils the lower tiles from Samarkand on', () => {
     expect(cityOfLevel(VEILED_FROM_LEVEL)).toEqual({ city: 'samarkand', piece: 0 });
     expect(LEVELS.filter(isVeiled).map((level) => level.number)).toEqual(
-      Array.from({ length: 36 }, (_, i) => VEILED_FROM_LEVEL + i),
+      Array.from(
+        { length: LEVELS.length - VEILED_FROM_LEVEL + 1 },
+        (_, i) => VEILED_FROM_LEVEL + i,
+      ),
     );
   });
 
-  it('makes the last three cities the hardest stretch for a casual player', () => {
+  it('ends every city with a museum piece', () => {
+    const museum = LEVELS.filter((level) => level.style === 'museum');
+    expect(museum.map((level) => level.number)).toEqual(
+      Array.from({ length: LEVELS.length / 12 }, (_, i) => (i + 1) * 12),
+    );
+    for (const level of museum) {
+      const city = cityOfLevel(level.number)?.city;
+      expect(city && ARTIFACT_OF_CITY[city], level.id).toBe(level.artifact);
+      expect(level.mosaic, level.id).toEqual(artifactMosaic(level.artifact!).rows);
+    }
+  });
+
+  it('makes the veiled cities the hardest stretch for a casual player', () => {
     const meanWinRate = (from: number, to: number, tier: string): number => {
       const rates = LEVELS.filter(
         (level) => level.number >= from && level.number <= to && level.difficulty === tier,
       ).map((level) => level.analysis.heuristicWinRate.classic);
       return rates.reduce((sum, rate) => sum + rate, 0) / rates.length;
     };
-    expect(meanWinRate(VEILED_FROM_LEVEL, 144, 'normal')).toBeLessThan(
+    expect(meanWinRate(VEILED_FROM_LEVEL, LEVELS.length, 'normal')).toBeLessThan(
       meanWinRate(61, VEILED_FROM_LEVEL - 1, 'normal'),
     );
     for (const level of LEVELS.filter((l) => isVeiled(l) && l.difficulty === 'hard')) {

@@ -1,6 +1,9 @@
 import { analyzeLevel } from './generation/analyze';
 import { generateCandidate, type LevelPlan } from './generation/generateLevel';
 import { MOSAIC_STYLES, type LevelDefinition, type MosaicStyle } from './level';
+
+/** Museum pieces are fixed pictures that belong to their city's finale, not to a daily. */
+const DAILY_STYLES = MOSAIC_STYLES.filter((style) => style !== 'museum');
 import { hashSeed } from './rng';
 
 const DAILY_SEED_ATTEMPTS = 8;
@@ -24,7 +27,7 @@ function dayIndex(key: string): number {
 }
 
 export function dailyPlan(key: string): LevelPlan {
-  const style = MOSAIC_STYLES[dayIndex(key) % MOSAIC_STYLES.length] as MosaicStyle;
+  const style = DAILY_STYLES[dayIndex(key) % DAILY_STYLES.length] as MosaicStyle;
   const seed = hashSeed(key);
   return {
     id: `daily-${key}`,

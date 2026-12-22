@@ -1,0 +1,49 @@
+{
+  "id": "level-170",
+  "number": 170,
+  "title": "Tocapu: Step Fret",
+  "style": "tocapu",
+  "difficulty": "normal",
+  "palette": ["coral", "saffron", "cobalt", "green", "aubergine", "turquoise"],
+  "mosaic": [
+    "2424242424242",
+    "46.5.535.5.64",
+    "2.1.1.2.1.1.2",
+    "45.6.535.6.54",
+    "2.1.1.2.1.1.2",
+    "45.5.636.5.54",
+    "2323232323232",
+    "45.5.636.5.54",
+    "2.1.1.2.1.1.2",
+    "45.6.535.6.54",
+    "2.1.1.2.1.1.2",
+    "46.5.535.5.64",
+    "2424242424242"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["aubergine", "cobalt", "saffron", "aubergine", "aubergine", "saffron", "green"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "aubergine", "aubergine", "green", "green"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["saffron", "saffron", "cobalt", "aubergine", "coral", "coral", "green"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["coral", "aubergine", "coral", "coral", "saffron", "green", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "aubergine", "saffron", "aubergine", "saffron", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["aubergine", "green", "aubergine", "aubergine", "turquoise", "saffron", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "saffron", "saffron", "green", "aubergine", "green", "green"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "coral", "cobalt", "green", "green", "saffron", "green"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "aubergine", "coral", "saffron", "aubergine", "saffron", "green"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["cobalt", "aubergine", "turquoise", "turquoise", "coral", "coral", "saffron"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "coral", "aubergine", "aubergine", "saffron", "saffron", "saffron"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["turquoise", "cobalt", "cobalt", "cobalt", "green", "saffron", "green"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["turquoise", "cobalt", "saffron", "saffron", "green", "saffron", "green"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.02, "orderedReveal": 0 },
+    "estimatedSeconds": 103,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}
