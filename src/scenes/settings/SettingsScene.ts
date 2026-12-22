@@ -5,6 +5,14 @@ import { LOCALES, MESSAGES } from '../../i18n';
 import { screenHeader, slider, toggle } from '../../ui/components';
 import { toast } from '../../ui/dialog';
 import { h } from '../../ui/dom';
+import {
+  canInstall,
+  install,
+  needsShareMenu,
+  offlineStatus,
+  onInstallChange,
+  type OfflineStatus,
+} from '../../services/offline/install';
 import { devMenu } from './devMenu';
 
 const DEV_UNLOCK_TAPS = 7;
@@ -19,6 +27,45 @@ export function createSettingsScene(ctx: AppContext): Scene {
   const setSetting = (change: Partial<Settings>): void => {
     ctx.update((save) => ({ ...save, settings: { ...save.settings, ...change } }));
   };
+
+  // Whether the game opens without a connection here, and a way to put it on the home screen.
+  let offline: OfflineStatus | null = null;
+  const offlinePanel = (): HTMLElement => {
+    const status = offline ?? 'preparing';
+    const note = h('small', {
+      text: t(`settings.offline.${status}`),
+      attrs: { 'data-testid': 'offline-status', 'data-status': status },
+    });
+    const row = h(
+      'div',
+      { className: 'setting' },
+      h('span', { className: 'text' }, h('span', { text: t('settings.offline') }), note),
+    );
+    if (canInstall()) {
+      row.append(
+        h('button', {
+          className: 'btn btn-small',
+          text: t('settings.install'),
+          attrs: { type: 'button', 'data-testid': 'install' },
+          on: {
+            click: () => {
+              void install().then(() => render());
+            },
+          },
+        }),
+      );
+    }
+    const panel = h('section', { className: 'panel list offline-panel' }, row);
+    if (status !== 'app' && status !== 'unavailable' && needsShareMenu()) {
+      panel.append(h('p', { className: 'hint', text: t('settings.install.ios') }));
+    }
+    return panel;
+  };
+  void offlineStatus().then((status) => {
+    offline = status;
+    render();
+  });
+  const stopInstallWatch = onInstallChange(() => render());
 
   const render = (): void => {
     const { settings } = ctx.save;
@@ -137,6 +184,7 @@ export function createSettingsScene(ctx: AppContext): Scene {
         ),
         h('label', { className: 'setting' }, h('span', { text: t('settings.language') }), language),
       ),
+      offlinePanel(),
       ...(devUnlocked ? [devMenu(ctx, render)] : []),
       version,
     );
@@ -149,5 +197,5 @@ export function createSettingsScene(ctx: AppContext): Scene {
     screenHeader(t('settings.title'), () => ctx.navigate({ name: 'home' }), t('common.back')),
     body,
   );
-  return { element };
+  return { element, destroy: stopInstallWatch };
 }

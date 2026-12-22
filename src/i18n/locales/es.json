@@ -210,5 +210,12 @@
   "artifact.medallion.note": "Las alfombras persas suelen tener un gran medallón en el centro. Teherán tiene un Museo de la Alfombra.",
   "artifact.unku.note": "Los pequeños tocapus cuadrados de las túnicas incas eran un lenguaje de símbolos; la túnica ajedrezada con canesú rojo escalonado es un tipo famoso.",
   "settings.skyClock": "El cielo sigue la hora",
-  "settings.skyClock.desc": "Amanecer, día, atardecer y noche estrellada. Apagado, siempre de día."
+  "settings.skyClock.desc": "Amanecer, día, atardecer y noche estrellada. Apagado, siempre de día.",
+  "settings.offline": "Juego sin conexión",
+  "settings.offline.ready": "Listo: se abre sin internet.",
+  "settings.offline.preparing": "Preparando; basta con abrirlo una vez con internet.",
+  "settings.offline.unavailable": "Sin conexión no funciona en esta página; usa la app o el sitio del juego.",
+  "settings.offline.app": "App: no necesita internet.",
+  "settings.install": "Añadir al inicio",
+  "settings.install.ios": "En Safari, toca Compartir y luego Añadir a pantalla de inicio; el icono abre el juego sin conexión."
 }

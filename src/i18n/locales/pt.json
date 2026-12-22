@@ -210,5 +210,12 @@
   "artifact.medallion.note": "Os tapetes persas costumam ter um grande medalhão no centro. Teerã tem um Museu do Tapete.",
   "artifact.unku.note": "Os pequenos tocapus quadrados das túnicas incas eram uma linguagem de símbolos; a túnica xadrez com gola vermelha escalonada é um tipo famoso.",
   "settings.skyClock": "O céu segue a hora",
-  "settings.skyClock.desc": "Amanhecer, dia, pôr do sol e noite estrelada. Desligado, sempre de dia."
+  "settings.skyClock.desc": "Amanhecer, dia, pôr do sol e noite estrelada. Desligado, sempre de dia.",
+  "settings.offline": "Jogo offline",
+  "settings.offline.ready": "Pronto: abre sem internet.",
+  "settings.offline.preparing": "Preparando; basta abrir uma vez com internet.",
+  "settings.offline.unavailable": "Nesta página não funciona offline; use o app ou o site do jogo.",
+  "settings.offline.app": "App: não precisa de internet.",
+  "settings.install": "Adicionar à tela inicial",
+  "settings.install.ios": "No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início; o ícone abre o jogo offline."
 }

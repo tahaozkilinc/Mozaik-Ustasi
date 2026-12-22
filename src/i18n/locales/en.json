@@ -210,5 +210,12 @@
   "artifact.medallion.note": "Persian carpets often have a large medallion at their centre. Tehran has a Carpet Museum.",
   "artifact.unku.note": "The small square tocapu signs on Inca tunics were a language of symbols; the chequered tunic with a red stepped yoke is a famous type.",
   "settings.skyClock": "Sky follows the clock",
-  "settings.skyClock.desc": "Dawn, day, sunset and a starry night. Off keeps it daytime."
+  "settings.skyClock.desc": "Dawn, day, sunset and a starry night. Off keeps it daytime.",
+  "settings.offline": "Offline play",
+  "settings.offline.ready": "Ready: it opens without internet.",
+  "settings.offline.preparing": "Getting ready; it needs to open online once.",
+  "settings.offline.unavailable": "Not offline on this page; use the app or the game’s own site.",
+  "settings.offline.app": "App: no internet needed.",
+  "settings.install": "Add to home screen",
+  "settings.install.ios": "In Safari, tap Share, then Add to Home Screen; the icon opens the game offline."
 }

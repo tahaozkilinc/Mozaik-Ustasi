@@ -210,5 +210,12 @@
   "artifact.medallion.note": "Perserteppiche haben oft ein großes Medaillon in der Mitte. In Teheran gibt es ein Teppichmuseum.",
   "artifact.unku.note": "Die kleinen quadratischen Tocapu-Zeichen auf Inka-Tuniken waren eine Zeichensprache; die karierte Tunika mit rotem Stufenkragen ist ein berühmter Typ.",
   "settings.skyClock": "Himmel folgt der Uhrzeit",
-  "settings.skyClock.desc": "Morgen, Tag, Abendrot und Sternennacht. Aus: immer Tag."
+  "settings.skyClock.desc": "Morgen, Tag, Abendrot und Sternennacht. Aus: immer Tag.",
+  "settings.offline": "Offline spielen",
+  "settings.offline.ready": "Bereit: startet auch ohne Internet.",
+  "settings.offline.preparing": "Wird vorbereitet; einmal mit Internet öffnen genügt.",
+  "settings.offline.unavailable": "Auf dieser Seite nicht offline; nutze die App oder die Seite des Spiels.",
+  "settings.offline.app": "App: kein Internet nötig.",
+  "settings.install": "Zum Startbildschirm",
+  "settings.install.ios": "In Safari auf Teilen, dann „Zum Home-Bildschirm“ tippen; das Symbol startet das Spiel offline."
 }

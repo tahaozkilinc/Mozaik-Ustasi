@@ -346,6 +346,22 @@ async function offlineRun(browser: Browser, url: string): Promise<void> {
     `${save.completedLevels.join(',')} / ${label.trim()}`,
   );
   await shot(page, 'offline', 'home-offline');
+  await page.getByTestId('settings').click();
+  const status = page.getByTestId('offline-status');
+  await page
+    .waitForFunction(
+      () =>
+        document.querySelector('[data-testid=offline-status]')?.getAttribute('data-status') ===
+        'ready',
+      undefined,
+      { timeout: UI_TIMEOUT_MS },
+    )
+    .catch(() => undefined);
+  record(
+    'settings say the game is ready offline',
+    (await status.getAttribute('data-status')) === 'ready',
+    (await status.innerText()).trim(),
+  );
   await page.context().close();
 }
 

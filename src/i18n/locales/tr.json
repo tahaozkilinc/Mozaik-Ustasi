@@ -210,5 +210,12 @@
   "artifact.medallion.note": "Fars halılarının ortasında çoğu zaman büyük bir madalyon bulunur. Tahran’da bir Halı Müzesi var.",
   "artifact.unku.note": "İnka tuniklerindeki küçük kareli tocapu desenleri bir simge diliydi; satranç desenli, kırmızı basamaklı yakalı tunik ünlü bir tiptir.",
   "settings.skyClock": "Gökyüzü saate uysun",
-  "settings.skyClock.desc": "Şafak, gündüz, gün batımı ve yıldızlı gece. Kapalıyken hep gündüz."
+  "settings.skyClock.desc": "Şafak, gündüz, gün batımı ve yıldızlı gece. Kapalıyken hep gündüz.",
+  "settings.offline": "Çevrimdışı oyun",
+  "settings.offline.ready": "Hazır: internet olmadan da açılır.",
+  "settings.offline.preparing": "Hazırlanıyor; bir kez internetle açılması yeter.",
+  "settings.offline.unavailable": "Bu sayfada çevrimdışı çalışmaz; uygulamayı ya da oyunun kendi sitesini kullan.",
+  "settings.offline.app": "Uygulama: internet gerekmez.",
+  "settings.install": "Ana ekrana ekle",
+  "settings.install.ios": "Safari'de Paylaş'a, sonra Ana Ekrana Ekle'ye dokun; oyun simgesinden internetsiz açılır."
 }
