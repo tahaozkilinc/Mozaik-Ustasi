@@ -64,6 +64,11 @@ jobs:
             test -f "$app/$locale.lproj/InfoPlist.strings" || fail "no $locale tracking prompt"
           done
           grep -q Content-Security-Policy "$app/public/index.html" || fail "the page has no content security policy"
+          node -e '
+          const c = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+          const ok = c.ios?.webContentsDebuggingEnabled === false && c.loggingBehavior === "none" &&
+            (c.server?.allowNavigation ?? []).length === 0 && !c.server?.url;
+          process.exit(ok ? 0 : 1);' "$app/capacitor.config.json" || fail "the Capacitor settings allow WebView inspection, logging or navigation"
           if [ -e "$app/public/sw.js" ]; then fail "the web build's service worker is in the app"; fi
           if grep -rq __mozaikTest "$app/public/assets"; then fail "test hooks are in the app"; fi
           echo "app checks passed"

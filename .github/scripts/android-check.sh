@@ -22,6 +22,13 @@ grep -q "Content-Security-Policy" <<<"$page" || fail "the page has no content se
 if unzip -l "$apk" | grep -q 'assets/public/sw.js'; then fail "the web build's service worker is in the app"; fi
 if unzip -p "$apk" 'assets/public/assets/*.js' | grep -q '__mozaikTest'; then fail "test hooks are in the app"; fi
 
+config=$(unzip -p "$apk" assets/capacitor.config.json)
+node -e '
+const c = JSON.parse(process.argv[1]);
+const ok = c.android?.webContentsDebuggingEnabled === false && c.android?.allowMixedContent === false &&
+  c.loggingBehavior === "none" && (c.server?.allowNavigation ?? []).length === 0 && !c.server?.url;
+process.exit(ok ? 0 : 1);' "$config" || fail "the Capacitor settings allow WebView inspection, logging, mixed content or navigation"
+
 signer=$("$tools/apksigner" verify --print-certs "$apk" | grep -m1 'certificate DN')
 echo "signed by: ${signer#*: }"
 if [ "${STORE:-false}" = true ] && grep -q 'CN=Android Debug' <<<"$signer"; then
