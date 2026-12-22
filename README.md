@@ -1,6 +1,6 @@
 # Mozaik Ustası
 
-Tezgâhtaki taşları sepete topla, aynı renkten üç taş mozaiğin o renkteki hücrelerini boyasın. Sepet (5 yuva) dolarsa seviye biter. 360 seviye: her iki mozaik bir şehrin bir parçasını kurar (ilki temelini atar, ikincisi bitirir); on bir ülkeden on beş şehir, her biri kendi müziğiyle, kendi manzarasıyla ve her şehrin sonunda bir müze eseriyle. Üçlüler puan ve yıldız kazandırır, puanlar loncanın sıralama listesine yazılır. Günlük hediye, yıldız sandığı ve usta serisi oyuncuyu her gün geri çağırır. iOS ve Android uygulaması (Capacitor); oyun internetsiz oynanır, yalnızca reklamlar bağlantı ister.
+Tezgâhtaki taşları sepete topla, aynı renkten üç taş mozaiğin o renkteki hücrelerini boyasın. Sepet (5 yuva) dolarsa seviye biter. 360 seviye: her iki mozaik bir şehrin bir parçasını kurar (ilki temelini atar, ikincisi bitirir); on bir ülkeden on beş şehir, her biri kendi müziğiyle, kendi manzarasıyla ve her şehrin sonunda bir müze eseriyle. Üçlüler puan ve yıldız kazandırır, puanlar loncanın sıralama listesine yazılır. 26. seviyeden itibaren dört özel taş gelir: altın, mühürlü, çatlak ve gizemli. Günlük hediye, yıldız sandığı, usta serisi ve telefonda kurulan hatırlatmalar oyuncuyu her gün geri çağırır. 13 dil. iOS ve Android uygulaması (Capacitor); oyun internetsiz oynanır, yalnızca reklamlar bağlantı ister.
 
 ![Ana ekran](docs/screenshots/home-world-city.png) ![Oyun](docs/screenshots/classic-level-3-play.png)
 
@@ -17,7 +17,7 @@ npm run build:artifact  # claude.ai sayfası için sürüm (dist-artifact/)
 npm run build:native    # telefon uygulamasının sayfası (dist/, geliştirme araçları olmadan)
 ```
 
-`npm run e2e` ilk 5 seviyeyi üç ekran boyutunda iki modda da otomatik oynar, bir seviyeyi bilerek kaybedip sonra kazanır, ağ kapalıyken açılışı ve kaydı, reklam arası kuralını, satın almayı, günlük mozaiği, ana şehir seçimini ve şehirlere göre müziği, günlük hediyeyi, yıldız sandığını, usta serisini ve zor seviye uyarısını, 8 dilde taşma kontrolünü, içerik güvenlik politikasını ve telefon derlemesinde geliştirme araçlarının olmadığını denetler. Ekran görüntüleri `artifacts/e2e/` altına düşer.
+`npm run e2e` ilk 5 seviyeyi üç ekran boyutunda iki modda da otomatik oynar, bir seviyeyi bilerek kaybedip sonra kazanır, ağ kapalıyken açılışı ve kaydı, reklam arası kuralını, satın almayı, günlük mozaiği, ana şehir seçimini ve şehirlere göre müziği, günlük hediyeyi, yıldız sandığını, usta serisini ve zor seviye uyarısını, özel taşları (altının ödemesi, mühürlü taşın dokunuşu reddetmesi, çatlağın kırılıp onarılması), 13 dilde taşma kontrolünü (tanıtım kartı dahil), içerik güvenlik politikasını ve telefon derlemesinde geliştirme araçlarının olmadığını denetler. Ekran görüntüleri `artifacts/e2e/` altına düşer.
 
 `build:artifact` claude.ai'da oynamak içindir: sayfa service worker'a izin vermediği için çevrimdışı katman yok, font aynı sürümüyle jsDelivr'den gelir, Capacitor yerine web davranışı kullanılır; derleme, pakete bağımlılık kodu girerse durur.
 
@@ -36,10 +36,10 @@ Android ve iOS klasörleri depoda tutulmaz; her derlemede `npx cap add` ile yeni
 
 - **Sayfa:** İçerik güvenlik politikası (CSP) yalnızca oyunun kendi betiklerini çalıştırır: satır içi ya da dışarıdan betik, eval, iframe, form ve dış ağ isteği yok. Sayfa uygulamanın içinden güvenli bir adresle (`https://localhost`, iOS'ta `capacitor://localhost`) yüklenir, başka bir sayfaya gidemez; WebView incelemesi ve Capacitor günlükleri kapalı (yerel hata ayıklama için `MOZAIK_WEBVIEW_DEBUG=1`).
 - **Android:** Yedekleme kapalı (bulut yedeği ve yeni telefona aktarım dahil), düz HTTP kapalı, yalnızca sistemin sertifika otoritelerine güvenilir (kullanıcının eklediği sertifikayla trafik dinlenemez), sürüm derlemesi küçültülmüş ve hata ayıklanamaz. Yükleme anahtarı depoda değil, GitHub gizli bilgisindedir; derleme sırasında geçici bir dosyaya açılır ve hemen silinir.
-- **iOS:** App Transport Security istisnasız açık (yalnızca HTTPS), reklam kimliği için Apple'ın izin penceresi 8 dilde, yalnızca dikey ekran.
+- **iOS:** App Transport Security istisnasız açık (yalnızca HTTPS), reklam kimliği için Apple'ın izin penceresi 13 dilde, yalnızca dikey ekran.
 - **Oyun verisi:** Telefon derlemesi kayıttaki geliştirici alanlarını (bütün seviyelerin kilidi, deneme bayrakları) ve elle yazılmış "reklamlar kaldırıldı" bilgisini yok sayar; sahte mağaza yoktur, gerçek ödeme bağlanana kadar mağaza "yakında" der. Böylece kayıt dosyası değiştirilerek reklamlar kapatılamaz, bir şey bedavaya alınamaz.
 - **Bağımlılıklar:** GitHub Actions adımları sürüm etiketine değil, değişmez commit kimliğine sabitli; her derleme, uygulamaya giren paketlerde bilinen yüksek önemli açık varsa durur (`npm audit --omit=dev`); Dependabot her hafta güvenlik güncellemesi önerir.
-- **Derleme denetimi:** Android derlemesi APK hata ayıklanabilirse, yedekleme ya da düz HTTP açıksa, AdMob kimliği ya da CSP eksikse, test kancaları ya da service worker içerdeyse, mağaza derlemesi hata ayıklama anahtarıyla imzalıysa durur. Emülatörde uygulamanın çöktüğünü, WebView'in incelenebildiğini ve yedeklemenin açıldığını da denetler. iOS derlemesi de aynı içerik denetiminden geçer.
+- **Derleme denetimi:** Android derlemesi APK hata ayıklanabilirse, yedekleme ya da düz HTTP açıksa, tam zamanlı alarm izni istiyorsa, AdMob kimliği ya da CSP eksikse, test kancaları ya da service worker içerdeyse, mağaza derlemesi hata ayıklama anahtarıyla imzalıysa durur. Emülatörde uygulamanın çöktüğünü, WebView'in incelenebildiğini ve yedeklemenin açıldığını da denetler. iOS derlemesi de aynı içerik denetiminden geçer.
 
 ## Reklamlar (AdMob)
 
@@ -70,7 +70,7 @@ src/ui/         tema (tüm renkler theme.ts), vektör çizimler, bileşenler, st
                 art/world/: şehirlerin manzarası (dağ, su, tarla, gökyüzü) günün saatine göre
 src/services/   AdService, PurchaseService, AnalyticsService ve yerel sahteleri; ses, titreşim, depolama
                 audio/music/: şehir temaları (themes.ts), besteci, sentezlenen çalgılar
-src/i18n/       tr, en, es, pt, de, fr, ru, ar
+src/i18n/       tr, en, es, pt, de, fr, it, ru, ar, ja, ko, zh, id
 src/app/        uygulama kökü, yönlendirme, test kancaları
 src/config/     özellik bayrakları (orderedReveal)
 tools/          seviye üretici/doğrulayıcı/çözücü, ikon üretici, e2e
@@ -87,6 +87,8 @@ npx tsx tools/playtest.ts 1 48   # iki oyuncu modeliyle seviye başına kazanma 
 ```
 
 Üretici önce sıralı açılma kurallarına uyan oynanabilir bir dokunuş sırası kurar, sonra bunu yığınlara dağıtır; ardından bağımsız arama çözücüsü seviyeyi klasik ve orderedReveal modunda ayrı ayrı çözer. İki modda da çözülemeyen aday dosyaya yazılmaz. `analysis` alanı çözücüden gelir: gereken hamle, en düşük sepet tepe değeri, iki oyuncu modelinin kazanma oranı ve tahmini süre. "Sıradan oyuncu" ileriyi hiç planlamaz; "dikkatli oyuncu" (`src/core/players.ts`) ekranda görüneni görür (en üstteki taş ve altındaki üç taş, kapalı seviyelerde yalnız en üstteki), sepeti dolduracak dokunuştan kaçınır, topladığı rengi açacak yığını seçer ve yirmi dokunuşta bir dalgın bir dokunuş yapar. Zorluk dalgası dikkatli oyuncunun ilk denemede kazanma oranına göre kurulur: kolay seviyeler neredeyse hep, normaller çoğunlukla kazanılır, zorlar yarı yarıya ya da daha az. Bantlar `tools/levelPlan.ts` içinde.
+
+Özel taşlar üretim sırasında yerleştirilir ve aynı kazanan dokunuş sırası onlarla da kazanmalıdır: mühür yalnızca o taşa gelinmeden yeterince üçlü bitmiş yere konur, çatlak taşın süresi kazanan sırada alındığı dokunuştan birkaç dokunuş fazlasıdır. Çözücü ve dikkatli oyuncu modeli de kuralları bilir: mühürlü taşa dokunmaz, süresi azalan çatlağı öne alır, gizemli taşı görmez. Altın taşların yarısı (yukarı yuvarlanarak) en baştan üstte görünür, kalanı yığınlarda gizli kalır.
 
 Zorluğun asıl ölçüsü "en düşük sepet tepe değeri": kusursuz oyunun en sıkışık anında sepette kaç yuva dolu. 3 ise dikkatli oyuncu sepette en fazla iki serbest taş tutar ve seviyeyi planlayarak kaybedemez. Bu yüzden 9. seviyeden sonra her normal ve zor seviye için çözücünün 3 ile bitirilemediğini kanıtlaması (yani 4 yuva gerekmesi) aranır; zor seviyeler ayrıca daha uzun ve kazanma bandı daha düşüktür. Kolay seviyeler iki renk eksik, kısa ve sakin kalır.
 
@@ -118,7 +120,7 @@ Müzik dosya değil: `src/services/audio/music/` her çubuğu tema verisinden o 
 - "12. seviyeden sonra reklam arası" ile "ilk 20 seviyede reklam arası yok" çeliştiği için katı olan seçildi: ilk reklam arası 21. seviyeden sonra, en sık 3 seviyede bir, yalnızca reklam hazırsa.
 - orderedReveal varsayılan kapalı; Ayarlar ekranında sürüm yazısına 7 kez dokununca açılan geliştirici menüsünden açılır.
 - Taş, parmak ekrana değince değil kalkınca alınır: dokunulan taş hafifçe içeri basar, parmak taştan kayıp başka yerde kalkarsa hiçbir şey olmaz; yanlış dokunuş böylece geri alınabilir.
-- Sepet dolunca "devam et" bir ekstra yuva verir (ödüllü reklam ya da jeton); sepet en fazla 7 yuvaya çıkar.
+- Sepet dolunca "devam et" bir ekstra yuva verir (ödüllü reklam ya da jeton); sepet en fazla 7 yuvaya çıkar. Kırılan çatlak ya da alınacak taş kalmaması da aynı düğmeyle onarılır (bkz. Özel taşlar).
 - Usta eli: orderedReveal'da sıradaki rengi, klasikte sepette en çok bulunan rengi tamamlar.
 - Osmanlı şehri "Osmanlı İznik" olarak çizildi.
 - Şehir başına 24 seviye: her şehir 12 parçadan kurulur, her parça iki mozaikle; ilk mozaik parçanın temelini atar (ana ekranda yarısı görünür), ikincisi bitirir. Böylece her kazanç şehirde görünür bir şey değiştirir. Yeni kültürler kendi çini geleneğiyle eşlendi: Fas zellige, Portekiz azulejo, Meksika talavera, Japonya seigaiha, Özbekistan girih, Hollanda Delft mavisi, Hindistan jaali.
@@ -143,14 +145,37 @@ Müzik dosya değil: `src/services/audio/music/` her çubuğu tema verisinden o 
 - Yıldız sandığı: her 30 yıldızda bir sandık açılır, içindekiler önceden gösterilir (jeton ve booster, dört sandıkta bir döner). Yıldızlar en iyi sonuçtan sayıldığı için eski seviyeleri daha iyi oynamak da sandığı doldurur.
 - Günlük hediye: yedi günlük takvim, gün geçtikçe büyür, yedinci gün usta eli verir. Bir gün atlanırsa birinci güne döner. Hediye yalnız uygulama açıldıktan sonraki ilk ana ekranda kendiliğinden açılır, bir seviyeden dönünce açılmaz.
 - Kaybedince panel mozaiğin yüzde kaçının boyandığını gösterir; %70'in üstünde "Çok az kaldı!" der. Seri varsa vazgeçmenin onu sıfırlayacağı yazar.
+- Dünya pazarı için: dört özel taş şehir şehir tanıtıldı (her biri kendi seviyesinde tek başına, tanıtım seviyesi kendi kademesinden kolay tutuldu), boosterlar teker teker açılıyor, kaybetme sebebi panelde söyleniyor ve devam etmek o sebebi onarıyor; dil sayısı 8'den 13'e çıktı (Asya ve İtalya/Endonezya pazarları). Uzaktan bildirim, gerçek sıralama sunucusu ve uygulama içi satın alma sunucu ya da mağaza hesabı istediği için bu turda yapılmadı.
+- Seviye ve dil verisi derlemede `JSON.parse("...")` metni olarak paketleniyor: telefon bunu aynı verinin JavaScript nesnesi olarak yazılmış halinden belirgin hızlı okuyor.
 - Ana ekranda dar telefonlarda (420 px altı) üstteki "Mozaik Ustası" yazısı gizlenir; şehrin adı ve parça izi kırpılmadan kalır.
+
+## Özel taşlar
+
+Her biri kendi seviyesinde, yalnız başına ve gösterilen bir kartla tanıtılır; kart bir kez görülünce bir daha çıkmaz.
+
+| Taş     | İlk seviye                  | Kural                                                                                                                                         |
+| ------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Altın   | 26 (Efes)                   | Bir üçlüde bitince kazanınca 3 jeton daha öder. Tekrar oynanan seviyede diğer ödül gibi dörtte birine düşer.                                  |
+| Mühürlü | 50 (Bizans)                 | Mühürdeki sayı kadar üçlü daha bitmeden alınamaz. Dokununca mühür sallanır, şerit ne kadar kaldığını söyler.                                  |
+| Çatlak  | 74 (Konya)                  | Her dokunuş sayısını bir azaltır; sıfıra inmeden alınmazsa kırılır ve seviye kaybedilir. Altta duran çatlağın sayısı yığının üstünde görünür. |
+| Gizemli | 146-216 (Fes'in ortasından) | Rengi yığının en üstüne gelene kadar saklıdır. Semerkant'tan sonra bütün alt taşlar zaten kapalı olduğu için orada kullanılmaz.               |
+
+Kaybedince devam etmek (ödüllü reklam ya da 120 jeton) ne bitirdiyse onu onarır: sepet dolduysa bir yuva, taş kırıldıysa çatlakları onarıp 6 dokunuş süre, alınacak taş kalmadıysa üstteki mühürleri kırar. Panel başlığı da sebebe göre değişir. Karıştırma, çatlak taşları kendi renklerinin erken alınacağı yerlere, mühürlüleri geç alınacağı yerlere koyar; böylece karıştırma bir seviyeyi kazanılamaz hale getirmez.
+
+Boosterlar da teker teker açılır (geri al 3, karıştır 5, ekstra yuva 8, usta eli 11. seviyede), her biri açıldığı seviyede bir kartla anlatılır; kilitli düğme kilit işaretiyle soluk durur.
+
+## Hatırlatmalar
+
+Yalnızca telefon uygulamasında ve yalnızca oyuncu "evet" derse: beşinci seviyeden sonra ana ekranda bir kez sorulur, "evet" denirse telefonun kendi izin penceresi açılır ("şimdi değil" o tek sistem iznini harcamaz). Ayarlar'dan açılıp kapanır. Hatırlatmalar telefonda kurulur, hiçbir sunucuya gitmez: günlük hediye (akşam 19:00), dolu yıldız sandığı (üç saat sonra, gündüzse) ve sessiz günlerden sonra (3. ve 7. akşam) bekleyen mozaik. Oyuncu uygulamaya dönünce hepsi silinir, ayrılırken son duruma göre yeniden kurulur; gece hiç kurulmaz. Android'de tam zamanlı alarm izni bilerek kaldırıldı (Google Play bunu alarm ve takvim uygulamalarına bırakıyor); hatırlatma birkaç dakika kayabilir.
 
 ## Bilinen eksikler
 
-- Arapça metinler çevrili ve sayfa `dir="rtl"` ile açılıyor, fakat ayna düzenin (ikon yönleri, canvas içindeki "Sıradaki" şeridi) ayrıca gözden geçirilmesi gerekiyor; ayrı iş.
+- Arapça ekranlar sağdan sola aynalanıyor (düzen flex ve grid, `dir` ile dönüyor); oyun tahtası ve sayılar ise her dilde aynı yönde çiziliyor. Ana dili Arapça olan biri gözden geçirmeli.
 - Gerçek ödeme (App Store / Google Play) ve analitik SDK'sı yok: telefon derlemesinde mağaza kapalı, web derlemesindeki sahte satın alma yalnızca geliştirme içindir. Analitik olaylar yerel kuyrukta bekler, hiçbir yere gönderilmez. Ödüllü reklamların sunucu tarafı doğrulaması (SSV) yok, çünkü oyunun sunucusu yok; ödüller yalnızca cihazdaki oyunu etkiler.
 - orderedReveal belirgin biçimde daha zor. Tüm seviyeler iki modda da çözülebilir, ama zorluk dalgası klasik moda göre ayarlandı.
 - Zorluk gerçek oyuncu verisiyle ayarlanmadı. "Dikkatli oyuncu" modeli insanın ne kadar ileri baktığına dair bir tahmin; gerçek oyuncu verisi gelince bantlar (`tools/levelPlan.ts`) buna göre kaydırılmalı. Seri, sandık ve hediye miktarları da tahmin; elde tutma verisiyle ayarlanmalı.
-- es, pt, de, fr, ru, ar çevirileri ana dili konuşan biri tarafından gözden geçirilmeli.
+- es, pt, de, fr, it, ru, ar, ja, ko, zh, id çevirileri ana dili konuşan biri tarafından gözden geçirilmeli. Çince yalnız Basitleştirilmiş (zh); Tayvan ve Hong Kong cihazları da onu görür. Japonca, Korece ve Çince için yazı tipi cihazın kendi yazı tipine düşer (El Messiri bu alfabeleri içermez).
+- Hatırlatmalar emülatörde denenmedi; gerçek bir telefonda izin penceresi, saat ve bildirim ikonu kontrol edilmeli. Uzaktan bildirim (push) yok, sunucu gerektirir.
+- Özel taşların sayıları (altın jetonu, mühür ve çatlak sıklığı, onarımın 6 dokunuşu, booster açılış seviyeleri) tahmin; oyuncu verisiyle ayarlanmalı.
 - Uygulamalar emülatörde ve simülatörde başlatılıyor ama gerçek bir telefonda denenmedi. iOS mağaza derlemesi otomatik değil (Apple sertifikası gerekir). Kök (root) / jailbreak tespiti ve Play Integrity / App Attest yok: bunlar bir sunucu ister ve yalnızca cihazdaki oyunu koruyacaktı.
 - Müzik kulakla dinlenerek ayarlanmadı. Her çalgının akordu ölçüldü (±3 cent), temaların ses düzeyi, sessiz anları ve taşmaları tarayıcıda çevrimdışı render edilerek ölçüldü; gerçek bir telefonda hoparlörden dinleyip çalgı tınılarını ve karışımı ince ayarlamak gerekiyor.
