@@ -1,6 +1,6 @@
 # Mozaik Ustası
 
-Tezgâhtaki taşları sepete topla, aynı renkten üç taş mozaiğin o renkteki hücrelerini boyasın. Sepet (5 yuva) dolarsa seviye biter. Her mozaik bir şehrin bir parçasını kurar: on bir ülkeden on beş şehir, her biri kendi müziğiyle, kendi manzarasıyla ve her şehrin sonunda bir müze eseriyle. Üçlüler puan ve yıldız kazandırır, puanlar loncanın sıralama listesine yazılır. Tamamen çevrimdışı çalışan bir PWA; Capacitor ile mobil uygulamaya sarılmaya hazır.
+Tezgâhtaki taşları sepete topla, aynı renkten üç taş mozaiğin o renkteki hücrelerini boyasın. Sepet (5 yuva) dolarsa seviye biter. Her mozaik bir şehrin bir parçasını kurar: on bir ülkeden on beş şehir, her biri kendi müziğiyle, kendi manzarasıyla ve her şehrin sonunda bir müze eseriyle. Üçlüler puan ve yıldız kazandırır, puanlar loncanın sıralama listesine yazılır. iOS ve Android uygulaması (Capacitor); oyun internetsiz oynanır, yalnızca reklamlar bağlantı ister.
 
 ![Ana ekran](docs/screenshots/home-world-city.png) ![Oyun](docs/screenshots/classic-level-3-play.png)
 
@@ -14,23 +14,50 @@ npm run lint       # ESLint + Prettier
 npm run build      # tip kontrolü + üretim derlemesi (dist/, sw.js dahil)
 npm run e2e        # derlemeyi mobil Chromium'da oynatır (önce npm run build)
 npm run build:artifact  # claude.ai sayfası için sürüm (dist-artifact/)
+npm run build:native    # telefon uygulamasının sayfası (dist/, geliştirme araçları olmadan)
 ```
 
-`npm run e2e` ilk 5 seviyeyi üç ekran boyutunda iki modda da otomatik oynar, bir seviyeyi bilerek kaybedip sonra kazanır, ağ kapalıyken açılışı ve kaydı, reklam arası kuralını, satın almayı, günlük mozaiği, ana şehir seçimini ve şehirlere göre müziği, 8 dilde taşma kontrolünü yapar. Ekran görüntüleri `artifacts/e2e/` altına düşer.
+`npm run e2e` ilk 5 seviyeyi üç ekran boyutunda iki modda da otomatik oynar, bir seviyeyi bilerek kaybedip sonra kazanır, ağ kapalıyken açılışı ve kaydı, reklam arası kuralını, satın almayı, günlük mozaiği, ana şehir seçimini ve şehirlere göre müziği, 8 dilde taşma kontrolünü, içerik güvenlik politikasını ve telefon derlemesinde geliştirme araçlarının olmadığını denetler. Ekran görüntüleri `artifacts/e2e/` altına düşer.
 
 `build:artifact` claude.ai'da oynamak içindir: sayfa service worker'a izin vermediği için çevrimdışı katman yok, font aynı sürümüyle jsDelivr'den gelir, Capacitor yerine web davranışı kullanılır; derleme, pakete bağımlılık kodu girerse durur.
 
-## Çevrimdışı oynamak
+## Telefon uygulaması
 
-Oyun hiçbir zaman ağa çıkmaz; internet yalnızca ilk kurulum için gerekir. Üç yol var:
+Oyun web'de yayınlanmayacak; `dist/` yalnızca geliştirme ve testler içindir. Telefon derlemesi (`npm run build:native`) ayrı bir moddur: geliştirici menüsü, test kancaları, sahte mağaza ve service worker derlemeye hiç girmez. Uygulama oyunun bütün dosyalarını içinde taşır, internetsiz oynanır.
 
-- **Android uygulaması (APK):** `main` dalına her gönderimde GitHub Actions bir APK üretir (Actions > Android APK > son çalışma > Artifacts > `mozaik-ustasi-android`). Zip'ten çıkan dosyayı telefona kopyalayıp açınca kurulur; "bilinmeyen kaynaklardan yükleme" izni istenir. Uygulama oyunun bütün dosyalarını içinde taşır, internet hiç gerekmez. Bu bir hata ayıklama (debug) imzalı APK'dır; Play Store için ayrı bir imza anahtarı gerekir.
-- **Web uygulaması (PWA):** GitHub Pages açılırsa (Settings > Pages > Source: GitHub Actions) `pages.yml` oyunu `https://<kullanıcı>.github.io/Mozaik-Ustasi/` adresine koyar. Telefonda bir kez açıp Ayarlar'daki "Ana ekrana ekle" düğmesiyle (iPhone'da Safari > Paylaş > Ana Ekrana Ekle) eklenen simge internetsiz açılır. Pages kapalıyken iş akışı yayınlamadan durur.
-- **Kendi sunucun:** `npm run build` çıktısı (`dist/`) herhangi bir HTTPS sunucuda aynı şekilde çalışır.
+GitHub Actions her `main` gönderiminde iki uygulamayı da derler, içini denetler ve emülatörde başlatır:
 
-Ayarlar ekranı bu cihazda çevrimdışı oynanıp oynanamayacağını yazar. claude.ai sayfası çevrimdışı çalışamaz: sayfanın kendisi internet ister ve service worker'a izin vermez.
+- **Android** (`android.yml`): Sürüm (release) derlemesi; kod küçültülmüş (R8), hata ayıklanamaz. Test derlemesi Google'ın test reklamlarını gösterir ve hata ayıklama anahtarıyla imzalanır: telefona kurmak için Actions > Android > son çalışma > Artifacts > `mozaik-ustasi-android`. Mağaza derlemesi `v1.0.0` gibi bir etiketle (ya da elle, "store" işaretlenerek) çalışır, gerçek reklamları ve yükleme anahtarını kullanır, Google Play için `.aab` da üretir; gereken bir gizli bilgi eksikse durur.
+- **iOS** (`ios.yml`): Simülatör için derler, içini denetler ve bir iPhone simülatöründe başlatır. App Store derlemesi Apple imza sertifikası istediği için bir Mac'te yapılır: `npm ci && npm run build:native && npx cap add ios && npx @capacitor/assets generate --ios && npx tsx tools/native/configure-ios.ts && npx cap sync ios`, sonra `npx cap open ios`, Xcode'da Product > Archive. Gerçek reklamlar için komutlardan önce aşağıdaki ortam değişkenleri verilir.
 
-Elle Android paketi: Capacitor komut satırı Node 24 ister. `npm run build && npx cap add android && npx @capacitor/assets generate --android && npx cap sync android`, sonra `android/` klasöründe `./gradlew assembleDebug` (JDK 21 ve Android SDK gerekir). Simge ve açılış ekranı kaynakları `assets/` altında, `npm run icons` ile `public/icons/icon.svg`'den üretilir.
+Android ve iOS klasörleri depoda tutulmaz; her derlemede `npx cap add` ile yeniden üretilir ve `tools/native/configure-*.ts` güvenlik ayarlarını her seferinde uygular. Capacitor şablonu bir gün değişirse bu betikler derlemeyi durdurur, testleri de Capacitor'ın kendi şablonları üzerinde çalışır. Capacitor komut satırı Node 24 ister. Simge ve açılış ekranları `assets/` altında, `npm run icons` ile üretilir.
+
+## Güvenlik
+
+- **Sayfa:** İçerik güvenlik politikası (CSP) yalnızca oyunun kendi betiklerini çalıştırır: satır içi ya da dışarıdan betik, eval, iframe, form ve dış ağ isteği yok. Sayfa uygulamanın içinden güvenli bir adresle (`https://localhost`, iOS'ta `capacitor://localhost`) yüklenir, başka bir sayfaya gidemez; WebView incelemesi ve Capacitor günlükleri kapalı (yerel hata ayıklama için `MOZAIK_WEBVIEW_DEBUG=1`).
+- **Android:** Yedekleme kapalı (bulut yedeği ve yeni telefona aktarım dahil), düz HTTP kapalı, yalnızca sistemin sertifika otoritelerine güvenilir (kullanıcının eklediği sertifikayla trafik dinlenemez), sürüm derlemesi küçültülmüş ve hata ayıklanamaz. Yükleme anahtarı depoda değil, GitHub gizli bilgisindedir; derleme sırasında geçici bir dosyaya açılır ve hemen silinir.
+- **iOS:** App Transport Security istisnasız açık (yalnızca HTTPS), reklam kimliği için Apple'ın izin penceresi 8 dilde, yalnızca dikey ekran.
+- **Oyun verisi:** Telefon derlemesi kayıttaki geliştirici alanlarını (bütün seviyelerin kilidi, deneme bayrakları) ve elle yazılmış "reklamlar kaldırıldı" bilgisini yok sayar; sahte mağaza yoktur, gerçek ödeme bağlanana kadar mağaza "yakında" der. Böylece kayıt dosyası değiştirilerek reklamlar kapatılamaz, bir şey bedavaya alınamaz.
+- **Bağımlılıklar:** GitHub Actions adımları sürüm etiketine değil, değişmez commit kimliğine sabitli; her derleme, uygulamaya giren paketlerde bilinen yüksek önemli açık varsa durur (`npm audit --omit=dev`); Dependabot her hafta güvenlik güncellemesi önerir.
+- **Derleme denetimi:** Android derlemesi APK hata ayıklanabilirse, yedekleme ya da düz HTTP açıksa, AdMob kimliği ya da CSP eksikse, test kancaları ya da service worker içerdeyse, mağaza derlemesi hata ayıklama anahtarıyla imzalıysa durur. Emülatörde uygulamanın çöktüğünü, WebView'in incelenebildiğini ve yedeklemenin açıldığını da denetler. iOS derlemesi de aynı içerik denetiminden geçer.
+
+## Reklamlar (AdMob)
+
+Ödüllü reklam güçlendirici ve "devam et" için, geçiş reklamı seviye sonunda (21. seviyeden sonra, en sık 3 seviyede bir) çıkar. Sağlayıcı Google AdMob (`@capacitor-community/admob`).
+
+- Hiçbir reklam izin adımından önce istenmez: gerekli bölgelerde (AB, İngiltere vb.) Google'ın onay formu, iOS'ta ardından Apple'ın izleme izni. "Hayır" denince de reklam çıkar, yalnızca kişiselleştirilmez. Ayarlar'da, yasa gerektiriyorsa "Reklam gizlilik seçenekleri" düğmesi görünür.
+- Ödül yalnızca reklam sonuna kadar izlenince ve reklam kapanınca verilir; erken kapatılan reklam ödül vermez, bir reklam iki kez ödül veremez. Reklam çalarken oyun sesi durur.
+- Bağlantı yokken reklam yüklenemez, ilgili teklifler gizlenir, oyun aynen oynanır. Başarısız yükleme her seferinde daha uzun bekler (en sık 5 dakikada bir); bağlantı gelince hemen yeniden dener.
+- İçerik derecesi "ebeveyn rehberliği" (ParentalGuidance), oyun çocuklara yönelik olarak işaretlenmedi.
+- Test derlemeleri, gizli bilgiler tanımlı olsa bile her zaman Google'ın test reklamlarını gösterir: kendi gerçek reklamına dokunmak AdMob hesabının kapanmasına yol açabilir. Gerçek reklamlar yalnızca mağaza derlemesinde ve bütün kimlikler doğruysa çıkar.
+
+Bağlamak için:
+
+1. AdMob'da iki uygulama (Android, iOS) ve her birinde iki reklam birimi aç: Ödüllü (Rewarded) ve Geçiş (Interstitial).
+2. GitHub deposunda Settings > Secrets and variables > Actions altında şu gizli bilgileri ekle: `ADMOB_ANDROID_APP_ID` (`ca-app-pub-…~…`), `ADMOB_ANDROID_REWARDED`, `ADMOB_ANDROID_INTERSTITIAL` (`ca-app-pub-…/…`); iOS için de aynı üçü `IOS` ile. Mac'te iOS mağaza derlemesi için aynı değerler ortam değişkeni olarak verilir, birim kimliklerinin başında `VITE_` ile, ayrıca `ADS_LIVE=1` ve `VITE_ADS_LIVE=1`.
+3. Android yükleme anahtarı: `keytool -genkeypair -v -keystore upload.jks -keyalg RSA -keysize 4096 -validity 10000 -alias upload`, sonra `base64 -w0 upload.jks` çıktısını `ANDROID_KEYSTORE_BASE64`, parolaları `ANDROID_KEYSTORE_PASSWORD` ve `ANDROID_KEY_PASSWORD`, takma adı `ANDROID_KEY_ALIAS` olarak ekle. Anahtar dosyasını ve parolaları güvenli bir yerde ayrıca sakla, depoya koyma.
+4. `git tag v1.0.0 && git push origin v1.0.0` mağaza derlemesini başlatır.
+5. Mağaza formları: Google Play'de reklam kimliği (AD_ID) kullanımını ve "reklam içerir" seçeneğini, App Store Connect'te AdMob'un topladığı verileri (cihaz kimliği, reklam verisi, ürün etkileşimi) bildir. İki mağaza da bir gizlilik politikası adresi ister.
 
 ## Yapı
 
@@ -47,7 +74,7 @@ src/i18n/       tr, en, es, pt, de, fr, ru, ar
 src/app/        uygulama kökü, yönlendirme, test kancaları
 src/config/     özellik bayrakları (orderedReveal)
 tools/          seviye üretici/doğrulayıcı/çözücü, ikon üretici, e2e
-build/          service worker şablonu ve önbellek listesini yazan Vite eklentisi
+build/          service worker, CSP ve claude.ai derlemesi için Vite eklentileri
 ```
 
 ## Seviye üretimi
@@ -113,9 +140,9 @@ Müzik dosya değil: `src/services/audio/music/` her çubuğu tema verisinden o 
 ## Bilinen eksikler
 
 - Arapça metinler çevrili ve sayfa `dir="rtl"` ile açılıyor, fakat ayna düzenin (ikon yönleri, canvas içindeki "Sıradaki" şeridi) ayrıca gözden geçirilmesi gerekiyor; ayrı iş.
-- Gerçek reklam, satın alma ve analitik SDK'sı yok; olaylar yerel kuyrukta bekler, hiçbir yere gönderilmez. Sahte "satın alımları geri yükle" boş döner.
+- Gerçek ödeme (App Store / Google Play) ve analitik SDK'sı yok: telefon derlemesinde mağaza kapalı, web derlemesindeki sahte satın alma yalnızca geliştirme içindir. Analitik olaylar yerel kuyrukta bekler, hiçbir yere gönderilmez. Ödüllü reklamların sunucu tarafı doğrulaması (SSV) yok, çünkü oyunun sunucusu yok; ödüller yalnızca cihazdaki oyunu etkiler.
 - orderedReveal oyuncu modeli için belirgin biçimde daha zor (180 seviyede ortalama kazanma oranı klasik/sıralı: kolay 0.63/0.39, normal 0.08/0.01, zor 0.04/0.01). Tüm seviyeler iki modda da çözülebilir, ama zorluk dalgası klasik moda göre ayarlandı.
 - Zorluk gerçek oyuncu verisiyle ayarlanmadı. "Sıradan oyuncu" modeli ileriyi planlamaz, gerçek oyuncunun kazanma oranı bundan yüksek olur; zor seviyeler bu modelde normallerden çok az zor, asıl farkları uzunluk. Bantlar ve sepet hedefi `tools/levelPlan.ts` içinde.
 - es, pt, de, fr, ru, ar çevirileri ana dili konuşan biri tarafından gözden geçirilmeli.
-- Android projesi depoda tutulmuyor, her derlemede `npx cap add android` ile yeniden üretiliyor (Capacitor yükseltmelerinde eski kalmasın diye). APK GitHub Actions'ta derleniyor ama gerçek bir telefonda denenmedi. iOS paketi yok (Xcode ve Apple hesabı gerekir).
+- Uygulamalar emülatörde ve simülatörde başlatılıyor ama gerçek bir telefonda denenmedi. iOS mağaza derlemesi otomatik değil (Apple sertifikası gerekir). Kök (root) / jailbreak tespiti ve Play Integrity / App Attest yok: bunlar bir sunucu ister ve yalnızca cihazdaki oyunu koruyacaktı.
 - Müzik kulakla dinlenerek ayarlanmadı. Her çalgının akordu ölçüldü (±3 cent), temaların ses düzeyi, sessiz anları ve taşmaları tarayıcıda çevrimdışı render edilerek ölçüldü; gerçek bir telefonda hoparlörden dinleyip çalgı tınılarını ve karışımı ince ayarlamak gerekiyor.
