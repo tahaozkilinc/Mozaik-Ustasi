@@ -25,6 +25,9 @@ export const CLOUD_STYLE: Readonly<Record<CityId, CloudStyle>> = {
   cairo: 'puff',
   isfahan: 'iznik',
   cusco: 'puff',
+  ravenna: 'iznik',
+  granada: 'puff',
+  yogyakarta: 'puff',
 };
 
 /** Size of one cloud drawing at scale 1, for callers that lay clouds out. */

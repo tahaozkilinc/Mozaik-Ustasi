@@ -99,7 +99,10 @@ type PatternName =
   | 'jaali'
   | 'lotus'
   | 'boteh'
-  | 'chakana';
+  | 'chakana'
+  | 'tessera'
+  | 'alicatado'
+  | 'kawung';
 
 /** The tile pattern each city's craft is known for, used behind its levels. */
 export const CITY_PATTERN: Readonly<Record<CityId, PatternName>> = {
@@ -118,6 +121,9 @@ export const CITY_PATTERN: Readonly<Record<CityId, PatternName>> = {
   cairo: 'lotus',
   isfahan: 'boteh',
   cusco: 'chakana',
+  ravenna: 'tessera',
+  granada: 'alicatado',
+  yogyakarta: 'kawung',
 };
 
 const LINE = `fill="none" stroke="${PALETTE.sandDark}" stroke-width="1.2" stroke-opacity="0.34"`;
@@ -228,6 +234,39 @@ function patternSvg(name: PatternName, accent: string): { svg: string; size: num
           `<path d="M38 46 Q28 46 28 38 Q28 28 38 28 Q46 28 44 36 Q42 32 38 34 Q34 36 36 40 Q40 46 48 42 Q46 46 38 46 Z" ${LINE}/>` +
           dot(12, 14) +
           dot(36, 38),
+      };
+    case 'tessera':
+      // Ravenna's vaults: small gold stars set in a lattice of square stones.
+      return {
+        size: 40,
+        svg:
+          `<path d="M20 12 L22 18 L28 20 L22 22 L20 28 L18 22 L12 20 L18 18 Z" ${LINE}/>` +
+          dot(20, 20, 1.6) +
+          dot(0, 0, 1.4) +
+          dot(40, 0, 1.4) +
+          dot(0, 40, 1.4) +
+          dot(40, 40, 1.4),
+      };
+    case 'alicatado':
+      // Granada's cut tile: an eight-pointed star with strapwork running to its neighbours.
+      return {
+        size: 48,
+        svg:
+          `<polygon points="${starPoints(24, 24, 12, 8)}" ${LINE}/>` +
+          `<path d="M24 0 V8 M24 40 V48 M0 24 H8 M40 24 H48" ${LINE}/>` +
+          dot(24, 24, 2.4),
+      };
+    case 'kawung':
+      // Javanese kawung: four oval petals meeting at a point, repeated in a grid.
+      return {
+        size: 40,
+        svg:
+          [45, 135, 225, 315]
+            .map(
+              (a) =>
+                `<ellipse cx="20" cy="9" rx="5" ry="9" transform="rotate(${a} 20 20)" ${LINE}/>`,
+            )
+            .join('') + dot(20, 20, 1.8),
       };
     case 'chakana':
       // The Andean stepped cross, with its round hole at the centre.

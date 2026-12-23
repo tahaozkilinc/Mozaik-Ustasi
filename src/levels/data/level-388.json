@@ -1,0 +1,62 @@
+{
+  "id": "level-388",
+  "number": 388,
+  "title": "Silhouette: Horseshoe Arch, dawn",
+  "style": "silhouette",
+  "difficulty": "hard",
+  "landmark": "archway",
+  "palette": ["aubergine", "coral", "turquoise", "saffron", "green"],
+  "mosaic": [
+    "1111111111111",
+    "1212121212121",
+    "1111111111111",
+    "1111333331111",
+    "1113334333111",
+    "1133344433311",
+    "1133334333311",
+    "1122222222211",
+    "1112222222111",
+    "1115555555111",
+    "1115555555111",
+    "1215555555121",
+    "1115555555111"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "coral", "green", "aubergine", "aubergine", "aubergine", "aubergine"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "turquoise", "aubergine", "aubergine", "aubergine", "aubergine", "aubergine"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "turquoise", "coral", "aubergine", "green", "aubergine", "aubergine"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "turquoise", "green", "green", "coral", "aubergine", "aubergine"] },
+      { "column": 4, "row": 0, "topToBottom": ["turquoise", "green", "aubergine", "aubergine", "green", "green", "aubergine"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "coral", "green", "aubergine", "coral", "aubergine", "aubergine"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "turquoise", "turquoise", "green", "aubergine", "aubergine", "aubergine"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "turquoise", "coral", "green", "aubergine", "aubergine", "aubergine"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "coral", "aubergine", "coral", "aubergine", "green", "aubergine"] },
+      { "column": 4, "row": 1, "topToBottom": ["green", "turquoise", "aubergine", "aubergine", "aubergine", "aubergine", "aubergine"] },
+      { "column": 0, "row": 2, "topToBottom": ["saffron", "turquoise", "coral", "green", "aubergine", "aubergine", "aubergine"] },
+      { "column": 1, "row": 2, "topToBottom": ["turquoise", "coral", "aubergine", "green", "aubergine", "aubergine", "aubergine"] },
+      { "column": 2, "row": 2, "topToBottom": ["turquoise", "aubergine", "aubergine", "aubergine", "green", "aubergine", "aubergine"] },
+      { "column": 3, "row": 2, "topToBottom": ["turquoise", "turquoise", "green", "aubergine", "aubergine", "aubergine", "aubergine"] },
+      { "column": 4, "row": 2, "topToBottom": ["coral", "coral", "green", "aubergine", "aubergine", "aubergine", "aubergine"] }
+    ]
+  },
+  "marks": [
+    { "stack": 1, "depth": 2, "kind": "crack", "value": 9 },
+    { "stack": 2, "depth": 1, "kind": "crack", "value": 15 },
+    { "stack": 3, "depth": 0, "kind": "seal", "value": 3 },
+    { "stack": 8, "depth": 0, "kind": "seal", "value": 1 },
+    { "stack": 9, "depth": 0, "kind": "seal", "value": 4 },
+    { "stack": 12, "depth": 1, "kind": "crack", "value": 61 },
+    { "stack": 13, "depth": 0, "kind": "seal", "value": 4 }
+  ],
+  "analysis": {
+    "moves": 105,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.64,
+    "estimatedSeconds": 81,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

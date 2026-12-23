@@ -3,7 +3,8 @@ import { generateCandidate, type LevelPlan } from './generation/generateLevel';
 import { MOSAIC_STYLES, type LevelDefinition, type MosaicStyle } from './level';
 
 /** Museum pieces are fixed pictures that belong to their city's finale, not to a daily. */
-const DAILY_STYLES = MOSAIC_STYLES.filter((style) => style !== 'museum');
+// Museum pieces and landmark silhouettes are drawings, not patterns, so the daily mosaic skips them.
+const DAILY_STYLES = MOSAIC_STYLES.filter((style) => style !== 'museum' && style !== 'silhouette');
 import { hashSeed } from './rng';
 
 const DAILY_SEED_ATTEMPTS = 8;

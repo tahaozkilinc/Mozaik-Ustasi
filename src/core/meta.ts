@@ -14,6 +14,9 @@ export const CITY_IDS = [
   'cairo',
   'isfahan',
   'cusco',
+  'ravenna',
+  'granada',
+  'yogyakarta',
 ] as const;
 export type CityId = (typeof CITY_IDS)[number];
 
@@ -88,6 +91,9 @@ export const COUNTRY_OF: Readonly<
     | 'egypt'
     | 'iran'
     | 'peru'
+    | 'italy'
+    | 'spain'
+    | 'indonesia'
   >
 > = {
   troy: 'turkey',
@@ -105,6 +111,9 @@ export const COUNTRY_OF: Readonly<
   cairo: 'egypt',
   isfahan: 'iran',
   cusco: 'peru',
+  ravenna: 'italy',
+  granada: 'spain',
+  yogyakarta: 'indonesia',
 };
 
 /** Cities the player has arrived in: every city up to and including the one being rebuilt. */

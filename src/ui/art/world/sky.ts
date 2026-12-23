@@ -124,6 +124,9 @@ const AIR: Readonly<Partial<Record<CityId, { warm: number; cool: number }>>> = {
   lisbon: { warm: 0, cool: 0.08 },
   kyoto: { warm: 0, cool: 0.06 },
   cusco: { warm: 0, cool: 0.12 },
+  ravenna: { warm: 0.04, cool: 0.06 },
+  granada: { warm: 0.14, cool: 0 },
+  yogyakarta: { warm: 0.1, cool: 0.04 },
   byzantium: { warm: 0.04, cool: 0.04 },
 };
 

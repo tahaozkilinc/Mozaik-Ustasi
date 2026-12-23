@@ -34,6 +34,8 @@ const SCALES = {
   shur: [0, 140, 300, 500, 700, 840, 1000],
   /** The Andean pentatonic, major form, as played on quena and charango. */
   andean: [0, 200, 400, 700, 900],
+  /** Javanese slendro, approximated: five nearly equal steps to the octave. */
+  slendro: [0, 240, 480, 720, 960],
 } as const;
 
 const D3 = 146.83;
@@ -1010,6 +1012,197 @@ const cusco: Theme = {
   ],
 };
 
+const ravenna: Theme = {
+  city: 'ravenna',
+  bpm: 64,
+  beatsPerBar: 4,
+  tonicHz: D3,
+  scale: SCALES.dorian,
+  reverb: 0.55,
+  level: 0.9,
+  sections: [
+    { bars: 4, layers: ['organum', 'harp'] },
+    { bars: 16, layers: ['organum', 'harp', 'plainchant', 'bell'] },
+    { bars: 8, layers: ['organum', 'plainchant'] },
+  ],
+  layers: [
+    {
+      kind: 'drone',
+      name: 'organum',
+      voice: 'drone',
+      octave: 0,
+      velocity: 0.34,
+      bars: 4,
+      // A bare fifth under the chant, as early part-singing held it.
+      degrees: [0, 4],
+    },
+    {
+      kind: 'ostinato',
+      name: 'harp',
+      voice: 'lyre',
+      octave: 0,
+      velocity: 0.26,
+      bars: 2,
+      notes: '0:1 4:1 7:1 4:1 | 3:1 5:1 7:1 5:1 |',
+    },
+    {
+      kind: 'melody',
+      name: 'plainchant',
+      voice: 'chant',
+      octave: 1,
+      velocity: 0.5,
+      bars: 4,
+      form: 'ABAC',
+      ornament: 0.08,
+      phrases: {
+        A: ['0:1 1:1 2:2 | 3:1 2:1 1:2 | 2:1 3:1 4:1 3:1 | 2:4 |'],
+        B: ['4:1 5:1 4:2 | 3:1 4:1 2:2 | 1:1 2:1 3:1 2:1 | 1:4 |'],
+        C: ['2:1 3:1 4:1 5:1 | 4:2 3:2 | 2:1 1:1 2:1 1:1 | 0:4 |'],
+      },
+    },
+    {
+      kind: 'pattern',
+      name: 'bell',
+      stepsPerBeat: 1,
+      bars: ['b...', '....', 'b...', '..b.'],
+      hits: { b: [{ voice: 'bell', velocity: 0.22, degree: 0, octave: 1 }] },
+    },
+  ],
+};
+
+const granada: Theme = {
+  city: 'granada',
+  bpm: 96,
+  beatsPerBar: 4,
+  tonicHz: E3,
+  scale: SCALES.phrygian,
+  reverb: 0.3,
+  level: 1,
+  sections: [
+    { bars: 4, layers: ['guitarra'] },
+    { bars: 16, layers: ['guitarra', 'oud', 'palmas'] },
+    { bars: 8, layers: ['guitarra', 'oud', 'palmas', 'darbuka'] },
+    { bars: 4, layers: ['guitarra'] },
+  ],
+  layers: [
+    {
+      kind: 'chords',
+      name: 'guitarra',
+      voice: 'guitar',
+      bassVoice: 'bass',
+      octave: 0,
+      velocity: 0.3,
+      stepsPerBeat: 2,
+      // The Andalusian cadence, walking down from the fourth chord to the home chord.
+      progression: ['iv', 'III', 'II', 'I', 'iv', 'III', 'II', 'I'],
+      chords: {
+        iv: [5, 8, 12, 17],
+        III: [3, 8, 12, 15],
+        II: [1, 5, 8, 13],
+        I: [0, 4, 7, 12],
+      },
+      patterns: ['B.DUD.DU', 'B.D.bDUD'],
+    },
+    {
+      kind: 'melody',
+      name: 'oud',
+      voice: 'oud',
+      octave: 1,
+      velocity: 0.5,
+      bars: 4,
+      form: 'AABA',
+      ornament: 0.2,
+      phrases: {
+        A: ['4:1 3:0.5 2:0.5 1:1 0:1 | 1:0.5 2:0.5 1:1 0:2 | 2:1 3:1 4:1 5:1 | 4:4 |'],
+        B: ['6:1 5:1 4:1 3:1 | 4:1.5 3:0.5 2:2 | 3:1 2:0.5 1:0.5 2:1 1:1 | 0:4 |'],
+      },
+    },
+    {
+      kind: 'pattern',
+      name: 'palmas',
+      stepsPerBeat: 2,
+      bars: ['c..c..c.', '.c..c.c.'],
+      hits: { c: [hit('clap', 0.22)] },
+    },
+    {
+      kind: 'pattern',
+      name: 'darbuka',
+      stepsPerBeat: 2,
+      bars: ['D.tkD.t.', 'D.tkt.tk'],
+      hits: { D: [hit('dum', 0.4)], t: [hit('tek', 0.22)], k: [hit('ka', 0.14)] },
+    },
+  ],
+};
+
+const yogyakarta: Theme = {
+  city: 'yogyakarta',
+  bpm: 84,
+  beatsPerBar: 4,
+  tonicHz: D3,
+  scale: SCALES.slendro,
+  reverb: 0.4,
+  level: 0.95,
+  sections: [
+    { bars: 4, layers: ['saron', 'gong'] },
+    { bars: 16, layers: ['saron', 'bonang', 'gong', 'kendang'] },
+    { bars: 8, layers: ['saron', 'suling', 'gong', 'kendang'] },
+  ],
+  layers: [
+    {
+      kind: 'ostinato',
+      name: 'saron',
+      voice: 'marimba',
+      octave: 1,
+      velocity: 0.34,
+      bars: 4,
+      // The balungan, the skeleton tune every gamelan part decorates.
+      notes: '1:1 2:1 1:1 0:1 | 2:1 3:1 2:1 1:1 | 3:1 2:1 1:1 2:1 | 1:1 0:1 4:1 0:1 |',
+    },
+    {
+      kind: 'ostinato',
+      name: 'bonang',
+      voice: 'bell',
+      octave: 1,
+      velocity: 0.18,
+      bars: 2,
+      notes:
+        '1:1/2 2:1/2 1:1/2 2:1/2 3:1/2 2:1/2 3:1/2 2:1/2 | 0:1/2 1:1/2 0:1/2 1:1/2 2:1/2 1:1/2 2:1/2 1:1/2 |',
+    },
+    {
+      kind: 'melody',
+      name: 'suling',
+      voice: 'ney',
+      octave: 2,
+      velocity: 0.32,
+      bars: 4,
+      form: 'AB',
+      bend: 0.12,
+      phrases: {
+        A: ['3:2 2:1 1:1 | 2:3 1:1 | 0:1 1:1 2:1 3:1 | 2:4 |'],
+        B: ['4:2 3:1 2:1 | 3:2 1:2 | 2:1 1:1 0:1 1:1 | 0:4 |'],
+      },
+    },
+    {
+      kind: 'pattern',
+      name: 'gong',
+      stepsPerBeat: 1,
+      // The big gong closes every cycle; the small kempul marks the halves.
+      bars: ['....', '..k.', '....', '...G'],
+      hits: {
+        G: [{ voice: 'bell', velocity: 0.34, degree: 0, octave: -1 }],
+        k: [{ voice: 'bell', velocity: 0.18, degree: 3, octave: 0 }],
+      },
+    },
+    {
+      kind: 'pattern',
+      name: 'kendang',
+      stepsPerBeat: 2,
+      bars: ['D..dD.t.', 'D.t.D.dt'],
+      hits: { D: [hit('frameLow', 0.42)], d: [hit('frameLow', 0.24)], t: [hit('frameHigh', 0.16)] },
+    },
+  ],
+};
+
 export const THEMES: Readonly<Record<CityId, Theme>> = {
   troy,
   ephesus,
@@ -1026,4 +1219,7 @@ export const THEMES: Readonly<Record<CityId, Theme>> = {
   cairo,
   isfahan,
   cusco,
+  ravenna,
+  granada,
+  yogyakarta,
 };

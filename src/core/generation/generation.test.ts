@@ -23,7 +23,7 @@ const basePlan: LevelPlan = {
 };
 
 describe('patterns', () => {
-  it.each(MOSAIC_STYLES.filter((style) => style !== 'museum'))(
+  it.each(MOSAIC_STYLES.filter((style) => style !== 'museum' && style !== 'silhouette'))(
     '%s yields square rows with consecutive digits',
     (style) => {
       for (const size of [9, 11, 13]) {

@@ -393,6 +393,90 @@ function tocapu(size: number, roles: number, rng: Rng): RoleGrid {
   });
 }
 
+/** Ravenna's starry vaults: gold stars on a deep field, a ringed medallion and a jewelled border. */
+function tessera(size: number, roles: number, rng: Rng): RoleGrid {
+  const half = (size - 1) / 2;
+  const ring = half * rng.pick([0.42, 0.5]);
+  const starStep = rng.pick([3, 4]);
+  const cross = rng.chance(0.5);
+  return forEachCell(size, ({ dx, dy, radius, chebyshev }) => {
+    if (chebyshev === half) return (dx + dy) % 2 === 0 ? cycle(roles, 0) : cycle(roles, 4);
+    if (Math.abs(radius - ring) < 0.55) return cycle(roles, 3);
+    if (radius < ring - 0.5) {
+      if (cross && (dx === 0 || dy === 0)) return cycle(roles, 2);
+      if (!cross && Math.abs(dx) === Math.abs(dy)) return cycle(roles, 2);
+      return radius < 1.1 ? cycle(roles, 2) : cycle(roles, 1);
+    }
+    // Small four-point stars on a lattice, each a centre and its four neighbours.
+    const sx = ((dx % starStep) + starStep) % starStep;
+    const sy = ((dy % starStep) + starStep) % starStep;
+    const onStar = (sx === 0 && sy === 0) || (sx === 0 && (sy === 1 || sy === starStep - 1));
+    if (onStar && chebyshev < half - 0.5) return cycle(roles, 2);
+    return cycle(roles, 1);
+  });
+}
+
+/** Granada's cut-tile rosettes: an eight-pointed star whose rays run out to an interlaced frame. */
+function alicatado(size: number, roles: number, rng: Rng): RoleGrid {
+  const half = (size - 1) / 2;
+  const reach = half * rng.pick([0.62, 0.7]);
+  const diamond = reach * 1.4;
+  const rays = rng.chance(0.6);
+  return forEachCell(size, ({ dx, dy, manhattan, chebyshev }) => {
+    if (chebyshev === half) return cycle(roles, 0);
+    if (chebyshev === half - 1) return manhattan % 2 === 0 ? cycle(roles, 4) : 0;
+    // Two crossed squares make the star; its heart is a smaller octagon.
+    const inStar = chebyshev <= reach || manhattan <= diamond;
+    const heart = Math.max(chebyshev, manhattan / 1.4) <= reach * 0.5;
+    if (heart) return manhattan <= 1 ? cycle(roles, 3) : cycle(roles, 2);
+    if (inStar) {
+      const rim = Math.abs(chebyshev - reach) < 0.6 || Math.abs(manhattan - diamond) < 0.8;
+      return rim ? 0 : cycle(roles, 1);
+    }
+    // Strapwork between the star points and the frame.
+    if (rays && (dx === 0 || dy === 0)) return cycle(roles, 5);
+    if (!rays && Math.abs(dx) === Math.abs(dy)) return cycle(roles, 5);
+    return manhattan % 2 === 0 ? cycle(roles, 2) : 0;
+  });
+}
+
+/** Javanese batik: the four-petalled kawung, or the diagonal parang band. */
+function batik(size: number, roles: number, rng: Rng): RoleGrid {
+  const half = (size - 1) / 2;
+  if (rng.chance(0.5)) {
+    const period = 6;
+    return forEachCell(size, ({ dx, dy, chebyshev }) => {
+      if (chebyshev === half) return cycle(roles, 4);
+      // Offsets from the nearest lattice point, where four petals meet.
+      const ox = ((dx + half + period / 2) % period) - period / 2;
+      const oy = ((dy + half + period / 2) % period) - period / 2;
+      if (ox === 0 && oy === 0) return cycle(roles, 2);
+      if (Math.abs(ox) === Math.abs(oy) && Math.abs(ox) <= 2) return cycle(roles, 1);
+      if (Math.abs(ox) + Math.abs(oy) === 3 && ox !== 0 && oy !== 0) return cycle(roles, 1);
+      if (Math.abs(ox) === period / 2 && Math.abs(oy) === period / 2) return cycle(roles, 3);
+      return 0;
+    });
+  }
+  const width = rng.pick([3, 4]);
+  return forEachCell(size, ({ dx, dy, chebyshev }) => {
+    if (chebyshev === half) return cycle(roles, 4);
+    const diagonal = dx + dy + size * 2;
+    const band = Math.floor(diagonal / width);
+    const inBand = diagonal % width;
+    if (inBand === 0) return 0;
+    // A small lozenge sits in every other step along the band.
+    if (inBand === Math.floor(width / 2) && (((dx - dy) % 4) + 4) % 4 === 0) {
+      return cycle(roles, 3);
+    }
+    return cycle(roles, band % 2 === 0 ? 1 : 2);
+  });
+}
+
+/** Silhouette levels draw a landmark; see landmarks.ts. */
+function silhouette(): RoleGrid {
+  throw new Error('silhouette mosaics come from their landmark drawing');
+}
+
 /** Museum levels draw a fixed picture; see artifacts.ts. */
 function museum(): RoleGrid {
   throw new Error('museum mosaics come from their artifact drawing');
@@ -414,6 +498,10 @@ const GENERATORS: Record<MosaicStyle, (size: number, roles: number, rng: Rng) =>
   faience,
   carpet,
   tocapu,
+  tessera,
+  alicatado,
+  batik,
+  silhouette,
   museum,
 };
 

@@ -54,6 +54,9 @@ export const CITY_TONES: Readonly<
   cairo: { sky: mix(PALETTE.creamLight, PALETTE.saffron, 0.32), accent: PALETTE.cobalt },
   isfahan: { sky: mix(PALETTE.creamLight, PALETTE.turquoise, 0.2), accent: PALETTE.turquoise },
   cusco: { sky: mix(PALETTE.creamLight, PALETTE.cobalt, 0.12), accent: PALETTE.coral },
+  ravenna: { sky: mix(PALETTE.creamLight, PALETTE.saffron, 0.2), accent: PALETTE.cobalt },
+  granada: { sky: mix(PALETTE.creamLight, PALETTE.coral, 0.14), accent: PALETTE.green },
+  yogyakarta: { sky: mix(PALETTE.creamLight, PALETTE.green, 0.1), accent: TILE_HEX.aubergine },
 };
 
 export const FONT_FAMILY = '"El Messiri", "Georgia", serif';

@@ -392,6 +392,68 @@ export const LANDSCAPES: Readonly<Record<CityId, Landscape>> = {
     landmarks: ['hillChapel'],
     birds: 'condor',
   },
+  ravenna: {
+    // The flat Romagna plain: far Apennine foothills, the umbrella-pine forest, then fields.
+    ranges: [
+      { ridge: r('hills', 30, 1.4, 171), color: BLUE_HILL, depth: 0.08 },
+      {
+        ridge: r('hills', 12, 1.8, 172),
+        color: DEEP_GREEN,
+        depth: 0.5,
+        plants: { kind: 'pine', every: 12, size: 8 },
+      },
+      { ridge: r('hills', 6, 2.2, 173), color: OLIVE, depth: 0.8, texture: 'fields' },
+    ],
+    ground: GRASS,
+    groundFar: mix(GRASS, OLIVE, 0.4),
+    framing: ['pine', 'cypress'],
+    flowers: [P.coral, P.creamLight],
+    landmarks: [],
+    birds: 'swallows',
+  },
+  granada: {
+    // The snows of the Sierra Nevada over the red Alhambra hill and its olive groves.
+    ranges: [
+      { ridge: r('peaks', 92, 1.6, 181), color: SLATE, depth: 0.03, snow: 0.62 },
+      {
+        ridge: r('hills', 36, 2.2, 182),
+        color: TERRACOTTA,
+        depth: 0.5,
+        plants: { kind: 'olive', every: 13, size: 5 },
+        texture: 'groves',
+      },
+    ],
+    ground: mix(OCHRE, P.sand, 0.45),
+    groundFar: mix(OCHRE, OLIVE, 0.35),
+    framing: ['cypress', 'olive'],
+    flowers: [P.coral, P.saffron, P.creamLight],
+    landmarks: ['fortWall'],
+    birds: 'swallows',
+  },
+  yogyakarta: {
+    // Merapi smoking over the plain, rice terraces on its foot and coconut palms below.
+    ranges: [
+      {
+        ridge: r('hills', 26, 1.4, 191),
+        color: BLUE_HILL,
+        depth: 0.05,
+        cones: [{ at: 0.7, height: 92, width: 0.36, smoke: true }],
+      },
+      { ridge: r('hills', 22, 2.2, 192), color: DEEP_GREEN, depth: 0.45, texture: 'terraces' },
+      {
+        ridge: r('hills', 10, 2.4, 193),
+        color: mix(GRASS, DEEP_GREEN, 0.3),
+        depth: 0.75,
+        plants: { kind: 'palm', every: 16, size: 11 },
+      },
+    ],
+    ground: mix(GRASS, DEEP_GREEN, 0.15),
+    groundFar: mix(DEEP_GREEN, GRASS, 0.4),
+    framing: ['palm', 'palm'],
+    flowers: [P.coral, P.saffron, P.creamLight],
+    landmarks: ['temple'],
+    birds: 'kites',
+  },
 };
 
 /** A soft lilac for jacaranda, mixed from the Iznik aubergine glaze. */

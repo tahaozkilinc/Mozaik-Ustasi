@@ -1,0 +1,50 @@
+{
+  "id": "level-415",
+  "number": 415,
+  "title": "Batik: Sido Mukti",
+  "style": "batik",
+  "difficulty": "normal",
+  "palette": ["turquoise", "saffron", "coral", "cobalt", "green", "aubergine"],
+  "mosaic": [
+    "4545454545454",
+    "532.66.22.665",
+    "42.11.32.11.4",
+    "5.16.22.66.35",
+    "461.32.11.224",
+    "56.22.66.32.5",
+    "4.32.61.22.64",
+    "522.16.32.165",
+    "42.61.22.61.4",
+    "5.16.32.66.25",
+    "461.22.11.324",
+    "56.32.66.22.5",
+    "4545454545454"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "saffron", "cobalt", "green", "green", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise", "green", "saffron", "turquoise", "green", "aubergine", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "saffron", "aubergine", "aubergine", "coral", "cobalt", "cobalt"] },
+      { "column": 3, "row": 0, "topToBottom": ["green", "aubergine", "green", "saffron", "green", "cobalt", "cobalt"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron", "aubergine", "turquoise", "turquoise", "saffron", "cobalt", "green"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["coral", "saffron", "coral", "cobalt", "green", "cobalt", "cobalt"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["saffron", "saffron", "aubergine", "aubergine", "green", "cobalt", "cobalt"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["coral", "aubergine", "cobalt", "aubergine", "green", "green", "cobalt"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["saffron", "turquoise", "aubergine", "aubergine", "saffron", "cobalt", "cobalt"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["turquoise", "aubergine", "turquoise", "turquoise", "cobalt", "saffron", "green"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "turquoise", "turquoise", "aubergine", "green", "cobalt", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["saffron", "saffron", "saffron", "aubergine", "coral", "green", "cobalt"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["turquoise", "saffron", "aubergine", "aubergine", "aubergine", "saffron", "aubergine"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.49,
+    "estimatedSeconds": 77,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

@@ -24,6 +24,9 @@ export const ARTIFACT_IDS = [
   'mask',
   'medallion',
   'unku',
+  'doves',
+  'wingedVase',
+  'gong',
 ] as const;
 export type ArtifactId = (typeof ARTIFACT_IDS)[number];
 
@@ -43,6 +46,9 @@ export const ARTIFACT_OF_CITY: Readonly<Record<CityId, ArtifactId>> = {
   cairo: 'mask',
   isfahan: 'medallion',
   cusco: 'unku',
+  ravenna: 'doves',
+  granada: 'wingedVase',
+  yogyakarta: 'gong',
 };
 
 const LETTER: Readonly<Record<string, TileColor>> = {
@@ -294,6 +300,54 @@ const DRAWINGS: Readonly<Record<ArtifactId, readonly string[]>> = {
     '.GTGTGTGTGTG.',
     '.TGTGTGTGTGT.',
     '.BBBBBBBBBBB.',
+  ],
+  // Two doves drinking from a golden bowl, a favourite of the early mosaics of Ravenna.
+  doves: [
+    'CSCSCSCSCSCSC',
+    'SBBBBBBBBBBBS',
+    'CBBBBBBBBBBBC',
+    'SBBBTTBTTBBBS',
+    'CBTTTABATTTBC',
+    'STTTTBBBTTTTS',
+    'CTBSSSSSSSBTC',
+    'SBBBSTTTSBBBS',
+    'CBBBBSSSBBBBC',
+    'SBBBBBSBBBBBS',
+    'CBBBBSSSBBBBC',
+    'SGGGGGGGGGGGS',
+    'CSCSCSCSCSCSC',
+  ],
+  // A tall winged vase glazed in gold lustre and blue, of the kind kept in the Alhambra.
+  wingedVase: [
+    'GAGAGAGAGAGAG',
+    'A...SSSSS...A',
+    'G....SBS....G',
+    'A.SS.SBS.SS.A',
+    'G.SSSSSSSSS.G',
+    'A..SBBSBBS..A',
+    'G..SBSBSBS..G',
+    'A..SSBBBSS..A',
+    'G...SBCBS...G',
+    'A...SSBSS...A',
+    'G....SSS....G',
+    'A.....S.....A',
+    'GAGAGAGAGAGAG',
+  ],
+  // A bossed gamelan gong hanging in its carved frame.
+  gong: [
+    '.CCCCCCCCCCC.',
+    'CCACACACACACC',
+    '.A....S....A.',
+    '.A..SSSSS..A.',
+    '.A.SSSSSSS.A.',
+    '.ASSSTTTSSSA.',
+    '.ASSTTCTTSSA.',
+    '.ASSSTTTSSSA.',
+    '.A.SSSSSSS.A.',
+    '.A..SSSSS..A.',
+    '.A.........A.',
+    'GGGGGGGGGGGGG',
+    'GBGBGBGBGBGBG',
   ],
 };
 

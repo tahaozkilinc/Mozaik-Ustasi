@@ -1,5 +1,6 @@
 import { artifactMosaic, type ArtifactId } from '../artifacts';
 import type { TileColor } from '../colors';
+import { landmarkMosaic, type LandmarkPainting } from '../landmarks';
 import { BASKET_CAPACITY, TRIPLE_SIZE } from '../constants';
 import { parseMosaic, type DifficultyTier, type LevelDefinition, type MosaicStyle } from '../level';
 import { buildRevealPlan } from '../reveal';
@@ -30,6 +31,8 @@ export interface LevelPlan {
   readonly decoyRate: number;
   /** For 'museum' levels: the drawing to paint, which fixes the motif and its colours. */
   readonly artifact?: ArtifactId;
+  /** For 'silhouette' levels: the landmark, the time of day and which way it faces. */
+  readonly landmark?: LandmarkPainting;
   /** Special tiles to place; none when left out. */
   readonly marks?: MarkPlan;
 }
@@ -53,6 +56,10 @@ const STYLE_PALETTES: Record<MosaicStyle, readonly TileColor[]> = {
   faience: ['turquoise', 'cobalt', 'saffron', 'coral', 'green', 'aubergine'],
   carpet: ['coral', 'cobalt', 'saffron', 'aubergine', 'turquoise', 'green'],
   tocapu: ['coral', 'saffron', 'aubergine', 'green', 'cobalt', 'turquoise'],
+  tessera: ['cobalt', 'saffron', 'green', 'turquoise', 'coral', 'aubergine'],
+  alicatado: ['green', 'turquoise', 'aubergine', 'saffron', 'cobalt', 'coral'],
+  batik: ['aubergine', 'saffron', 'coral', 'cobalt', 'green', 'turquoise'],
+  silhouette: ['cobalt', 'aubergine', 'saffron', 'green', 'coral', 'turquoise'],
   museum: ['cobalt', 'turquoise', 'coral', 'green', 'aubergine', 'saffron'],
 };
 
@@ -109,7 +116,11 @@ function stackCountFor(totalTiles: number, averageDepth: number): number {
  */
 export function generateCandidate(plan: LevelPlan, seed: number): LevelDefinition {
   const rng = createRng(seed);
-  const drawing = plan.artifact ? artifactMosaic(plan.artifact) : null;
+  const drawing = plan.artifact
+    ? artifactMosaic(plan.artifact)
+    : plan.landmark
+      ? landmarkMosaic(plan.landmark, plan.colors)
+      : null;
   const pattern = drawing
     ? { rows: drawing.rows, colorCount: drawing.palette.length }
     : generatePattern(plan.style, plan.gridSize, plan.colors, rng);
@@ -146,6 +157,7 @@ export function generateCandidate(plan: LevelPlan, seed: number): LevelDefinitio
     style: plan.style,
     difficulty: plan.difficulty,
     ...(plan.artifact ? { artifact: plan.artifact } : {}),
+    ...(plan.landmark ? { landmark: plan.landmark.landmark } : {}),
     palette,
     mosaic: pattern.rows,
     board: {

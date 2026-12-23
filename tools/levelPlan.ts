@@ -9,8 +9,14 @@ import {
   type TileMark,
 } from '../src/core/level';
 import { cityOfLevel, LEVELS_PER_CITY, LEVELS_PER_PIECE } from '../src/core/meta';
+import {
+  LANDMARKS_OF_CITY,
+  SKY_MOODS,
+  type LandmarkId,
+  type LandmarkPainting,
+} from '../src/core/landmarks';
 
-export const LEVEL_TOTAL = 360;
+export const LEVEL_TOTAL = 432;
 
 /**
  * One city is 24 mosaics. Inside it the pressure rises in small waves: two or three normal
@@ -52,6 +58,9 @@ const CHAPTER_STYLES: readonly MosaicStyle[] = [
   'faience',
   'carpet',
   'tocapu',
+  'tessera',
+  'alicatado',
+  'batik',
 ];
 const LEVELS_PER_CHAPTER = LEVELS_PER_CITY;
 
@@ -266,8 +275,82 @@ const MOTIF_NAMES: Record<MosaicStyle, readonly string[]> = {
     'Moon Temple',
     'Royal Tunic',
   ],
+  tessera: [
+    'Starry Vault',
+    'Gold Ground',
+    'Jewelled Cross',
+    'Vine Scroll',
+    'Peacock Eye',
+    'Lamb Frieze',
+    'Apse Shell',
+    'Laurel Wreath',
+    'Pearl Border',
+    'Fountain of Life',
+    'Palm Arcade',
+    'Emperor Panel',
+  ],
+  alicatado: [
+    'Eight Points',
+    'Lion Court',
+    'Myrtle Pool',
+    'Lattice Window',
+    'Star Ceiling',
+    'Arch of Lace',
+    'Garden Path',
+    'Water Stair',
+    'Twelve Lions',
+    'Cut Tile Wheel',
+    'Sultana Garden',
+    'Red Fort',
+  ],
+  batik: [
+    'Kawung',
+    'Parang',
+    'Truntum',
+    'Sido Mukti',
+    'Lotus Pond',
+    'Garuda Wing',
+    'Rice Terrace',
+    'Shadow Puppet',
+    'Gamelan',
+    'Banyan Tree',
+    'Royal Kris',
+    'Sultan Court',
+  ],
+  silhouette: [],
   museum: [],
 };
+
+const LANDMARK_TITLES: Record<LandmarkId, string> = {
+  belltower: 'Bell Tower',
+  basilica: 'Octagon Church',
+  cypresses: 'Cypress Hill',
+  mausoleum: 'Round Tomb',
+  comares: 'Palace Tower',
+  archway: 'Horseshoe Arch',
+  fountain: 'Garden Fountain',
+  pomegranate: 'Pomegranate',
+  stupa: 'Stupa',
+  candi: 'Temple Spire',
+  volcano: 'Volcano',
+  palms: 'Coconut Palm',
+};
+
+/**
+ * From Ravenna on, the second mosaic of every piece is a landmark seen against the sky.
+ * Each landmark comes back at another time of day, sometimes from the other side.
+ */
+function silhouetteFor(number: number): LandmarkPainting | undefined {
+  const place = cityOfLevel(number);
+  const landmarks = place ? LANDMARKS_OF_CITY[place.city] : undefined;
+  if (!place || !landmarks || place.step !== 1 || museumFinale(number)) return undefined;
+  const piece = place.piece;
+  return {
+    landmark: landmarks[piece % landmarks.length] as LandmarkId,
+    sky: SKY_MOODS[(piece + Math.floor(piece / 4)) % SKY_MOODS.length] as LandmarkPainting['sky'],
+    mirror: piece >= 4 && piece < 8,
+  };
+}
 
 export interface PlannedLevel {
   readonly plan: LevelPlan;
@@ -359,6 +442,9 @@ const ARTIFACT_TITLES: Record<ArtifactId, string> = {
   mask: 'Pharaoh Mask',
   medallion: 'Carpet Medallion',
   unku: 'Inca Tunic',
+  doves: 'Doves at the Bowl',
+  wingedVase: 'Winged Vase',
+  gong: 'Gamelan Gong',
 };
 
 /** Each city ends on a museum piece: its last level paints an object from its museums. */
@@ -421,6 +507,7 @@ export function planLevel(number: number): PlannedLevel {
   const place = cityOfLevel(number);
   const motif = MOTIF_NAMES[style][place?.piece ?? 0] as string;
   const artifact = museumFinale(number);
+  const landmark = silhouetteFor(number);
   const step = place?.step ? ' II' : '';
   // Fewer, deeper stacks leave fewer good taps on show; decoys fill the basket with strays.
   const depthBase = early ? 2.4 : { easy: 3, normal: 4.6, hard: 5.6 }[tier];
@@ -431,15 +518,18 @@ export function planLevel(number: number): PlannedLevel {
       number,
       title: artifact
         ? `Museum: ${ARTIFACT_TITLES[artifact]}`
-        : `${style[0]?.toUpperCase()}${style.slice(1)}: ${motif}${step}`,
-      style: artifact ? 'museum' : style,
+        : landmark
+          ? `Silhouette: ${LANDMARK_TITLES[landmark.landmark]}, ${landmark.sky}`
+          : `${style[0]?.toUpperCase()}${style.slice(1)}: ${motif}${step}`,
+      style: artifact ? 'museum' : landmark ? 'silhouette' : style,
       difficulty: tier,
-      gridSize: artifact ? 13 : gridSizeFor(number, tier),
+      gridSize: artifact || landmark ? 13 : gridSizeFor(number, tier),
       colors: colorsFor(number, tier),
       triples: triplesFor(number, tier),
       averageDepth: depthBase + pace(number) * 0.02,
       decoyRate: tier === 'easy' ? decoyBase : Math.min(0.85, decoyBase + pace(number) * 0.004),
       ...(artifact ? { artifact } : {}),
+      ...(landmark ? { landmark } : {}),
       marks: marksFor(number, tier, artifact !== undefined),
     },
     // A level that teaches a new tile is gentler than its tier, so the lesson is learnt by winning.

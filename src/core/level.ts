@@ -1,4 +1,5 @@
 import { ARTIFACT_IDS, type ArtifactId } from './artifacts';
+import { LANDMARK_IDS, type LandmarkId } from './landmarks';
 import { isTileColor, type TileColor } from './colors';
 import { TRIPLE_SIZE } from './constants';
 import { buildRevealPlan, GROUND_COLOR, type MosaicCell, type RevealPlan } from './reveal';
@@ -22,6 +23,11 @@ export const MOSAIC_STYLES = [
   'faience',
   'carpet',
   'tocapu',
+  'tessera',
+  'alicatado',
+  'batik',
+  /** A landmark seen against the sky; the level names it in `landmark`. */
+  'silhouette',
   /** A museum piece drawn as a pixel mosaic; the level names it in `artifact`. */
   'museum',
 ] as const;
@@ -91,6 +97,8 @@ export interface LevelDefinition {
   readonly difficulty: DifficultyTier;
   /** The museum piece a 'museum' level draws. */
   readonly artifact?: ArtifactId;
+  /** The landmark a 'silhouette' level draws. */
+  readonly landmark?: LandmarkId;
   /** Digit n in the mosaic rows refers to palette[n - 1]. */
   readonly palette: readonly TileColor[];
   readonly mosaic: readonly string[];
@@ -171,6 +179,12 @@ export function validateLevel(definition: LevelDefinition): string[] {
   }
   if (definition.artifact !== undefined && !ARTIFACT_IDS.includes(definition.artifact)) {
     errors.push(`unknown artifact '${String(definition.artifact)}'`);
+  }
+  if ((definition.style === 'silhouette') !== (definition.landmark !== undefined)) {
+    errors.push('silhouette levels, and only they, name a landmark');
+  }
+  if (definition.landmark !== undefined && !LANDMARK_IDS.includes(definition.landmark)) {
+    errors.push(`unknown landmark '${String(definition.landmark)}'`);
   }
 
   const width = mosaic[0]?.length ?? 0;

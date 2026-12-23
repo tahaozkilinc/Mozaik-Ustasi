@@ -1,0 +1,50 @@
+{
+  "id": "level-370",
+  "number": 370,
+  "title": "Silhouette: Bell Tower, dawn",
+  "style": "silhouette",
+  "difficulty": "easy",
+  "landmark": "belltower",
+  "palette": ["turquoise", "aubergine", "saffron", "green"],
+  "mosaic": [
+    "1111111111111",
+    "1112111113311",
+    "1122211133331",
+    "1122211133331",
+    "1122211113311",
+    "1122211111111",
+    "1122211111111",
+    "1122211112111",
+    "1122211122211",
+    "1222222222221",
+    "2222222222222",
+    "2222222222222",
+    "4444444444444"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "saffron", "turquoise", "aubergine", "aubergine"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise", "turquoise", "aubergine", "aubergine", "turquoise", "green", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "saffron", "turquoise", "aubergine", "aubergine", "aubergine", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["aubergine", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise", "green"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["turquoise", "aubergine", "aubergine", "aubergine", "turquoise", "turquoise", "turquoise"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["aubergine", "aubergine", "aubergine", "aubergine", "aubergine", "turquoise", "turquoise"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["turquoise", "aubergine", "aubergine", "saffron", "turquoise", "green"] }
+    ]
+  },
+  "marks": [
+    { "stack": 1, "depth": 0, "kind": "gold" },
+    { "stack": 2, "depth": 2, "kind": "gold" },
+    { "stack": 5, "depth": 0, "kind": "gold" }
+  ],
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.38, "orderedReveal": 0.36 },
+    "carefulWinRate": 0.91,
+    "estimatedSeconds": 29,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

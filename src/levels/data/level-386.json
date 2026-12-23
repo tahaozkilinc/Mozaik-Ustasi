@@ -1,0 +1,57 @@
+{
+  "id": "level-386",
+  "number": 386,
+  "title": "Silhouette: Palace Tower, dusk",
+  "style": "silhouette",
+  "difficulty": "normal",
+  "landmark": "comares",
+  "palette": ["aubergine", "saffron", "cobalt", "coral", "green"],
+  "mosaic": [
+    "1111111111111",
+    "1221111111111",
+    "2222131313111",
+    "2222133333111",
+    "1221132323111",
+    "4444433333444",
+    "4343432323434",
+    "4333433333333",
+    "3333333333333",
+    "3233332233323",
+    "3333332233333",
+    "5555555555555",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "saffron", "coral", "aubergine", "aubergine"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "aubergine", "aubergine", "saffron", "green"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["coral", "aubergine", "saffron", "cobalt", "aubergine", "aubergine", "green"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "aubergine", "aubergine", "aubergine", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "saffron", "coral", "cobalt", "coral", "aubergine", "aubergine"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt", "green", "green", "cobalt"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "cobalt", "saffron", "aubergine", "cobalt", "green", "green"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "cobalt", "aubergine", "saffron", "green", "green", "green"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "cobalt", "saffron", "cobalt", "green", "aubergine", "aubergine"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["coral", "cobalt", "aubergine", "aubergine", "green", "cobalt", "green"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["green", "cobalt", "coral", "cobalt", "aubergine", "aubergine"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["saffron", "coral", "cobalt", "cobalt", "cobalt", "cobalt", "coral"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "aubergine", "saffron", "saffron", "cobalt", "green", "green"] }
+    ]
+  },
+  "marks": [
+    { "stack": 8, "depth": 0, "kind": "seal", "value": 2 },
+    { "stack": 9, "depth": 0, "kind": "seal", "value": 2 },
+    { "stack": 10, "depth": 1, "kind": "crack", "value": 8 },
+    { "stack": 11, "depth": 0, "kind": "seal", "value": 1 }
+  ],
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.5,
+    "estimatedSeconds": 77,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

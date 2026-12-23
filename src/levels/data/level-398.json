@@ -1,0 +1,50 @@
+{
+  "id": "level-398",
+  "number": 398,
+  "title": "Silhouette: Garden Fountain, day",
+  "style": "silhouette",
+  "difficulty": "easy",
+  "landmark": "fountain",
+  "palette": ["turquoise", "cobalt", "saffron", "green"],
+  "mosaic": [
+    "1111111111111",
+    "1111112111331",
+    "1111121213333",
+    "1111112113333",
+    "1111122211331",
+    "1122222222211",
+    "1112222222111",
+    "1111122211111",
+    "1111122211111",
+    "1222222222221",
+    "2222222222222",
+    "4444444444444",
+    "4444444444444"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "turquoise", "turquoise", "green", "turquoise", "turquoise", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise", "cobalt", "turquoise", "saffron", "cobalt", "green", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "turquoise", "green", "saffron", "turquoise", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "cobalt", "turquoise", "cobalt", "turquoise", "turquoise", "turquoise"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["green", "turquoise", "cobalt", "cobalt", "turquoise", "turquoise", "green"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "green", "green", "turquoise"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["turquoise", "cobalt", "turquoise", "cobalt", "saffron", "cobalt", "green"] }
+    ]
+  },
+  "marks": [
+    { "stack": 1, "depth": 0, "kind": "gold" },
+    { "stack": 1, "depth": 3, "kind": "gold" },
+    { "stack": 4, "depth": 0, "kind": "gold" }
+  ],
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.26, "orderedReveal": 0.1 },
+    "carefulWinRate": 0.81,
+    "estimatedSeconds": 32,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

@@ -37,7 +37,10 @@ export const RIVALS: readonly Rival[] = [
   { name: 'Timur', city: 'samarkand', levels: 160, average: 4050 },
   { name: 'Arjun', city: 'jaipur', levels: 168, average: 4150 },
   { name: 'Kian', city: 'isfahan', levels: 175, average: 4250 },
-  { name: 'Nakkaş Hasan', city: 'ottoman', levels: 180, average: 4400 },
+  { name: 'Giulia', city: 'ravenna', levels: 196, average: 4500 },
+  { name: 'Lucía', city: 'granada', levels: 214, average: 4600 },
+  { name: 'Sekar', city: 'yogyakarta', levels: 232, average: 4700 },
+  { name: 'Nakkaş Hasan', city: 'ottoman', levels: 250, average: 4850 },
 ];
 
 export interface Standing {

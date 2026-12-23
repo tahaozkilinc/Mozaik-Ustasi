@@ -141,7 +141,9 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
   });
   const styleLabel = definition.artifact
     ? t(`artifact.${definition.artifact}`)
-    : t(`style.${definition.style}`);
+    : definition.landmark
+      ? `${t('style.silhouette')}: ${t(`landmark.${definition.landmark}`)}`
+      : t(`style.${definition.style}`);
   const title = h(
     'div',
     { className: 'game-title' },

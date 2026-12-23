@@ -1,0 +1,54 @@
+{
+  "id": "level-382",
+  "number": 382,
+  "title": "Silhouette: Cypress Hill, dusk",
+  "style": "silhouette",
+  "difficulty": "normal",
+  "landmark": "cypresses",
+  "palette": ["aubergine", "saffron", "cobalt", "coral", "green"],
+  "mosaic": [
+    "1111111111111",
+    "1221111111111",
+    "2222111311111",
+    "2222111311131",
+    "1221113331131",
+    "4434443334333",
+    "4434443334333",
+    "4333433333333",
+    "4333433333333",
+    "5333553335333",
+    "5535555355535",
+    "5555555555555",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "cobalt", "green", "green", "aubergine", "cobalt", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "aubergine", "cobalt", "aubergine", "aubergine", "coral", "aubergine"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "green", "green", "saffron", "aubergine", "cobalt", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "cobalt", "coral", "cobalt", "cobalt", "saffron", "green"] },
+      { "column": 4, "row": 0, "topToBottom": ["coral", "cobalt", "aubergine", "aubergine", "cobalt", "cobalt", "green"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["cobalt", "cobalt", "green", "green", "cobalt", "cobalt", "green"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["green", "cobalt", "aubergine", "saffron", "green", "aubergine", "green"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["green", "cobalt", "coral", "aubergine", "cobalt", "aubergine", "green"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["coral", "coral", "cobalt", "green", "aubergine", "green"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "cobalt", "coral", "aubergine", "aubergine", "green"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["cobalt", "aubergine", "cobalt", "cobalt", "aubergine", "green", "aubergine"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["coral", "aubergine", "saffron", "green", "cobalt", "saffron", "aubergine"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["coral", "aubergine", "cobalt", "cobalt", "aubergine", "aubergine", "aubergine"] }
+    ]
+  },
+  "marks": [
+    { "stack": 12, "depth": 1, "kind": "crack", "value": 6 }
+  ],
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.48,
+    "estimatedSeconds": 77,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}
