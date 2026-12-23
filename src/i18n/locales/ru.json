@@ -1,6 +1,6 @@
 {
   "language.name": "Русский",
-  "app.title": "Мастер мозаики",
+  "app.title": "Mozaik Master",
   "common.play": "Играть",
   "common.continue": "Продолжить",
   "common.retry": "Ещё раз",
@@ -242,7 +242,7 @@
   "settings.skyClock.desc": "Рассвет, день, закат и звёздная ночь. Выключено — всегда день.",
   "settings.adPrivacy": "Конфиденциальность рекламы",
   "settings.adPrivacy.open": "Изменить",
-  "shop.closed": "Магазин скоро откроется. Монеты и бустеры можно получить за игру и просмотр рекламы.",
+  "shop.closed": "Магазин скоро откроется. Монеты и бустеры можно получить за игру.",
   "home.streak": "Серия {n}",
   "home.hard": "Сложно",
   "streak.title": "Серия мастера",

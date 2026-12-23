@@ -1,6 +1,6 @@
 {
   "language.name": "العربية",
-  "app.title": "سيد الفسيفساء",
+  "app.title": "Mozaik Master",
   "common.play": "العب",
   "common.continue": "متابعة",
   "common.retry": "حاول مجددًا",
@@ -242,7 +242,7 @@
   "settings.skyClock.desc": "الفجر والنهار والغروب وليل مرصع بالنجوم. عند الإيقاف يبقى نهارًا.",
   "settings.adPrivacy": "خصوصية الإعلانات",
   "settings.adPrivacy.open": "تغيير",
-  "shop.closed": "المتجر يفتح قريبًا. اكسب العملات والمعززات باللعب ومشاهدة الإعلانات.",
+  "shop.closed": "المتجر يفتح قريبًا. اكسب العملات والمعززات باللعب.",
   "home.streak": "سلسلة {n}",
   "home.hard": "صعب",
   "streak.title": "سلسلة المعلّم",

@@ -1,5 +1,6 @@
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
+import { iconSvg } from './iconArt';
 
 /*
  * Rasterises the vector app icon: the PNGs the web manifest lists, and the sources that
@@ -10,14 +11,20 @@ const ASSET_DIR = new URL('../assets/', import.meta.url);
 const NAVY = '#1c2541';
 const CREAM = '#f3e8d2';
 
-const svg = readFileSync(new URL('icon.svg', ICON_DIR), 'utf8');
-/** The tile alone, on transparency: the adaptive icon's foreground. */
-const tileOnly = svg
-  .replace(/<rect width="512" height="512" rx="112" fill="#1c2541"\/>/, '')
-  // The tile fills 56% of the layer, inside Android's safe zone for adaptive icons.
-  .replace('viewBox="0 0 512 512"', 'viewBox="-29.7 -29.7 571.4 571.4"');
-/** Full bleed: launchers round the corners themselves. */
-const square = svg.replace('rx="112" fill="#1c2541"', 'rx="0" fill="#1c2541"');
+/** Rounded, for places that show the file as it is (the web page, the splash screen). */
+const svg = iconSvg('full', { rounded: true });
+writeFileSync(new URL('icon.svg', ICON_DIR), `${svg}\n`);
+/** Full bleed: the App Store and launchers round the corners themselves. */
+const square = iconSvg('full');
+/**
+ * The artwork alone, on transparency: the adaptive icon's foreground. The wider viewBox
+ * keeps the mosaic inside the part of the layer every Android launcher shows.
+ */
+const tileOnly = iconSvg('foreground').replace(
+  'viewBox="0 0 1024 1024"',
+  'viewBox="-224 -219 1500 1500"',
+);
+const backgroundLayer = iconSvg('background');
 
 interface Raster {
   readonly file: URL;
@@ -37,7 +44,12 @@ const rasters: Raster[] = [
   })),
   { file: new URL('icon-only.png', ASSET_DIR), size: 1024, body: sized(square, 1024) },
   { file: new URL('icon-foreground.png', ASSET_DIR), size: 1024, body: sized(tileOnly, 1024) },
-  { file: new URL('icon-background.png', ASSET_DIR), size: 1024, body: '', background: NAVY },
+  {
+    file: new URL('icon-background.png', ASSET_DIR),
+    size: 1024,
+    body: sized(backgroundLayer, 1024),
+    background: NAVY,
+  },
   {
     file: new URL('splash.png', ASSET_DIR),
     size: 2732,

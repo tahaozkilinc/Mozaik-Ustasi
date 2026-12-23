@@ -240,7 +240,7 @@ jobs:
             -allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tail -40
           version=$(node -p "require('./package.json').version")
-          echo "::notice::Uploaded Mozaik Ustasi $version ($BUILD_NUMBER) to App Store Connect; it shows in TestFlight once Apple has processed it."
+          echo "::notice::Uploaded Mozaik Master $version ($BUILD_NUMBER) to App Store Connect; it shows in TestFlight once Apple has processed it."
 
       - name: Remove the API key
         if: always()

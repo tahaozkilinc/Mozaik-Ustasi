@@ -1,6 +1,6 @@
 {
   "language.name": "English",
-  "app.title": "Mosaic Master",
+  "app.title": "Mozaik Master",
   "common.play": "Play",
   "common.continue": "Continue",
   "common.retry": "Try again",
@@ -242,7 +242,7 @@
   "settings.skyClock.desc": "Dawn, day, sunset and a starry night. Off keeps it daytime.",
   "settings.adPrivacy": "Ad privacy choices",
   "settings.adPrivacy.open": "Change",
-  "shop.closed": "The shop opens soon. Earn coins and boosters by playing and watching ads.",
+  "shop.closed": "The shop opens soon. Earn coins and boosters by playing.",
   "home.streak": "Streak {n}",
   "home.hard": "Hard",
   "streak.title": "Master's streak",

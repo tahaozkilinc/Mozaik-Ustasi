@@ -12,7 +12,7 @@ const adsOff = process.env.ADS_OFF === '1';
 
 const config: CapacitorConfig = {
   appId: 'com.mozaikustasi.game',
-  appName: 'Mozaik Ustası',
+  appName: 'Mozaik Master',
   webDir: 'dist',
   backgroundColor: '#f3e8d2',
   // Nothing about the bridge's traffic goes to the system log.

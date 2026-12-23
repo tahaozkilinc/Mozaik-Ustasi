@@ -1,6 +1,6 @@
 {
   "language.name": "Français",
-  "app.title": "Maître de la Mosaïque",
+  "app.title": "Mozaik Master",
   "common.play": "Jouer",
   "common.continue": "Continuer",
   "common.retry": "Réessayer",
@@ -242,7 +242,7 @@
   "settings.skyClock.desc": "Aube, jour, couchant et nuit étoilée. Désactivé : toujours le jour.",
   "settings.adPrivacy": "Confidentialité des annonces",
   "settings.adPrivacy.open": "Modifier",
-  "shop.closed": "La boutique ouvre bientôt. Gagnez pièces et bonus en jouant et en regardant des pubs.",
+  "shop.closed": "La boutique ouvre bientôt. Gagnez pièces et bonus en jouant.",
   "home.streak": "Série {n}",
   "home.hard": "Difficile",
   "streak.title": "Série du maître",

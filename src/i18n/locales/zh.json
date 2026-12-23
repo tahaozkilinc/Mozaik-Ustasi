@@ -1,6 +1,6 @@
 {
   "language.name": "简体中文",
-  "app.title": "马赛克大师",
+  "app.title": "Mozaik Master",
   "common.play": "开始",
   "common.continue": "继续",
   "common.retry": "再试一次",
@@ -242,7 +242,7 @@
   "settings.skyClock.desc": "黎明、白天、日落和星夜。关闭后一直是白天。",
   "settings.adPrivacy": "广告隐私选项",
   "settings.adPrivacy.open": "更改",
-  "shop.closed": "商店即将开放。玩游戏和看广告就能获得金币和道具。",
+  "shop.closed": "商店即将开放。玩游戏就能获得金币和道具。",
   "home.streak": "连胜 {n}",
   "home.hard": "困难",
   "streak.title": "大师连胜",

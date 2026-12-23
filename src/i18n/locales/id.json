@@ -1,6 +1,6 @@
 {
   "language.name": "Bahasa Indonesia",
-  "app.title": "Ahli Mosaik",
+  "app.title": "Mozaik Master",
   "common.play": "Main",
   "common.continue": "Lanjut",
   "common.retry": "Coba lagi",
@@ -242,7 +242,7 @@
   "settings.skyClock.desc": "Fajar, siang, senja, dan malam berbintang. Jika mati, selalu siang.",
   "settings.adPrivacy": "Pilihan privasi iklan",
   "settings.adPrivacy.open": "Ubah",
-  "shop.closed": "Toko segera dibuka. Kumpulkan koin dan bantuan dengan bermain dan menonton iklan.",
+  "shop.closed": "Toko segera dibuka. Kumpulkan koin dan bantuan dengan bermain.",
   "home.streak": "Beruntun {n}",
   "home.hard": "Sulit",
   "streak.title": "Kemenangan beruntun",

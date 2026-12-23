@@ -1,6 +1,6 @@
 {
   "language.name": "Türkçe",
-  "app.title": "Mozaik Ustası",
+  "app.title": "Mozaik Master",
   "common.play": "Oyna",
   "common.continue": "Devam",
   "common.retry": "Tekrar dene",
@@ -242,7 +242,7 @@
   "settings.skyClock.desc": "Şafak, gündüz, gün batımı ve yıldızlı gece. Kapalıyken hep gündüz.",
   "settings.adPrivacy": "Reklam gizlilik seçenekleri",
   "settings.adPrivacy.open": "Değiştir",
-  "shop.closed": "Mağaza yakında açılacak. Altın ve güçlendiricileri oynayarak ve reklam izleyerek kazanabilirsin.",
+  "shop.closed": "Mağaza yakında açılacak. Jeton ve güçlendiricileri oynayarak kazanabilirsin.",
   "home.streak": "Seri {n}",
   "home.hard": "Zor",
   "streak.title": "Usta serisi",

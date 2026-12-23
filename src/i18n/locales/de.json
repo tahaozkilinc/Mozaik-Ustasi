@@ -1,6 +1,6 @@
 {
   "language.name": "Deutsch",
-  "app.title": "Mosaikmeister",
+  "app.title": "Mozaik Master",
   "common.play": "Spielen",
   "common.continue": "Weiter",
   "common.retry": "Nochmal versuchen",
@@ -242,7 +242,7 @@
   "settings.skyClock.desc": "Morgen, Tag, Abendrot und Sternennacht. Aus: immer Tag.",
   "settings.adPrivacy": "Werbe-Datenschutz",
   "settings.adPrivacy.open": "Ändern",
-  "shop.closed": "Der Shop öffnet bald. Münzen und Booster gibt es fürs Spielen und Werbung ansehen.",
+  "shop.closed": "Der Shop öffnet bald. Münzen und Booster gibt es fürs Spielen.",
   "home.streak": "Serie {n}",
   "home.hard": "Schwer",
   "streak.title": "Meisterserie",

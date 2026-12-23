@@ -5,7 +5,7 @@ const FONT_CDN = 'https://cdn.jsdelivr.net/npm/@fontsource/el-messiri@5.3.1';
 const FONT_WEIGHTS = ['400', '500', '600', '700'];
 
 const SEARCH_TEXT =
-  'Mozaik Ustası, renkli taşları üçlü eşleştirip mozaik desenlerini boyadığın bir bulmaca oyunu. ' +
+  'Mozaik Master, renkli taşları üçlü eşleştirip mozaik desenlerini boyadığın bir bulmaca oyunu. ' +
   'Tezgahtaki yığınların en üstteki taşına dokunup sepete atarsın; aynı renkten üç taş mozaiğe uçar, ' +
   'sepet dolarsa seviye biter. İznik renkleriyle çini, Roma mozaiği, kilim, zellige, azulejo, talavera, ' +
   'seigaiha, girih, Delft mavisi, jaali, fayans, Fars halısı, tocapu, altın mozaik, kesme çini ve batik desenli 432 seviye; altın, mühürlü, ' +

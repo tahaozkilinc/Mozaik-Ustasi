@@ -1,34 +1,166 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#1c2541"/>
-  <rect x="96" y="96" width="320" height="320" rx="56" fill="#f3e8d2" stroke="#2448a2" stroke-width="16"/>
-  <g fill="#1f9e99">
-    <path d="M136 136 L196 136 Q170 170 136 196 Z"/>
-    <path d="M376 136 L316 136 Q342 170 376 196 Z"/>
-    <path d="M136 376 L196 376 Q170 342 136 316 Z"/>
-    <path d="M376 376 L316 376 Q342 342 376 316 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><clipPath id="round"><rect width="1024" height="1024" rx="224"/></clipPath><g clip-path="url(#round)">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="78%">
+      <stop offset="0" stop-color="#4b7cf0"/>
+      <stop offset="0.42" stop-color="#2448a2"/>
+      <stop offset="1" stop-color="#111833"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="50%">
+      <stop offset="0" stop-color="#f2c35a" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#f2c35a" stop-opacity="0"/>
+    </radialGradient>
+    <path id="bgstar" d="M0 -16 L4.6 -4.6 L16 0 L4.6 4.6 L0 16 L-4.6 4.6 L-16 0 L-4.6 -4.6 Z"/>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <g fill="#fffdf7" opacity="0.07"><use href="#bgstar" x="74" y="74"/><use href="#bgstar" x="220" y="74"/><use href="#bgstar" x="366" y="74"/><use href="#bgstar" x="512" y="74"/><use href="#bgstar" x="658" y="74"/><use href="#bgstar" x="804" y="74"/><use href="#bgstar" x="950" y="74"/><use href="#bgstar" x="147" y="220"/><use href="#bgstar" x="293" y="220"/><use href="#bgstar" x="439" y="220"/><use href="#bgstar" x="585" y="220"/><use href="#bgstar" x="731" y="220"/><use href="#bgstar" x="877" y="220"/><use href="#bgstar" x="1023" y="220"/><use href="#bgstar" x="74" y="366"/><use href="#bgstar" x="220" y="366"/><use href="#bgstar" x="366" y="366"/><use href="#bgstar" x="512" y="366"/><use href="#bgstar" x="658" y="366"/><use href="#bgstar" x="804" y="366"/><use href="#bgstar" x="950" y="366"/><use href="#bgstar" x="147" y="512"/><use href="#bgstar" x="293" y="512"/><use href="#bgstar" x="439" y="512"/><use href="#bgstar" x="585" y="512"/><use href="#bgstar" x="731" y="512"/><use href="#bgstar" x="877" y="512"/><use href="#bgstar" x="1023" y="512"/><use href="#bgstar" x="74" y="658"/><use href="#bgstar" x="220" y="658"/><use href="#bgstar" x="366" y="658"/><use href="#bgstar" x="512" y="658"/><use href="#bgstar" x="658" y="658"/><use href="#bgstar" x="804" y="658"/><use href="#bgstar" x="950" y="658"/><use href="#bgstar" x="147" y="804"/><use href="#bgstar" x="293" y="804"/><use href="#bgstar" x="439" y="804"/><use href="#bgstar" x="585" y="804"/><use href="#bgstar" x="731" y="804"/><use href="#bgstar" x="877" y="804"/><use href="#bgstar" x="1023" y="804"/><use href="#bgstar" x="74" y="950"/><use href="#bgstar" x="220" y="950"/><use href="#bgstar" x="366" y="950"/><use href="#bgstar" x="512" y="950"/><use href="#bgstar" x="658" y="950"/><use href="#bgstar" x="804" y="950"/><use href="#bgstar" x="950" y="950"/></g>
+  <circle cx="512" cy="470" r="470" fill="url(#glow)"/>
+  <g>
+    <rect x="178" y="154" width="640" height="640" rx="76" fill="#111833" opacity="0.45"/>
+    <rect x="172" y="132" width="640" height="640" rx="76" fill="#1c2541"/>
+    <rect x="196.36" y="156.36" width="591.28" height="591.28" rx="60" fill="none" stroke="#1f9e99" stroke-width="10"/>
+    <g fill="#f2c35a"><circle cx="230" cy="156.36" r="8"/><circle cx="230" cy="747.64" r="8"/><circle cx="196.36" cy="190" r="8"/><circle cx="787.64" cy="190" r="8"/><circle cx="282.4" cy="156.36" r="8"/><circle cx="282.4" cy="747.64" r="8"/><circle cx="196.36" cy="242.4" r="8"/><circle cx="787.64" cy="242.4" r="8"/><circle cx="334.8" cy="156.36" r="8"/><circle cx="334.8" cy="747.64" r="8"/><circle cx="196.36" cy="294.8" r="8"/><circle cx="787.64" cy="294.8" r="8"/><circle cx="387.2" cy="156.36" r="8"/><circle cx="387.2" cy="747.64" r="8"/><circle cx="196.36" cy="347.2" r="8"/><circle cx="787.64" cy="347.2" r="8"/><circle cx="439.6" cy="156.36" r="8"/><circle cx="439.6" cy="747.64" r="8"/><circle cx="196.36" cy="399.6" r="8"/><circle cx="787.64" cy="399.6" r="8"/><circle cx="492" cy="156.36" r="8"/><circle cx="492" cy="747.64" r="8"/><circle cx="196.36" cy="452" r="8"/><circle cx="787.64" cy="452" r="8"/><circle cx="544.4" cy="156.36" r="8"/><circle cx="544.4" cy="747.64" r="8"/><circle cx="196.36" cy="504.4" r="8"/><circle cx="787.64" cy="504.4" r="8"/><circle cx="596.8" cy="156.36" r="8"/><circle cx="596.8" cy="747.64" r="8"/><circle cx="196.36" cy="556.8" r="8"/><circle cx="787.64" cy="556.8" r="8"/><circle cx="649.2" cy="156.36" r="8"/><circle cx="649.2" cy="747.64" r="8"/><circle cx="196.36" cy="609.2" r="8"/><circle cx="787.64" cy="609.2" r="8"/><circle cx="701.5999999999999" cy="156.36" r="8"/><circle cx="701.5999999999999" cy="747.64" r="8"/><circle cx="196.36" cy="661.5999999999999" r="8"/><circle cx="787.64" cy="661.5999999999999" r="8"/><circle cx="754" cy="156.36" r="8"/><circle cx="754" cy="747.64" r="8"/><circle cx="196.36" cy="714" r="8"/><circle cx="787.64" cy="714" r="8"/></g>
+    <rect x="230" y="190" width="524" height="524" rx="10" fill="#cdbb95"/>
+    
+      <g transform="translate(280.5 239.6) rotate(-1.4)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#e2a038"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#f2c35a"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(388.6 239.8) rotate(-0.5)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#f6ecd6"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#fffdf7"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(492.4 241.6) rotate(-1.2)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#1f9e99"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#33c2bb"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(596.5 241.4) rotate(2.4)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#f6ecd6"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#fffdf7"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(700.2 245.0) rotate(0.7)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#e2a038"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#f2c35a"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(284.3 347.4) rotate(2.4)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#f6ecd6"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#fffdf7"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(388.7 347.6) rotate(1.1)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#1f9e99"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#33c2bb"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(492.0 347.6) rotate(-2.3)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#cf4630"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#e8674d"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(596.9 347.6) rotate(2.1)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#1f9e99"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#33c2bb"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(701.7 347.6) rotate(-2.6)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#f6ecd6"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#fffdf7"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(279.5 451.3) rotate(-1.3)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#1f9e99"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#33c2bb"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(387.8 454.5) rotate(1.4)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#cf4630"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#e8674d"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(492.7 453.9) rotate(0.8)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#e2a038"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#f2c35a"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(596.2 450.2) rotate(-2.2)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#cf4630"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#e8674d"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(703.7 453.5) rotate(-2.6)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#1f9e99"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#33c2bb"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(281.4 557.8) rotate(-1.8)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#f6ecd6"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#fffdf7"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(386.7 559.5) rotate(-0.1)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#1f9e99"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#33c2bb"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(490.4 556.5) rotate(-0.4)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#cf4630"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#e8674d"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(599.7 559.4) rotate(-2.0)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#1f9e99"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#33c2bb"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(702.9 556.8) rotate(-2.8)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#f6ecd6"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#fffdf7"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(284.6 661.7) rotate(-2.2)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#e2a038"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#f2c35a"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(389.3 661.6) rotate(0.7)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#f6ecd6"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#fffdf7"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(489.3 659.2) rotate(1.7)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#1f9e99"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#33c2bb"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(597.6 659.1) rotate(-1.8)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#f6ecd6"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#fffdf7"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
+      <g transform="translate(704.2 661.1) rotate(-1.9)">
+        <rect x="-46.112" y="-46.112" width="92.224" height="92.224" rx="16" fill="#e2a038"/>
+        <rect x="-46.112" y="-46.112" width="92.224" height="82.224" rx="16" fill="#f2c35a"/>
+        <ellipse cx="-14.755840000000001" cy="-19.36704" rx="19.36704" ry="9.2224" transform="rotate(-30 -14.755840000000001 -19.36704)" fill="#fffdf7" opacity="0.45"/>
+      </g>
   </g>
-  <g transform="translate(256 256)">
-    <g fill="#2448a2">
-      <path id="p" d="M0 -120 Q36 -72 0 -30 Q-36 -72 0 -120 Z"/>
-      <use href="#p" transform="rotate(45)"/>
-      <use href="#p" transform="rotate(90)"/>
-      <use href="#p" transform="rotate(135)"/>
-      <use href="#p" transform="rotate(180)"/>
-      <use href="#p" transform="rotate(225)"/>
-      <use href="#p" transform="rotate(270)"/>
-      <use href="#p" transform="rotate(315)"/>
-    </g>
-    <g fill="#cf4630">
-      <path id="q" d="M0 -78 Q18 -54 0 -34 Q-18 -54 0 -78 Z" transform="rotate(22.5)"/>
-      <use href="#q" transform="rotate(45)"/>
-      <use href="#q" transform="rotate(90)"/>
-      <use href="#q" transform="rotate(135)"/>
-      <use href="#q" transform="rotate(180)"/>
-      <use href="#q" transform="rotate(225)"/>
-      <use href="#q" transform="rotate(270)"/>
-      <use href="#q" transform="rotate(315)"/>
-    </g>
-    <circle r="30" fill="#e2a038" stroke="#1c2541" stroke-width="8"/>
-    <circle r="10" fill="#1c2541"/>
-  </g>
-</svg>
+  <defs>
+    <linearGradient id="tileFace" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#ef7055"/>
+      <stop offset="1" stop-color="#c63d28"/>
+    </linearGradient>
+    <filter id="drop" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="26" stdDeviation="22" flood-color="#111833" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <g transform="translate(708 724) rotate(11)" filter="url(#drop)">
+    <rect x="-150" y="-126" width="300" height="300" rx="64" fill="#7f2618"/>
+    <rect x="-150" y="-150" width="300" height="300" rx="64" fill="url(#tileFace)"/>
+    <rect x="-128" y="-128" width="256" height="256" rx="46" fill="none" stroke="#ffb3a1" stroke-opacity="0.75" stroke-width="9"/>
+    <g fill="#fffdf7"><circle cx="62.6" cy="0.0" r="32.4"/><circle cx="44.3" cy="44.3" r="32.4"/><circle cx="0.0" cy="62.6" r="32.4"/><circle cx="-44.3" cy="44.3" r="32.4"/><circle cx="-62.6" cy="0.0" r="32.4"/><circle cx="-44.3" cy="-44.3" r="32.4"/><circle cx="-0.0" cy="-62.6" r="32.4"/><circle cx="44.3" cy="-44.3" r="32.4"/></g>
+    <circle r="28.1" fill="#d9503a"/>
+    <ellipse cx="-63" cy="-84.00000000000001" rx="63" ry="25.500000000000004" transform="rotate(-28 -63 -84.00000000000001)" fill="#fffdf7" opacity="0.5"/>
+  </g><path d="M900 514 Q905.44 542.56 934 548 Q905.44 553.44 900 582 Q894.56 553.44 866 548 Q894.56 542.56 900 514 Z" fill="#fffdf7"/><path d="M528 620 Q531.52 638.48 550 642 Q531.52 645.52 528 664 Q524.48 645.52 506 642 Q524.48 638.48 528 620 Z" fill="#f2c35a"/><path d="M118 846 Q120.88 861.12 136 864 Q120.88 866.88 118 882 Q115.12 866.88 100 864 Q115.12 861.12 118 846 Z" fill="#fffdf7"/></g></svg>

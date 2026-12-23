@@ -1,6 +1,6 @@
 {
   "language.name": "Español",
-  "app.title": "Maestro del Mosaico",
+  "app.title": "Mozaik Master",
   "common.play": "Jugar",
   "common.continue": "Continuar",
   "common.retry": "Reintentar",
@@ -242,7 +242,7 @@
   "settings.skyClock.desc": "Amanecer, día, atardecer y noche estrellada. Apagado, siempre de día.",
   "settings.adPrivacy": "Privacidad de anuncios",
   "settings.adPrivacy.open": "Cambiar",
-  "shop.closed": "La tienda abrirá pronto. Gana monedas y potenciadores jugando y viendo anuncios.",
+  "shop.closed": "La tienda abrirá pronto. Gana monedas y potenciadores jugando.",
   "home.streak": "Racha {n}",
   "home.hard": "Difícil",
   "streak.title": "Racha del maestro",

@@ -1,6 +1,6 @@
 {
   "language.name": "한국어",
-  "app.title": "모자이크 장인",
+  "app.title": "Mozaik Master",
   "common.play": "플레이",
   "common.continue": "계속",
   "common.retry": "다시 하기",
@@ -242,7 +242,7 @@
   "settings.skyClock.desc": "새벽, 낮, 노을, 별이 빛나는 밤. 끄면 늘 낮이에요.",
   "settings.adPrivacy": "광고 개인정보 설정",
   "settings.adPrivacy.open": "변경",
-  "shop.closed": "상점이 곧 열려요. 플레이하고 광고를 보며 코인과 부스터를 모으세요.",
+  "shop.closed": "상점이 곧 열려요. 플레이하며 코인과 부스터를 모으세요.",
   "home.streak": "연승 {n}",
   "home.hard": "어려움",
   "streak.title": "장인의 연승",
