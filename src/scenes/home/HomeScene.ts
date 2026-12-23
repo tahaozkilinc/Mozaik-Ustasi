@@ -6,7 +6,7 @@ import { cityProgress, COUNTRY_OF, PIECES_PER_CITY } from '../../core/meta';
 import { highestUnlockedLevel, homeCity, isLevelCompleted } from '../../core/profile';
 import { LEVEL_COUNT, levelByNumber } from '../../levels';
 import { cityArt } from '../../ui/art/cityArt';
-import { heroLand, heroSky } from './heroSky';
+import { heroLand, heroSky, heroWalker } from './heroSky';
 import { mountWorld } from '../../ui/world';
 import { renderMosaicThumbnail } from '../../ui/art/mosaicArt';
 import { coinBadge, iconButton, updateCoinBadge } from '../../ui/components';
@@ -126,6 +126,7 @@ export function createHomeScene(ctx: AppContext): Scene {
             backdrop: false,
             started: city.started,
           }),
+          heroWalker(cityId, city.pieces),
         ),
     }),
   );

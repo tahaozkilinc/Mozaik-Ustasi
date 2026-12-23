@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { CITY_IDS, PIECES_PER_CITY } from '../../core/meta';
+import { heroWalker } from '../../scenes/home/heroSky';
 import { cityArt } from './cityArt';
+import { CITY_WALKS } from './cityLife';
 
 const none = Array.from({ length: PIECES_PER_CITY }, () => false);
 const all = Array.from({ length: PIECES_PER_CITY }, () => true);
@@ -45,5 +47,24 @@ describe('city art', () => {
     const ids = (markup: string): string[] =>
       [...markup.matchAll(/id="(ca\d+)-lift"/g)].map((m) => m[1]!);
     expect(ids(cityArt('fez', all))).not.toEqual(ids(cityArt('fez', all)));
+  });
+});
+
+describe('city life', () => {
+  it.each(CITY_IDS)('%s sends someone out of a built gate and keeps them in the scene', (city) => {
+    const walk = CITY_WALKS[city];
+    expect(walk.piece).toBeGreaterThanOrEqual(0);
+    expect(walk.piece).toBeLessThan(PIECES_PER_CITY);
+    for (const f of [0, 1]) {
+      const x = walk.x + walk.dx * f;
+      const y = walk.y + walk.dy * f;
+      expect(x).toBeGreaterThan(8);
+      expect(x).toBeLessThan(312);
+      expect(y).toBeGreaterThan(120);
+      expect(y).toBeLessThanOrEqual(190);
+    }
+    const gateOnly = none.map((_, i) => i === walk.piece);
+    expect(heroWalker(city, none)).toBe('');
+    expect(heroWalker(city, gateOnly)).toContain('hero-walker');
   });
 });

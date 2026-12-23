@@ -702,6 +702,150 @@ button {
   }
 }
 
+/*
+ * Life in the city: a couple of small flocks and someone strolling out of the gate. Each is
+ * its own small layer moved by transform and opacity only, so the painted world and the city
+ * drawing are never repainted for them; a phone composites them like the clouds.
+ */
+.hero-flock {
+  position: absolute;
+  left: 0;
+  width: 40px;
+  height: 16px;
+  color: color-mix(in srgb, var(--navy) 70%, transparent);
+  animation: flock-east 34s linear infinite;
+  will-change: transform;
+}
+
+.hero-flock.west {
+  animation-name: flock-west;
+}
+
+.hero-bird {
+  position: absolute;
+  display: block;
+  line-height: 0;
+  animation: bird-flap 0.45s ease-in-out infinite alternate;
+  transform-origin: 50% 70%;
+}
+
+@keyframes bird-flap {
+  to {
+    transform: scaleY(0.35);
+  }
+}
+
+/* A flock crosses in the first part of its cycle and is out of sight for the rest. */
+@keyframes flock-east {
+  0% {
+    transform: translate(-60px, 0);
+  }
+
+  30% {
+    transform: translate(calc(45cqw - 20px), -12px);
+  }
+
+  62%,
+  100% {
+    transform: translate(calc(100cqw + 20px), 4px);
+  }
+}
+
+@keyframes flock-west {
+  0% {
+    transform: translate(calc(100cqw + 20px), 0);
+  }
+
+  32% {
+    transform: translate(calc(50cqw - 20px), 10px);
+  }
+
+  64%,
+  100% {
+    transform: translate(-60px, -4px);
+  }
+}
+
+.home[data-phase='night'] .hero-flock {
+  display: none;
+}
+
+.home[data-phase='dusk'] .hero-flock {
+  color: color-mix(in srgb, var(--navy-deep) 80%, transparent);
+}
+
+.hero-life {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+}
+
+.hero-walker {
+  position: absolute;
+  width: 2.2cqw;
+  height: 4.4cqw;
+  margin: -4.4cqw 0 0 -1.1cqw;
+  opacity: 0;
+  animation: walk-out 26s linear 1.2s infinite;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+}
+
+.hero-walker-step {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: walk-step 0.42s ease-in-out infinite alternate;
+}
+
+.hero-walker svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@keyframes walk-step {
+  to {
+    transform: translateY(-7%) rotate(2deg);
+  }
+}
+
+/* Out of the doorway, a slow stroll, then gone until the next one. */
+@keyframes walk-out {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.9);
+  }
+
+  4% {
+    opacity: 1;
+  }
+
+  44% {
+    opacity: 1;
+    transform: translate(calc(var(--dx) * 1cqw), calc(var(--dy) * 1cqw)) scale(1);
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * 1.08cqw), calc(var(--dy) * 1.08cqw)) scale(1);
+  }
+}
+
+.home[data-phase='night'] .hero-life {
+  filter: brightness(0.7) saturate(0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-flock,
+  .hero-walker {
+    display: none;
+  }
+}
+
 .home-deck {
   position: relative;
   display: flex;
