@@ -8,6 +8,8 @@ export const SITE_URL = 'https://tahaozkilinc.github.io/Mozaik-Ustasi/';
 
 export interface Listing {
   readonly language: string;
+  /** The language's code in App Store Connect. */
+  readonly locale: 'en-US' | 'tr';
   readonly name: string;
   readonly subtitle: string;
   readonly promotionalText: string;
@@ -30,6 +32,7 @@ export const LIMITS = {
 export const LISTINGS: readonly Listing[] = [
   {
     language: 'English (U.S.)',
+    locale: 'en-US',
     name: 'Mozaik Master',
     subtitle: 'Tile Match Puzzle & Mosaics',
     promotionalText:
@@ -78,6 +81,7 @@ Privacy: ${SITE_URL}privacy/`,
   },
   {
     language: 'Türkçe',
+    locale: 'tr',
     name: 'Mozaik Master',
     subtitle: 'Taş Eşleştirme Bulmacası',
     promotionalText:

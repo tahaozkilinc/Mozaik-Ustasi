@@ -1,0 +1,55 @@
+# Fills the App Store page through the App Store Connect API (tools/store/upload.ts):
+# empty English and Turkish text fields, the screenshots for iPhone 6.3", iPhone 6.9" and
+# iPad 13", and the newest processed build. The pictures come from a release asset
+# (store-art.zip, made with `npm run store`), so the job uploads exactly the files that
+# were reviewed. Run it first with "dry run" to see what it would change.
+name: App Store page
+
+on:
+  workflow_dispatch:
+    inputs:
+      assets:
+        description: 'Release tag holding store-art.zip'
+        required: true
+        default: 'store-art-1'
+      dry_run:
+        description: 'Dry run: only look, change nothing'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-store-page
+  cancel-in-progress: false
+
+jobs:
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx vitest run tools/store
+      - name: Download the pictures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.assets }}
+        run: |
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern store-art.zip --dir "$RUNNER_TEMP"
+          unzip -q "$RUNNER_TEMP/store-art.zip" -d "$RUNNER_TEMP/store-art"
+      - name: Fill the App Store page
+        env:
+          ASC_KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
+          ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          STORE_ART_DIR: ${{ runner.temp }}/store-art
+        run: npx tsx tools/store/upload.ts
