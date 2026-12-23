@@ -279,3 +279,103 @@ function palmNear(
   const dates = `<circle cx="${f(cx - s * 0.02)}" cy="${f(top + s * 0.04)}" r="${f(s * 0.025)}" fill="#a3542a"/><circle cx="${f(cx + s * 0.025)}" cy="${f(top + s * 0.05)}" r="${f(s * 0.022)}" fill="#8c4523"/>`;
   return out + fronds + dates;
 }
+
+/**
+ * A tree for a grove on a distant hill, as two paths: its body, and the side the sun
+ * (always to the right) lights. Fuller than a flat silhouette, still cheap to draw.
+ */
+export function groveTree(
+  kind: Plant,
+  x: number,
+  y: number,
+  s: number,
+  seed: number,
+): { body: string; light: string } {
+  const trunk = (top: number, w: number): string =>
+    `M${f(x - w)} ${f(y)} L${f(x - w * 0.6)} ${f(top)} H${f(x + w * 0.6)} L${f(x + w)} ${f(y)} Z `;
+  switch (kind) {
+    case 'cypress':
+    case 'poplar': {
+      const w = s * (kind === 'cypress' ? 0.17 : 0.23);
+      const body = `M${f(x)} ${f(y - s)} C${f(x + w * 1.5)} ${f(y - s * 0.6)} ${f(x + w * 1.1)} ${f(y - s * 0.12)} ${f(x + w * 0.45)} ${f(y)} H${f(x - w * 0.45)} C${f(x - w * 1.1)} ${f(y - s * 0.12)} ${f(x - w * 1.5)} ${f(y - s * 0.6)} ${f(x)} ${f(y - s)} Z`;
+      const light = `M${f(x + w * 0.05)} ${f(y - s * 0.92)} C${f(x + w * 1.3)} ${f(y - s * 0.6)} ${f(x + w)} ${f(y - s * 0.2)} ${f(x + w * 0.4)} ${f(y - s * 0.06)} C${f(x + w * 0.5)} ${f(y - s * 0.4)} ${f(x + w * 0.45)} ${f(y - s * 0.7)} ${f(x + w * 0.05)} ${f(y - s * 0.92)} Z`;
+      return { body, light };
+    }
+    case 'cedar': {
+      // Three tiers of a conifer.
+      let body = trunk(y - s * 0.2, s * 0.05);
+      let light = '';
+      for (let i = 0; i < 3; i++) {
+        const top = y - s + i * s * 0.24;
+        const half = s * (0.2 + i * 0.1);
+        const foot = top + s * 0.36;
+        body += `M${f(x)} ${f(top)} L${f(x + half)} ${f(foot)} Q${f(x)} ${f(foot - s * 0.05)} ${f(x - half)} ${f(foot)} Z `;
+        light += `M${f(x + s * 0.02)} ${f(top + s * 0.04)} L${f(x + half * 0.9)} ${f(foot - s * 0.01)} Q${f(x + half * 0.4)} ${f(foot - s * 0.04)} ${f(x + s * 0.06)} ${f(foot - s * 0.08)} Z `;
+      }
+      return { body, light };
+    }
+    case 'pine': {
+      // A stone pine: a tall bare trunk under a broad, cloud-like canopy.
+      const cy = y - s * 0.78;
+      const rx = s * 0.5;
+      let body = trunk(cy, s * 0.045);
+      let light = '';
+      const lobes = [
+        [-0.62, 0.06, 0.3],
+        [-0.25, -0.1, 0.38],
+        [0.2, -0.12, 0.38],
+        [0.6, 0.04, 0.3],
+        [0, 0.08, 0.36],
+      ] as const;
+      for (const [dx, dy, r] of lobes) {
+        const lx = x + dx * rx;
+        const ly = cy + dy * s;
+        const rr = r * s * 0.55;
+        body += `M${f(lx - rr * 1.2)} ${f(ly)} a${f(rr * 1.2)} ${f(rr * 0.75)} 0 1 0 ${f(rr * 2.4)} 0 a${f(rr * 1.2)} ${f(rr * 0.75)} 0 1 0 ${f(-rr * 2.4)} 0 `;
+      }
+      for (const [dx, dy, r] of lobes.slice(1, 4)) {
+        const lx = x + dx * rx + s * 0.05;
+        const ly = cy + dy * s - s * 0.04;
+        const rr = r * s * 0.36;
+        light += `M${f(lx - rr * 1.2)} ${f(ly)} a${f(rr * 1.2)} ${f(rr * 0.7)} 0 1 0 ${f(rr * 2.4)} 0 a${f(rr * 1.2)} ${f(rr * 0.7)} 0 1 0 ${f(-rr * 2.4)} 0 `;
+      }
+      return { body, light };
+    }
+    case 'palm': {
+      const top = y - s;
+      const lean = (seed % 2 ? 1 : -1) * s * 0.08;
+      let body = `M${f(x - s * 0.035)} ${f(y)} Q${f(x + lean * 0.2)} ${f(y - s * 0.5)} ${f(x + lean - s * 0.02)} ${f(top)} H${f(x + lean + s * 0.02)} Q${f(x + lean * 0.2 + s * 0.05)} ${f(y - s * 0.5)} ${f(x + s * 0.035)} ${f(y)} Z `;
+      let light = '';
+      const tx = x + lean;
+      [-165, -130, -95, -60, -25, 8, 190].forEach((deg, i) => {
+        const a = (deg * Math.PI) / 180;
+        const len = s * (0.42 + ((i * 3 + seed) % 3) * 0.04);
+        const ex = tx + Math.cos(a) * len;
+        const ey = top + Math.sin(a) * len * 0.55 + len * 0.32;
+        const mx = tx + Math.cos(a) * len * 0.5;
+        const my = top + Math.sin(a) * len * 0.5 - len * 0.05;
+        const wd = s * 0.07;
+        const leaf = `M${f(tx)} ${f(top)} Q${f(mx)} ${f(my - wd)} ${f(ex)} ${f(ey)} Q${f(mx)} ${f(my + wd)} ${f(tx)} ${f(top + wd * 0.4)} Z `;
+        body += leaf;
+        if (Math.cos(a) > 0.2) light += leaf;
+      });
+      return { body, light };
+    }
+    case 'agave':
+      return { body: plantSilhouette('agave', x, y, s), light: '' };
+    case 'eucalyptus': {
+      let body = trunk(y - s * 0.55, s * 0.035);
+      const c = crown(x, y - s * 0.72, s * 0.3, 4, seed % 7);
+      body += c;
+      return { body, light: crown(x + s * 0.06, y - s * 0.78, s * 0.17, 3, (seed + 2) % 7) };
+    }
+    default: {
+      // Broad-leaved: olive, plane, cherry, jacaranda, willow.
+      const r = s * (kind === 'olive' ? 0.38 : 0.44);
+      const cy = y - s + r * 0.95;
+      const body = trunk(cy + r * 0.3, s * 0.045) + crown(x, cy, r, 5, seed % 7);
+      const light = crown(x + r * 0.22, cy - r * 0.18, r * 0.55, 4, (seed + 3) % 7);
+      return { body, light };
+    }
+  }
+}

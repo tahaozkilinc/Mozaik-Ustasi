@@ -1725,10 +1725,11 @@ select.select {
   height: 18px;
 }
 
-/* Unbuilt city pieces show as one pale silhouette each: the shape of what is to come,
-   without details. Open strokes (ropes, birds, ripples) are left out entirely. */
+/* Unbuilt city pieces show as a plan on the site: a chalk outline over a pale wash (the
+   plan filter draws both from the shape), without details. Open strokes (ropes, birds,
+   ripples) are left out entirely. */
 .city-art .piece.locked {
-  opacity: 0.17;
+  opacity: 0.45;
 }
 
 .city-art .piece.locked * {
@@ -1741,7 +1742,7 @@ select.select {
 }
 
 .city-art .piece.next {
-  opacity: 0.16;
+  opacity: 0.6;
   animation: next-piece 2.8s ease-in-out infinite;
 }
 
@@ -1756,7 +1757,7 @@ select.select {
 
 @keyframes next-piece {
   50% {
-    opacity: 0.3;
+    opacity: 0.95;
   }
 }
 

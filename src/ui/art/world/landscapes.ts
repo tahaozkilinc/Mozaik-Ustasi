@@ -58,6 +58,8 @@ export interface Landscape {
   readonly water?: { readonly depth: number; readonly color: string };
   /** Flat strips of canal water across the near land (polders). */
   readonly canals?: boolean;
+  /** The near land is sand dunes rather than green or dry hills. */
+  readonly dunes?: boolean;
   readonly ground: string;
   readonly groundFar: string;
   /** Trees at the edges of wide scenes, framing the view. */
@@ -70,7 +72,7 @@ export interface Landscape {
   readonly landmarks: readonly Landmark[];
   /** Low banks of mist between ranges, as on Kyoto screens. */
   readonly mist?: boolean;
-  readonly birds: 'gulls' | 'swallows' | 'ibis' | 'kites' | 'condor' | 'cranes' | 'storks';
+  readonly birds: 'gulls' | 'swallows' | 'ibis' | 'condor' | 'cranes' | 'storks';
 }
 
 const BLUE_HILL = mix(P.cobalt, P.green, 0.42);
@@ -296,6 +298,7 @@ export const LANDSCAPES: Readonly<Record<CityId, Landscape>> = {
         depth: 0.5,
       },
     ],
+    dunes: true,
     ground: mix(DUNE, P.sand, 0.4),
     groundFar: mix(DUNE, OCHRE, 0.3),
     framing: ['poplar', 'plane'],
@@ -337,7 +340,7 @@ export const LANDSCAPES: Readonly<Record<CityId, Landscape>> = {
     framing: ['palm', 'plane'],
     flowers: [P.saffron, P.coral],
     landmarks: ['fortWall', 'waterPalace'],
-    birds: 'kites',
+    birds: 'swallows',
   },
   cairo: {
     ranges: [
@@ -350,6 +353,7 @@ export const LANDSCAPES: Readonly<Record<CityId, Landscape>> = {
       },
     ],
     water: { depth: 18, color: NILE },
+    dunes: true,
     ground: mix(DUNE, P.sand, 0.4),
     groundFar: mix(P.green, DUNE, 0.5),
     framing: ['palm', 'palm'],
@@ -452,7 +456,7 @@ export const LANDSCAPES: Readonly<Record<CityId, Landscape>> = {
     framing: ['palm', 'palm'],
     flowers: [P.coral, P.saffron, P.creamLight],
     landmarks: ['temple'],
-    birds: 'kites',
+    birds: 'swallows',
   },
 };
 

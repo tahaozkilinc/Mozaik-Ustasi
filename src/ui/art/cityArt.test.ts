@@ -13,10 +13,13 @@ describe('city art', () => {
     expect(cityArt(city, all).match(/class="piece /g)).toHaveLength(PIECES_PER_CITY);
   });
 
-  it('lifts built pieces off the page and leaves unbuilt ones plain', () => {
+  it('lifts built pieces off the page and draws unbuilt ones as a plan', () => {
     const markup = cityArt('troy', [true, false, ...none.slice(2)]);
     expect(markup.match(/class="piece open" filter="url\(#ca\d+-lift\)"/g)).toHaveLength(1);
-    expect(markup).not.toMatch(/class="piece locked" filter/);
+    expect(markup).not.toMatch(/class="piece locked" filter="url\(#ca\d+-lift\)"/);
+    expect(markup.match(/class="piece (locked|next)" filter="url\(#ca\d+-plan\)"/g)).toHaveLength(
+      PIECES_PER_CITY - 1,
+    );
   });
 
   it('draws unbuilt silhouettes behind every built piece', () => {

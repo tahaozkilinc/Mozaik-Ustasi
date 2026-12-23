@@ -424,7 +424,7 @@ export function cityArt(
     .map((markup, index) => {
       if (unlocked[index]) return '';
       if (locked === 'next' && index !== nextIndex) return '';
-      return `<g class="piece ${locked === 'next' ? 'next' : 'locked'}">${markup}</g>`;
+      return `<g class="piece ${locked === 'next' ? 'next' : 'locked'}" ${finish.plan}>${markup}</g>`;
     })
     .join('');
   const halfClip = `half-${city}`;

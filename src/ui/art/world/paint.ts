@@ -2,7 +2,7 @@ import type { CityId } from '../../../core/meta';
 import { createRng, type Rng } from '../../../core/rng';
 import { mix, PALETTE as P } from '../../theme';
 import { CLOUD_STYLE } from '../clouds';
-import { plantNear, plantSilhouette, plantRow, type Plant } from './flora';
+import { groveTree, plantNear, plantRow, type Plant } from './flora';
 import { landmark, type LandmarkContext } from './landmarks';
 import { LANDSCAPES, type Landmark, type Landscape, type RangeLayer } from './landscapes';
 import { litColor, skyAt, skyFor, type Sky, type SkyPhase } from './sky';
@@ -68,6 +68,11 @@ function nightOf(sky: Sky): number {
 }
 
 /** A value that eases from its day amount to its night amount as the light fades. */
+function byNightValue(sky: Sky, day: number, night: number): number {
+  const n = nightOf(sky);
+  return day + (night - day) * n;
+}
+
 function byNight(sky: Sky, day: number, night: number): string {
   return (day + (night - day) * nightOf(sky)).toFixed(2);
 }
@@ -392,9 +397,10 @@ function cloudBanks(
   }
   // A bank of heaped cloud resting behind the mountains, lit on top. Delft and Lisbon get
   // the towering skies of the Atlantic coast.
-  const tall = city === 'delft' || city === 'lisbon' ? 1.8 : 1;
+  const tall = city === 'delft' || city === 'lisbon' ? 1.3 : 1;
   const baseY = Math.min(bottom - 10 * u, farTop + (bottom - farTop) * 0.45);
   let x = -20 * u;
+  let n = 0;
   while (x < w + 20 * u) {
     const width = (40 + rng.next() * 70) * u;
     const height = (12 + rng.next() * 22) * u * tall;
@@ -404,8 +410,17 @@ function cloudBanks(
         const pr = height * (0.45 + Math.sin((k / 4) * Math.PI) * 0.55) * (0.8 + rng.next() * 0.3);
         return `<circle cx="${f(px)}" cy="${f(baseY - pr * 0.6)}" r="${f(pr)}"/>`;
       }).join('');
+      // One gradient for the whole cloud, top to base, so its puffs merge into one body.
+      const cid = `${id}-cb${n++}`;
+      defs.push(
+        `<linearGradient id="${cid}" x1="0" y1="${f(baseY - height * 1.6)}" x2="0" y2="${f(baseY + height * 0.2)}" gradientUnits="userSpaceOnUse">` +
+          `<stop offset="0" stop-color="${mix(sky.clouds, P.white, 0.25)}"/>` +
+          `<stop offset="0.55" stop-color="${sky.clouds}"/>` +
+          `<stop offset="1" stop-color="${mix(sky.clouds, sky.cloudShade, 0.6)}"/>` +
+          `</linearGradient>`,
+      );
       parts.push(
-        `<g fill="url(#${id}-cloud)" opacity="${byNight(sky, 0.66, 0.3)}">${puffs}` +
+        `<g fill="url(#${cid})" opacity="${byNight(sky, 0.7, 0.3)}">${puffs}` +
           `<rect x="${f(x)}" y="${f(baseY - height * 0.4)}" width="${f(width)}" height="${f(height * 0.6)}" rx="${f(height * 0.3)}"/></g>`,
       );
     }
@@ -726,8 +741,12 @@ function nearLand(
   const parts = [`<path d="${ridgeShape(edge, h + 2)}" fill="url(#${gid})"/>`];
   const depth = h - horizon;
 
-  // A patchwork of fields, hedgerows and lone trees, receding to the horizon.
-  if (o.mode !== 'hero' && depth > 50 * u) parts.push(countryside(land, sky, o, rng, near));
+  // Behind the game and around the app, the land rolls away in layered hills.
+  if (o.mode !== 'hero') {
+    parts.push(rollingLand(id, defs, land, sky, o, rng));
+    if (o.mode === 'backdrop' && w > 600) parts.push(framing(land, sky, o, rng));
+    return parts.join('');
+  }
 
   // Stripes of flower fields, narrow far away and wide near, as fields seen in perspective.
   if (land.fieldStripes && depth > 30 * u) {
@@ -757,174 +776,188 @@ function nearLand(
       );
     }
   }
-  // Grass tufts and flowers, sparse far away and fuller near the bottom.
-  if (o.mode !== 'hero' && depth > 24 * u) {
-    const tufts: string[] = [];
-    const blooms: string[] = [];
-    const count = Math.round((w * depth) / (900 * u * u));
-    for (let i = 0; i < count; i++) {
-      const t = rng.next() ** 0.7;
-      const y = horizon + 8 * u + t * (depth - 8 * u);
-      const x = rng.next() * w;
-      const s = (1.4 + t * 5) * u;
-      tufts.push(
-        `M${f(x - s)} ${f(y)} q${f(s * 0.4)} ${f(-s * 1.6)} ${f(s * 0.6)} ${f(-s * 2.2)} q${f(0)} ${f(s * 1.4)} ${f(s * 0.4)} ${f(s * 2.2)} q${f(s * 0.3)} ${f(-s * 1.5)} ${f(s * 0.9)} ${f(-s * 1.8)} q${f(-s * 0.2)} ${f(s * 1)} ${f(0)} ${f(s * 1.8)} Z`,
-      );
-      if (rng.next() < 0.3) {
-        const c = land.flowers[rng.int(land.flowers.length)]!;
-        blooms.push(
-          `<circle cx="${f(x + s * 0.4)}" cy="${f(y - s * 1.9)}" r="${f(s * 0.32)}" fill="${litColor(c, sky)}"/>`,
-        );
-      }
-    }
-    parts.push(`<path d="${tufts.join(' ')}" fill="${mix(near, P.green, 0.35)}" opacity="0.6"/>`);
-    parts.push(blooms.join(''));
-  }
-  // Framing trees at the sides of wide scenes.
-  if (o.mode === 'backdrop' && w > 600) {
-    parts.push(framing(land, sky, o, rng));
-  }
   return parts.join('');
 }
 
+/** The height of a ridge at x, read from its samples. */
+function ridgeYAt(r: Ridge, x: number): number {
+  const step = r.xs[1]! - r.xs[0]!;
+  const i = Math.max(0, Math.min(r.xs.length - 2, Math.floor((x - r.xs[0]!) / step)));
+  const t = (x - r.xs[i]!) / step;
+  return r.ys[i]! + (r.ys[i + 1]! - r.ys[i]!) * Math.max(0, Math.min(1, t));
+}
+
+/** A ridge line moved down by dy, as an open path from left to right. */
+function ridgePath(r: Ridge, dy = 0): string {
+  return r.xs.map((x, i) => `${i ? 'L' : 'M'}${f(x)} ${f(r.ys[i]! + dy)}`).join('');
+}
+
 /**
- * Fields seen from a low hill: quads that converge on a vanishing point above the horizon,
- * each in its own crop tone, edged with hedgerows, with trees standing alone in them and
- * a track winding out to the horizon. Sizes follow the perspective so it reads as depth.
+ * The land between the horizon and the bottom of the screen, seen from the side: four
+ * layers of rolling hills (or dunes), each nearer one fuller in colour and darker, a rim
+ * of sunlight on every crest, haze pooled in the hollows between them and groves of the
+ * city's own trees on the ridges. Flower fields and canals follow the curve of the hills.
  */
-function countryside(land: Landscape, sky: Sky, o: WorldOptions, rng: Rng, near: string): string {
+function rollingLand(
+  id: string,
+  defs: string[],
+  land: Landscape,
+  sky: Sky,
+  o: WorldOptions,
+  rng: Rng,
+): string {
   const { width: w, height: h, unit: u, horizon } = o;
   const depth = h - horizon;
-  const vx = w * (0.5 + (rng.next() - 0.5) * 0.3);
-  const vy = horizon - depth * 1.1;
-  const scale = (y: number): number => (y - vy) / (h - vy);
-  const at = (X: number, y: number): number => vx + (X - vx) * scale(y);
-  const hidden = (x: number): boolean => (o.avoid ?? []).some(([a, b]) => x > a + 20 && x < b - 20);
-  const ground = land.ground;
-  const tones = [
-    mix(ground, P.green, 0.22),
-    mix(ground, P.saffron, 0.25),
-    mix(ground, P.sandDark, 0.2),
-    mix(ground, P.green, 0.4),
-    mix(ground, P.creamLight, 0.2),
-    land.fieldStripes ? mix(ground, land.fieldStripes[0]!, 0.3) : mix(ground, P.coral, 0.12),
-  ].map((c) => litColor(c, sky));
-  const hedge = litColor(mix(mix(ground, P.navy, 0.5), P.green, 0.3), sky);
-  const rows: number[] = [];
-  let y = horizon + 6 * u;
-  let gap = 3.4 * u;
-  while (y < h) {
-    rows.push(y);
-    y += gap;
-    gap *= 1.5;
-  }
-  rows.push(h + 4);
-  const quads: string[] = [];
-  const hedges: string[] = [];
-  const furrows: string[] = [];
-  for (let i = 0; i < rows.length - 1; i++) {
-    const y0 = rows[i]!;
-    const y1 = rows[i + 1]!;
-    let X = -w * 1.5 + rng.next() * w * 0.3;
-    while (X < w * 2.5) {
-      const X1 = X + w * (0.16 + rng.next() * 0.3);
-      const a = at(X, y0);
-      const b = at(X1, y0);
-      if (b > -10 && a < w + 10) {
-        const c = at(X1, y1);
-        const d = at(X, y1);
-        const tone = tones[rng.int(tones.length)]!;
-        quads.push(
-          `<path d="M${f(a)} ${f(y0)} L${f(b)} ${f(y0)} L${f(c)} ${f(y1)} L${f(d)} ${f(y1)} Z" fill="${tone}"/>`,
+  if (depth < 12 * u) return '';
+  const dunes = land.dunes === true;
+  const night = nightOf(sky);
+  const hidden = (x: number): boolean => (o.avoid ?? []).some(([a, b]) => x > a + 10 && x < b - 10);
+  // Where each layer's crest sits, as a share of the land's depth, and how high it rolls.
+  const tops = [0.04, 0.22, 0.44, 0.7];
+  const heights = [12, 26, 42, 60];
+  const farColor = mix(land.groundFar, sky.haze, 0.38);
+  const nearColor = mix(land.ground, P.navyDeep, 0.12);
+  const rim = mix(sky.halo, P.creamLight, 0.4);
+  const parts: string[] = [];
+  const ridges: Ridge[] = [];
+  tops.forEach((top, k) => {
+    const t = k / (tops.length - 1);
+    const amp = heights[k]! * Math.min(1.4, Math.max(0.6, depth / (220 * u)));
+    const base = horizon + depth * top + amp * u;
+    const spec = {
+      kind: 'hills' as const,
+      height: amp,
+      frequency: (dunes ? 0.9 : 1.25) - t * 0.55,
+      seed: 300 + k * 17 + Math.round(rng.next() * 50),
+    };
+    const crest = ridge(spec, w, base, u, 6);
+    ridges.push(crest);
+    const color = litColor(mix(farColor, nearColor, t ** 0.9), sky);
+    // Lit at the crest; low down, where the next hill hides it, mist pools in the hollow.
+    const lit = mix(color, rim, 0.14 - t * 0.06);
+    const hollow =
+      k < tops.length - 1
+        ? mix(color, sky.haze, byNightValue(sky, 0.42 - t * 0.12, 0.2))
+        : mix(color, P.navyDeep, 0.14);
+    const crestTop = Math.min(...crest.ys);
+    const crestLow = Math.max(...crest.ys);
+    const gid = `${id}-hill${k}`;
+    const bottom =
+      k < tops.length - 1 ? horizon + depth * tops[k + 1]! + heights[k + 1]! * u * 0.8 : h;
+    defs.push(
+      `<linearGradient id="${gid}" x1="0" y1="${f(crestTop)}" x2="0" y2="${f(Math.max(crestLow + 4 * u, bottom))}" gradientUnits="userSpaceOnUse">` +
+        `<stop offset="0" stop-color="${lit}"/><stop offset="0.35" stop-color="${color}"/><stop offset="1" stop-color="${hollow}"/></linearGradient>`,
+    );
+    // Delft's polder canals: a ribbon of sky-coloured water along the foot of the hill behind.
+    if (land.canals && k === 2) {
+      parts.push(
+        `<path d="${ridgeShape({ xs: crest.xs, ys: crest.ys.map((y) => y - 3.2 * u) }, h + 2)}" fill="${litColor(mix(sky.low, P.turquoise, 0.3), sky)}"/>`,
+        `<path d="${ridgePath(crest, -3.2 * u)}" fill="none" stroke="${sky.rim}" stroke-width="${f(0.8 * u)}" opacity="0.6"/>`,
+      );
+    }
+    parts.push(`<path d="${ridgeShape(crest, h + 2)}" fill="url(#${gid})"/>`);
+    // Flower fields as stripes that follow the hill, narrow on the far layer, wide near.
+    if (land.fieldStripes && k === 2) {
+      const clip = `${id}-clip${k}`;
+      defs.push(`<clipPath id="${clip}"><path d="${ridgeShape(crest, h + 2)}"/></clipPath>`);
+      const stripes: string[] = [];
+      let dy = 5 * u;
+      let band = 1.6 * u;
+      let n = 0;
+      while (dy < depth) {
+        const c = litColor(mix(land.fieldStripes[n % land.fieldStripes.length]!, color, 0.35), sky);
+        stripes.push(
+          `<path d="${ridgePath(crest, dy)}" fill="none" stroke="${c}" stroke-width="${f(band)}" stroke-linejoin="round"/>`,
         );
-        // Furrows in the nearer fields, converging like the field edges do.
-        if (i >= rows.length - 4 && rng.next() < 0.45) {
-          const n = 5;
-          for (let k = 1; k < n; k++) {
-            const Xk = X + ((X1 - X) * k) / n;
-            furrows.push(`M${f(at(Xk, y0))} ${f(y0)} L${f(at(Xk, y1))} ${f(y1)}`);
-          }
+        dy += band * 2.6;
+        band *= 1.22;
+        n++;
+      }
+      parts.push(
+        `<g clip-path="url(#${clip})" opacity="${(0.5 - night * 0.25).toFixed(2)}">${stripes.join('')}</g>`,
+      );
+    }
+    // Sunlight catching the crest.
+    if (k < tops.length - 1)
+      parts.push(
+        `<path d="${ridgePath(crest)}" fill="none" stroke="${rim}" stroke-width="${f((0.7 + t * 0.7) * u)}" stroke-linecap="round" opacity="${(0.4 * (1 - night * 0.7)).toFixed(2)}"/>`,
+      );
+    // Groves along the crest, in the city's own trees, larger on nearer layers.
+    if (k < 3 && !dunes) {
+      const kinds = land.framing;
+      const size = [9, 16, 27][k]! * u;
+      const body = litColor(mix(mix(color, P.navyDeep, 0.38), P.green, 0.18), sky);
+      const sunlit = litColor(mix(mix(color, P.green, 0.25), rim, 0.22), sky);
+      const groves = Math.max(2, Math.round(w / ((130 - k * 20) * u)));
+      const trees: string[] = [];
+      const lights: string[] = [];
+      for (let g = 0; g < groves; g++) {
+        const cx = ((g + 0.2 + rng.next() * 0.6) / groves) * w;
+        const count = 1 + rng.int(k === 2 ? 3 : 5);
+        const kind = kinds[rng.int(kinds.length)]!;
+        for (let i = 0; i < count; i++) {
+          const x = cx + (i - count / 2) * size * (0.38 + rng.next() * 0.2);
+          if (hidden(x)) continue;
+          const s = size * (0.7 + rng.next() * 0.5);
+          const tree = groveTree(kind, x, ridgeYAt(crest, x) + s * 0.06, s, rng.int(97));
+          trees.push(tree.body);
+          lights.push(tree.light);
         }
-        // A hedge along the field's left edge, now and then.
-        if (rng.next() < 0.2) {
-          const sw = Math.max(0.8, scale(y1) * 4 * u);
-          hedges.push(
-            `<path d="M${f(a)} ${f(y0)} L${f(d)} ${f(y1)}" stroke="${hedge}" stroke-width="${f(sw)}" stroke-linecap="round" opacity="0.7"/>`,
+      }
+      if (trees.length) {
+        parts.push(
+          `<path d="${trees.join(' ')}" fill="${body}"/>`,
+          `<path d="${lights.join(' ')}" fill="${sunlit}" opacity="${(0.7 * (1 - night * 0.8)).toFixed(2)}"/>`,
+        );
+      }
+    } else if (dunes && k < 3) {
+      // Palms in a few oases along the dunes.
+      const size = [9, 15, 24][k]! * u;
+      const body = litColor(mix(mix(color, P.navyDeep, 0.4), P.green, 0.3), sky);
+      const trees: string[] = [];
+      const oases = 1 + rng.int(2);
+      for (let g = 0; g < oases; g++) {
+        const cx = (0.15 + rng.next() * 0.7) * w;
+        for (let i = 0; i < 3; i++) {
+          const x = cx + (i - 1) * size * 0.5;
+          if (hidden(x)) continue;
+          trees.push(
+            groveTree(
+              'palm',
+              x,
+              ridgeYAt(crest, x) + size * 0.06,
+              size * (0.8 + rng.next() * 0.4),
+              rng.int(97),
+            ).body,
           );
         }
       }
-      X = X1;
+      if (trees.length) parts.push(`<path d="${trees.join(' ')}" fill="${body}"/>`);
     }
-    // A hedgerow of little crowns along the row's far edge.
-    if (i > 0) {
-      const s0 = scale(y0);
-      const r = Math.max(0.7, s0 * 5 * u);
-      // Hedges come in runs with open gaps, a few to a row; dry land keeps fewer.
-      let bush = '';
-      let x = rng.next() * w * 0.2;
-      while (x < w) {
-        const run = w * (0.05 + rng.next() * 0.12);
-        const end = x + run;
-        for (; x < end; x += r * (1.3 + rng.next() * 0.6)) {
-          const rr = r * (0.75 + rng.next() * 0.5);
-          bush += `M${f(x - rr)} ${f(y0)} a${f(rr)} ${f(rr * 0.9)} 0 1 1 ${f(rr * 2)} 0 Z `;
-        }
-        x += w * (0.12 + rng.next() * 0.35);
-      }
-      hedges.push(`<path d="${bush}" fill="${hedge}" opacity="0.85"/>`);
-    }
-  }
-  // A track winding from the foreground to the horizon.
-  const trackColor = litColor(mix(ground, P.creamLight, 0.45), sky);
-  const steps = 16;
-  const sway = w * 0.18;
-  const trackAt = (t: number): [number, number] => {
-    const ty = h - (h - horizon - 4 * u) * (1 - (1 - t) ** 1.6);
-    const X = vx + Math.sin(t * 5.2 + 1) * sway * (1 - t * 0.5);
-    return [at(X, ty), ty];
-  };
-  const leftSide: string[] = [];
-  const rightSide: string[] = [];
-  for (let k = 0; k <= steps; k++) {
-    const [x, ty] = trackAt(k / steps);
-    const half = Math.max(0.6, scale(ty) * 14 * u);
-    leftSide.push(`${f(x - half)} ${f(ty)}`);
-    rightSide.unshift(`${f(x + half)} ${f(ty)}`);
-  }
-  const track = `<path d="M${leftSide.join(' L')} L${rightSide.join(' L')} Z" fill="${trackColor}" opacity="0.8"/>`;
-
-  // Lone trees and small groves, scaled by how far away they stand.
-  const kinds = land.framing;
-  const body = litColor(mix(P.green, P.navy, 0.35), sky);
-  const shade = litColor(mix(near, P.navyDeep, 0.35), sky);
-  const trees: { y: number; svg: string }[] = [];
-  const count = Math.round(w / (40 * u)) + 4;
+  });
+  // A few flowers and blades of grass on the nearest slope only.
+  const nearest = ridges.at(-1)!;
+  const blades: string[] = [];
+  const blooms: string[] = [];
+  const grass = litColor(mix(nearColor, P.green, 0.3), sky);
+  const count = Math.round(w / (14 * u));
   for (let i = 0; i < count; i++) {
-    const t = rng.next() ** 1.6;
-    const ty = horizon + 8 * u + t * (depth - 30 * u);
-    const tx = rng.next() * w;
-    if (hidden(tx)) continue;
-    const size = scale(ty) * 70 * u * (0.7 + rng.next() * 0.5);
-    if (size < 3) continue;
-    const kind = kinds[rng.int(kinds.length)]!;
-    const plantBody = kind === 'olive' ? litColor(mix(P.green, P.sandDark, 0.45), sky) : body;
-    trees.push({
-      y: ty,
-      svg:
-        `<ellipse cx="${f(tx + size * 0.18)}" cy="${f(ty)}" rx="${f(size * 0.32)}" ry="${f(size * 0.06)}" fill="${shade}" opacity="0.4"/>` +
-        `<path d="${plantSilhouette(kind, tx, ty, size)}" fill="${plantBody}"/>`,
-    });
+    const x = rng.next() * w;
+    const y = ridgeYAt(nearest, x) + (4 + rng.next() * (h - horizon) * 0.3) * 1;
+    if (y > h) continue;
+    const s = (3 + rng.next() * 3) * u;
+    blades.push(
+      `M${f(x)} ${f(y)} q${f(s * 0.15)} ${f(-s * 0.7)} ${f(s * 0.5)} ${f(-s)} q${f(-s * 0.15)} ${f(s * 0.5)} ${f(-s * 0.2)} ${f(s)} Z`,
+    );
+    if (!dunes && rng.next() < 0.35) {
+      const c = land.flowers[rng.int(land.flowers.length)]!;
+      blooms.push(
+        `<circle cx="${f(x + s * 0.5)}" cy="${f(y - s)}" r="${f(s * 0.18)}" fill="${litColor(c, sky)}"/>`,
+      );
+    }
   }
-  trees.sort((a, b) => a.y - b.y);
-  return (
-    `<g opacity="0.9">${quads.join('')}</g>` +
-    (furrows.length
-      ? `<path d="${furrows.join(' ')}" stroke="${shade}" stroke-width="${f(Math.max(0.6, u * 0.8))}" opacity="0.18"/>`
-      : '') +
-    track +
-    hedges.join('') +
-    trees.map((t) => t.svg).join('')
-  );
+  parts.push(`<path d="${blades.join(' ')}" fill="${grass}" opacity="0.7"/>`, blooms.join(''));
+  return parts.join('');
 }
 
 function framing(land: Landscape, sky: Sky, o: WorldOptions, rng: Rng): string {
@@ -979,20 +1012,6 @@ function birds(
   const cx = sunX > w / 2 ? w * 0.3 : w * 0.66;
   const cy = bottom * 0.38;
   const items: string[] = [];
-  if (kind === 'kites') {
-    // Paper kites, as at Jaipur's kite festival, each on its long string.
-    const colors = [P.coral, P.turquoise, P.saffron, P.cobalt];
-    for (let i = 0; i < 4; i++) {
-      const x = cx + (i - 1.5) * 34 * u + (rng.next() - 0.5) * 20 * u;
-      const y = cy + (rng.next() - 0.5) * 40 * u;
-      const s = (5 + rng.next() * 3) * u;
-      items.push(
-        `<path d="M${f(x)} ${f(y - s)} L${f(x + s * 0.8)} ${f(y)} L${f(x)} ${f(y + s)} L${f(x - s * 0.8)} ${f(y)} Z" fill="${litColor(colors[i]!, sky)}"/>` +
-          `<path d="M${f(x)} ${f(y + s)} q${f(6 * u)} ${f(18 * u)} ${f(-2 * u)} ${f(40 * u)}" fill="none" stroke="${color}" stroke-width="${f(0.5 * u)}" opacity="0.6"/>`,
-      );
-    }
-    return `<g class="world-birds">${items.join('')}</g>`;
-  }
   if (kind === 'condor') {
     const s = 1.6 * u;
     return `<g class="world-birds"><path d="M${f(cx)} ${f(cy)} q${f(-14 * s)} ${f(-6 * s)} ${f(-26 * s)} ${f(-1 * s)} q${f(10 * s)} ${f(0)} ${f(16 * s)} ${f(3 * s)} q${f(5 * s)} ${f(1 * s)} ${f(10 * s)} ${f(3 * s)} q${f(5 * s)} ${f(-2 * s)} ${f(10 * s)} ${f(-3 * s)} q${f(6 * s)} ${f(-3 * s)} ${f(16 * s)} ${f(-3 * s)} q${f(-12 * s)} ${f(-5 * s)} ${f(-26 * s)} ${f(1 * s)} Z" fill="${color}"/></g>`;

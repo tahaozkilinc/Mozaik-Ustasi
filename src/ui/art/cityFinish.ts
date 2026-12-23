@@ -24,6 +24,8 @@ export interface Finish {
   readonly dress: (markup: string) => string;
   /** Filter attribute for a built piece. */
   readonly lift: string;
+  /** Filter attribute for a piece still to be built. */
+  readonly plan: string;
 }
 
 const STONE_FILL = `fill="${P.sand}"`;
@@ -75,12 +77,44 @@ export function cityFinish(city: CityId, cityIndex: number, sunColor: string): F
       `stroke="${P.navy}" stroke-width="0.7" stroke-linecap="round" opacity="0.18"`,
     ) +
     `</pattern>` +
-    // A flat offset shadow, like a paper cut-out lifted off the page.
-    `<filter id="${id}-lift" x="-10%" y="-10%" width="125%" height="125%">` +
-    `<feFlood flood-color="${P.navy}" flood-opacity="0.2" result="tint"/>` +
-    `<feComposite in="tint" in2="SourceAlpha" operator="in" result="shape"/>` +
-    `<feOffset in="shape" dx="1.6" dy="1.1" result="shadow"/>` +
-    `<feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>` +
+    // Each built piece as a lit volume: the sun (top right) catches its upper right edges,
+    // its lower left edges turn into shade, a fine dark line keeps the outline crisp, and
+    // it casts a soft offset shadow, like a paper cut-out lifted off the page.
+    `<filter id="${id}-lift" x="-12%" y="-12%" width="130%" height="130%" color-interpolation-filters="sRGB">` +
+    // Outline: the shape grown a little, in deep navy.
+    `<feMorphology in="SourceAlpha" operator="dilate" radius="0.45" result="grown"/>` +
+    `<feFlood flood-color="${P.navyDeep}" flood-opacity="0.42"/>` +
+    `<feComposite in2="grown" operator="in" result="outline"/>` +
+    // Cast shadow.
+    `<feGaussianBlur in="SourceAlpha" stdDeviation="0.9" result="soft"/>` +
+    `<feOffset in="soft" dx="1.8" dy="1.2" result="cast"/>` +
+    `<feFlood flood-color="${P.navyDeep}" flood-opacity="0.24"/>` +
+    `<feComposite in2="cast" operator="in" result="shadow"/>` +
+    // Rim light: the shape minus itself moved down and left leaves its top right edges.
+    `<feOffset in="SourceAlpha" dx="-1.3" dy="1.3" result="downLeft"/>` +
+    `<feComposite in="SourceAlpha" in2="downLeft" operator="out" result="rimBand"/>` +
+    `<feGaussianBlur in="rimBand" stdDeviation="0.5" result="rimSoft"/>` +
+    `<feFlood flood-color="${P.white}" flood-opacity="0.38"/>` +
+    `<feComposite in2="rimSoft" operator="in"/>` +
+    `<feComposite in2="SourceAlpha" operator="in" result="rim"/>` +
+    // Shade: the same on the lower left edges, wider and softer.
+    `<feOffset in="SourceAlpha" dx="2.6" dy="-2.2" result="upRight"/>` +
+    `<feComposite in="SourceAlpha" in2="upRight" operator="out" result="shadeBand"/>` +
+    `<feGaussianBlur in="shadeBand" stdDeviation="1.3" result="shadeSoft"/>` +
+    `<feFlood flood-color="${P.navyDeep}" flood-opacity="0.2"/>` +
+    `<feComposite in2="shadeSoft" operator="in"/>` +
+    `<feComposite in2="SourceAlpha" operator="in" result="shade"/>` +
+    `<feMerge><feMergeNode in="shadow"/><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="rim"/></feMerge>` +
+    `</filter>` +
+    // A piece still to be built: a chalk outline over a pale wash, like a plan on site.
+    `<filter id="${id}-plan" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">` +
+    `<feMorphology in="SourceAlpha" operator="dilate" radius="0.6" result="grown"/>` +
+    `<feComposite in="grown" in2="SourceAlpha" operator="out" result="edge"/>` +
+    `<feFlood flood-color="${P.white}" flood-opacity="0.95"/>` +
+    `<feComposite in2="edge" operator="in" result="line"/>` +
+    `<feFlood flood-color="${P.creamLight}" flood-opacity="0.38"/>` +
+    `<feComposite in2="SourceAlpha" operator="in" result="wash"/>` +
+    `<feMerge><feMergeNode in="wash"/><feMergeNode in="line"/></feMerge>` +
     `</filter>` +
     `</defs>`;
 
@@ -130,5 +164,6 @@ export function cityFinish(city: CityId, cityIndex: number, sunColor: string): F
         .split(`fill="${P.turquoise}" data-water="1"`)
         .join(`fill="url(#${id}-water)"`),
     lift: `filter="url(#${id}-lift)"`,
+    plan: `filter="url(#${id}-plan)"`,
   };
 }
