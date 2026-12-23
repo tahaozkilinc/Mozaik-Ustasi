@@ -21,7 +21,7 @@ export function heroSky(city: CityId): string {
       `<span class="hero-cloud" style="top:${top}%;animation-duration:${seconds}s;` +
       `animation-delay:${(-offset * seconds).toFixed(1)}s">${cloudSvg(city, scale)}</span>`,
   ).join('');
-  return `<div class="hero-sky" aria-hidden="true">${clouds}${FLOCKS}</div>`;
+  return `<div class="hero-sky" aria-hidden="true">${clouds}</div>`;
 }
 
 const BIRD =
