@@ -5,7 +5,6 @@ import { LOCALES, MESSAGES } from '../../i18n';
 import { screenHeader, slider, toggle } from '../../ui/components';
 import { toast } from '../../ui/dialog';
 import { h } from '../../ui/dom';
-import { offlineStatus, type OfflineStatus } from '../../services/offline/offlineStatus';
 import { devMenu } from './devMenu';
 
 const DEV_UNLOCK_TAPS = 7;
@@ -29,46 +28,27 @@ export function createSettingsScene(ctx: AppContext): Scene {
     if (value && !allowed) render();
   };
 
-  // Whether the game opens without a connection here, and the ad consent choices that
-  // privacy law (GDPR and the like) requires the player to be able to change.
-  let offline: OfflineStatus | null = null;
+  // The ad consent choices that privacy law (GDPR and the like) requires the player to be
+  // able to change; the panel shows only where the law asks for it.
   const { adPrivacy } = ctx.services;
-  const offlinePanel = (): HTMLElement => {
-    const status = offline ?? 'preparing';
-    const note = h('small', {
-      text: t(`settings.offline.${status}`),
-      attrs: { 'data-testid': 'offline-status', 'data-status': status },
-    });
-    const panel = h(
+  const privacyPanel = (): HTMLElement | null => {
+    if (!adPrivacy?.optionsRequired()) return null;
+    return h(
       'section',
-      { className: 'panel list offline-panel' },
+      { className: 'panel list' },
       h(
         'div',
         { className: 'setting' },
-        h('span', { className: 'text' }, h('span', { text: t('settings.offline') }), note),
+        h('span', { text: t('settings.adPrivacy') }),
+        h('button', {
+          className: 'btn btn-small',
+          text: t('settings.adPrivacy.open'),
+          attrs: { type: 'button', 'data-testid': 'ad-privacy' },
+          on: { click: () => void adPrivacy.showOptions().then(() => render()) },
+        }),
       ),
     );
-    if (adPrivacy?.optionsRequired()) {
-      panel.append(
-        h(
-          'div',
-          { className: 'setting' },
-          h('span', { text: t('settings.adPrivacy') }),
-          h('button', {
-            className: 'btn btn-small',
-            text: t('settings.adPrivacy.open'),
-            attrs: { type: 'button', 'data-testid': 'ad-privacy' },
-            on: { click: () => void adPrivacy.showOptions().then(() => render()) },
-          }),
-        ),
-      );
-    }
-    return panel;
   };
-  void offlineStatus().then((status) => {
-    offline = status;
-    render();
-  });
   const stopPrivacyWatch = adPrivacy?.onChange(() => render()) ?? (() => undefined);
 
   const render = (): void => {
@@ -200,7 +180,7 @@ export function createSettingsScene(ctx: AppContext): Scene {
           : []),
         h('label', { className: 'setting' }, h('span', { text: t('settings.language') }), language),
       ),
-      offlinePanel(),
+      ...[privacyPanel()].filter((panel) => panel !== null),
       ...(!__NATIVE__ && devUnlocked ? [devMenu(ctx, render)] : []),
       version,
     );

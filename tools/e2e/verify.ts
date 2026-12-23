@@ -399,21 +399,8 @@ async function offlineRun(browser: Browser, url: string): Promise<void> {
   );
   await shot(page, 'offline', 'home-offline');
   await page.getByTestId('settings').click();
-  const status = page.getByTestId('offline-status');
-  await page
-    .waitForFunction(
-      () =>
-        document.querySelector('[data-testid=offline-status]')?.getAttribute('data-status') ===
-        'ready',
-      undefined,
-      { timeout: UI_TIMEOUT_MS },
-    )
-    .catch(() => undefined);
-  record(
-    'settings say the game is ready offline',
-    (await status.getAttribute('data-status')) === 'ready',
-    (await status.innerText()).trim(),
-  );
+  await page.getByTestId('setting-music-volume').waitFor({ timeout: UI_TIMEOUT_MS });
+  record('settings show no offline row', (await page.getByTestId('offline-status').count()) === 0);
   await page.context().close();
 }
 
@@ -751,10 +738,6 @@ async function phoneBuildRun(browser: Browser): Promise<void> {
     for (let i = 0; i < DEV_MENU_TAPS; i++) await page.getByTestId('version').click();
     await page.waitForTimeout(ENTRANCE_MS);
     record('phone build: no developer menu', (await page.getByTestId('dev-menu').count()) === 0);
-    record(
-      'phone build: says it plays offline',
-      (await page.getByTestId('offline-status').getAttribute('data-status')) === 'app',
-    );
     await page.getByTestId('back').click();
     await page.getByTestId('shop').click();
     await page.getByTestId('shop-closed').waitFor({ timeout: UI_TIMEOUT_MS });
