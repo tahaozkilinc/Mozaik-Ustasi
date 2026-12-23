@@ -53,6 +53,15 @@ const DEVICES: { name: string; options: BrowserContextOptions }[] = [
     name: '430x932',
     options: { ...MOBILE, viewport: { width: 430, height: 932 }, deviceScaleFactor: 2 },
   },
+  // Tablets: the same column, scaled to the screen (src/ui/stage.ts).
+  {
+    name: 'ipad-820x1180',
+    options: { ...MOBILE, viewport: { width: 820, height: 1180 }, deviceScaleFactor: 2 },
+  },
+  {
+    name: 'tablet-land-1280x800',
+    options: { ...MOBILE, viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1.5 },
+  },
 ];
 const PRIMARY = DEVICES[0]!;
 /** The few screenshots worth keeping in the repository; everything else stays in artifacts. */
@@ -246,6 +255,30 @@ async function visitScreens(page: Page, device: string, curated: boolean): Promi
   }
 }
 
+/** On a tablet the column is scaled to fill the screen's height, whole and centred. */
+async function stageCheck(page: Page, device: string): Promise<void> {
+  const fit = await page.evaluate(() => {
+    const app = document.getElementById('app')!;
+    const rect = app.getBoundingClientRect();
+    return {
+      staged: app.classList.contains('staged'),
+      wide: window.innerWidth >= 470,
+      inside:
+        rect.left >= -1 &&
+        rect.top >= -1 &&
+        rect.right <= window.innerWidth + 1 &&
+        rect.bottom <= window.innerHeight + 1,
+      fills: rect.height >= window.innerHeight - 2,
+      detail: `${Math.round(rect.width)}x${Math.round(rect.height)} in ${window.innerWidth}x${window.innerHeight}`,
+    };
+  });
+  record(
+    `${device} stage: ${fit.wide ? 'scaled column fills the screen' : 'phone layout'}`,
+    fit.staged === fit.wide && fit.inside && fit.fills,
+    fit.detail,
+  );
+}
+
 async function deviceRun(
   browser: Browser,
   url: string,
@@ -258,6 +291,7 @@ async function deviceRun(
   await page.waitForTimeout(400);
   await shot(page, device.name, 'home-start', curated);
   await layoutCheck(page, `${device.name} home`);
+  await stageCheck(page, device.name);
   await playOpeningLevels(page, 'classic', device.name, curated);
   await page.getByTestId('win-home').click();
   await page.waitForTimeout(500);
