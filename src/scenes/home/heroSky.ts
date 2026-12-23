@@ -24,14 +24,20 @@ export function heroSky(city: CityId): string {
   return `<div class="hero-sky" aria-hidden="true">${clouds}${FLOCKS}</div>`;
 }
 
-const BIRD =
-  '<svg viewBox="0 0 12 6" width="13" height="6.5"><path d="M0.8 1.4 Q3.4 -0.4 6 4 Q8.6 -0.4 11.2 1.4" ' +
-  'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+/** A bird's wings in their two positions: up, then down. */
+const WINGS_UP = 'M0.8 1.4 Q3.4 -0.4 6 4 Q8.6 -0.4 11.2 1.4';
+const WINGS_DOWN = 'M0.8 4.8 Q3.4 2.6 6 3.4 Q8.6 2.6 11.2 4.8';
 
-/** Two small flocks: height in the sky, which way they fly, seconds per crossing, head start. */
+/**
+ * Two small flocks: height in the sky, which way they fly, seconds per crossing, head
+ * start, and where each bird sits in the flock. Each flock is one small drawing that only
+ * slides across, like the clouds; a bird flaps by switching between its two wing
+ * positions, so no layer is ever scaled. (A version that scaled each bird to flap brought
+ * down the Android emulator's software graphics.)
+ */
 const FLOCKS = [
   {
-    top: 15,
+    top: 36,
     way: 'east',
     seconds: 34,
     start: 0.1,
@@ -42,7 +48,7 @@ const FLOCKS = [
     ],
   },
   {
-    top: 25,
+    top: 46,
     way: 'west',
     seconds: 47,
     start: 0.55,
@@ -56,14 +62,15 @@ const FLOCKS = [
     ({ top, way, seconds, start, birds }) =>
       `<span class="hero-flock ${way}" style="top:${top}%;animation-duration:${seconds}s;` +
       `animation-delay:${(-start * seconds).toFixed(1)}s">` +
+      `<svg viewBox="0 0 40 16" width="40" height="16">` +
       birds
         .map(
           ([x, y], i) =>
-            `<i class="hero-bird" style="left:${x}px;top:${y}px;` +
-            `animation-duration:${(0.42 + i * 0.07).toFixed(2)}s">${BIRD}</i>`,
+            `<g transform="translate(${x} ${y})" style="--flap:${(-i * 0.17).toFixed(2)}s">` +
+            `<path class="wings-up" d="${WINGS_UP}"/><path class="wings-down" d="${WINGS_DOWN}"/></g>`,
         )
         .join('') +
-      `</span>`,
+      `</svg></span>`,
   )
   .join('');
 
