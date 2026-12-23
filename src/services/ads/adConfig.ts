@@ -37,10 +37,16 @@ export function isLiveUnit(id: string | undefined): id is string {
 
 export interface AdEnvironment {
   readonly VITE_ADS_LIVE?: string;
+  readonly VITE_ADS_OFF?: string;
   readonly VITE_ADMOB_ANDROID_REWARDED?: string;
   readonly VITE_ADMOB_ANDROID_INTERSTITIAL?: string;
   readonly VITE_ADMOB_IOS_REWARDED?: string;
   readonly VITE_ADMOB_IOS_INTERSTITIAL?: string;
+}
+
+/** A build without ads (no AdMob secrets yet): the AdMob plugin is not even in the app. */
+export function adsOff(env: AdEnvironment): boolean {
+  return env.VITE_ADS_OFF === '1';
 }
 
 export function resolveAdUnits(platform: AdPlatform, env: AdEnvironment): AdUnits {

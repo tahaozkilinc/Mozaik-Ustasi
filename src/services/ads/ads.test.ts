@@ -2,12 +2,18 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createDefaultSave, lockDevState } from '../../core/save';
 import { ClosedStore } from '../purchase/ClosedStore';
 import { AD_EVENTS, AdMobAdService, type AdMobBridge, type ConsentInfo } from './AdMobAdService';
-import { isLiveUnit, resolveAdUnits, TEST_UNITS } from './adConfig';
+import { adsOff, isLiveUnit, resolveAdUnits, TEST_UNITS } from './adConfig';
 
 const LIVE_REWARDED = 'ca-app-pub-1234567890123456/1111111111';
 const LIVE_INTERSTITIAL = 'ca-app-pub-1234567890123456/2222222222';
 
 describe('ad unit config', () => {
+  it('turns ads off only when the build says so', () => {
+    expect(adsOff({ VITE_ADS_OFF: '1' })).toBe(true);
+    expect(adsOff({})).toBe(false);
+    expect(adsOff({ VITE_ADS_OFF: '0', VITE_ADS_LIVE: '1' })).toBe(false);
+  });
+
   it('serves Google test units unless real ones are asked for and complete', () => {
     expect(resolveAdUnits('android', {})).toEqual({ testing: true, ...TEST_UNITS.android });
     expect(

@@ -1,15 +1,17 @@
 import { execFileSync } from 'node:child_process';
-import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { describe, expect, it, vi } from 'vitest';
 import {
-  fitOrientation,
-  LARGE_SCREEN_DP,
+  AD_PLUGIN,
   addInfoPlistStrings,
   adSetup,
   DATA_EXTRACTION_RULES,
+  fitOrientation,
   hardenGradle,
   hardenInfoPlist,
   hardenManifest,
   infoPlistStrings,
+  LARGE_SCREEN_DP,
   NETWORK_SECURITY_CONFIG,
   removePlistKey,
   setPlistKey,
@@ -54,6 +56,40 @@ describe('ad setup for native builds', () => {
     expect(() => adSetup('android', { ...LIVE, VITE_ADS_LIVE: undefined })).toThrow(
       /VITE_ADS_LIVE/,
     );
+  });
+
+  it('builds an iOS app with no ads at all only when the game is told too', () => {
+    const off = { ADS_OFF: '1', VITE_ADS_OFF: '1' };
+    expect(adSetup('ios', off)).toEqual({ live: false, appId: null });
+    expect(() => adSetup('ios', { ADS_OFF: '1' })).toThrow(/VITE_ADS_OFF/);
+    expect(() => adSetup('ios', { ...off, ADS_LIVE: '1' })).toThrow(/cannot both/);
+    expect(() => adSetup('android', off)).toThrow(/only supported for iOS/);
+  });
+
+  it('leaves only the AdMob plugin out of an iOS app without ads', async () => {
+    const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as {
+      dependencies: Record<string, string>;
+    };
+    const plugins = Object.keys(pkg.dependencies).filter(
+      (name) => name.startsWith('@capacitor-community/') || /^@capacitor\/(?!core$)/.test(name),
+    );
+    expect(plugins).toContain(AD_PLUGIN);
+    const { PLUGINS_WITHOUT_ADS } = await import('../../capacitor.config');
+    expect([...PLUGINS_WITHOUT_ADS].sort()).toEqual(plugins.filter((p) => p !== AD_PLUGIN).sort());
+  });
+
+  it('lists every plugin for the iOS project only when ads are off', async () => {
+    vi.resetModules();
+    vi.stubEnv('ADS_OFF', '1');
+    const off = (await import('../../capacitor.config')).default;
+    vi.unstubAllEnvs();
+    vi.resetModules();
+    const on = (await import('../../capacitor.config')).default;
+    expect(off.ios?.includePlugins).toEqual(
+      (await import('../../capacitor.config')).PLUGINS_WITHOUT_ADS,
+    );
+    expect(on.ios?.includePlugins).toBeUndefined();
+    expect(on.android?.includePlugins).toBeUndefined();
   });
 });
 
@@ -161,6 +197,23 @@ describe('iOS hardening', () => {
     expect(plist).not.toContain('UIRequiresFullScreen');
     expect(plist.match(/<key>UISupportedInterfaceOrientations<\/key>/g)).toHaveLength(1);
     expect(plist.trimEnd().endsWith('</dict>\n</plist>')).toBe(true);
+  });
+
+  it('asks for neither Google nor tracking in an app without ads', () => {
+    const bare = hardenInfoPlist(plistSource, adSetup('ios', { ADS_OFF: '1', VITE_ADS_OFF: '1' }));
+    expect(bare).not.toContain('GADApplicationIdentifier');
+    expect(bare).not.toContain('NSUserTrackingUsageDescription');
+    expect(bare).not.toContain('SKAdNetwork');
+    expect(bare).toContain('<key>ITSAppUsesNonExemptEncryption</key>');
+    expect(bare).toContain('UIInterfaceOrientationLandscapeLeft');
+    // Run again over its own output: still nothing for ads.
+    expect(hardenInfoPlist(bare, adSetup('ios', { ADS_OFF: '1', VITE_ADS_OFF: '1' }))).toBe(bare);
+    expect(() =>
+      hardenManifest(template('android-template.tar.gz', 'app/src/main/AndroidManifest.xml'), {
+        live: false,
+        appId: null,
+      }),
+    ).toThrow(/always carries AdMob/);
   });
 
   it('replaces keys in place, nested values included', () => {

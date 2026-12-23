@@ -1,7 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 import type { AdPrivacy, AdService } from './AdService';
 import { AdMobAdService, type AdMobBridge, type AdMobHooks } from './AdMobAdService';
-import { resolveAdUnits } from './adConfig';
+import { adsOff, resolveAdUnits } from './adConfig';
 import { NoAdService } from './NoAdService';
 
 /** Lets the first screen draw before Google's consent form can cover it. */
@@ -10,7 +10,8 @@ const START_DELAY_MS = 1200;
 /** Ads for the phone build: AdMob inside the iOS or Android app, none anywhere else. */
 export function createNativeAds(hooks: AdMobHooks): { ads: AdService; privacy: AdPrivacy | null } {
   const platform = Capacitor.getPlatform();
-  if (!Capacitor.isNativePlatform() || (platform !== 'android' && platform !== 'ios')) {
+  const native = Capacitor.isNativePlatform() && (platform === 'android' || platform === 'ios');
+  if (!native || adsOff(import.meta.env)) {
     return { ads: new NoAdService(), privacy: null };
   }
   const units = resolveAdUnits(platform, import.meta.env);

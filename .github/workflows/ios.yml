@@ -1,9 +1,10 @@
 # Builds the iOS app. Every push to main makes a simulator build with Google's test ads,
 # checks what is inside it, and starts it on an iPhone simulator. An App Store build (real
-# ads, signed by Apple's automatic signing with an App Store Connect API key, uploaded to
-# App Store Connect for TestFlight) runs for a version tag (v1.0.0) or when started by hand
-# with "store" ticked, and stops if any secret it needs is missing. Sending a build for
-# review stays a decision made in App Store Connect.
+# ads, or no ads at all while the AdMob secrets are absent; signed by Apple's automatic
+# signing with an App Store Connect API key, uploaded to App Store Connect for TestFlight)
+# runs for a version tag (v1.0.0) or when started by hand with "store" ticked, and stops if
+# any secret it needs is missing. Sending a build for review stays a decision made in App
+# Store Connect.
 name: iOS
 
 on:
@@ -103,8 +104,6 @@ jobs:
       ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-      ADS_LIVE: '1'
-      VITE_ADS_LIVE: '1'
       ADMOB_IOS_APP_ID: ${{ secrets.ADMOB_IOS_APP_ID }}
       VITE_ADMOB_IOS_REWARDED: ${{ secrets.ADMOB_IOS_REWARDED }}
       VITE_ADMOB_IOS_INTERSTITIAL: ${{ secrets.ADMOB_IOS_INTERSTITIAL }}
@@ -114,12 +113,26 @@ jobs:
           ASC_KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
         run: |
           missing=()
-          for name in ASC_KEY_ID ASC_ISSUER_ID APPLE_TEAM_ID ASC_KEY ADMOB_IOS_APP_ID \
-            VITE_ADMOB_IOS_REWARDED VITE_ADMOB_IOS_INTERSTITIAL; do
+          for name in ASC_KEY_ID ASC_ISSUER_ID APPLE_TEAM_ID ASC_KEY; do
             [ -n "${!name}" ] || missing+=("$name")
           done
           if [ ${#missing[@]} -gt 0 ]; then
             echo "::error::An App Store build needs these secrets (README, App Store): ${missing[*]}"
+            exit 1
+          fi
+          # All three AdMob secrets: real ads. None: an app with no ads at all (no ad SDK, no
+          # tracking prompt). Some but not all is a mistake, not a choice.
+          admob=()
+          for name in ADMOB_IOS_APP_ID VITE_ADMOB_IOS_REWARDED VITE_ADMOB_IOS_INTERSTITIAL; do
+            [ -n "${!name}" ] || admob+=("$name")
+          done
+          if [ ${#admob[@]} -eq 0 ]; then
+            printf 'ADS_LIVE=1\nVITE_ADS_LIVE=1\n' >> "$GITHUB_ENV"
+          elif [ ${#admob[@]} -eq 3 ]; then
+            echo "::notice::No AdMob secrets: this App Store build has no ads."
+            printf 'ADS_OFF=1\nVITE_ADS_OFF=1\n' >> "$GITHUB_ENV"
+          else
+            echo "::error::Add every AdMob secret or none; missing: ${admob[*]}"
             exit 1
           fi
           fail() { echo "::error::$1"; exit 1; }
@@ -184,6 +197,13 @@ jobs:
           grep -E "CFBundleIdentifier|CFBundleShortVersionString|CFBundleVersion|GADApplicationIdentifier" <<<"$plist"
           grep -q '"com.mozaikustasi.game"' <<<"$plist" || fail "the bundle id is not com.mozaikustasi.game"
           if grep -q "ca-app-pub-3940256099942544" <<<"$plist"; then fail "the store build carries Google's test ad id"; fi
+          if [ "${ADS_OFF:-}" = 1 ]; then
+            if grep -qE "GADApplicationIdentifier|NSUserTrackingUsageDescription" <<<"$plist"; then fail "a build without ads asks for ads or tracking"; fi
+            if grep -qi admob "$app/capacitor.config.json"; then fail "a build without ads carries the AdMob plugin"; fi
+            if find "$app" -iname '*GoogleMobileAds*' | grep -q .; then fail "a build without ads carries Google's ad SDK"; fi
+          else
+            grep -q GADApplicationIdentifier <<<"$plist" || fail "the store build has no AdMob app id"
+          fi
           if grep -q NSAppTransportSecurity <<<"$plist"; then fail "App Transport Security has exceptions"; fi
           grep -q Content-Security-Policy "$app/public/index.html" || fail "the page has no content security policy"
           if grep -rq __mozaikTest "$app/public/assets"; then fail "test hooks are in the app"; fi

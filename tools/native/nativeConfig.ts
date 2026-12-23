@@ -20,15 +20,26 @@ export type BuildEnv = Readonly<Record<string, string | undefined>>;
 
 export interface AdSetup {
   readonly live: boolean;
-  readonly appId: string;
+  /** The AdMob app id, or null for a build with no ads at all (ADS_OFF=1). */
+  readonly appId: string | null;
 }
+
+/** Native plugins the app ships with ads; without ads the AdMob plugin is left out. */
+export const AD_PLUGIN = '@capacitor-community/admob';
 
 /**
  * A store build (ADS_LIVE=1) needs every real AdMob id for its platform and fails without
  * them; any other build uses Google's test ids whatever secrets are present, so testers can
- * never click real ads.
+ * never click real ads. An iOS build can also leave ads out altogether (ADS_OFF=1): no
+ * AdMob SDK, no tracking prompt, no ad offers in the game.
  */
 export function adSetup(platform: NativePlatform, env: BuildEnv): AdSetup {
+  if (env.ADS_OFF === '1') {
+    if (platform !== 'ios') throw new Error('ADS_OFF is only supported for iOS builds');
+    if (env.ADS_LIVE === '1') throw new Error('ADS_OFF and ADS_LIVE cannot both be set');
+    if (env.VITE_ADS_OFF !== '1') throw new Error('ADS_OFF needs VITE_ADS_OFF=1 for the game too');
+    return { live: false, appId: null };
+  }
   if (env.ADS_LIVE !== '1') return { live: false, appId: TEST_APP_IDS[platform] };
   const prefix = platform === 'android' ? 'ANDROID' : 'IOS';
   const needed: [string, RegExp][] = [
@@ -108,6 +119,7 @@ ${excludes}
 `;
 
 export function hardenManifest(xml: string, ads: AdSetup): string {
+  if (ads.appId === null) throw new Error('the Android app always carries AdMob');
   let out = replaceOnce(
     xml,
     'android:allowBackup="true"',
@@ -259,22 +271,33 @@ export function hardenInfoPlist(xml: string, ads: AdSetup): string {
   let out = xml;
   // App Transport Security stays at Apple's defaults: HTTPS only, no exceptions.
   out = removePlistKey(out, 'NSAppTransportSecurity');
-  out = setPlistKey(out, 'GADApplicationIdentifier', `<string>${ads.appId}</string>`);
-  out = setPlistKey(
-    out,
-    'NSUserTrackingUsageDescription',
-    `<string>${escapeXml(TRACKING_TEXT.en!)}</string>`,
-  );
-  out = setPlistKey(
-    out,
-    'SKAdNetworkItems',
-    array(
-      SKADNETWORK_IDS.map(
-        (id) =>
-          `<dict>\n\t\t\t<key>SKAdNetworkIdentifier</key>\n\t\t\t<string>${id}</string>\n\t\t</dict>`,
+  if (ads.appId === null) {
+    // No ads: nothing for Google's SDK, and no reason to ask to track.
+    for (const key of [
+      'GADApplicationIdentifier',
+      'NSUserTrackingUsageDescription',
+      'SKAdNetworkItems',
+    ]) {
+      out = removePlistKey(out, key);
+    }
+  } else {
+    out = setPlistKey(out, 'GADApplicationIdentifier', `<string>${ads.appId}</string>`);
+    out = setPlistKey(
+      out,
+      'NSUserTrackingUsageDescription',
+      `<string>${escapeXml(TRACKING_TEXT.en!)}</string>`,
+    );
+    out = setPlistKey(
+      out,
+      'SKAdNetworkItems',
+      array(
+        SKADNETWORK_IDS.map(
+          (id) =>
+            `<dict>\n\t\t\t<key>SKAdNetworkIdentifier</key>\n\t\t\t<string>${id}</string>\n\t\t</dict>`,
+        ),
       ),
-    ),
-  );
+    );
+  }
   // Only the system's HTTPS: no export-compliance paperwork needed.
   out = setPlistKey(out, 'ITSAppUsesNonExemptEncryption', '<false/>');
   // iPhone stays upright. iPad turns every way and can share the screen: the page lays the

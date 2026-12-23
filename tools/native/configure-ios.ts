@@ -17,14 +17,17 @@ const PROJECT = 'ios/App/App.xcodeproj/project.pbxproj';
 const ads = adSetup('ios', process.env);
 const version = buildVersion(process.env);
 writeFileSync(PLIST, hardenInfoPlist(readFileSync(PLIST, 'utf8'), ads));
+// The localised tracking prompt only exists in a build with ads.
+const project = readFileSync(PROJECT, 'utf8');
 writeFileSync(
   PROJECT,
-  setXcodeVersion(addInfoPlistStrings(readFileSync(PROJECT, 'utf8')), version),
+  setXcodeVersion(ads.appId === null ? project : addInfoPlistStrings(project), version),
 );
-for (const locale of Object.keys(TRACKING_TEXT)) {
-  mkdirSync(`ios/App/App/${locale}.lproj`, { recursive: true });
-  writeFileSync(`ios/App/App/${locale}.lproj/InfoPlist.strings`, infoPlistStrings(locale));
+if (ads.appId !== null) {
+  for (const locale of Object.keys(TRACKING_TEXT)) {
+    mkdirSync(`ios/App/App/${locale}.lproj`, { recursive: true });
+    writeFileSync(`ios/App/App/${locale}.lproj/InfoPlist.strings`, infoPlistStrings(locale));
+  }
 }
-console.log(
-  `ios: ${version.name} (${version.code}), ${ads.live ? 'real ads' : 'test ads'}, ATS on`,
-);
+const adsNote = ads.appId === null ? 'no ads' : ads.live ? 'real ads' : 'test ads';
+console.log(`ios: ${version.name} (${version.code}), ${adsNote}, ATS on`);
