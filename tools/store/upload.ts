@@ -138,14 +138,28 @@ async function fillAppInfo(appId: string, listing: Listing): Promise<void> {
     }
     return;
   }
-  const fill = missing(local.attributes, wanted);
+  const { name, ...rest } = wanted;
+  const fill = missing(local.attributes, rest);
   say(
-    `- ${listing.locale}: app name "${text(local.attributes.name)}"; ${Object.keys(fill).length ? `fill ${Object.keys(fill).join(', ')}` : 'name, subtitle and privacy URL already set'}`,
+    `- ${listing.locale}: ${Object.keys(fill).length ? `fill ${Object.keys(fill).join(', ')}` : 'subtitle and privacy URL already set'}`,
   );
   if (!DRY_RUN && Object.keys(fill).length) {
     await write('PATCH', `/v1/appInfoLocalizations/${local.id}`, {
       data: { type: 'appInfoLocalizations', id: local.id, attributes: fill },
     });
+  }
+  // The store name follows the name under the icon (Guideline 2.3.8). It is the one field
+  // set even when filled; a name Apple refuses (taken, say) is reported, not fatal.
+  const current = text(local.attributes.name);
+  if (current === name) return;
+  say(`- ${listing.locale}: rename "${current}" to "${name}"`);
+  if (DRY_RUN) return;
+  try {
+    await write('PATCH', `/v1/appInfoLocalizations/${local.id}`, {
+      data: { type: 'appInfoLocalizations', id: local.id, attributes: { name } },
+    });
+  } catch (error) {
+    say(`  - Apple refused the name: ${(error as Error).message}`);
   }
 }
 
