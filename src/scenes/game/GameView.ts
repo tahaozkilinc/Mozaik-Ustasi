@@ -13,7 +13,7 @@ import {
 import { isVeiled } from '../../core/level';
 import { triplePoints } from '../../core/score';
 import { isSegmentPainted } from '../../core/reveal';
-import { cellCenter, cellGeometry, drawMosaic, type MosaicSource } from '../../ui/art/mosaicArt';
+import { cellCenter, cellGeometry, MosaicLayer, type MosaicSource } from '../../ui/art/mosaicArt';
 import { roundRectPath } from '../../ui/art/shapes';
 import { TileArt } from '../../ui/art/tileArt';
 import { FONT_FAMILY, mix, PALETTE, tileShades, withAlpha } from '../../ui/theme';
@@ -187,6 +187,7 @@ export class GameView {
   private width = 0;
   private height = 0;
   private dpr = 1;
+  private readonly mosaicLayer = new MosaicLayer();
   private now = 0;
   private lastFrame = 0;
   private lastPaintCue = 0;
@@ -1082,17 +1083,23 @@ export class GameView {
     const highlight = new Set(this.segmentCells(openSegments(this.state)));
     const finale =
       this.finaleStart === null ? undefined : clamp01((this.now - this.finaleStart) / FINALE_MS);
-    drawMosaic(this.ctx, this.source, layout.mosaic, {
-      paint: (cell) => {
-        const start = this.paintStart.get(cell);
-        return start === undefined ? 0 : clamp01((this.now - start) / PAINT_POP_MS);
+    this.mosaicLayer.draw(
+      this.ctx,
+      this.source,
+      layout.mosaic,
+      {
+        paint: (cell) => {
+          const start = this.paintStart.get(cell);
+          return start === undefined ? 0 : clamp01((this.now - start) / PAINT_POP_MS);
+        },
+        colorblind: this.tiles.colorblind,
+        showNumbers: true,
+        highlight,
+        highlightPulse: 0.5 + 0.5 * Math.sin(this.now / 260),
+        ...(finale !== undefined && finale < 1 ? { shimmer: ease.inOutCubic(finale) } : {}),
       },
-      colorblind: this.tiles.colorblind,
-      showNumbers: true,
-      highlight,
-      highlightPulse: 0.5 + 0.5 * Math.sin(this.now / 260),
-      ...(finale !== undefined && finale < 1 ? { shimmer: ease.inOutCubic(finale) } : {}),
-    });
+      this.dpr,
+    );
   }
 
   private drawNextStrip(layout: GameLayout): void {
