@@ -11,16 +11,45 @@ export interface CaptureDevice {
   readonly width: number;
   readonly height: number;
   readonly scale: number;
+  /** The device's own safe area in points: status bar and Dynamic Island above, home bar below. */
+  readonly safeTop: number;
+  readonly safeBottom: number;
+  /** Whether the screen has a Dynamic Island to draw in the frame. */
+  readonly island: boolean;
 }
 
 /** The screen sizes App Store Connect asks for, in points and pixel density. */
 export const CAPTURE_DEVICES: readonly CaptureDevice[] = [
   // iPhone 6.1" / 6.3": 1206 x 2622
-  { id: 'iphone-6.3', width: 402, height: 874, scale: 3 },
+  {
+    id: 'iphone-6.3',
+    width: 402,
+    height: 874,
+    scale: 3,
+    safeTop: 62,
+    safeBottom: 34,
+    island: true,
+  },
   // iPhone 6.9": 1320 x 2868
-  { id: 'iphone-6.9', width: 440, height: 956, scale: 3 },
+  {
+    id: 'iphone-6.9',
+    width: 440,
+    height: 956,
+    scale: 3,
+    safeTop: 62,
+    safeBottom: 34,
+    island: true,
+  },
   // iPad 13": 2064 x 2752
-  { id: 'ipad-13', width: 1032, height: 1376, scale: 2 },
+  {
+    id: 'ipad-13',
+    width: 1032,
+    height: 1376,
+    scale: 2,
+    safeTop: 24,
+    safeBottom: 20,
+    island: false,
+  },
 ];
 
 export interface StoreLang {

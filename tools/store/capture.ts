@@ -35,6 +35,26 @@ async function openGame(
   // tsx keeps function names through an __name helper that page-side code does not have.
   await context.addInitScript({ content: 'globalThis.__name = (fn) => fn;' });
   await context.addInitScript(() => localStorage.setItem('mozaik.testHooks', '1'));
+  // A browser has no notch, so lend the page the device's safe area: the game then keeps its
+  // buttons clear of the status bar and home bar just as it does on the phone.
+  await context.addInitScript(
+    ([top, bottom]: [number, number]) => {
+      const css = `:root { --safe-top: calc(${top}px / var(--stage-scale)) !important; --safe-bottom: calc(${bottom}px / var(--stage-scale)) !important; }`;
+      const add = (): void => {
+        const style = document.createElement('style');
+        style.textContent = css;
+        (document.head ?? document.documentElement).appendChild(style);
+      };
+      if (document.documentElement) add();
+      else
+        new MutationObserver((_, observer) => {
+          if (!document.documentElement) return;
+          observer.disconnect();
+          add();
+        }).observe(document, { childList: true });
+    },
+    [device.safeTop, device.safeBottom] as [number, number],
+  );
   const save: SaveData = {
     ...createDefaultSave(),
     completedLevels: Array.from({ length: setup.done }, (_, i) => i + 1),

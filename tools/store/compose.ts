@@ -1,8 +1,9 @@
-import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium, type Browser } from 'playwright';
-import { tileSvg, type TileKind } from '../iconArt';
+import sharp from 'sharp';
+import { iconSvg, tileSvg, type TileKind } from '../iconArt';
 import {
   CAPTURE_DEVICES,
   OUT_DIR,
@@ -23,6 +24,8 @@ import {
 const TMP_DIR = 'artifacts/store/tmp';
 const FONT_DIR = resolve('node_modules/@fontsource/el-messiri/files');
 const ICON = resolve('assets/icon-only.png');
+/** The icon without its name, for places that print the name beside it. */
+const MARK = `data:image/svg+xml;base64,${Buffer.from(iconSvg('full', { label: false })).toString('base64')}`;
 
 const url = (path: string): string => pathToFileURL(resolve(path)).href;
 
@@ -120,14 +123,127 @@ em { font-style: normal; color: #f7c95e; }
 .deco { position: absolute; filter: drop-shadow(0 10px 14px rgba(6, 10, 30, 0.35)); }
 `;
 
+/** Whether the top and bottom of a captured screen are dark, so the bars over them turn white. */
+interface Tones {
+  readonly top: boolean;
+  readonly bottom: boolean;
+}
+
+const tones = new Map<string, Tones>();
+
+async function measureTones(raw: string, device: CaptureDevice): Promise<Tones> {
+  const image = sharp(raw);
+  const { width = 1, height = 1 } = await image.metadata();
+  const dark = async (top: number, band: number): Promise<boolean> => {
+    const { channels } = await sharp(raw).extract({ left: 0, top, width, height: band }).stats();
+    const [r, g, b] = channels.map((channel) => channel.mean);
+    return 0.2126 * r! + 0.7152 * g! + 0.0722 * b! < 150;
+  };
+  const top = Math.round(device.safeTop * device.scale * 0.8);
+  const bottom = Math.round(device.safeBottom * device.scale * 0.8);
+  return { top: await dark(0, top), bottom: await dark(height - bottom, bottom) };
+}
+
+/** Rim and bezel together, as a share of the screen's width. */
+const frameShare = (device: CaptureDevice): number => (device.island ? 0.034 : 0.03);
+
+/** The screen's height when the whole device, frame included, must be `outerH` tall. */
+const screenHeightFor = (device: CaptureDevice, outerH: number): number =>
+  outerH / (1 + (2 * frameShare(device) * device.width) / device.height);
+
+const SIGNAL = `<svg viewBox="0 0 18 12"><rect x="0" y="7.4" width="3.2" height="4.6" rx="1"/><rect x="4.9" y="5.1" width="3.2" height="6.9" rx="1"/><rect x="9.8" y="2.6" width="3.2" height="9.4" rx="1"/><rect x="14.7" y="0" width="3.2" height="12" rx="1"/></svg>`;
+const WIFI = `<svg viewBox="0 0 17 12"><path d="M8.5 11.6 L6 9 A3.6 3.6 0 0 1 11 9 Z"/><path d="M3.7 6.5 A6.8 6.8 0 0 1 13.3 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M1.1 3.8 A10.6 10.6 0 0 1 15.9 3.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+const BATTERY = `<svg viewBox="0 0 28 13"><rect x="0.6" y="0.6" width="24.2" height="11.8" rx="3.6" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2"/><rect x="2.4" y="2.4" width="20.6" height="8.2" rx="2.2"/><path d="M26.2 4.4 Q27.6 4.6 27.6 6.5 Q27.6 8.4 26.2 8.6 Z" opacity="0.45"/></svg>`;
+
+/**
+ * A device drawn around a captured screen: titanium rim, black bezel, and on iPhones the
+ * Dynamic Island, the status bar and the home bar, as the phone shows them over the game.
+ * `screenW` is the screen's width in the page's pixels; `style` places the device.
+ */
+function deviceHtml(
+  device: CaptureDevice,
+  raw: string,
+  screenW: number,
+  style: string,
+  shadow: string,
+): string {
+  const tone = tones.get(raw) ?? { top: false, bottom: false };
+  const pt = screenW / device.width;
+  const screenH = screenW * (device.height / device.width);
+  const frame = screenW * frameShare(device);
+  const rim = frame * 0.32;
+  const screenR = (device.island ? 55 : 30) * pt;
+  const outerR = screenR + frame;
+  const ink = (dark: boolean): string => (dark ? '#ffffff' : '#0b0d14');
+  const phone = device.island;
+  const barH = phone ? 59 * pt : 24 * pt;
+  const status = phone
+    ? `<div class="status" style="height:${barH}px; color:${ink(tone.top)}">
+        <span class="time" style="left:${24 * pt}px; width:${80 * pt}px; font-size:${17 * pt}px">9:41</span>
+        <span class="icons" style="right:${24 * pt}px; gap:${6 * pt}px">
+          <i style="width:${18 * pt}px; height:${12 * pt}px">${SIGNAL}</i>
+          <i style="width:${17 * pt}px; height:${12 * pt}px">${WIFI}</i>
+          <i style="width:${28 * pt}px; height:${13 * pt}px">${BATTERY}</i>
+        </span>
+      </div>
+      <div class="island" style="left:${(screenW - 126 * pt) / 2}px; top:${11 * pt}px; width:${126 * pt}px; height:${37 * pt}px">
+        <b style="right:${12 * pt}px; width:${12 * pt}px; height:${12 * pt}px"></b>
+      </div>`
+    : `<div class="status" style="height:${barH}px; color:${ink(tone.top)}">
+        <span class="time" style="left:${20 * pt}px; font-size:${13.5 * pt}px; text-align:left">9:41</span>
+        <span class="icons" style="right:${20 * pt}px; gap:${6 * pt}px">
+          <i style="width:${17 * pt}px; height:${12 * pt}px">${WIFI}</i>
+          <i style="width:${28 * pt}px; height:${13 * pt}px">${BATTERY}</i>
+        </span>
+      </div>`;
+  const homeW = phone ? 139 * pt : device.width * 0.3 * pt;
+  const home = `<div class="home" style="left:${(screenW - homeW) / 2}px; bottom:${8 * pt}px; width:${homeW}px; height:${5 * pt}px; background:${ink(tone.bottom)}"></div>`;
+  const outerW = screenW + frame * 2;
+  const outerH = screenH + frame * 2;
+  const button = (side: 'left' | 'right', at: number, length: number): string =>
+    `<div class="button" style="${side}:${-rim * 0.9}px; top:${outerH * at}px; width:${rim * 1.6}px; height:${outerH * length}px"></div>`;
+  const buttons = phone
+    ? [
+        button('left', 0.17, 0.045),
+        button('left', 0.245, 0.075),
+        button('left', 0.34, 0.075),
+        button('right', 0.27, 0.115),
+      ].join('')
+    : '';
+  return `<div class="device" style="${style}; width:${outerW}px; height:${outerH}px; border-radius:${outerR}px; padding:${rim}px; box-shadow:${shadow}">
+    ${buttons}
+    <div class="bezel" style="border-radius:${outerR - rim}px; padding:${frame - rim}px">
+      <div class="screen" style="width:${screenW}px; height:${screenH}px; border-radius:${screenR}px">
+        <img src="${url(raw)}">
+        ${status}
+        ${home}
+      </div>
+    </div>
+  </div>`;
+}
+
+const DEVICE_CSS = `
+.device { position: absolute; z-index: 0; background: linear-gradient(140deg, #8a909c 0%, #3c414d 18%, #1d2029 45%, #4a505c 78%, #9ba1ad 100%); }
+.device .button { position: absolute; z-index: -1; border-radius: 2px; background: linear-gradient(90deg, #5b616d, #9ba1ad 50%, #3c414d); }
+.bezel { width: 100%; height: 100%; background: #050608; box-shadow: inset 0 0 0 0.6px rgba(255, 255, 255, 0.18); }
+.screen { position: relative; overflow: hidden; background: #000; }
+.screen img { display: block; width: 100%; height: 100%; }
+.status { position: absolute; left: 0; right: 0; top: 0; font-family: 'Inter', sans-serif; font-weight: 600; }
+.status .time { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; letter-spacing: -0.01em; }
+.status .icons { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; }
+.status i { display: block; }
+.status svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.island { position: absolute; border-radius: 999px; background: #000; }
+.island b { position: absolute; top: 50%; transform: translateY(-50%); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2d3a66 0, #0c1124 55%, #05070d 100%); }
+.home { position: absolute; border-radius: 999px; opacity: 0.92; }
+`;
+
 interface Layout {
   /** Design width in CSS pixels; the page is scaled to the exact output size. */
   readonly design: number;
   readonly captionHeight: number;
   readonly brandHeight: number;
   readonly bottomGap: number;
-  readonly bezel: number;
-  readonly radius: number;
   readonly title: number;
   readonly line: number;
   readonly tile: number;
@@ -138,8 +254,6 @@ const PHONE: Layout = {
   captionHeight: 188,
   brandHeight: 56,
   bottomGap: 26,
-  bezel: 8,
-  radius: 46,
   title: 33,
   line: 16.5,
   tile: 54,
@@ -149,8 +263,6 @@ const TABLET: Layout = {
   captionHeight: 290,
   brandHeight: 104,
   bottomGap: 56,
-  bezel: 16,
-  radius: 46,
   title: 66,
   line: 30,
   tile: 112,
@@ -170,14 +282,15 @@ function screenshotHtml(
   const height = output.height / k;
   const top = layout.captionHeight + (brand ? layout.brandHeight : 0);
   const outerH = height - top - layout.bottomGap;
-  const innerH = outerH - layout.bezel * 2;
-  const innerW = (innerH * device.width) / device.height;
-  const outerW = innerW + layout.bezel * 2;
+  const screenH = screenHeightFor(device, outerH);
+  const screenW = (screenH * device.width) / device.height;
+  const outerW = screenW * (1 + 2 * frameShare(device));
   const left = (layout.design - outerW) / 2;
   const t = layout.tile;
   const [a, b, c] = theme.tiles;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 ${BASE_CSS}
+${DEVICE_CSS}
 #stage { width: ${layout.design}px; height: ${height}px; transform: scale(${k}); }
 .bg { background: radial-gradient(circle at 50% ${((top + outerH * 0.4) / height) * 100}%, ${theme.glow}55 0, transparent 46%), linear-gradient(165deg, ${theme.top}, ${theme.bottom}); }
 .caption { position: absolute; top: 0; height: ${top - layout.title * 0.2}px; left: ${layout.design * 0.06}px; right: ${layout.design * 0.06}px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
@@ -185,19 +298,17 @@ ${BASE_CSS}
 .brand img { width: ${layout.title * 1.25}px; height: ${layout.title * 1.25}px; border-radius: 22.5%; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
 h1 { font-weight: 700; font-size: ${layout.title}px; line-height: 1.12; text-wrap: balance; text-shadow: 0 2px 10px rgba(5, 10, 30, 0.25); }
 p { margin-top: ${layout.title * 0.28}px; font-weight: 500; font-size: ${layout.line}px; color: rgba(255, 253, 247, 0.86); }
-.device { position: absolute; left: ${left}px; top: ${top}px; width: ${outerW}px; height: ${outerH}px; padding: ${layout.bezel}px; border-radius: ${layout.radius}px; background: linear-gradient(160deg, #2b3350, #0a0f22 40%); box-shadow: 0 ${layout.tile * 0.5}px ${layout.tile}px rgba(4, 8, 26, 0.55), inset 0 0 0 1.5px rgba(255, 255, 255, 0.16); }
-.device img { display: block; width: 100%; height: 100%; border-radius: ${layout.radius - layout.bezel}px; }
 </style></head><body>
 <div id="stage">
   <div class="bg"></div><div class="pattern"></div>
-  <div class="device"><img src="${url(raw)}"></div>
+  ${deviceHtml(device, raw, screenW, `left:${left}px; top:${top}px`, `0 ${layout.tile * 0.5}px ${layout.tile}px rgba(4, 8, 26, 0.55)`)}
   <div class="deco" style="left:${left - t * 0.72}px; top:${top + outerH * 0.18}px; transform: rotate(-14deg)">${tileSvg(a!, t)}</div>
   <div class="deco" style="left:${left + outerW - t * 0.3}px; top:${top + outerH * 0.52}px; transform: rotate(12deg)">${tileSvg(b!, t * 0.86)}</div>
   <div class="deco" style="left:${left - t * 0.5}px; top:${top + outerH * 0.8}px; transform: rotate(8deg)">${tileSvg(c!, t * 0.7)}</div>
   <div class="deco" style="left:${left + outerW - t * 0.3}px; top:${top - t * 0.3}px">${sparkle(t * 0.46, '#fff6dc')}</div>
   <div class="deco" style="left:${left - t * 0.86}px; top:${top + outerH * 0.62}px">${sparkle(t * 0.26, '#f7c95e')}</div>
   <div class="caption">
-    ${brand ? `<div class="brand"><img src="${url(ICON)}"><span>Mozaik <em>Master</em></span></div>` : ''}
+    ${brand ? `<div class="brand"><img src="${MARK}"><span>Mozaik <em>Master</em></span></div>` : ''}
     <h1>${titleHtml(caption)}</h1>
     <p>${caption.line}</p>
   </div>
@@ -225,14 +336,24 @@ function wideHtml(output: { width: number; height: number }, copy: WideCopy, lan
   const design = 1920;
   const k = output.width / design;
   const height = output.height / k;
-  const phoneH = Math.min(height * 0.8, 880);
-  const phoneW = (phoneH * 402) / 874;
-  const shot = (scene: string): string => url(join(RAW_DIR, 'iphone-6.3', lang, `${scene}.png`));
-  const centre = 1390;
+  const device = CAPTURE_DEVICES.find((d) => d.id === 'iphone-6.3')!;
+  const phoneH = Math.min(height * 0.8, 840);
+  const screenH = screenHeightFor(device, phoneH);
+  const phoneW = (screenH * device.width) / device.height + phoneH - screenH;
+  const shot = (scene: string): string => join(RAW_DIR, device.id, lang, `${scene}.png`);
+  // The fan of phones keeps clear of the right edge on the taller 3:2 pictures.
+  const centre = Math.min(1390, design - phoneW * 1.13 - 90);
   const phone = (scene: string, dx: number, scale: number, angle: number, z: number): string => {
     const h = phoneH * scale;
     const w = phoneW * scale;
-    return `<div class="phone" style="left:${centre + dx - w / 2}px; top:${(height - h) / 2 + Math.abs(angle) * 3}px; width:${w}px; height:${h}px; transform: rotate(${angle}deg); z-index:${z}"><img src="${shot(scene)}"></div>`;
+    const screenW = ((screenH * device.width) / device.height) * scale;
+    return deviceHtml(
+      device,
+      shot(scene),
+      screenW,
+      `left:${centre + dx - w / 2}px; top:${(height - h) / 2 + Math.abs(angle) * 3}px; transform: rotate(${angle}deg); z-index:${z}`,
+      `0 ${phoneH * 0.05}px ${phoneH * 0.1}px rgba(4, 8, 26, 0.6)`,
+    );
   };
   const phones = [
     phone('home', -phoneW * 0.7, 0.86, -8, 1),
@@ -241,19 +362,21 @@ function wideHtml(output: { width: number; height: number }, copy: WideCopy, lan
   ];
   const tile = (kind: TileKind, x: number, y: number, size: number, angle: number): string =>
     `<div class="deco" style="left:${x}px; top:${y * height}px; transform: rotate(${angle}deg)">${tileSvg(kind, size)}</div>`;
+  // Tiles sit just outside the fan of phones, wherever its edges fall at this size.
+  const fanLeft = centre - phoneW * 1.13;
+  const fanRight = centre + phoneW * 1.13;
   const tiles = [
-    tile('saffron', 1700, 0.08, 96, 14),
-    tile('coral', 900, 0.7, 110, -12),
-    tile('turquoise', 1760, 0.66, 84, -8),
-    tile('aubergine', 980, 0.1, 70, 10),
+    tile('saffron', fanRight - 70, 0.07, 96, 14),
+    tile('coral', fanLeft - 112, 0.7, 104, -12),
+    tile('turquoise', fanRight - 30, 0.68, 84, -8),
+    tile('aubergine', fanLeft - 20, 0.1, 70, 10),
   ];
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 ${BASE_CSS}
+${DEVICE_CSS}
 #stage { width: ${design}px; height: ${height}px; transform: scale(${k}); }
 .bg { background: radial-gradient(ellipse at 70% 50%, #ffd27a44 0, transparent 42%), radial-gradient(ellipse at 12% 0%, #4f7ee655 0, transparent 50%), linear-gradient(160deg, #2f5bd0, #16245a 55%, #0d1433); }
 .pattern { opacity: 0.08; }
-.phone { position: absolute; padding: ${phoneH * 0.012}px; border-radius: ${phoneH * 0.06}px; background: linear-gradient(160deg, #2b3350, #0a0f22 40%); box-shadow: 0 ${phoneH * 0.05}px ${phoneH * 0.1}px rgba(4, 8, 26, 0.6), inset 0 0 0 2px rgba(255, 255, 255, 0.16); }
-.phone img { display: block; width: 100%; height: 100%; border-radius: ${phoneH * 0.05}px; }
 .copy { position: absolute; left: 150px; top: 0; bottom: 0; width: 760px; display: flex; flex-direction: column; justify-content: center; }
 .copy img { width: 150px; height: 150px; border-radius: 22.5%; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35); }
 .copy h1 { margin-top: 34px; font-weight: 700; font-size: 104px; line-height: 1; letter-spacing: 0.01em; text-shadow: 0 4px 18px rgba(5, 10, 30, 0.35); }
@@ -266,7 +389,7 @@ ${BASE_CSS}
   <div class="bg"></div><div class="pattern"></div>
   ${tiles.join('')}
   ${phones.join('')}
-  <div class="copy"><img src="${url(ICON)}"><h1>Mozaik <em>Master</em></h1><p>${copy.tagline}</p><div class="facts">${copy.facts.map((f) => `<span>${f}</span>`).join('')}</div></div>
+  <div class="copy"><img src="${MARK}"><h1>Mozaik <em>Master</em></h1><p>${copy.tagline}</p><div class="facts">${copy.facts.map((f) => `<span>${f}</span>`).join('')}</div></div>
 </div></body></html>`;
 }
 
@@ -314,6 +437,14 @@ const only = process.argv[2] ? new RegExp(process.argv[2]) : null;
 const want = (label: string): boolean => !only || only.test(label);
 const browser = await chromium.launch();
 try {
+  for (const device of CAPTURE_DEVICES) {
+    for (const lang of STORE_LANGS) {
+      for (const scene of SCENES) {
+        const raw = join(RAW_DIR, device.id, lang.code, `${scene.id}.png`);
+        if (existsSync(raw)) tones.set(raw, await measureTones(raw, device));
+      }
+    }
+  }
   mkdirSync(join(OUT_DIR, 'icon'), { recursive: true });
   copyFileSync(ICON, join(OUT_DIR, 'icon', 'AppIcon-1024.png'));
   for (const lang of STORE_LANGS) {

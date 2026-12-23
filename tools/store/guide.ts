@@ -195,7 +195,7 @@ ${field('App Review Information > Notes', REVIEW_NOTES)}
 
 <div class="page"></div>
 <h2>Görseller: hangi dosya nereye</h2>
-<p>Dosyalar üç zip içinde: <code>1-iPhone-ekran-goruntuleri</code>, <code>2-iPad-ekran-goruntuleri</code> ve <code>3-ikon-header-arama</code>. Ekran görüntüleri sıralı: 01'den 08'e doğru yükle.</p>
+<p>iPhone 6.3" ekran görüntüleri, header ve arama görselleri ayrıca tek tek de gönderildi; dosya adında görselin türü, dili ve boyutu yazar (örneğin <code>iPhone-TR-01-play.png</code>, <code>Header-EN-3840x1646.jpg</code>). Bütün set üç zip içinde: <code>1-iPhone-ekran-goruntuleri</code>, <code>2-iPad-ekran-goruntuleri</code> ve <code>3-ikon-header-arama</code>. Ekran görüntüleri sıralı: 01'den 08'e doğru yükle.</p>
 ${rows([
   [
     'App icon',
