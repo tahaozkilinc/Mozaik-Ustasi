@@ -20,6 +20,8 @@
     "levels:verify": "tsx tools/verify-levels.ts",
     "levels:solve": "tsx tools/solve-level.ts",
     "icons": "tsx tools/make-icons.ts",
+    "store": "tsx tools/store/capture.ts && tsx tools/store/compose.ts && tsx tools/store/guide.ts",
+    "site": "tsx tools/site/build.ts",
     "e2e": "tsx tools/e2e/verify.ts"
   },
   "dependencies": {

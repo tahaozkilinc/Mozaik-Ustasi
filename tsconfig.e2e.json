@@ -8,6 +8,9 @@
   },
   "include": [
     "tools/e2e",
+    "tools/store",
+    "tools/iconArt.ts",
+    "tools/site/site.ts",
     "tools/levelFiles.ts",
     "src/env.d.ts",
     "src/app/testHooks.ts",

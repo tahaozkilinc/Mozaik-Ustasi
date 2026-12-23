@@ -1,0 +1,27 @@
+name: Support request / Destek talebi
+description: A problem or a question about Mozaik Master. / Mozaik Master ile ilgili bir sorun ya da soru.
+labels: [support]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public. Please do not write your email, phone number or other personal details.
+        Bu sayfa herkese açıktır. Lütfen e-posta, telefon numarası ya da başka kişisel bilgi yazma.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Ne oldu?
+      description: What you did, what you expected and what you saw. / Ne yaptın, ne bekledin, ne gördün?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and system / Cihaz ve sistem
+      placeholder: iPhone 15, iOS 26.2
+  - type: input
+    id: version
+    attributes:
+      label: Game version / Oyun sürümü
+      description: Shown at the bottom of Settings. / Ayarlar'ın en altında yazar.
+      placeholder: 1.0.0

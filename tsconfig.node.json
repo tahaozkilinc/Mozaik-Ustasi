@@ -16,5 +16,5 @@
     "vite.config.ts",
     "capacitor.config.ts"
   ],
-  "exclude": ["tools/e2e"]
+  "exclude": ["tools/e2e", "tools/store"]
 }

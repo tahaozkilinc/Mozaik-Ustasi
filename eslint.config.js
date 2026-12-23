@@ -4,7 +4,9 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'dist-artifact', 'artifacts', 'node_modules', 'ios', 'android'] },
+  {
+    ignores: ['dist', 'dist-artifact', 'dist-site', 'artifacts', 'node_modules', 'ios', 'android'],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
   {

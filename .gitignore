@@ -6,3 +6,4 @@ artifacts
 .DS_Store
 ios
 android
+dist-site
