@@ -1,6 +1,6 @@
 # Mozaik Ustası
 
-Tezgâhtaki taşları sepete topla, aynı renkten üç taş mozaiğin o renkteki hücrelerini boyasın. Sepet (5 yuva) dolarsa seviye biter. 360 seviye: her iki mozaik bir şehrin bir parçasını kurar (ilki temelini atar, ikincisi bitirir); on bir ülkeden on beş şehir, her biri kendi müziğiyle, kendi manzarasıyla ve her şehrin sonunda bir müze eseriyle. Üçlüler puan ve yıldız kazandırır, puanlar loncanın sıralama listesine yazılır. 26. seviyeden itibaren dört özel taş gelir: altın, mühürlü, çatlak ve gizemli. Günlük hediye, yıldız sandığı, usta serisi ve telefonda kurulan hatırlatmalar oyuncuyu her gün geri çağırır. 13 dil. iOS ve Android uygulaması (Capacitor); oyun internetsiz oynanır, yalnızca reklamlar bağlantı ister.
+Tezgâhtaki taşları sepete topla, aynı renkten üç taş mozaiğin o renkteki hücrelerini boyasın. Sepet (5 yuva) dolarsa seviye biter. 432 seviye: her iki mozaik bir şehrin bir parçasını kurar (ilki temelini atar, ikincisi bitirir); on dört ülkeden on sekiz şehir, her biri kendi müziğiyle, kendi manzarasıyla ve her şehrin sonunda bir müze eseriyle. Son üç şehirde mozaikler şehrin simge yapılarının silüetlerini çizer. Ana ekranda bulutlar akar, kuşlar uçar, şehrin kapısından biri çıkıp dolaşır. Üçlüler puan ve yıldız kazandırır, puanlar loncanın sıralama listesine yazılır. 26. seviyeden itibaren dört özel taş gelir: altın, mühürlü, çatlak ve gizemli. Günlük hediye, yıldız sandığı, usta serisi ve telefonda kurulan hatırlatmalar oyuncuyu her gün geri çağırır. 13 dil. iOS ve Android uygulaması (Capacitor); oyun internetsiz oynanır, yalnızca reklamlar bağlantı ister.
 
 ![Ana ekran](docs/screenshots/home-world-city.png) ![Oyun](docs/screenshots/classic-level-3-play.png)
 
@@ -9,7 +9,7 @@ Tezgâhtaki taşları sepete topla, aynı renkten üç taş mozaiğin o renkteki
 ```bash
 npm install
 npm run dev        # geliştirme sunucusu
-npm test           # Vitest: kurallar, çözücü, boosterlar, kayıt, müzik, 360 seviyenin çözülebilirliği, puan, gökyüzü, ödüller
+npm test           # Vitest: kurallar, çözücü, boosterlar, kayıt, müzik, 432 seviyenin çözülebilirliği, puan, gökyüzü, ödüller
 npm run lint       # ESLint + Prettier
 npm run build      # tip kontrolü + üretim derlemesi (dist/, sw.js dahil)
 npm run e2e        # derlemeyi mobil Chromium'da oynatır (önce npm run build)
@@ -64,7 +64,7 @@ Bağlamak için:
 ```
 src/core/       saf oyun mantığı (DOM yok): kurallar, sıralı açılma, çözücü, boosterlar,
                 seviye üretimi, ekonomi, kayıt, günlük mozaik, reklam arası kuralı
-src/levels/     data/level-001..360.json ve yükleyici
+src/levels/     data/level-001..432.json ve yükleyici
 src/scenes/     ekranlar; game/ altında canvas çizimi (GameView) ve oyun akışı (GameScene)
 src/ui/         tema (tüm renkler theme.ts), vektör çizimler, bileşenler, stiller
                 art/world/: şehirlerin manzarası (dağ, su, tarla, gökyüzü) günün saatine göre
@@ -80,7 +80,7 @@ build/          service worker, CSP ve claude.ai derlemesi için Vite eklentiler
 ## Seviye üretimi
 
 ```bash
-npm run levels:generate   # 360 seviyeyi yeniden üretir (çok uzun sürer; numara verilebilir)
+npm run levels:generate   # 432 seviyeyi yeniden üretir (çok uzun sürer; numara verilebilir)
 npm run levels:verify     # her seviyeyi iki modda çözer ve çözümü kurallarla yeniden oynatır
 npm run levels:solve -- 12
 npx tsx tools/playtest.ts 1 48   # iki oyuncu modeliyle seviye başına kazanma oranı
@@ -93,6 +93,8 @@ npx tsx tools/playtest.ts 1 48   # iki oyuncu modeliyle seviye başına kazanma 
 Zorluğun asıl ölçüsü "en düşük sepet tepe değeri": kusursuz oyunun en sıkışık anında sepette kaç yuva dolu. 3 ise dikkatli oyuncu sepette en fazla iki serbest taş tutar ve seviyeyi planlayarak kaybedemez. Bu yüzden 9. seviyeden sonra her normal ve zor seviye için çözücünün 3 ile bitirilemediğini kanıtlaması (yani 4 yuva gerekmesi) aranır; zor seviyeler ayrıca daha uzun ve kazanma bandı daha düşüktür. Kolay seviyeler iki renk eksik, kısa ve sakin kalır.
 
 ## Şehirler ve müzik
+
+![Ravenna: uçan kuşlar ve kapıdan çıkan yürüyüşçü](docs/screenshots/home-ravenna-life.png) ![Granada: Comares kulesinin silüeti](docs/screenshots/silhouette-granada.png)
 
 | Şehir           | Ülke       | Mozaik deseni | Müzik                                                         |
 | --------------- | ---------- | ------------- | ------------------------------------------------------------- |
@@ -111,6 +113,9 @@ Zorluğun asıl ölçüsü "en düşük sepet tepe değeri": kusursuz oyunun en 
 | Kahire          | Mısır      | fayans        | ud, kanun, ney, darbuka (maksum), rık, Bayati makamı          |
 | İsfahan         | İran       | Fars halısı   | setar, santur, ney, tombak, 3/4, Şur dastgahı                 |
 | Cusco           | Peru       | tocapu        | charango, quena, sikus, bombo, çıngırak, Ant pentatoniği      |
+| Ravenna         | İtalya     | altın mozaik  | organum demi, düz ilahi, lir, çan                             |
+| Granada         | İspanya    | kesme çini    | ud, palmas, darbuka, Frig dizisi, Endülüs kadansı             |
+| Yogyakarta      | Endonezya  | batik         | saron, bonang, suling, kendang, gong, slendro dizisi          |
 
 Müzik dosya değil: `src/services/audio/music/` her çubuğu tema verisinden o an besteler ve WebAudio ile sentezler (telliler Karplus-Strong, nefesliler gürültülü nefesle, insan sesi formant süzgeciyle). Yazılı ezgiler her çalışta yeniden seçilip süslenir; bunlar gerçek eserlerin kopyası değil, her geleneğin dizisi, çalgısı ve usulüyle yazılmış kısa ezgiler. Türk makamları 12 eşit aralığa yuvarlanmaz, cent olarak yazılır (Hicaz'ın ikinci derecesi, Uşşak'ın yarım bemolü).
 
@@ -123,8 +128,8 @@ Müzik dosya değil: `src/services/audio/music/` her çubuğu tema verisinden o 
 - Sepet dolunca "devam et" bir ekstra yuva verir (ödüllü reklam ya da jeton); sepet en fazla 7 yuvaya çıkar. Kırılan çatlak ya da alınacak taş kalmaması da aynı düğmeyle onarılır (bkz. Özel taşlar).
 - Usta eli: orderedReveal'da sıradaki rengi, klasikte sepette en çok bulunan rengi tamamlar.
 - Osmanlı şehri "Osmanlı İznik" olarak çizildi.
-- Şehir başına 24 seviye: her şehir 12 parçadan kurulur, her parça iki mozaikle; ilk mozaik parçanın temelini atar (ana ekranda yarısı görünür), ikincisi bitirir. Böylece her kazanç şehirde görünür bir şey değiştirir. Yeni kültürler kendi çini geleneğiyle eşlendi: Fas zellige, Portekiz azulejo, Meksika talavera, Japonya seigaiha, Özbekistan girih, Hollanda Delft mavisi, Hindistan jaali.
-- Son altı şehir (217-360, Semerkant'tan Cusco'ya) oyunun en zor bölümü: kazanma bantları daha dar, araya giren kolay seviye daha az ve yığınlardaki alt taşlar kapalı (yalnızca en üstteki taşın rengi görünür). Kapalı taş kuralı yalnız görüntüyü değiştirir; çözücü ve doğrulama tam bilgiyle çalışır, yani seviyeler yine çözülebilir.
+- Şehir başına 24 seviye: her şehir 12 parçadan kurulur, her parça iki mozaikle; ilk mozaik parçanın temelini atar (ana ekranda yarısı görünür), ikincisi bitirir. Böylece her kazanç şehirde görünür bir şey değiştirir. Yeni kültürler kendi çini geleneğiyle eşlendi: Fas zellige, Portekiz azulejo, Meksika talavera, Japonya seigaiha, Özbekistan girih, Hollanda Delft mavisi, Hindistan jaali, İtalya altın mozaik (tessera), İspanya kesme çini (alicatado), Endonezya batik.
+- Son dokuz şehir (217-432, Semerkant'tan Yogyakarta'ya) oyunun en zor bölümü: kazanma bantları daha dar, araya giren kolay seviye daha az ve yığınlardaki alt taşlar kapalı (yalnızca en üstteki taşın rengi görünür). Kapalı taş kuralı yalnız görüntüyü değiştirir; çözücü ve doğrulama tam bilgiyle çalışır, yani seviyeler yine çözülebilir.
 - Oyun hissi: üçlülerde, kombolarda, boosterlarda, kazanınca ve sepet dolunca yumuşak bir ekran sarsıntısı var (ayarlardan kapanır, "hareketi azalt" açıksa hiç olmaz). 3,2 saniye içinde art arda gelen üçlüler kombo sayar; kombo sesi Hicaz dizisinde bir basamak yükselir. Kombo yalnızca his ve gösterim için, jeton vermez.
 - Taşların her rengine ayrı bir İznik motifi verildi (lale, karanfil, gül, çintemani, saz yaprağı, yıldız); renk körü modundaki şekiller ayrıca duruyor.
 - Ana ekranda şehir kırpılmadan tam görünür; kurulmamış parçalardan yalnızca sıradaki soluk silüet olarak yanıp söner. Şehirler ekranında kilitli şehirler tüm silüetleriyle önizlenir.
@@ -133,7 +138,7 @@ Müzik dosya değil: `src/services/audio/music/` her çubuğu tema verisinden o 
 - Şehir çizimleri düz kâğıt kesiği üslubunda kaldı (resim dosyası yok, hepsi SVG): üstüne taş örgüsü, gölge, su dalgası ve kültüre göre bulut eklendi; kurulmamış parçalar kesik çizgi yerine soluk silüet olarak görünür.
 - Altı rengin aynı tahtaya girdiği seviyelerde lacivert taş kobalta çok yakın kaldı; yerine İznik'in mangan moru kullanıldı.
 - Sahte mağaza fiyatları sabit USD; gerçek fiyatlar mağazadan gelecek.
-- 360 seviye, 15 şehir. Her şehrin son (24.) seviyesi bir müze seviyesi: mozaik, o ülkenin müzelerindeki bir eserden (Truva'nın çift kulplu kadehi, Efes'in arılı sikkesi, bir İznik tabağı, bir firavun maskesi, bir İnka tuniği gibi) 13x13 çizilmiş bir yorumdur; kazanınca eserin adı ve kısa notu çıkar. Bunlar eserlerin kopyası değil, oyunun karo diline çevrilmiş yorumlarıdır.
+- 432 seviye, 18 şehir. Her şehrin son (24.) seviyesi bir müze seviyesi: mozaik, o ülkenin müzelerindeki bir eserden (Truva'nın çift kulplu kadehi, Efes'in arılı sikkesi, bir İznik tabağı, bir firavun maskesi, bir İnka tuniği, Ravenna'nın su içen güvercinleri, Elhamra'nın kanatlı vazosu, bir gamelan gongu gibi) 13x13 çizilmiş bir yorumdur; kazanınca eserin adı ve kısa notu çıkar. Bunlar eserlerin kopyası değil, oyunun karo diline çevrilmiş yorumlarıdır.
 - Puan: her üçlü 100, kombo sürerken her basamak +50 (en çok +250); bitirmek +500, booster kullanmadan bitirmek +500. Yıldız da var: kazanmak 1, üçlü başına 110 puanın üstü 2, 150'nin üstü 3 yıldız. İkisi birden seçildi çünkü puan sıralamayı, yıldız tekrar oynamayı besliyor.
 - Sıralama listesi çevrimdışı: oyuncu 22 hayali lonca ustasıyla yarışır, sayfada bunun yerel bir liste olduğu yazar. Gerçek bir sıralama sunucu ister, prototip ağa çıkmaz.
 - Kombo süresi sepetin solundaki ahşap çerçeveli kum saatinde akar; son saniyelerde kum kızarır, cam parlar ve titrer, süre bitince kum saati ters döner ve kombo sıfırlanır. Kum saatinin köşesindeki yıldız madalyon kombo sayısını gösterir; her basamağın rengi ayrı (×2 turkuaz, ×3 kobalt, ×4 safran ve dönen ışınlar, ×5 ve üstü mercan), "Kombo" yazısı da aynı renkte bir kurdele üstünde çıkar.
@@ -146,8 +151,12 @@ Müzik dosya değil: `src/services/audio/music/` her çubuğu tema verisinden o 
 - Günlük hediye: yedi günlük takvim, gün geçtikçe büyür, yedinci gün usta eli verir. Bir gün atlanırsa birinci güne döner. Hediye yalnız uygulama açıldıktan sonraki ilk ana ekranda kendiliğinden açılır, bir seviyeden dönünce açılmaz.
 - Kaybedince panel mozaiğin yüzde kaçının boyandığını gösterir; %70'in üstünde "Çok az kaldı!" der. Seri varsa vazgeçmenin onu sıfırlayacağı yazar.
 - Dünya pazarı için: dört özel taş şehir şehir tanıtıldı (her biri kendi seviyesinde tek başına, tanıtım seviyesi kendi kademesinden kolay tutuldu), boosterlar teker teker açılıyor, kaybetme sebebi panelde söyleniyor ve devam etmek o sebebi onarıyor; dil sayısı 8'den 13'e çıktı (Asya ve İtalya/Endonezya pazarları). Uzaktan bildirim, gerçek sıralama sunucusu ve uygulama içi satın alma sunucu ya da mağaza hesabı istediği için bu turda yapılmadı.
-- 360 seviye ve 13 dil tek pakette (yaklaşık 1,1 MB JavaScript, sıkıştırılmış 208 KB). İşlemci 6 kat yavaşlatılınca (düşük segment telefon benzeri) oyna düğmesi yaklaşık 1,1 saniyede görünüyor; bu yüzden veriyi parça parça yükleme yapılmadı. Vite büyük JSON dosyalarını zaten `JSON.parse` metni olarak paketliyor.
+- 432 seviye ve 13 dil tek pakette (yaklaşık 1,3 MB JavaScript, sıkıştırılmış 238 KB). İşlemci 6 kat yavaşlatılınca (düşük segment telefon benzeri) oyna düğmesi yaklaşık 1,1 saniyede görünüyor; bu yüzden veriyi parça parça yükleme yapılmadı. Vite büyük JSON dosyalarını zaten `JSON.parse` metni olarak paketliyor.
 - Ana ekranda dar telefonlarda (420 px altı) üstteki "Mozaik Ustası" yazısı gizlenir; şehrin adı ve parça izi kırpılmadan kalır.
+- Silüetler: Ravenna, Granada ve Yogyakarta'da (361-432) her parçanın ikinci mozaiği şehrin bir simge yapısının silüeti (çan kulesi, San Vitale, Comares kulesi, nal kemer, Borobudur stupası, Prambanan kulesi, yanardağ gibi; şehir başına dört yapı, 33 seviye). Gökyüzü seviyeden seviyeye şafak, gündüz, gün batımı ve gece arasında döner, parçaların yarısında çizim aynalanır. Seviye daha az renk isterse önce parıltı göğe, sonra ayrıntı silüete katılır; silüet her durumda okunur. Bunlar 13x13 özgün piksel çizimler, fotoğraf ya da kopya değil. Günlük mozaik silüet çizmez.
+- Ana ekrandaki hayat: iki küçük kuş sürüsü arada bir gökyüzünü kanat çırparak geçer, şehrin kapısı kurulmuşsa oradan biri çıkıp kısa bir yürüyüş yapar (Truva'da kapıdan ata doğru, Bizans'ta iskelede, Delft ve İsfahan'da köprüde). Bulutlar gibi bunlar da yalnızca transform ve opacity ile oynayan küçük HTML katmanlar; arkadaki dünya ve şehir çizimi onlar için yeniden boyanmaz. İşlemci 6 kat yavaşlatılınca ana ekran 60 fps'te kalıyor, uzun kare yok. Gece kuşlar uçmaz, "hareketi azalt" açıksa ikisi de görünmez.
+- "Truvada ad çok saçma yerde" isteği "at" (tahta at) olarak okundu: at surun üstündeydi, şimdi kapıya bakarak ovada duruyor. Bütün şehir sahneleri tek tek incelendi; havada duran ya da suyun içinde kalan ayrıntılar (Efes'in servi ve çeşmesi, Konya'nın uçan evi, Kahire'nin devesi, İsfahan'ın çay tezgâhı, Jaipur'un roket gibi duran kulesi, Kyoto'nun beyaz top gibi çiçekleri) düzeltildi.
+- Ayarlar'daki kaydırıcılar "Ses seviyesi" ve "Müzik seviyesi" adını aldı; çevrimdışı oyun satırı Ayarlar'dan kaldırıldı (oyun yine internetsiz oynanır).
 
 ## Özel taşlar
 
@@ -179,6 +188,6 @@ Yalnızca telefon uygulamasında ve yalnızca oyuncu "evet" derse: beşinci sevi
 - es, pt, de, fr, it, ru, ar, ja, ko, zh, id çevirileri ana dili konuşan biri tarafından gözden geçirilmeli. Çince yalnız Basitleştirilmiş (zh); Tayvan ve Hong Kong cihazları da onu görür. Japonca, Korece ve Çince için yazı tipi cihazın kendi yazı tipine düşer (El Messiri bu alfabeleri içermez).
 - Hatırlatmalar emülatörde denenmedi; gerçek bir telefonda izin penceresi, saat ve bildirim ikonu kontrol edilmeli. Uzaktan bildirim (push) yok, sunucu gerektirir.
 - Özel taşların sayıları (altın jetonu, mühür ve çatlak sıklığı, onarımın 6 dokunuşu, booster açılış seviyeleri) tahmin; oyuncu verisiyle ayarlanmalı.
-- Mühür, oynanabilecek yığınları azalttığı için dikkatli oyuncu modeline işi kolaylaştırıyor: 75-190 arasındaki birkaç zor seviye (ör. 95, 153, 167) hedef bandın üstünde, 0,6-0,75 kazanma oranında kaldı; üretici bunlar için daha uzun aradı ama banda daha yakın bir tahta bulamadı. Yine de her bölümde zor seviyeler normallerden açıkça zor (testler bunu denetliyor). 49-216 arası ortalamalar: kolay 0,97, normal 0,73, zor 0,51; 217-360: 0,93, 0,59, 0,36.
+- Mühür, oynanabilecek yığınları azalttığı için dikkatli oyuncu modeline işi kolaylaştırıyor: 75-190 arasındaki birkaç zor seviye (ör. 95, 153, 167) hedef bandın üstünde, 0,6-0,75 kazanma oranında kaldı; üretici bunlar için daha uzun aradı ama banda daha yakın bir tahta bulamadı. Yine de her bölümde zor seviyeler normallerden açıkça zor (testler bunu denetliyor). 49-216 arası ortalamalar: kolay 0,97, normal 0,73, zor 0,51; 217-360: 0,93, 0,59, 0,36; 361-432: 0,90, 0,53, 0,37. Son bölümlerde birkaç normal seviye (ör. 338, 352, 362, 363) normal bandın altında, zora yakın kaldı.
 - Uygulamalar emülatörde ve simülatörde başlatılıyor ama gerçek bir telefonda denenmedi. iOS mağaza derlemesi otomatik değil (Apple sertifikası gerekir). Kök (root) / jailbreak tespiti ve Play Integrity / App Attest yok: bunlar bir sunucu ister ve yalnızca cihazdaki oyunu koruyacaktı.
 - Müzik kulakla dinlenerek ayarlanmadı. Her çalgının akordu ölçüldü (±3 cent), temaların ses düzeyi, sessiz anları ve taşmaları tarayıcıda çevrimdışı render edilerek ölçüldü; gerçek bir telefonda hoparlörden dinleyip çalgı tınılarını ve karışımı ince ayarlamak gerekiyor.
