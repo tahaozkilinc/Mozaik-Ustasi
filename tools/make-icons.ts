@@ -18,11 +18,12 @@ writeFileSync(new URL('icon.svg', ICON_DIR), `${svg}\n`);
 const square = iconSvg('full');
 /**
  * The artwork alone, on transparency: the adaptive icon's foreground. The wider viewBox
- * keeps the mosaic inside the part of the layer every Android launcher shows.
+ * keeps the board and the name inside the circle every Android launcher shows, whatever
+ * shape it cuts the icon to.
  */
 const tileOnly = iconSvg('foreground').replace(
   'viewBox="0 0 1024 1024"',
-  'viewBox="-224 -219 1500 1500"',
+  'viewBox="-438 -450 1900 1900"',
 );
 const backgroundLayer = iconSvg('background');
 

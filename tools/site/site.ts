@@ -335,6 +335,8 @@ footer a { color: var(--muted); }
 `;
 
 const ICON = iconSvg('full', { rounded: true });
+/** The icon without its name, for the header, which prints the name beside it. */
+const MARK = iconSvg('full', { rounded: true, label: false });
 
 function shell(
   lang: SiteLang,
@@ -368,7 +370,7 @@ function shell(
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <a class="brand" href="${link('home')}">${ICON}<span>Mozaik Master</span></a>
+  <a class="brand" href="${link('home')}">${MARK}<span>Mozaik Master</span></a>
   <nav>${navItems}<a href="${link(page, other)}" hreflang="${other}" lang="${other}">${w.other}</a></nav>
 </div></header>
 ${body}
