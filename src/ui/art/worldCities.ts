@@ -1,4 +1,4 @@
-import { PALETTE as P, TILE_HEX } from '../theme';
+import { mix, PALETTE as P, TILE_HEX } from '../theme';
 import { archWindow, birds, circle, crenels, GROUND, H, path, rect, W, WATER } from './cityParts';
 
 /**
@@ -354,8 +354,15 @@ export const WORLD_PIECES: Record<WorldCity, readonly string[]> = {
   ],
   kyoto: [
     rect(0, 150, W, 8, P.sandDark, 'opacity="0.6"') +
-      [226, 250, 274]
-        .map((x) => path(`M${x} 176 q8 -4 16 0 q-8 4 -16 0 Z`, P.creamDeep, stroke(0.6)))
+      // Stepping stones across the moss to the pagoda.
+      [222, 240, 258, 276]
+        .map((x, i) =>
+          path(
+            `M${x} ${178 - i * 2} a7 2.6 0 1 0 14 0 a7 2.6 0 1 0 -14 0 Z`,
+            mix(P.creamDeep, P.sandDark, 0.25),
+            stroke(0.5),
+          ),
+        )
         .join(''),
     rect(48, 108, 92, 42, P.creamLight, stroke(1.2)) +
       Array.from({ length: 8 }, (_, i) => rect(52 + i * 11, 112, 2, 38, P.coral)).join('') +
@@ -390,17 +397,11 @@ export const WORLD_PIECES: Record<WorldCity, readonly string[]> = {
         [24, 116, 8],
       ]
         .map(([x, y, r]) =>
-          circle(
-            x ?? 0,
-            y ?? 0,
-            r ?? 0,
-            P.white,
-            `stroke="${P.coral}" stroke-width="0.6" opacity="0.95"`,
-          ),
+          circle(x ?? 0, y ?? 0, r ?? 0, mix(P.coral, P.white, 0.72), 'opacity="0.96"'),
         )
         .join('') +
-      Array.from({ length: 9 }, (_, i) =>
-        circle(2 + ((i * 7) % 26), 100 + ((i * 5) % 20), 1.4, P.coral),
+      Array.from({ length: 12 }, (_, i) =>
+        circle(6 + ((i * 7) % 34), 98 + ((i * 5) % 22), 1.3, mix(P.coral, P.white, 0.35)),
       ).join(''),
     Array.from({ length: 6 }, (_, i) => {
       const x = 290 + i * 5;

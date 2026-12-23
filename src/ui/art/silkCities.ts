@@ -396,10 +396,31 @@ export const SILK_PIECES: Record<SilkCity, readonly string[]> = {
       chhatri(135.5, 92, 6) +
       chhatri(184.5, 92, 6),
     // A temple spire between gate and palace.
-    path('M98 158 V120 Q98 96 107 84 Q116 96 116 120 V158 Z', P.creamLight, stroke(1)) +
-      [124, 110, 98].map((y) => rect(99, y, 16, 2, P.coral)).join('') +
-      circle(107, 82, 2.6, P.saffron) +
-      path('M107 79 L113 75 L107 73 Z', P.coral),
+    rect(94, 150, 26, 8, mix(P.coral, P.sandDark, 0.35), stroke(0.8)) +
+      path(
+        'M98 150 V124 Q98 100 107 88 Q116 100 116 124 V150 Z',
+        mix(P.coral, P.creamLight, 0.5),
+        stroke(1),
+      ) +
+      [140, 130, 120, 110, 100]
+        .map((y) =>
+          path(
+            `M${99 + (140 - y) * 0.06} ${y} H${115 - (140 - y) * 0.06}`,
+            'none',
+            `stroke="${mix(P.coral, P.sandDark, 0.3)}" stroke-width="1" opacity="0.7"`,
+          ),
+        )
+        .join('') +
+      path(
+        'M98 140 Q93 132 98 124 Z M116 140 Q121 132 116 124 Z',
+        mix(P.coral, P.creamLight, 0.38),
+        stroke(0.6),
+      ) +
+      path('M107 143 V136 A3 3 0 0 1 113 136 V143 Z', P.navy, 'opacity="0.8"') +
+      path('M102 88 Q107 84 112 88 Z', mix(P.coral, P.sandDark, 0.3)) +
+      circle(107, 83, 2.2, P.saffron) +
+      rect(106.6, 72, 0.8, 9, P.sandDark) +
+      path('M107.4 72 L114 74.5 L107.4 77 Z', P.saffron),
     palm(18, 158, 50) + palm(300, 158, 46),
     // The bazaar, under striped awnings.
     [20, 52]

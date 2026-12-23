@@ -282,11 +282,10 @@ export const RIVER_FRONT: Readonly<Partial<Record<RiverCity, string>>> = {
     mix(P.turquoise, P.cobalt, 0.35),
     WATER,
   ),
-  isfahan: path(
-    `M0 176 Q80 172 160 175 T320 173 V${H} H0 Z`,
-    mix(P.turquoise, P.cobalt, 0.25),
-    WATER,
-  ),
+  isfahan:
+    path(`M0 176 Q80 172 160 175 T320 173 V${H} H0 Z`, mix(P.turquoise, P.cobalt, 0.25), WATER) +
+    // The near bank, where the tea seller and the carpet frame stand.
+    path(`M0 186 Q80 183 160 185 T320 184 V${H} H0 Z`, mix(P.sand, P.creamDeep, 0.4)),
 };
 
 export const RIVER_BACKDROPS: Record<RiverCity, string> = {
@@ -429,7 +428,7 @@ export const RIVER_PIECES: Record<RiverCity, readonly string[]> = {
         )
         .join(''),
     // A camel and its saddle blanket.
-    camel(178, 178),
+    camel(178, 175),
     // A felucca on the Nile.
     felucca(60, 182) + felucca(270, 184),
     // Ibises crossing the sky.

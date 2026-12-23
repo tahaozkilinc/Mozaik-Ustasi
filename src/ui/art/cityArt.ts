@@ -1,5 +1,5 @@
 import { CITY_IDS, type CityId } from '../../core/meta';
-import { PALETTE as P } from '../theme';
+import { mix, PALETTE as P } from '../theme';
 import {
   W,
   H,
@@ -55,7 +55,9 @@ const PIECES: Record<CityId, readonly string[]> = {
     house(92, 96, 18, 16, P.saffron) +
       house(210, 98, 18, 14, P.coral) +
       house(84, 112, 14, 10, P.coral),
-    path('M236 136 H286 V140 H236 Z', P.sandDark) +
+    // The wooden horse, left on the plain outside the walls and facing the gate.
+    `<g transform="translate(508 36) scale(-1 1)">` +
+      path('M236 136 H286 V140 H236 Z', P.sandDark) +
       circle(244, 146, 5, P.navy) +
       circle(278, 146, 5, P.navy) +
       path(
@@ -64,7 +66,8 @@ const PIECES: Record<CityId, readonly string[]> = {
         `stroke="${P.sandDark}" stroke-width="1"`,
       ) +
       rect(248, 118, 4, 18, P.sandDark) +
-      rect(270, 118, 4, 18, P.sandDark),
+      rect(270, 118, 4, 18, P.sandDark) +
+      `</g>`,
     flag(60, 92, P.coral) +
       flag(250, 92, P.turquoise) +
       tree(30, 140, 8) +
@@ -83,10 +86,11 @@ const PIECES: Record<CityId, readonly string[]> = {
           ),
         )
         .join(''),
-    rect(2, 110, 16, 10, P.creamLight, `stroke="${P.sandDark}" stroke-width="1"`) +
-      rect(0, 108, 20, 3, P.creamDeep) +
-      path('M10 107 Q4 100 9 92 Q10 98 13 96 Q16 102 10 107 Z', P.coral) +
-      path('M10 106 Q7 102 10 98 Q12 102 10 106 Z', P.saffron),
+    // A signal fire on its stone stand before the walls.
+    rect(8, 136, 6, 22, P.sand, `stroke="${P.sandDark}" stroke-width="1"`) +
+      rect(4, 132, 14, 4, P.creamDeep, `stroke="${P.sandDark}" stroke-width="0.8"`) +
+      path('M11 131 Q5 124 10 116 Q11 122 14 120 Q17 126 11 131 Z', P.coral) +
+      path('M11 130 Q8 126 11 122 Q13 126 11 130 Z', P.saffron),
     birds([
       [70, 42],
       [84, 36],
@@ -119,8 +123,8 @@ const PIECES: Record<CityId, readonly string[]> = {
       P.creamLight,
       `stroke="${P.sandDark}" stroke-width="1"`,
     ),
-    rect(226, 140, 24, 12, P.creamLight, `stroke="${P.sandDark}" stroke-width="1"`) +
-      path('M228 140 Q238 128 248 140', P.turquoise),
+    rect(228, 146, 24, 12, P.creamLight, `stroke="${P.sandDark}" stroke-width="1"`) +
+      path('M230 146 Q240 134 250 146', P.turquoise),
     rect(118, 120, 10, 26, P.creamDeep) +
       path(
         'M123 98 Q130 104 126 120 H120 Q116 104 123 98 Z',
@@ -128,7 +132,7 @@ const PIECES: Record<CityId, readonly string[]> = {
         `stroke="${P.sandDark}" stroke-width="1"`,
       ) +
       path('M126 104 L138 98 L130 108 Z', P.saffron),
-    cypress(14, 150, 40) + cypress(228, 70, 30) + cypress(306, 152, 36),
+    cypress(14, 150, 40) + cypress(222, 158, 30) + cypress(306, 152, 36),
     rect(22, 172, 38, 8, P.creamLight, `stroke="${P.sandDark}" stroke-width="1"`) +
       rect(38, 160, 6, 12, P.creamDeep) +
       path(
@@ -223,10 +227,21 @@ const PIECES: Record<CityId, readonly string[]> = {
     rect(36, 100, 70, 22, P.creamLight, `stroke="${P.sandDark}" stroke-width="1"`) +
       dome(70, 100, 12, P.turquoise, false) +
       [44, 56, 82, 94].map((x) => archWindow(x, 106, 6, 12)).join(''),
-    path('M44 70 L60 60 L76 70 Z', P.cobalt) +
-      rect(48, 70, 24, 16, P.creamLight, `stroke="${P.sandDark}" stroke-width="1"`) +
-      archWindow(57, 74, 6, 12),
-    tree(20, 108, 9) + tree(104, 140, 7) + tree(300, 96, 8) + cypress(190, 136, 26),
+    // A whirling dervish, arms raised and white skirt flaring.
+    path(
+      'M192 186 L186 184 Q188 176 191 168 H197 Q200 176 202 184 Z',
+      P.white,
+      `stroke="${P.sandDark}" stroke-width="0.8"`,
+    ) +
+      rect(191.5, 161, 5, 8, P.white, `stroke="${P.sandDark}" stroke-width="0.6"`) +
+      path(
+        'M192 163 L184 156 M196 163 L203 155',
+        'none',
+        `stroke="${P.white}" stroke-width="1.8" stroke-linecap="round"`,
+      ) +
+      circle(194, 158, 2.2, P.creamDeep) +
+      rect(192.6, 149, 2.8, 7, mix(P.sandDark, P.coral, 0.25)),
+    cypress(112, 122, 22) + tree(104, 140, 7) + tree(276, 112, 7) + cypress(190, 136, 26),
     [40, 72]
       .map((x) =>
         path(
