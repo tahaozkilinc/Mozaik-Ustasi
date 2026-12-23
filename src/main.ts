@@ -4,6 +4,7 @@ import '@fontsource/el-messiri/600.css';
 import '@fontsource/el-messiri/700.css';
 import './ui/styles.css';
 import { App } from './app/App';
+import { installStage } from './ui/stage';
 import { registerServiceWorker } from './services/offline/registerServiceWorker';
 import { browserStorage } from './services/storage/keyValue';
 import { StorageSaveStore } from './services/storage/storageSaveStore';
@@ -25,6 +26,7 @@ async function loadCanvasFonts(): Promise<void> {
 async function main(): Promise<void> {
   const root = document.getElementById('app');
   if (!root) throw new Error('#app missing');
+  installStage(root);
   applyTheme(document.documentElement);
   applyOrnaments(document.documentElement);
   registerServiceWorker();

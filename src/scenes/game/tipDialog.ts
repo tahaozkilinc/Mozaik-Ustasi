@@ -6,6 +6,7 @@ import { TileArt } from '../../ui/art/tileArt';
 import { button } from '../../ui/components';
 import { h } from '../../ui/dom';
 import { icon } from '../../ui/icons';
+import { renderScale } from '../../ui/stage';
 import {
   countdownSpot,
   drawCountdown,
@@ -20,9 +21,9 @@ const PICTURE = 132;
 /** The special tile drawn large, as it will look on the board. */
 function markPicture(mark: TileMark, colorblind: boolean): HTMLCanvasElement {
   const canvas = h('canvas', { className: 'tip-picture', attrs: { 'aria-hidden': 'true' } });
-  const dpr = Math.min(window.devicePixelRatio || 1, 3);
-  canvas.width = PICTURE * dpr;
-  canvas.height = PICTURE * dpr;
+  const dpr = renderScale();
+  canvas.width = Math.round(PICTURE * dpr);
+  canvas.height = Math.round(PICTURE * dpr);
   canvas.style.width = `${PICTURE}px`;
   canvas.style.height = `${PICTURE}px`;
   const ctx = canvas.getContext('2d');

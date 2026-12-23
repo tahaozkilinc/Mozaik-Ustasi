@@ -57,9 +57,10 @@ export function mountWorld(
     globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
   const paint = (): void => {
     frame = 0;
-    const rect = host.getBoundingClientRect();
-    const w = Math.round(rect.width);
-    const h = Math.round(rect.height);
+    // The host's own size: inside a scaled column (stage.ts) the scene is drawn in the
+    // column's pixels, the same picture a phone shows.
+    const w = host.clientWidth;
+    const h = host.clientHeight;
     if (w < 2 || h < 2) return;
     const sky = currentSky(settings());
     const step = sky.at ? Math.floor(sky.at.getTime() / SKY_STEP_MS) : sky.phase;

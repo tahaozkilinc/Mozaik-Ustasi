@@ -1,5 +1,19 @@
 import { h } from './dom';
 
+/**
+ * Steps a dialog takes, in order, when its content is taller than the screen: a short phone,
+ * a long language or an extra note (a museum piece) should not push its buttons out of sight.
+ */
+const FIT_STEPS = ['compact', 'tight'] as const;
+
+function fitToScreen(panel: HTMLElement): void {
+  panel.classList.remove(...FIT_STEPS);
+  for (const step of FIT_STEPS) {
+    if (panel.scrollHeight <= panel.clientHeight + 1) return;
+    panel.classList.add(step);
+  }
+}
+
 export interface DialogHandle<T> {
   readonly close: (result: T) => void;
 }
@@ -28,9 +42,11 @@ export class DialogHost {
         className: 'scrim',
         attrs: { role: 'dialog', 'aria-modal': 'true' },
       });
+      const refit = (): void => fitToScreen(panel);
       const finish = (result: T): void => {
         if (settled) return;
         settled = true;
+        window.removeEventListener('resize', refit);
         scrim.classList.add('closing');
         window.setTimeout(() => scrim.remove(), 160);
         if (this.current?.scrim === scrim) this.current = null;
@@ -49,6 +65,8 @@ export class DialogHost {
         });
       }
       this.root.append(scrim);
+      fitToScreen(panel);
+      window.addEventListener('resize', refit);
       this.current = {
         scrim,
         dismiss: () => {

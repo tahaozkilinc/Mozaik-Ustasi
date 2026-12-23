@@ -58,6 +58,7 @@ import { GameView, type ViewCue } from './GameView';
 import { HintBanner } from './hints';
 import { showFailPanel, showPausePanel, showWinPanel } from './panels';
 import { showTipDialog } from './tipDialog';
+import { renderScale, STAGE_EVENT, stageScale } from '../../ui/stage';
 
 export type GameTarget =
   { readonly kind: 'level'; readonly number: number } | { readonly kind: 'daily' };
@@ -264,17 +265,18 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
     },
     goldLabel: (count) => `+${count * GOLD_TILE_COINS}`,
   });
-  const resizeObserver = new ResizeObserver(() => {
-    const rect = host.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) return;
-    view.resize(
-      rect.width,
-      rect.height,
-      Math.min(window.devicePixelRatio || 1, MAX_DEVICE_PIXEL_RATIO),
-    );
+  // The board is drawn in the column's own pixels; on a scaled column (tablets) the canvas
+  // gets more pixels per CSS pixel so it stays sharp.
+  const fitCanvas = (): void => {
+    const width = host.clientWidth;
+    const height = host.clientHeight;
+    if (width === 0 || height === 0) return;
+    view.resize(width, height, renderScale(MAX_DEVICE_PIXEL_RATIO));
     hint.anchor(view.hintBottom());
-  });
+  };
+  const resizeObserver = new ResizeObserver(fitCanvas);
   resizeObserver.observe(host);
+  window.addEventListener(STAGE_EVENT, fitCanvas);
 
   // ---- onboarding ------------------------------------------------------------------
   const guide =
@@ -380,7 +382,8 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
   let press: { pointer: number; stack: number } | null = null;
   const stackUnder = (event: PointerEvent): number => {
     const rect = canvas.getBoundingClientRect();
-    return view.hitStack(event.clientX - rect.left, event.clientY - rect.top);
+    const scale = stageScale();
+    return view.hitStack((event.clientX - rect.left) / scale, (event.clientY - rect.top) / scale);
   };
   const canPlay = (): boolean => !finished && !ctx.dialogs.isOpen && state.status === 'playing';
   const release = (): void => {
@@ -637,7 +640,8 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
       const point = view.tapPoint(stack);
       if (!point) return null;
       const rect = canvas.getBoundingClientRect();
-      return { x: rect.left + point.x, y: rect.top + point.y };
+      const scale = stageScale();
+      return { x: rect.left + point.x * scale, y: rect.top + point.y * scale };
     },
     settled: () => view.settled && !ctx.dialogs.isOpen,
   });
@@ -647,6 +651,7 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
     destroy: () => {
       finished = true;
       resizeObserver.disconnect();
+      window.removeEventListener(STAGE_EVENT, fitCanvas);
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('pointermove', onPointerMove);
       canvas.removeEventListener('pointerup', onPointerUp);
