@@ -17,6 +17,7 @@
     "src/app/testHooks.ts",
     "src/app/routes.ts",
     "src/core",
+    "src/ui/intro/logoMosaic.ts",
     "src/i18n",
     "src/levels/data/*.json",
     "src/services/analytics/AnalyticsService.ts",

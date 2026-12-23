@@ -10,6 +10,7 @@ import { browserStorage } from './services/storage/keyValue';
 import { StorageSaveStore } from './services/storage/storageSaveStore';
 import { applyOrnaments } from './ui/ornament';
 import { applyTheme } from './ui/theme';
+import { playIntro } from './ui/intro/intro';
 
 const FONT_WAIT_MS = 1500;
 const CANVAS_FONT_WEIGHTS = ['600', '700'];
@@ -23,9 +24,31 @@ async function loadCanvasFonts(): Promise<void> {
   await Promise.race([Promise.all(loads).then(() => undefined), timeout]);
 }
 
+/**
+ * The intro plays at every start, except for the browser checks and store captures, which
+ * set the test flag and expect the home screen at once; `?intro=1` brings it back for them.
+ */
+function wantsIntro(): boolean {
+  const asked = new URLSearchParams(location.search).get('intro');
+  if (asked !== null) return asked === '1';
+  if (__NATIVE__) return true;
+  try {
+    return localStorage.getItem('mozaik.testHooks') !== '1';
+  } catch {
+    return true;
+  }
+}
+
 async function main(): Promise<void> {
   const root = document.getElementById('app');
   if (!root) throw new Error('#app missing');
+  // The intro goes up first, over the launch screen's cream, and plays while the fonts load
+  // and the home screen is drawn underneath.
+  if (wantsIntro()) {
+    void playIntro(document.body, {
+      reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    });
+  }
   installStage(root);
   applyTheme(document.documentElement);
   applyOrnaments(document.documentElement);

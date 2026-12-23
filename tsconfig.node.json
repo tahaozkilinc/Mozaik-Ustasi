@@ -9,6 +9,7 @@
   },
   "include": [
     "src/core",
+    "src/ui/intro/logoMosaic.ts",
     "src/levels/data/*.json",
     "tools",
     "src/i18n",

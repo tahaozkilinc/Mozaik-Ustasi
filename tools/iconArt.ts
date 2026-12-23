@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import opentype from 'opentype.js';
+import { GLAZE, LETTER, TULIP } from '../src/ui/intro/logoMosaic';
 
 /*
  * The app icon, drawn as SVG in the game's own visual language: one small mosaic, an Iznik
@@ -23,26 +24,6 @@ const C = {
 } as const;
 
 const SIZE = 1024;
-
-/**
- * The mosaic: an Iznik tulip with a saffron vein, its stem and two leaves. One letter per
- * tile: c coral, s saffron, g green, '.' the cream ground.
- */
-const TULIP = ['.c.c.c.', '.ccscc.', '.ccscc.', '..ccc..', '.g.g.g.', '..ggg..', '...g...'];
-const LETTER: Readonly<Record<string, string>> = {
-  c: 'coral',
-  s: 'saffron',
-  g: 'green',
-  '.': 'ground',
-};
-
-/** Face (light, base) and side colour of each tile, as the game shades them. */
-const GLAZE: Record<string, { light: string; base: string; side: string }> = {
-  coral: { light: '#f47c60', base: '#c63d28', side: '#7a2214' },
-  saffron: { light: '#f8cd6c', base: '#e2a038', side: '#93600f' },
-  green: { light: '#63b979', base: '#3f8a55', side: '#224f31' },
-  ground: { light: '#fffbf2', base: '#efe2c4', side: '#c4ad80' },
-};
 
 const f1 = (n: number): string => n.toFixed(1);
 
@@ -93,7 +74,7 @@ function panel(x: number, y: number, size: number): string {
   TULIP.forEach((row, r) => {
     [...row].forEach((letter, c) => {
       const name = LETTER[letter]!;
-      const glaze = GLAZE[name]!;
+      const glaze = GLAZE[name];
       const tx = x + border + c * cell + (cell - tile) / 2;
       const ty = y + border + r * cell + (cell - tile) / 2 - lip / 2;
       const shine = name === 'ground' ? 0.3 : 0.5;
