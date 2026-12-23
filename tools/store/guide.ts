@@ -86,7 +86,7 @@ const shotPaths = (): string[] =>
       `${String(index + 1).padStart(2, '0')}-${scene.id}.png`,
     ),
   );
-const HEADER = join(OUT_DIR, 'header', 'tr', 'header-3840x1646.jpg');
+const HEADER = join(OUT_DIR, 'header', 'tr', 'header-3840x1646.png');
 const ICON = 'assets/icon-only.png';
 
 function html(): string {
@@ -131,7 +131,7 @@ code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.6pt; }
 
 <h2>Senin yapacağın tek şey: App Privacy</h2>
 <p>Apple bu bölüm için API sunmuyor, o yüzden elle seçilir: App Store Connect &gt; uygulaman &gt; App Privacy &gt; Get Started &gt; "Do you or your third-party partners collect data from this app?" &gt; <b>No, we do not collect data from this app</b> &gt; Save &gt; Publish.</p>
-<p>Formların geri kalanını GitHub'daki <b>App Store page</b> iş akışı App Store Connect API'siyle doldurur: metinler, URL'ler, ekran görüntüleri, kategori, telif hakkı satırı, içerik hakları, "giriş gerekmez" bilgisi, inceleme notu ve en yeni build. Destek ve gizlilik sayfaları depodaki <code>docs/</code> belgeleridir; GitHub onları sayfa olarak gösterir, açılması gereken bir ayar yoktur:</p>
+<p>Formların geri kalanını GitHub'daki <b>App Store page</b> iş akışı App Store Connect API'siyle doldurur: metinler, URL'ler, ekran görüntüleri, header ve arama görseli, kategori, telif hakkı satırı, içerik hakları, "giriş gerekmez" bilgisi, inceleme notu ve en yeni build. Destek ve gizlilik sayfaları depodaki <code>docs/</code> belgeleridir; GitHub onları sayfa olarak gösterir, açılması gereken bir ayar yoktur:</p>
 <ul>
   <li>Destek: <code>${en.supportUrl}</code></li>
   <li>Gizlilik: <code>${en.privacyUrl}</code></li>
@@ -196,7 +196,7 @@ ${field('App Review Information > Notes', REVIEW_NOTES)}
 
 <div class="page"></div>
 <h2>Görseller: hangi dosya nereye</h2>
-<p>iPhone 6.3" ekran görüntüleri, header ve arama görselleri ayrıca tek tek de gönderildi; dosya adında görselin türü, dili ve boyutu yazar (örneğin <code>iPhone-TR-01-play.png</code>, <code>Header-EN-3840x1646.jpg</code>). Bütün set üç zip içinde: <code>1-iPhone-ekran-goruntuleri</code>, <code>2-iPad-ekran-goruntuleri</code> ve <code>3-ikon-header-arama</code>. Ekran görüntüleri sıralı: 01'den 08'e doğru yükle.</p>
+<p>iPhone 6.3" ekran görüntüleri, header ve arama görselleri ayrıca tek tek de gönderildi; dosya adında görselin türü, dili ve boyutu yazar (örneğin <code>iPhone-TR-01-play.png</code>, <code>Header-EN-3840x1646.png</code>). Bütün set üç zip içinde: <code>1-iPhone-ekran-goruntuleri</code>, <code>2-iPad-ekran-goruntuleri</code> ve <code>3-ikon-header-arama</code>. Ekran görüntüleri sıralı: 01'den 08'e doğru yükle.</p>
 ${rows([
   [
     'App icon',
@@ -211,8 +211,11 @@ ${rows([
     'iPad 13"',
     "screenshots/en/ipad-13/ (2064 x 2752), Türkçe: screenshots/tr/ipad-13/. Uygulama iPad'de de çalıştığı için gerekir.",
   ],
-  ['Header', 'header/en/ ve header/tr/: 5244 x 2950 ve 3840 x 1646'],
-  ['Search results', 'search/en/ ve search/tr/: 5244 x 2950, 3840 x 2560, 1920 x 1280'],
+  ['Header', 'header/en/ ve header/tr/: 3840 x 1646 PNG (iş akışı kendisi yükler)'],
+  [
+    'Search results',
+    'search/en/ ve search/tr/: 3840 x 2560 PNG (iş akışı kendisi yükler); 1920 x 1280 yedek',
+  ],
   ['App Preview (video)', 'İsteğe bağlı; boş bırakılabilir'],
 ])}
 <div class="shots">${shots}</div>

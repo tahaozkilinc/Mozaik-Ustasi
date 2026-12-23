@@ -331,19 +331,49 @@ const WIDE_COPY: Readonly<Record<StoreLang['code'], WideCopy>> = {
   },
 };
 
-/** The wide header and search-result art: the name on the left, real screens on the right. */
-function wideHtml(output: { width: number; height: number }, copy: WideCopy, lang: string): string {
+/** A picture size, with the box (in its own pixels) that no device crops. */
+interface WideSize {
+  readonly width: number;
+  readonly height: number;
+  readonly safe: {
+    readonly x: number;
+    readonly y: number;
+    readonly width: number;
+    readonly height: number;
+  };
+}
+
+/**
+ * The wide header and search-result art. Apple crops these differently on each device and
+ * keeps only the art safe area for sure, so the name, the icon and the words sit inside it,
+ * and the phones and tiles fill the rest as atmosphere that may be cut.
+ */
+function wideHtml(output: WideSize, copy: WideCopy, lang: string): string {
   const design = 1920;
   const k = output.width / design;
   const height = output.height / k;
+  const safe = {
+    x: output.safe.x / k,
+    y: output.safe.y / k,
+    width: output.safe.width / k,
+    height: output.safe.height / k,
+  };
   const device = CAPTURE_DEVICES.find((d) => d.id === 'iphone-6.3')!;
-  const phoneH = Math.min(height * 0.8, 840);
+  const side = safe.x; // the width left and right of the safe box
+  // The fan of two phones (about 1.6 phone widths with the tilt) fits in the side band.
+  const widthToHeight = device.width / device.height;
+  const phoneH = Math.min(height * 0.78, (side * 0.56) / widthToHeight);
   const screenH = screenHeightFor(device, phoneH);
   const phoneW = (screenH * device.width) / device.height + phoneH - screenH;
   const shot = (scene: string): string => join(RAW_DIR, device.id, lang, `${scene}.png`);
-  // The fan of phones keeps clear of the right edge on the taller 3:2 pictures.
-  const centre = Math.min(1390, design - phoneW * 1.13 - 90);
-  const phone = (scene: string, dx: number, scale: number, angle: number, z: number): string => {
+  const phone = (
+    scene: string,
+    cx: number,
+    cy: number,
+    scale: number,
+    angle: number,
+    z: number,
+  ): string => {
     const h = phoneH * scale;
     const w = phoneW * scale;
     const screenW = ((screenH * device.width) / device.height) * scale;
@@ -351,45 +381,49 @@ function wideHtml(output: { width: number; height: number }, copy: WideCopy, lan
       device,
       shot(scene),
       screenW,
-      `left:${centre + dx - w / 2}px; top:${(height - h) / 2 + Math.abs(angle) * 3}px; transform: rotate(${angle}deg); z-index:${z}`,
+      `left:${cx - w / 2}px; top:${cy - h / 2}px; transform: rotate(${angle}deg); z-index:${z}`,
       `0 ${phoneH * 0.05}px ${phoneH * 0.1}px rgba(4, 8, 26, 0.6)`,
     );
   };
+  const midY = safe.y + safe.height / 2;
+  const leftX = side / 2;
+  const rightX = design - side / 2;
   const phones = [
-    phone('home', -phoneW * 0.7, 0.86, -8, 1),
-    phone('night', phoneW * 0.7, 0.86, 8, 1),
-    phone('play', 0, 1, 0, 2),
+    phone('cities', leftX - phoneW * 0.32, midY + phoneH * 0.04, 0.88, -10, 1),
+    phone('home', leftX + phoneW * 0.22, midY, 1, 5, 2),
+    phone('night', rightX + phoneW * 0.32, midY + phoneH * 0.04, 0.88, 10, 1),
+    phone('play', rightX - phoneW * 0.22, midY, 1, -5, 2),
   ];
   const tile = (kind: TileKind, x: number, y: number, size: number, angle: number): string =>
-    `<div class="deco" style="left:${x}px; top:${y * height}px; transform: rotate(${angle}deg)">${tileSvg(kind, size)}</div>`;
-  // Tiles sit just outside the fan of phones, wherever its edges fall at this size.
-  const fanLeft = centre - phoneW * 1.13;
-  const fanRight = centre + phoneW * 1.13;
+    `<div class="deco" style="left:${x - size / 2}px; top:${y - size / 2}px; transform: rotate(${angle}deg)">${tileSvg(kind, size)}</div>`;
+  const u = Math.min(safe.width / 900, safe.height / 340);
   const tiles = [
-    tile('saffron', fanRight - 70, 0.07, 96, 14),
-    tile('coral', fanLeft - 112, 0.7, 104, -12),
-    tile('turquoise', fanRight - 30, 0.68, 84, -8),
-    tile('aubergine', fanLeft - 20, 0.1, 70, 10),
+    tile('saffron', safe.x + 30 * u, safe.y + 10 * u, 70 * u, -12),
+    tile('coral', safe.x + safe.width - 24 * u, safe.y + safe.height - 6 * u, 64 * u, 14),
+    tile('turquoise', safe.x + safe.width - 10 * u, safe.y + 16 * u, 46 * u, 8),
+    tile('aubergine', safe.x + 6 * u, safe.y + safe.height - 20 * u, 44 * u, -8),
   ];
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 ${BASE_CSS}
 ${DEVICE_CSS}
 #stage { width: ${design}px; height: ${height}px; transform: scale(${k}); }
-.bg { background: radial-gradient(ellipse at 70% 50%, #ffd27a44 0, transparent 42%), radial-gradient(ellipse at 12% 0%, #4f7ee655 0, transparent 50%), linear-gradient(160deg, #2f5bd0, #16245a 55%, #0d1433); }
+.bg { background: radial-gradient(ellipse ${safe.width * 0.75}px ${safe.height * 0.9}px at ${design / 2}px ${midY}px, #ffd27a3a 0, transparent 100%), radial-gradient(ellipse at 50% 0%, #4f7ee655 0, transparent 60%), linear-gradient(170deg, #2f5bd0, #16245a 60%, #0d1433); }
 .pattern { opacity: 0.08; }
-.copy { position: absolute; left: 150px; top: 0; bottom: 0; width: 760px; display: flex; flex-direction: column; justify-content: center; }
-.copy img { width: 150px; height: 150px; border-radius: 22.5%; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35); }
-.copy h1 { margin-top: 34px; font-weight: 700; font-size: 104px; line-height: 1; letter-spacing: 0.01em; text-shadow: 0 4px 18px rgba(5, 10, 30, 0.35); }
+.copy { position: absolute; left: ${safe.x}px; top: ${safe.y}px; width: ${safe.width}px; height: ${safe.height}px; display: flex; align-items: center; justify-content: center; gap: ${34 * u}px; z-index: 3; }
+.copy img { width: ${150 * u}px; height: ${150 * u}px; border-radius: 22.5%; box-shadow: 0 ${12 * u}px ${28 * u}px rgba(0, 0, 0, 0.4); flex: none; }
+.words { display: flex; flex-direction: column; align-items: flex-start; }
+.copy h1 { font-weight: 700; font-size: ${92 * u}px; line-height: 1; letter-spacing: 0.01em; white-space: nowrap; text-shadow: 0 4px 18px rgba(5, 10, 30, 0.45); }
 .copy h1 em { color: #f7c95e; }
-.copy p { margin-top: 26px; font-weight: 500; font-size: 36px; line-height: 1.35; color: rgba(255, 253, 247, 0.9); }
-.facts { display: flex; gap: 14px; margin-top: 38px; }
-.facts span { padding: 10px 24px 8px; border-radius: 999px; font-weight: 700; font-size: 26px; color: #111833; background: linear-gradient(180deg, #ffe2a6, #f2b94b); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25); }
+.copy p { margin-top: ${14 * u}px; font-weight: 500; font-size: ${27 * u}px; line-height: 1.3; color: rgba(255, 253, 247, 0.94); white-space: nowrap; text-shadow: 0 2px 10px rgba(5, 10, 30, 0.5); }
+.facts { display: flex; gap: ${12 * u}px; margin-top: ${20 * u}px; }
+.facts span { padding: ${8 * u}px ${20 * u}px ${6 * u}px; border-radius: 999px; font-weight: 700; font-size: ${22 * u}px; color: #111833; background: linear-gradient(180deg, #ffe2a6, #f2b94b); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25); white-space: nowrap; }
+.deco { z-index: 2; }
 </style></head><body>
 <div id="stage">
   <div class="bg"></div><div class="pattern"></div>
-  ${tiles.join('')}
   ${phones.join('')}
-  <div class="copy"><img src="${MARK}"><h1>Mozaik <em>Master</em></h1><p>${copy.tagline}</p><div class="facts">${copy.facts.map((f) => `<span>${f}</span>`).join('')}</div></div>
+  ${tiles.join('')}
+  <div class="copy"><img src="${MARK}"><div class="words"><h1>Mozaik <em>Master</em></h1><p>${copy.tagline}</p><div class="facts">${copy.facts.map((f) => `<span>${f}</span>`).join('')}</div></div></div>
 </div></body></html>`;
 }
 
@@ -423,14 +457,16 @@ const SCREEN_SIZES: Readonly<Record<string, { width: number; height: number }>> 
   'ipad-13': { width: 2064, height: 2752 },
 };
 
-const HEADER_SIZES = [
-  { width: 5244, height: 2950 },
-  { width: 3840, height: 1646 },
+/**
+ * Apple's sizes and art safe areas (App Store Connect Help, Creative assets specifications).
+ * The dedicated sizes are used rather than the 16:9 universal one, whose safe area is small.
+ */
+const HEADER_SIZES: readonly WideSize[] = [
+  { width: 3840, height: 1646, safe: { x: 1097, y: 493, width: 1646, height: 661 } },
 ];
-const SEARCH_SIZES = [
-  { width: 5244, height: 2950 },
-  { width: 3840, height: 2560 },
-  { width: 1920, height: 1280 },
+const SEARCH_SIZES: readonly WideSize[] = [
+  { width: 3840, height: 2560, safe: { x: 836, y: 765, width: 2168, height: 1030 } },
+  { width: 1920, height: 1280, safe: { x: 418, y: 382.5, width: 1084, height: 515 } },
 ];
 
 const only = process.argv[2] ? new RegExp(process.argv[2]) : null;
@@ -478,7 +514,8 @@ try {
             browser,
             wideHtml(size, WIDE_COPY[lang.code], lang.code),
             size,
-            join(OUT_DIR, `${label}.jpg`),
+            // PNG: Apple takes it for every placement, JPEG only for some.
+            join(OUT_DIR, `${label}.png`),
           );
         }
       }

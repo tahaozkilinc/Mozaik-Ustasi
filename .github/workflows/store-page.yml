@@ -21,6 +21,10 @@ on:
         description: 'Replace the screenshots (untick to only fill texts and choose the build)'
         type: boolean
         default: true
+      creative:
+        description: 'Place the product page header and the search results picture'
+        type: boolean
+        default: true
       replace_texts:
         description: 'Write every text that differs from tools/store/listing.ts, not only empty ones'
         type: boolean
@@ -61,6 +65,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           SCREENSHOTS: ${{ inputs.screenshots }}
           REPLACE_TEXTS: ${{ inputs.replace_texts }}
+          CREATIVE: ${{ inputs.creative }}
           COPYRIGHT_HOLDER: ${{ vars.COPYRIGHT_HOLDER }}
           STORE_ART_DIR: store-art
         run: npx tsx tools/store/upload.ts

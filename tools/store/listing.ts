@@ -126,7 +126,7 @@ HERKES İÇİN
 Destek: ${docUrl('support', 'tr')}
 Gizlilik: ${docUrl('privacy', 'tr')}`,
     keywords:
-      'üçlü,çini,iznik,zeka,rahatlatıcı,internetsiz,şehir,tarih,sanat,klasik,match,3lü,oyun,puzzle',
+      'üçlü,çini,iznik,zeka,rahatlatıcı,internetsiz,şehir,tarih,sanat,klasik,eşleştir,3lü,oyun,bulmaca',
     supportUrl: docUrl('support', 'tr'),
     marketingUrl: '',
     privacyUrl: docUrl('privacy', 'tr'),

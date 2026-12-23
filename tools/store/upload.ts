@@ -28,6 +28,29 @@ const DRY_RUN = process.env.DRY_RUN !== 'false';
 const SCREENSHOTS = process.env.SCREENSHOTS !== 'false';
 /** REPLACE_TEXTS=true writes every text that differs from the listing, not only empty ones. */
 const REPLACE = process.env.REPLACE_TEXTS === 'true';
+/** CREATIVE=false leaves the product page header and the search results picture alone. */
+const CREATIVE = process.env.CREATIVE !== 'false';
+
+/**
+ * The header and search results pictures, placed through the App Asset Library. Each is
+ * named after its content, so a run sees whether the one on the page is already this one.
+ */
+const CREATIVE_ASSETS = [
+  {
+    placementType: 'PRODUCT_PAGE_HEADER_ASSET',
+    label: 'header',
+    file: (lang: string) => join('header', lang, 'header-3840x1646.png'),
+    size: [3840, 1646],
+  },
+  {
+    placementType: 'APP_STORE_SEARCH_RESULTS_ASSET',
+    label: 'search results picture',
+    file: (lang: string) => join('search', lang, 'search-3840x2560.png'),
+    size: [3840, 2560],
+  },
+] as const;
+const CREATIVE_GROUP = 'DEFAULT_PROFILE';
+const READY = new Set(['PREPARE_FOR_SUBMISSION', 'COMPLETE', 'APPROVED']);
 
 /** Games, with Puzzle and Casual as its two subcategories; Entertainment second. */
 const CATEGORIES: Readonly<Record<string, string>> = {
@@ -264,6 +287,24 @@ async function shotsFor(lang: string, device: (typeof CAPTURE_DEVICES)[number]):
   return shots;
 }
 
+/** Sends a file's bytes to the upload addresses Apple handed out, part by part. */
+async function sendParts(operations: unknown, bytes: Buffer, name: string): Promise<void> {
+  for (const operation of operations as {
+    method: string;
+    url: string;
+    offset: number;
+    length: number;
+    requestHeaders: { name: string; value: string }[];
+  }[]) {
+    const response = await fetch(operation.url, {
+      method: operation.method,
+      headers: Object.fromEntries(operation.requestHeaders.map((h) => [h.name, h.value])),
+      body: new Uint8Array(bytes.subarray(operation.offset, operation.offset + operation.length)),
+    });
+    if (!response.ok) throw new Error(`Upload of ${name} failed: ${response.status}`);
+  }
+}
+
 async function upload(setId: string, shot: Shot): Promise<string> {
   const bytes = readFileSync(shot.path);
   const created = await write('POST', '/v1/appScreenshots', {
@@ -274,21 +315,7 @@ async function upload(setId: string, shot: Shot): Promise<string> {
     },
   });
   const id = created!.data.id;
-  const operations = created!.data.attributes.uploadOperations as {
-    method: string;
-    url: string;
-    offset: number;
-    length: number;
-    requestHeaders: { name: string; value: string }[];
-  }[];
-  for (const operation of operations) {
-    const response = await fetch(operation.url, {
-      method: operation.method,
-      headers: Object.fromEntries(operation.requestHeaders.map((h) => [h.name, h.value])),
-      body: bytes.subarray(operation.offset, operation.offset + operation.length),
-    });
-    if (!response.ok) throw new Error(`Upload of ${shot.name} failed: ${response.status}`);
-  }
+  await sendParts(created!.data.attributes.uploadOperations, bytes, shot.name);
   await write('PATCH', `/v1/appScreenshots/${id}`, {
     data: {
       type: 'appScreenshots',
@@ -500,6 +527,96 @@ async function fillReviewDetail(versionId: string): Promise<void> {
   }
 }
 
+interface Included extends Resource {
+  readonly relationships?: Record<string, { data?: { id: string; type: string } | null }>;
+}
+
+/** The header and search pictures in this language, replaced when they differ from ours. */
+async function fillCreative(
+  libraryId: string,
+  localId: string | null,
+  lang: string,
+  locale: string,
+): Promise<void> {
+  for (const asset of CREATIVE_ASSETS) {
+    const path = join(ART_DIR, asset.file(lang));
+    if (!existsSync(path)) throw new Error(`Missing ${path}`);
+    const bytes = readFileSync(path);
+    const { width, height } = await sharp(path).metadata();
+    if (width !== asset.size[0] || height !== asset.size[1]) {
+      throw new Error(`${path} is ${width}x${height}, Apple needs ${asset.size.join('x')}`);
+    }
+    const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+    const referenceName = `mozaik-master-${lang}-${asset.label.split(' ')[0]}-${hash}`;
+    const current: { id: string; image: string }[] = [];
+    if (localId) {
+      const found = (await api(
+        'GET',
+        `/v1/appStoreVersionLocalizations/${localId}/placements?filter[placementType]=${asset.placementType}&include=image&limit=20`,
+      )) as { data: Included[]; included?: Resource[] };
+      for (const placement of found.data) {
+        const imageId = placement.relationships?.image?.data?.id;
+        const image = found.included?.find((i) => i.id === imageId);
+        current.push({ id: placement.id, image: text(image?.attributes.referenceName) });
+      }
+    }
+    if (current.length === 1 && current[0]!.image === referenceName) {
+      say(`- ${locale}: ${asset.label} already this one`);
+      continue;
+    }
+    say(
+      `- ${locale}: ${current.length ? `replace the ${asset.label} on the page (${current.map((c) => c.image || 'unnamed').join(', ')})` : `add the ${asset.label}`} with ${asset.file(lang)}`,
+    );
+    if (DRY_RUN || !localId) continue;
+    for (const placement of current) {
+      await write('DELETE', `/v1/appAssetLibraryPlacements/${placement.id}`);
+    }
+    const reserved = await write('POST', '/v1/appAssetLibraryImages', {
+      data: {
+        type: 'appAssetLibraryImages',
+        attributes: {
+          fileName: `${referenceName}.png`,
+          fileSize: bytes.length,
+          category: 'CREATIVE_ASSETS',
+          referenceName,
+        },
+        relationships: { assetLibrary: { data: { type: 'appAssetLibraries', id: libraryId } } },
+      },
+    });
+    const imageId = reserved!.data.id;
+    await sendParts(reserved!.data.attributes.uploadOperations, bytes, referenceName);
+    await write('PATCH', `/v1/appAssetLibraryImages/${imageId}`, {
+      data: { type: 'appAssetLibraryImages', id: imageId, attributes: { uploaded: true } },
+    });
+    let state = '';
+    for (let i = 0; i < 90; i++) {
+      const image = await one(`/v1/appAssetLibraryImages/${imageId}`);
+      state = text(image?.attributes.state);
+      if (READY.has(state)) break;
+      if (state === 'FAILED') {
+        throw new Error(
+          `Apple refused ${asset.file(lang)}: ${JSON.stringify(image?.attributes.stateDetails)}`,
+        );
+      }
+      await new Promise((done) => setTimeout(done, 5000));
+    }
+    if (!READY.has(state)) throw new Error(`${asset.file(lang)} still ${state} after 7 minutes`);
+    await write('POST', '/v1/appAssetLibraryPlacements', {
+      data: {
+        type: 'appAssetLibraryPlacements',
+        attributes: { placementType: asset.placementType, placementGroup: CREATIVE_GROUP },
+        relationships: {
+          image: { data: { type: 'appAssetLibraryImages', id: imageId } },
+          appStoreVersionLocalization: {
+            data: { type: 'appStoreVersionLocalizations', id: localId },
+          },
+        },
+      },
+    });
+    say(`  - placed (${state})`);
+  }
+}
+
 async function attachBuild(appId: string, versionId: string, versionString: string): Promise<void> {
   const builds = await list(
     `/v1/builds?filter[app]=${appId}&filter[preReleaseVersion.version]=${encodeURIComponent(versionString)}&filter[processingState]=VALID&filter[expired]=false&sort=-uploadedDate&limit=5`,
@@ -560,8 +677,13 @@ async function inspect(app: Resource, info: Resource, versionId: string): Promis
       const placements = await list(
         `/v1/appStoreVersionLocalizations/${local.id}/placements?include=image&limit=50`,
       );
+      const counts = new Map<string, number>();
+      for (const x of placements) {
+        const key = `${text(x.attributes.placementType)}/${text(x.attributes.placementGroup)} (${text(x.attributes.state)})`;
+        counts.set(key, (counts.get(key) ?? 0) + 1);
+      }
       say(
-        `  - asset library placements: ${placements.length ? placements.map((x) => `${text(x.attributes.placementType)}/${text(x.attributes.placementGroup)} (${text(x.attributes.state)})`).join(', ') : 'none'}`,
+        `  - asset library placements: ${counts.size ? [...counts].map(([key, n]) => `${n} x ${key}`).join(', ') : 'none'}`,
       );
     } catch (error) {
       say(
@@ -576,7 +698,7 @@ async function inspect(app: Resource, info: Resource, versionId: string): Promis
     const data = Array.isArray(ref.data) ? ref.data[0] : ref.data;
     const dump = JSON.stringify(data?.attributes ?? {});
     // Only the parts about the header and the search results picture.
-    const parts = dump.match(/\{[^{}]*(HEADER|SEARCH)[^{}]*\}/g) ?? [];
+    const parts = [...dump.matchAll(/.{0,160}(HEADER|SEARCH_RESULTS).{0,160}/g)].map((m) => m[0]);
     say(`- asset library reference data, header and search parts (${parts.length}):`);
     for (const part of parts.slice(0, 40)) say(`  - ${part.slice(0, 400)}`);
     say(`- reference data keys: ${Object.keys(data?.attributes ?? {}).join(', ')}`);
@@ -636,6 +758,22 @@ async function main(): Promise<void> {
     );
   }
   if (uploaded.length) await waitForProcessing(uploaded);
+  say('');
+  say('### Header and search results picture');
+  if (!CREATIVE) say('- left as they are (not asked for)');
+  else {
+    const library = await one(`/v1/apps/${app.id}/assetLibrary`);
+    if (!library) throw new Error('The app has no asset library');
+    for (const lang of STORE_LANGS) {
+      const listing = LISTINGS.find((l) => l.locale.startsWith(lang.code))!;
+      await fillCreative(
+        library.id,
+        localIds.get(listing.locale) ?? null,
+        lang.code,
+        listing.locale,
+      );
+    }
+  }
   say('');
   say('### Build');
   await attachBuild(app.id, version.id, versionString);

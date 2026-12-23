@@ -22,6 +22,16 @@ describe('App Store listing', () => {
         for (const word of words) expect(titled.split(/[^\p{L}\d]+/u)).not.toContain(word);
       });
 
+      it('keeps to its own language', () => {
+        if (listing.locale !== 'tr') return;
+        const english = /\b(match|puzzle|tiles?|levels?|game|offline|brain|zen|relaxing)\b/i;
+        for (const field of ['name', 'subtitle', 'promotionalText', 'keywords'] as const) {
+          expect(listing[field], field).not.toMatch(english);
+        }
+        const prose = listing.description.replace(/https?:\/\/\S+/g, '');
+        expect(prose).not.toMatch(english);
+      });
+
       it('points at the support and privacy documents in the repository', () => {
         const docs = markdownDocs();
         const prefix = `${REPO_URL}/blob/main/`;
