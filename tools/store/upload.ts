@@ -18,6 +18,8 @@ const API = 'https://api.appstoreconnect.apple.com';
 const BUNDLE_ID = 'com.mozaikustasi.game';
 const ART_DIR = process.env.STORE_ART_DIR ?? 'artifacts/store/out';
 const DRY_RUN = process.env.DRY_RUN !== 'false';
+/** SCREENSHOTS=false leaves the pictures as they are, to only fill texts and choose the build. */
+const SCREENSHOTS = process.env.SCREENSHOTS !== 'false';
 
 /** App Store Connect's name for each screenshot slot we fill. */
 const DISPLAY_TYPE: Readonly<Record<string, string>> = {
@@ -384,7 +386,8 @@ async function main(): Promise<void> {
   say('');
   say('### Screenshots');
   const uploaded: string[] = [];
-  for (const lang of STORE_LANGS) {
+  if (!SCREENSHOTS) say('- left as they are (screenshots not asked for)');
+  for (const lang of SCREENSHOTS ? STORE_LANGS : []) {
     const listing = LISTINGS.find((l) => l.locale.startsWith(lang.code))!;
     uploaded.push(
       ...(await fillScreenshots(localIds.get(listing.locale) ?? null, lang.code, listing.locale)),

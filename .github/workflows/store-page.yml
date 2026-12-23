@@ -17,6 +17,10 @@ on:
         description: 'Dry run: only look, change nothing'
         type: boolean
         default: true
+      screenshots:
+        description: 'Replace the screenshots (untick to only fill texts and choose the build)'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -51,5 +55,6 @@ jobs:
           ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
           DRY_RUN: ${{ inputs.dry_run }}
+          SCREENSHOTS: ${{ inputs.screenshots }}
           STORE_ART_DIR: store-art
         run: npx tsx tools/store/upload.ts
