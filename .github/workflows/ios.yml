@@ -1,12 +1,21 @@
-# Builds the iOS app for the simulator on every push to main, checks what is inside it, and
-# starts it on an iPhone simulator. It always shows Google's test ads. The App Store build
-# is made on a Mac in Xcode (README: "iOS"), because it needs the Apple signing certificate.
+# Builds the iOS app. Every push to main makes a simulator build with Google's test ads,
+# checks what is inside it, and starts it on an iPhone simulator. An App Store build (real
+# ads, signed by Apple's automatic signing with an App Store Connect API key, uploaded to
+# App Store Connect for TestFlight) runs for a version tag (v1.0.0) or when started by hand
+# with "store" ticked, and stops if any secret it needs is missing. Sending a build for
+# review stays a decision made in App Store Connect.
 name: iOS
 
 on:
   push:
     branches: [main]
+    tags: ['v*']
   workflow_dispatch:
+    inputs:
+      store:
+        description: 'App Store build: real ads, signed and uploaded to App Store Connect'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -17,6 +26,8 @@ concurrency:
 
 jobs:
   simulator:
+    # A store run spends its Mac time on the store build alone.
+    if: ${{ !(startsWith(github.ref, 'refs/tags/v') || inputs.store) }}
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
@@ -83,3 +94,134 @@ jobs:
           path: smoke/
           if-no-files-found: ignore
           retention-days: 14
+
+  appstore:
+    if: ${{ startsWith(github.ref, 'refs/tags/v') || inputs.store }}
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ADS_LIVE: '1'
+      VITE_ADS_LIVE: '1'
+      ADMOB_IOS_APP_ID: ${{ secrets.ADMOB_IOS_APP_ID }}
+      VITE_ADMOB_IOS_REWARDED: ${{ secrets.ADMOB_IOS_REWARDED }}
+      VITE_ADMOB_IOS_INTERSTITIAL: ${{ secrets.ADMOB_IOS_INTERSTITIAL }}
+    steps:
+      - name: Every secret the upload needs is there
+        env:
+          ASC_KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
+        run: |
+          missing=()
+          for name in ASC_KEY_ID ASC_ISSUER_ID APPLE_TEAM_ID ASC_KEY ADMOB_IOS_APP_ID \
+            VITE_ADMOB_IOS_REWARDED VITE_ADMOB_IOS_INTERSTITIAL; do
+            [ -n "${!name}" ] || missing+=("$name")
+          done
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error::An App Store build needs these secrets (README, App Store): ${missing[*]}"
+            exit 1
+          fi
+          fail() { echo "::error::$1"; exit 1; }
+          grep -q "BEGIN PRIVATE KEY" <<<"$ASC_KEY" ||
+            fail "APP_STORE_CONNECT_KEY must be the whole .p8 file, its BEGIN and END lines included"
+          [[ "$ASC_KEY_ID" =~ ^[A-Z0-9]{10}$ ]] || fail "APP_STORE_CONNECT_KEY_ID should be 10 letters and digits"
+          [[ "$APPLE_TEAM_ID" =~ ^[A-Z0-9]{10}$ ]] || fail "APPLE_TEAM_ID should be 10 letters and digits"
+          [[ "$ASC_ISSUER_ID" =~ ^[0-9a-f-]{36}$ ]] || fail "APP_STORE_CONNECT_ISSUER_ID should look like 12345678-abcd-..."
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Apple refuses a second upload with the same build number, so a re-run of this
+      # workflow gets its own: run 12 makes build 121, its second attempt 122.
+      - name: Version and build number
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [[ "$GITHUB_REF" == refs/tags/v* && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::The tag $GITHUB_REF_NAME does not match package.json ($version)."
+            exit 1
+          fi
+          echo "BUILD_NUMBER=$((GITHUB_RUN_NUMBER * 10 + GITHUB_RUN_ATTEMPT))" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: No known vulnerabilities in what ships
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Build the game
+        run: npm run build:native
+
+      - name: Create and harden the iOS project
+        run: |
+          npx cap add ios
+          npx @capacitor/assets generate --ios --assetPath assets
+          npx tsx tools/native/configure-ios.ts
+          npx cap sync ios
+
+      # Archived unsigned: the export below signs it for the App Store with Apple's
+      # cloud-managed distribution certificate, so no certificate file lives in the repo or
+      # its secrets, and no test device has to be registered.
+      - name: Archive
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -derivedDataPath build DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            CODE_SIGNING_ALLOWED=NO archive | tail -30
+
+      - name: Check what is in the app
+        run: |
+          app="$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
+          fail() { echo "::error::$1"; exit 1; }
+          plist=$(plutil -p "$app/Info.plist")
+          grep -E "CFBundleIdentifier|CFBundleShortVersionString|CFBundleVersion|GADApplicationIdentifier" <<<"$plist"
+          grep -q '"com.mozaikustasi.game"' <<<"$plist" || fail "the bundle id is not com.mozaikustasi.game"
+          if grep -q "ca-app-pub-3940256099942544" <<<"$plist"; then fail "the store build carries Google's test ad id"; fi
+          if grep -q NSAppTransportSecurity <<<"$plist"; then fail "App Transport Security has exceptions"; fi
+          grep -q Content-Security-Policy "$app/public/index.html" || fail "the page has no content security policy"
+          if grep -rq __mozaikTest "$app/public/assets"; then fail "test hooks are in the app"; fi
+          echo "app checks passed"
+
+      - name: Unpack the API key
+        env:
+          ASC_KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
+        run: |
+          umask 077
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s\n' "$ASC_KEY" > "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8"
+          echo "ASC_KEY_PATH=$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8" >> "$GITHUB_ENV"
+
+      - name: Sign and upload to App Store Connect
+        run: |
+          set -o pipefail
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tail -40
+          version=$(node -p "require('./package.json').version")
+          echo "::notice::Uploaded Mozaik Ustasi $version ($BUILD_NUMBER) to App Store Connect; it shows in TestFlight once Apple has processed it."
+
+      - name: Remove the API key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"
