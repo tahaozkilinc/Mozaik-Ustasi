@@ -138,12 +138,6 @@ export function hardenManifest(xml: string, ads: AdSetup): string {
     ].join('\n    '),
     'INTERNET permission',
   );
-  out = replaceOnce(
-    out,
-    'android:name=".MainActivity"',
-    'android:name=".MainActivity"\n            android:screenOrientation="portrait"',
-    'MainActivity',
-  );
   return replaceOnce(
     out,
     /\n(\s*)<\/application>/,
@@ -283,7 +277,10 @@ export function hardenInfoPlist(xml: string, ads: AdSetup): string {
   );
   // Only the system's HTTPS: no export-compliance paperwork needed.
   out = setPlistKey(out, 'ITSAppUsesNonExemptEncryption', '<false/>');
-  out = setPlistKey(out, 'UIRequiresFullScreen', '<true/>');
+  // iPhone stays upright. iPad turns every way and can share the screen: the page lays the
+  // same column out for any window (src/ui/stage.ts). Apple has deprecated opting out of
+  // resizing with UIRequiresFullScreen, so the app does not use it.
+  out = removePlistKey(out, 'UIRequiresFullScreen');
   out = setPlistKey(
     out,
     'UISupportedInterfaceOrientations',
@@ -295,8 +292,49 @@ export function hardenInfoPlist(xml: string, ads: AdSetup): string {
     array([
       '<string>UIInterfaceOrientationPortrait</string>',
       '<string>UIInterfaceOrientationPortraitUpsideDown</string>',
+      '<string>UIInterfaceOrientationLandscapeLeft</string>',
+      '<string>UIInterfaceOrientationLandscapeRight</string>',
     ]),
   );
+}
+
+/** Screens at least this wide in their narrow direction are tablets or unfolded foldables. */
+export const LARGE_SCREEN_DP = 600;
+
+/**
+ * Phones stay upright; tablets and unfolded foldables turn freely, on every Android version
+ * (Android 16 and later ignore an orientation lock on large screens anyway, older versions
+ * would box the app in). The page lays the same column out for any shape (src/ui/stage.ts).
+ * Decided at start and again when a foldable is folded or unfolded.
+ */
+export function fitOrientation(java: string): string {
+  let out = replaceOnce(
+    java,
+    'import android.os.Bundle;',
+    'import android.content.pm.ActivityInfo;\nimport android.content.res.Configuration;\nimport android.os.Bundle;',
+    'MainActivity imports',
+  );
+  out = replaceOnce(
+    out,
+    /(EdgeToEdge\.enable\(this\);\n)(\s*)\}/,
+    `$1$2    fitOrientation(getResources().getConfiguration());\n$2}
+
+$2@Override
+$2public void onConfigurationChanged(Configuration config) {
+$2    super.onConfigurationChanged(config);
+$2    fitOrientation(config);
+$2}
+
+$2/** Phones stay upright; tablets and unfolded foldables turn freely. */
+$2private void fitOrientation(Configuration config) {
+$2    int wanted = config.smallestScreenWidthDp >= ${LARGE_SCREEN_DP}
+$2        ? ActivityInfo.SCREEN_ORIENTATION_FULL_USER
+$2        : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT;
+$2    if (getRequestedOrientation() != wanted) setRequestedOrientation(wanted);
+$2}`,
+    'MainActivity onCreate',
+  );
+  return out;
 }
 
 export function infoPlistStrings(locale: string): string {

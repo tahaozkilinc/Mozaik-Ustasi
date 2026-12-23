@@ -1,6 +1,8 @@
 import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 import {
+  fitOrientation,
+  LARGE_SCREEN_DP,
   addInfoPlistStrings,
   adSetup,
   DATA_EXTRACTION_RULES,
@@ -65,13 +67,14 @@ describe('Android hardening', () => {
     name: '1.2.3',
   });
 
-  it('turns off backups and plain HTTP, locks portrait and sets the AdMob app', () => {
+  it('turns off backups and plain HTTP and sets the AdMob app', () => {
     expect(manifest).toContain('android:allowBackup="false"');
     expect(manifest).not.toContain('android:allowBackup="true"');
     expect(manifest).toContain('android:dataExtractionRules="@xml/data_extraction_rules"');
     expect(manifest).toContain('android:usesCleartextTraffic="false"');
     expect(manifest).toContain('android:networkSecurityConfig="@xml/network_security_config"');
-    expect(manifest).toContain('android:screenOrientation="portrait"');
+    // Orientation is decided in MainActivity: a manifest lock would box tablets in.
+    expect(manifest).not.toContain('screenOrientation');
     expect(manifest).toMatch(
       new RegExp(`APPLICATION_ID"\\s+android:value="${TEST_APP_IDS.android.replace('~', '~')}"`),
     );
@@ -112,6 +115,24 @@ describe('Android hardening', () => {
 });
 
 describe('iOS hardening', () => {
+  it('keeps phones upright and lets tablets and unfolded foldables turn', () => {
+    const activity = fitOrientation(
+      template(
+        'android-template.tar.gz',
+        'app/src/main/java/com/getcapacitor/myapp/MainActivity.java',
+      ),
+    );
+    expect(activity).toContain('import android.content.res.Configuration;');
+    expect(activity).toMatch(
+      /EdgeToEdge\.enable\(this\);\s+fitOrientation\(getResources\(\)\.getConfiguration\(\)\);/,
+    );
+    expect(activity).toContain('public void onConfigurationChanged(Configuration config)');
+    expect(activity).toContain(`config.smallestScreenWidthDp >= ${LARGE_SCREEN_DP}`);
+    expect(activity).toContain('ActivityInfo.SCREEN_ORIENTATION_PORTRAIT');
+    expect(activity).toContain('ActivityInfo.SCREEN_ORIENTATION_FULL_USER');
+    expect(activity.trimEnd().endsWith('}\n}')).toBe(true);
+  });
+
   const plistSource = template('ios-spm-template.tar.gz', 'App/App/Info.plist');
   const plist = hardenInfoPlist(plistSource, adSetup('ios', {}));
   const project = addInfoPlistStrings(
@@ -126,7 +147,18 @@ describe('iOS hardening', () => {
     expect(plist).toContain('<string>cstr6suwn9.skadnetwork</string>');
     expect(plist).toContain('<key>ITSAppUsesNonExemptEncryption</key>\n\t<false/>');
     expect(plist).not.toContain('NSAppTransportSecurity');
-    expect(plist).not.toContain('UIInterfaceOrientationLandscapeLeft');
+    const phone = plist
+      .split('<key>UISupportedInterfaceOrientations</key>')[1]!
+      .split('</array>')[0]!;
+    expect(phone).toContain('UIInterfaceOrientationPortrait');
+    expect(phone).not.toContain('Landscape');
+    const pad = plist
+      .split('<key>UISupportedInterfaceOrientations~ipad</key>')[1]!
+      .split('</array>')[0]!;
+    for (const way of ['Portrait', 'PortraitUpsideDown', 'LandscapeLeft', 'LandscapeRight']) {
+      expect(pad).toContain(`<string>UIInterfaceOrientation${way}</string>`);
+    }
+    expect(plist).not.toContain('UIRequiresFullScreen');
     expect(plist.match(/<key>UISupportedInterfaceOrientations<\/key>/g)).toHaveLength(1);
     expect(plist.trimEnd().endsWith('</dict>\n</plist>')).toBe(true);
   });
