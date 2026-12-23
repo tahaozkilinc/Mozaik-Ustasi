@@ -4,6 +4,9 @@
  * text to Apple's length limits, and guide.ts prints it into the PDF guide.
  */
 
+import { docUrl } from '../site/links';
+
+/** The website, once GitHub Pages is switched on. The store links point at docs/ instead. */
 export const SITE_URL = 'https://tahaozkilinc.github.io/Mozaik-Ustasi/';
 
 export interface Listing {
@@ -71,13 +74,13 @@ MADE FOR EVERYONE
 - Optional reminders, set on your device only
 - Made for iPhone and iPad, in portrait and landscape on iPad
 
-Support: ${SITE_URL}support/
-Privacy: ${SITE_URL}privacy/`,
+Support: ${docUrl('support', 'en')}
+Privacy: ${docUrl('privacy', 'en')}`,
     keywords:
       'triple,match3,3 tiles,zen,relaxing,brain,offline,iznik,city,travel,history,art,classic,mahjong',
-    supportUrl: `${SITE_URL}support/`,
-    marketingUrl: SITE_URL,
-    privacyUrl: `${SITE_URL}privacy/`,
+    supportUrl: docUrl('support', 'en'),
+    marketingUrl: '',
+    privacyUrl: docUrl('privacy', 'en'),
   },
   {
     language: 'Türkçe',
@@ -120,13 +123,13 @@ HERKES İÇİN
 - İsteğe bağlı hatırlatmalar, yalnızca cihazında kurulur
 - iPhone ve iPad için; iPad'de dikey ve yatay
 
-Destek: ${SITE_URL}tr/support/
-Gizlilik: ${SITE_URL}tr/privacy/`,
+Destek: ${docUrl('support', 'tr')}
+Gizlilik: ${docUrl('privacy', 'tr')}`,
     keywords:
       'üçlü,çini,iznik,zeka,rahatlatıcı,internetsiz,şehir,tarih,sanat,klasik,match,3lü,oyun,puzzle',
-    supportUrl: `${SITE_URL}tr/support/`,
-    marketingUrl: `${SITE_URL}tr/`,
-    privacyUrl: `${SITE_URL}tr/privacy/`,
+    supportUrl: docUrl('support', 'tr'),
+    marketingUrl: '',
+    privacyUrl: docUrl('privacy', 'tr'),
   },
 ];
 

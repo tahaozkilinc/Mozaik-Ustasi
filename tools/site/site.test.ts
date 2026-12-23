@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { DOC_PATHS } from './links';
 import {
   buildSite,
+  markdownDocs,
   cleanEmail,
   cleanStoreUrl,
   escapeHtml,
@@ -72,6 +75,18 @@ describe('website', () => {
     for (const html of buildSite().values()) {
       expect(html).toContain("default-src 'none'");
       expect(html).not.toMatch(/<script|src="https?:/);
+    }
+  });
+
+  it('keeps the support and privacy documents in docs/ the same as the site', () => {
+    const docs = markdownDocs();
+    expect([...docs.keys()].sort()).toEqual(
+      Object.values(DOC_PATHS)
+        .flatMap((paths) => Object.values(paths))
+        .sort(),
+    );
+    for (const [path, text] of docs) {
+      expect(readFileSync(path, 'utf8'), `${path}: run npm run site`).toBe(text);
     }
   });
 });

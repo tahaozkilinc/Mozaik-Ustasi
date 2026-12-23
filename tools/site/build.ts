@@ -1,6 +1,6 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { buildSite, cleanEmail } from './site';
+import { buildSite, cleanEmail, markdownDocs } from './site';
 
 /**
  * Writes the website to dist-site/. The support address and store links come from the
@@ -24,4 +24,9 @@ for (const [path, html] of pages) {
 }
 // GitHub Pages would otherwise run Jekyll over the files.
 writeFileSync(join(OUT, '.nojekyll'), '');
+// The same support and privacy text as documents in the repository, for the store links.
+for (const [path, text] of markdownDocs()) {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, text);
+}
 console.log(`site: ${pages.size} pages${cleanEmail(email) ? ', with a support address' : ''}`);

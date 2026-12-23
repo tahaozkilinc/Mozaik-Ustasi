@@ -2,14 +2,20 @@ import { createHash, createPrivateKey, sign, type KeyObject } from 'node:crypto'
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { LISTINGS, type Listing } from './listing';
+import { LISTINGS, REVIEW_NOTES, type Listing } from './listing';
 import { CAPTURE_DEVICES, SCENES, STORE_LANGS } from './plan';
 
 /*
  * Fills the App Store page through the App Store Connect API: the English and Turkish
- * texts where a field is still empty, the screenshots for iPhone 6.3", iPhone 6.9" and
- * iPad 13" in both languages, and the newest processed build. It runs on GitHub Actions
- * (.github/workflows/store-page.yml), where the API key lives as a secret.
+ * texts where a field is still empty (every text that differs with REPLACE_TEXTS=true), the
+ * support and privacy links, the category, the copyright line, the content rights answer,
+ * the review details (no sign-in needed, the review notes), the screenshots for iPhone 6.3",
+ * iPhone 6.9" and iPad 13" in both languages, and the newest processed build. It runs on
+ * GitHub Actions (.github/workflows/store-page.yml), where the API key lives as a secret.
+ * App Privacy has no API, so the run only reminds of it.
+ *
+ * The run's log is public (the repository is), so it never prints the account holder's
+ * name or the review contact details.
  *
  * With DRY_RUN=true it only reads and reports what it would change.
  */
@@ -20,6 +26,19 @@ const ART_DIR = process.env.STORE_ART_DIR ?? 'artifacts/store/out';
 const DRY_RUN = process.env.DRY_RUN !== 'false';
 /** SCREENSHOTS=false leaves the pictures as they are, to only fill texts and choose the build. */
 const SCREENSHOTS = process.env.SCREENSHOTS !== 'false';
+/** REPLACE_TEXTS=true writes every text that differs from the listing, not only empty ones. */
+const REPLACE = process.env.REPLACE_TEXTS === 'true';
+
+/** Games, with Puzzle and Casual as its two subcategories; Entertainment second. */
+const CATEGORIES: Readonly<Record<string, string>> = {
+  primaryCategory: 'GAMES',
+  primarySubcategoryOne: 'GAMES_PUZZLE',
+  primarySubcategoryTwo: 'GAMES_CASUAL',
+  secondaryCategory: 'ENTERTAINMENT',
+};
+
+/** Links: kept pointing where the listing says even when filled, as pages can move. */
+const LINKS = new Set(['supportUrl', 'marketingUrl', 'privacyPolicyUrl']);
 
 /** App Store Connect's name for each screenshot slot we fill. */
 const DISPLAY_TYPE: Readonly<Record<string, string>> = {
@@ -104,15 +123,32 @@ const write = async (method: 'POST' | 'PATCH' | 'DELETE', path: string, body?: o
 
 const text = (value: unknown): string => (typeof value === 'string' ? value.trim() : '');
 
-/** Fields that are empty on the page get the listing's text; filled ones are left alone. */
-function missing(
+/**
+ * What to write: fields still empty on the page get the listing's text, and so does every
+ * link, and with REPLACE_TEXTS every field that differs. An empty listing value clears the
+ * field (null).
+ */
+function changes(
   current: Record<string, unknown>,
   wanted: Record<string, string>,
-): Record<string, string> {
-  return Object.fromEntries(Object.entries(wanted).filter(([name]) => text(current[name]) === ''));
+): Record<string, string | null> {
+  const out: Record<string, string | null> = {};
+  for (const [name, value] of Object.entries(wanted)) {
+    const now = text(current[name]);
+    if (now === value.trim()) continue;
+    if (now === '' || REPLACE || LINKS.has(name)) out[name] = value === '' ? null : value;
+  }
+  return out;
 }
 
-async function fillAppInfo(appId: string, listing: Listing): Promise<void> {
+/** The listing's fields without the empty ones, for a record made from scratch. */
+const filled = (wanted: Record<string, string>): Record<string, string> =>
+  Object.fromEntries(Object.entries(wanted).filter(([, value]) => value !== ''));
+
+const fieldList = (fields: Record<string, unknown>): string => Object.keys(fields).join(', ');
+
+/** The app information record that can still be edited. */
+async function editableAppInfo(appId: string): Promise<Resource> {
   const infos = await list(`/v1/apps/${appId}/appInfos`);
   const info =
     infos.find(
@@ -120,6 +156,10 @@ async function fillAppInfo(appId: string, listing: Listing): Promise<void> {
         EDITABLE.has(text(i.attributes.state)) || EDITABLE.has(text(i.attributes.appStoreState)),
     ) ?? infos[0];
   if (!info) throw new Error('The app has no app information record');
+  return info;
+}
+
+async function fillAppInfo(info: Resource, listing: Listing): Promise<void> {
   const locals = await list(`/v1/appInfos/${info.id}/appInfoLocalizations`);
   const local = locals.find((l) => l.attributes.locale === listing.locale);
   const wanted = {
@@ -133,7 +173,7 @@ async function fillAppInfo(appId: string, listing: Listing): Promise<void> {
       await write('POST', '/v1/appInfoLocalizations', {
         data: {
           type: 'appInfoLocalizations',
-          attributes: { locale: listing.locale, ...wanted },
+          attributes: { locale: listing.locale, ...filled(wanted) },
           relationships: { appInfo: { data: { type: 'appInfos', id: info.id } } },
         },
       });
@@ -141,9 +181,9 @@ async function fillAppInfo(appId: string, listing: Listing): Promise<void> {
     return;
   }
   const { name, ...rest } = wanted;
-  const fill = missing(local.attributes, rest);
+  const fill = changes(local.attributes, rest);
   say(
-    `- ${listing.locale}: ${Object.keys(fill).length ? `fill ${Object.keys(fill).join(', ')}` : 'subtitle and privacy URL already set'}`,
+    `- ${listing.locale}: ${Object.keys(fill).length ? `set ${fieldList(fill)}` : 'subtitle and privacy URL already set'}`,
   );
   if (!DRY_RUN && Object.keys(fill).length) {
     await write('PATCH', `/v1/appInfoLocalizations/${local.id}`, {
@@ -184,15 +224,15 @@ async function fillVersion(versionId: string, listing: Listing): Promise<string 
     const created = await write('POST', '/v1/appStoreVersionLocalizations', {
       data: {
         type: 'appStoreVersionLocalizations',
-        attributes: { locale: listing.locale, ...wanted },
+        attributes: { locale: listing.locale, ...filled(wanted) },
         relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: versionId } } },
       },
     });
     return created!.data.id;
   }
-  const fill = missing(local.attributes, wanted);
+  const fill = changes(local.attributes, wanted);
   say(
-    `- ${listing.locale}: ${Object.keys(fill).length ? `fill ${Object.keys(fill).join(', ')}` : 'texts already set, left as they are'}`,
+    `- ${listing.locale}: ${Object.keys(fill).length ? `set ${fieldList(fill)}` : 'texts and links as the listing has them'}`,
   );
   if (!DRY_RUN && Object.keys(fill).length) {
     await write('PATCH', `/v1/appStoreVersionLocalizations/${local.id}`, {
@@ -336,6 +376,130 @@ async function waitForProcessing(ids: readonly string[]): Promise<void> {
   );
 }
 
+/** Games > Puzzle and Casual, unless a category has already been chosen. */
+async function fillCategories(info: Resource): Promise<void> {
+  const current = (await api('GET', `/v1/appInfos/${info.id}/relationships/primaryCategory`)) as {
+    data: { id: string } | null;
+  };
+  if (current.data) {
+    say(`- category: ${current.data.id} already chosen, left as it is`);
+    return;
+  }
+  say('- category: Games, with Puzzle and Casual; Entertainment second');
+  if (DRY_RUN) return;
+  await write('PATCH', `/v1/appInfos/${info.id}`, {
+    data: {
+      type: 'appInfos',
+      id: info.id,
+      relationships: Object.fromEntries(
+        Object.entries(CATEGORIES).map(([name, id]) => [
+          name,
+          { data: { type: 'appCategories', id } },
+        ]),
+      ),
+    },
+  });
+}
+
+/** The art, music and mosaics are the game's own: no third-party content. */
+async function fillContentRights(app: Resource): Promise<void> {
+  const current = text(app.attributes.contentRightsDeclaration);
+  if (current) {
+    say(`- content rights: ${current}, left as it is`);
+    return;
+  }
+  say('- content rights: the app uses no third-party content');
+  if (DRY_RUN) return;
+  await write('PATCH', `/v1/apps/${app.id}`, {
+    data: {
+      type: 'apps',
+      id: app.id,
+      attributes: { contentRightsDeclaration: 'DOES_NOT_USE_THIRD_PARTY_CONTENT' },
+    },
+  });
+}
+
+/**
+ * Whose name the copyright line carries: the COPYRIGHT_HOLDER repository variable if set,
+ * else the developer account's holder as Apple has the name.
+ */
+async function copyrightHolder(): Promise<string | null> {
+  const chosen = text(process.env.COPYRIGHT_HOLDER);
+  if (chosen) return chosen;
+  try {
+    const user = (await list('/v1/users?filter[roles]=ACCOUNT_HOLDER&limit=1'))[0];
+    const name = user
+      ? `${text(user.attributes.firstName)} ${text(user.attributes.lastName)}`.trim()
+      : '';
+    return name || null;
+  } catch (error) {
+    say(`  - the account holder could not be read (${(error as Error).message.slice(0, 120)})`);
+    return null;
+  }
+}
+
+/** "<year> <holder>", as Apple asks, unless a copyright line is already there. */
+async function fillCopyright(version: Resource): Promise<void> {
+  if (text(version.attributes.copyright)) {
+    say('- copyright: already set, left as it is');
+    return;
+  }
+  const holder = await copyrightHolder();
+  if (!holder) {
+    say(
+      '- copyright: still empty; add a repository variable COPYRIGHT_HOLDER with the name to print',
+    );
+    return;
+  }
+  say("- copyright: this year and the account holder's name");
+  if (DRY_RUN) return;
+  await write('PATCH', `/v1/appStoreVersions/${version.id}`, {
+    data: {
+      type: 'appStoreVersions',
+      id: version.id,
+      attributes: { copyright: `${new Date().getUTCFullYear()} ${holder}` },
+    },
+  });
+}
+
+const CONTACT = ['contactFirstName', 'contactLastName', 'contactPhone', 'contactEmail'] as const;
+
+/** No sign-in needed (the game has no account), and the review notes. */
+async function fillReviewDetail(versionId: string): Promise<void> {
+  let detail: Resource | null = null;
+  try {
+    detail = await one(`/v1/appStoreVersions/${versionId}/appStoreReviewDetail`);
+  } catch (error) {
+    if (!/-> 404/.test((error as Error).message)) throw error;
+  }
+  const attributes: Record<string, unknown> = {};
+  if (detail?.attributes.demoAccountRequired !== false) attributes.demoAccountRequired = false;
+  if (!text(detail?.attributes.notes)) attributes.notes = REVIEW_NOTES;
+  const contactMissing = CONTACT.filter((field) => !text(detail?.attributes[field]));
+  say(
+    `- review details: ${Object.keys(attributes).length ? `set ${fieldList(attributes).replace('demoAccountRequired', 'sign-in not required')}` : 'sign-in not required and notes already set'}`,
+  );
+  say(
+    contactMissing.length
+      ? `- review contact: ${contactMissing.join(', ')} still empty (only the developer can add these)`
+      : '- review contact: filled',
+  );
+  if (DRY_RUN || !Object.keys(attributes).length) return;
+  if (detail) {
+    await write('PATCH', `/v1/appStoreReviewDetails/${detail.id}`, {
+      data: { type: 'appStoreReviewDetails', id: detail.id, attributes },
+    });
+  } else {
+    await write('POST', '/v1/appStoreReviewDetails', {
+      data: {
+        type: 'appStoreReviewDetails',
+        attributes,
+        relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: versionId } } },
+      },
+    });
+  }
+}
+
 async function attachBuild(appId: string, versionId: string, versionString: string): Promise<void> {
   const builds = await list(
     `/v1/builds?filter[app]=${appId}&filter[preReleaseVersion.version]=${encodeURIComponent(versionString)}&filter[processingState]=VALID&filter[expired]=false&sort=-uploadedDate&limit=5`,
@@ -360,6 +524,76 @@ async function attachBuild(appId: string, versionId: string, versionString: stri
   }
 }
 
+const short = (value: unknown, max = 70): string => {
+  const t = text(value).replace(/\s+/g, ' ');
+  return t.length > max ? `${t.slice(0, max)}...` : t || '(empty)';
+};
+
+/** What the page holds now, language by language, so a wrong or missing piece shows up. */
+async function inspect(app: Resource, info: Resource, versionId: string): Promise<void> {
+  say('### What the page holds now');
+  for (const local of await list(`/v1/appInfos/${info.id}/appInfoLocalizations`)) {
+    const a = local.attributes;
+    say(
+      `- app info ${text(a.locale)}: name "${short(a.name)}", subtitle "${short(a.subtitle)}", privacy ${short(a.privacyPolicyUrl, 120)}`,
+    );
+  }
+  const locals = await list(`/v1/appStoreVersions/${versionId}/appStoreVersionLocalizations`);
+  for (const local of locals) {
+    const a = local.attributes;
+    say(`- version ${text(a.locale)}:`);
+    say(`  - description: "${short(a.description, 120)}"`);
+    say(`  - keywords: "${short(a.keywords, 100)}"`);
+    say(`  - promotional text: "${short(a.promotionalText, 100)}"`);
+    say(`  - support ${short(a.supportUrl, 120)}, marketing ${short(a.marketingUrl, 120)}`);
+    const sets = await list(
+      `/v1/appStoreVersionLocalizations/${local.id}/appScreenshotSets?include=appScreenshots&limit=50`,
+    );
+    for (const set of sets) {
+      const shots = await list(`/v1/appScreenshotSets/${set.id}/appScreenshots?limit=50`);
+      say(
+        `  - ${text(set.attributes.screenshotDisplayType)}: ${shots.length} picture(s): ${shots.map((x) => text(x.attributes.fileName)).join(', ')}`,
+      );
+    }
+    if (!sets.length) say('  - no screenshot sets');
+    try {
+      const placements = await list(
+        `/v1/appStoreVersionLocalizations/${local.id}/placements?include=image&limit=50`,
+      );
+      say(
+        `  - asset library placements: ${placements.length ? placements.map((x) => `${text(x.attributes.placementType)}/${text(x.attributes.placementGroup)} (${text(x.attributes.state)})`).join(', ') : 'none'}`,
+      );
+    } catch (error) {
+      say(
+        `  - asset library placements could not be read: ${(error as Error).message.slice(0, 300)}`,
+      );
+    }
+  }
+  try {
+    const ref = (await api('GET', '/v1/appAssetLibraryRefData')) as {
+      data: Resource[] | Resource;
+    };
+    const data = Array.isArray(ref.data) ? ref.data[0] : ref.data;
+    const dump = JSON.stringify(data?.attributes ?? {});
+    // Only the parts about the header and the search results picture.
+    const parts = dump.match(/\{[^{}]*(HEADER|SEARCH)[^{}]*\}/g) ?? [];
+    say(`- asset library reference data, header and search parts (${parts.length}):`);
+    for (const part of parts.slice(0, 40)) say(`  - ${part.slice(0, 400)}`);
+    say(`- reference data keys: ${Object.keys(data?.attributes ?? {}).join(', ')}`);
+  } catch (error) {
+    say(
+      `- asset library reference data could not be read: ${(error as Error).message.slice(0, 300)}`,
+    );
+  }
+  try {
+    const library = await one(`/v1/apps/${app.id}/assetLibrary`);
+    say(`- asset library: ${library ? library.id : 'none'}`);
+  } catch (error) {
+    say(`- asset library could not be read: ${(error as Error).message.slice(0, 300)}`);
+  }
+  say('');
+}
+
 async function main(): Promise<void> {
   say(DRY_RUN ? '## App Store page: dry run, nothing changed' : '## App Store page: updated');
   const app = (await list(`/v1/apps?filter[bundleId]=${BUNDLE_ID}`))[0];
@@ -378,11 +612,19 @@ async function main(): Promise<void> {
   const versionString = text(version.attributes.versionString);
   say(`App: ${text(app.attributes.name)}, version ${versionString}`);
   say('');
+  const info = await editableAppInfo(app.id);
+  await inspect(app, info, version.id);
   say('### Texts');
-  for (const listing of LISTINGS) await fillAppInfo(app.id, listing);
+  for (const listing of LISTINGS) await fillAppInfo(info, listing);
   const localIds = new Map<string, string | null>();
   for (const listing of LISTINGS)
     localIds.set(listing.locale, await fillVersion(version.id, listing));
+  say('');
+  say('### Forms');
+  await fillCategories(info);
+  await fillContentRights(app);
+  await fillCopyright(version);
+  await fillReviewDetail(version.id);
   say('');
   say('### Screenshots');
   const uploaded: string[] = [];
@@ -397,6 +639,11 @@ async function main(): Promise<void> {
   say('');
   say('### Build');
   await attachBuild(app.id, version.id, versionString);
+  say('');
+  say('### Left for you');
+  say(
+    '- App Privacy has no API: App Store Connect > App Privacy > Get Started > "No, we do not collect data from this app" > Save > Publish',
+  );
 }
 
 try {

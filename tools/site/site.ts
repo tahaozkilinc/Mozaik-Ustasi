@@ -1,4 +1,5 @@
 import { iconSvg, tileSvg, type TileKind } from '../iconArt';
+import { DOC_PATHS, SUPPORT_FORM_URL } from './links';
 
 /*
  * The game's small public website: a home page, support and privacy, in English and
@@ -16,8 +17,7 @@ export interface SiteOptions {
   readonly playStoreUrl?: string | null;
 }
 
-export const REPO_URL = 'https://github.com/tahaozkilinc/Mozaik-Ustasi';
-export const SUPPORT_FORM_URL = `${REPO_URL}/issues/new?template=support.yml`;
+export { REPO_URL, SUPPORT_FORM_URL } from './links';
 /** The date the privacy policy below took effect; change it with the policy. */
 export const POLICY_DATE = { en: '23 December 2026', tr: '23 Aralık 2026' } as const;
 
@@ -468,4 +468,66 @@ export function buildSite(options: SiteOptions = {}): Map<string, string> {
     pages.set(pagePath(lang, 'privacy'), privacyPage(lang));
   }
   return pages;
+}
+
+/** Markdown has no say over these characters in running text once they are escaped. */
+const escapeMarkdown = (text: string): string => text.replace(/([\\`*_[\]<>#|])/g, '\\$1');
+
+/**
+ * The support and privacy pages as Markdown documents, one per language, keyed by their path
+ * in the repository. GitHub shows them as pages; the store listing links to them.
+ */
+export function markdownDocs(): Map<string, string> {
+  const docs = new Map<string, string>();
+  const relative = (from: string, to: string): string => {
+    const up = from.split('/').length - 1;
+    const fromDir = from.split('/').slice(0, -1);
+    const toParts = to.split('/');
+    let common = 0;
+    while (common < fromDir.length && fromDir[common] === toParts[common]) common++;
+    return `${'../'.repeat(up - common)}${toParts.slice(common).join('/')}`;
+  };
+  for (const lang of ['en', 'tr'] as const) {
+    const w = WORDS[lang];
+    const other = lang === 'en' ? 'tr' : 'en';
+    const paths = DOC_PATHS[lang];
+    const s = w.support;
+    const support = [
+      `# Mozaik Master: ${s.title}`,
+      '',
+      `[${w.other}](${relative(paths.support, DOC_PATHS[other].support)})`,
+      '',
+      escapeMarkdown(s.intro),
+      '',
+      `**[${escapeMarkdown(s.formLabel)}](${SUPPORT_FORM_URL})**`,
+      '',
+      `${escapeMarkdown(s.formNote)} ${escapeMarkdown(s.reply)}`,
+      '',
+      `## ${escapeMarkdown(s.faqTitle)}`,
+      '',
+      ...s.faq.flatMap(([q, a]) => [`### ${escapeMarkdown(q)}`, '', escapeMarkdown(a), '']),
+      `[${w.nav.privacy}](${relative(paths.support, paths.privacy)})`,
+      '',
+    ];
+    const p = w.privacy;
+    const privacy = [
+      `# Mozaik Master: ${p.title}`,
+      '',
+      `[${w.other}](${relative(paths.privacy, DOC_PATHS[other].privacy)})`,
+      '',
+      `_${escapeMarkdown(p.effective)}_`,
+      '',
+      ...p.sections.flatMap(([title, text]) => [
+        `## ${escapeMarkdown(title)}`,
+        '',
+        escapeMarkdown(text),
+        '',
+      ]),
+      `[${w.nav.support}](${relative(paths.privacy, paths.support)})`,
+      '',
+    ];
+    docs.set(paths.support, support.join('\n'));
+    docs.set(paths.privacy, privacy.join('\n'));
+  }
+  return docs;
 }

@@ -11,6 +11,7 @@
     "tools/store",
     "tools/iconArt.ts",
     "tools/site/site.ts",
+    "tools/site/links.ts",
     "tools/levelFiles.ts",
     "src/env.d.ts",
     "src/app/testHooks.ts",

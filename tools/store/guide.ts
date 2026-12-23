@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium, type Browser } from 'playwright';
 import { escapeHtml } from '../site/site';
-import { LIMITS, LISTINGS, REVIEW_NOTES, SITE_URL, type Listing } from './listing';
+import { LIMITS, LISTINGS, REVIEW_NOTES, type Listing } from './listing';
 import { OUT_DIR, SCENES } from './plan';
 
 /*
@@ -129,12 +129,13 @@ code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.6pt; }
   <div><h1>Mozaik Master</h1><p>App Store ürün sayfası rehberi: metinler, görseller ve form cevapları</p></div>
 </div>
 
-<h2>Önce yapılacak üç şey</h2>
-<ol>
-  <li><b>Destek sitesini aç.</b> GitHub'da depo sayfası &gt; Settings &gt; Pages &gt; Build and deployment &gt; Source: <b>GitHub Actions</b>. Sonra Actions &gt; Website &gt; Run workflow. Birkaç dakika sonra site şu adreste açılır: <code>${SITE_URL}</code></li>
-  <li><b>Destek e-postası (önerilir).</b> Settings &gt; Secrets and variables &gt; Actions &gt; Variables &gt; New repository variable: ad <code>SUPPORT_EMAIL</code>, değer: destek için kullanacağın adres (örneğin bu iş için açacağın ayrı bir adres). Website iş akışını yeniden çalıştır. Değişken yoksa destek sayfası yalnızca GitHub talep formunu gösterir; Apple için bu da çalışan bir iletişim yoludur.</li>
-  <li><b>Yeni build'i seç.</b> Yeni ikon ve "Mozaik Master" adıyla yeni bir build yüklendi. App Store Connect &gt; TestFlight'ta "Processing" bitince sürüm sayfasında Build bölümünden en yüksek numaralı 1.0.0 build'ini seç.</li>
-</ol>
+<h2>Senin yapacağın tek şey: App Privacy</h2>
+<p>Apple bu bölüm için API sunmuyor, o yüzden elle seçilir: App Store Connect &gt; uygulaman &gt; App Privacy &gt; Get Started &gt; "Do you or your third-party partners collect data from this app?" &gt; <b>No, we do not collect data from this app</b> &gt; Save &gt; Publish.</p>
+<p>Formların geri kalanını GitHub'daki <b>App Store page</b> iş akışı App Store Connect API'siyle doldurur: metinler, URL'ler, ekran görüntüleri, kategori, telif hakkı satırı, içerik hakları, "giriş gerekmez" bilgisi, inceleme notu ve en yeni build. Destek ve gizlilik sayfaları depodaki <code>docs/</code> belgeleridir; GitHub onları sayfa olarak gösterir, açılması gereken bir ayar yoktur:</p>
+<ul>
+  <li>Destek: <code>${en.supportUrl}</code></li>
+  <li>Gizlilik: <code>${en.privacyUrl}</code></li>
+</ul>
 
 <h2>Bir bakışta</h2>
 ${rows([
@@ -147,8 +148,8 @@ ${rows([
   ['App Privacy', 'Data Not Collected (veri toplanmıyor)'],
   ['Support URL', en.supportUrl],
   ['Privacy Policy URL', en.privacyUrl],
-  ['Marketing URL', en.marketingUrl],
-  ['Copyright', '2026 + Apple Developer hesabındaki adın ya da şirket adın'],
+  ['Marketing URL', 'Boş (zorunlu değil)'],
+  ['Copyright', '2026 + hesap sahibinin adı (iş akışı Apple hesabından okur)'],
   ['Şifreleme', 'Soru gelmez: uygulama "standart dışı şifreleme yok" bilgisini kendisi bildiriyor'],
 ])}
 
@@ -182,7 +183,7 @@ ${rows([
 <h3>Sürüm sayfası (1.0 Prepare for Submission)</h3>
 ${rows([
   ['Version', '1.0.0'],
-  ['Copyright', '2026 + hesabındaki ad'],
+  ['Copyright', '2026 + hesap sahibinin adı'],
   ['Build', 'TestFlight işlemi biten en yüksek numaralı 1.0.0 build'],
   ['Sign-In required', 'No (hesap yok)'],
   ['Contact Information', 'Kendi adın, telefonun ve e-postan (yalnızca Apple görür)'],

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { buildSite, pagePath } from '../site/site';
-import { LIMITS, LISTINGS, REVIEW_NOTES, SITE_URL } from './listing';
+import { REPO_URL } from '../site/links';
+import { markdownDocs } from '../site/site';
+import { LIMITS, LISTINGS, REVIEW_NOTES } from './listing';
 
 describe('App Store listing', () => {
   for (const listing of LISTINGS) {
@@ -21,14 +22,15 @@ describe('App Store listing', () => {
         for (const word of words) expect(titled.split(/[^\p{L}\d]+/u)).not.toContain(word);
       });
 
-      it('points at pages the website builds', () => {
-        const pages = buildSite();
-        for (const url of [listing.supportUrl, listing.marketingUrl, listing.privacyUrl]) {
-          expect(url.startsWith(SITE_URL)).toBe(true);
-          const path = url.slice(SITE_URL.length);
-          expect(pages.has(`${path}index.html`), url).toBe(true);
+      it('points at the support and privacy documents in the repository', () => {
+        const docs = markdownDocs();
+        const prefix = `${REPO_URL}/blob/main/`;
+        for (const url of [listing.supportUrl, listing.privacyUrl]) {
+          expect(url.startsWith(prefix), url).toBe(true);
+          expect(docs.has(url.slice(prefix.length)), url).toBe(true);
+          expect(listing.description).toContain(url);
         }
-        expect(pages.has(pagePath('en', 'privacy'))).toBe(true);
+        expect(listing.marketingUrl).toBe('');
       });
     });
   }
