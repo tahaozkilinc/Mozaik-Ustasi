@@ -702,6 +702,7 @@ function landmarksOn(
     waterBottom: horizon,
     avoid: o.avoid,
     seed: rng.int(1000),
+    night: nightOf(sky),
   };
   return land.landmarks
     .filter(which)

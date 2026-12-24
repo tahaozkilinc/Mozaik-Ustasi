@@ -22,6 +22,7 @@ import {
   WATER,
 } from './cityParts';
 import { cityFinish } from './cityFinish';
+import { cityLights, LIGHT_DEFS } from './cityLights';
 import { SILK_BACKDROPS, SILK_PIECES } from './silkCities';
 import { WORLD_BACKDROPS, WORLD_PIECES } from './worldCities';
 import { RIVER_BACKDROPS, RIVER_FRONT, RIVER_PIECES } from './riverCities';
@@ -450,6 +451,9 @@ export function cityArt(
     finish.ground +
     ghosts +
     built +
+    // Lamplight after dark (shown by CSS only at dusk and night).
+    LIGHT_DEFS +
+    cityLights(PIECES[city].filter((_, index) => unlocked[index])) +
     `</svg>`
   );
 }

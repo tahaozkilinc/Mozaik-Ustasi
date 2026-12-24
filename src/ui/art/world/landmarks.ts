@@ -20,6 +20,25 @@ export interface LandmarkContext {
   /** x positions to keep clear (a sun, a column of UI) as [from, to]. */
   readonly avoid?: readonly (readonly [number, number])[];
   readonly seed: number;
+  /** 0 by day, 1 at full dark: how much lamplight shows in windows and on walls. */
+  readonly night?: number;
+}
+
+const LAMP = '#ffd98a';
+
+/**
+ * A lit window far away: a warm dot with a soft halo, drawn only after dark. Every few
+ * windows one stays dark, as in a real town.
+ */
+function lamp(ctx: LandmarkContext, x: number, y: number, size: number, index: number): string {
+  const night = ctx.night ?? 0;
+  if (night < 0.35 || (ctx.seed + index) % 4 === 3) return '';
+  const u = ctx.unit;
+  const a = Math.min(1, (night - 0.35) / 0.4);
+  return (
+    `<circle cx="${f(x)}" cy="${f(y)}" r="${f(size * 2.6 * u)}" fill="${LAMP}" opacity="${(0.22 * a).toFixed(2)}"/>` +
+    `<rect x="${f(x - (size * u) / 2)}" y="${f(y - size * 0.7 * u)}" width="${f(size * u)}" height="${f(size * 1.4 * u)}" fill="${LAMP}" opacity="${(0.95 * a).toFixed(2)}"/>`
+  );
 }
 
 const f = (n: number): string => n.toFixed(1);
@@ -122,6 +141,8 @@ export function landmark(kind: Landmark, ctx: LandmarkContext): string {
           light,
           'opacity="0.85"',
         ) +
+        lamp(ctx, x, y - 10 * u, 1.1, 0) +
+        lamp(ctx, x, y - 5 * u, 1, 1) +
         wake(x, y, u * 1.3, light)
       );
     }
@@ -133,6 +154,7 @@ export function landmark(kind: Landmark, ctx: LandmarkContext): string {
           const h = (3 + (i % 2) * 2) * u;
           return (
             fill(`M${f(x)} ${f(y)} v${f(-h)} h${f(w)} v${f(h)} Z`, light, 'opacity="0.85"') +
+            lamp(ctx, x + w / 2, y - h / 2, 1, i) +
             fill(
               `M${f(x - 0.6 * u)} ${f(y - h)} l${f(w / 2 + 0.6 * u)} ${f(-1.8 * u)} l${f(w / 2 + 0.6 * u)} ${f(1.8 * u)} Z`,
               mix(P.coral, color, 0.45),
@@ -257,10 +279,12 @@ export function landmark(kind: Landmark, ctx: LandmarkContext): string {
       const bastions = Array.from({ length: 9 }, (_, i) => {
         const x = from + ((to - from) * (i + 0.5)) / 9;
         const y = heightAt(ctx.ridge!, x);
-        return fill(
-          `M${f(x - 2.4 * u)} ${f(y + 2 * u)} V${f(y - 4 * u)} H${f(x + 2.4 * u)} V${f(y + 2 * u)} Z`,
-          light,
-          'opacity="0.95"',
+        return (
+          fill(
+            `M${f(x - 2.4 * u)} ${f(y + 2 * u)} V${f(y - 4 * u)} H${f(x + 2.4 * u)} V${f(y + 2 * u)} Z`,
+            light,
+            'opacity="0.95"',
+          ) + lamp(ctx, x, y - 1.5 * u, 0.9, i)
         );
       }).join('');
       return wall + bastions;
@@ -343,7 +367,10 @@ export function landmark(kind: Landmark, ctx: LandmarkContext): string {
               `M${f(x - 10 * u)} ${f(y)} V${f(y - 8 * u)} h${f(4 * u)} V${f(y)} Z`,
               color,
               'opacity="0.45"',
-            )
+            ) +
+            lamp(ctx, x - 2 * u, y - 4.5 * u, 1.1, 0) +
+            lamp(ctx, x + 3 * u, y - 4.5 * u, 1.1, 1) +
+            lamp(ctx, x + 8 * u, y - 10 * u, 1, 2)
           );
         })
         .join('');
@@ -361,7 +388,10 @@ export function landmark(kind: Landmark, ctx: LandmarkContext): string {
           `M${f(x - 2.4 * u)} ${f(y)} V${f(y - 5 * u)} Q${f(x)} ${f(y - 8 * u)} ${f(x + 2.4 * u)} ${f(y - 5 * u)} V${f(y)} Z`,
           color,
           'opacity="0.6"',
-        )
+        ) +
+        // Lamps in the rooms round the court, and a fire in the gate.
+        [-14, -9, 9, 14].map((dx, i) => lamp(ctx, x + dx * u, y - 3.6 * u, 1, i)).join('') +
+        lamp(ctx, x, y - 2.6 * u, 1.6, 1)
       );
     }
     case 'aqueduct': {
@@ -418,7 +448,9 @@ export function landmark(kind: Landmark, ctx: LandmarkContext): string {
         fill(
           `M${f(x + 3.2 * u)} ${f(y - 14 * u)} v${f(-2.6 * u)} h${f(0.6 * u)} v${f(2.6 * u)} Z`,
           color,
-        )
+        ) +
+        lamp(ctx, x - 2 * u, y - 3 * u, 1.1, 0) +
+        lamp(ctx, x + 3.5 * u, y - 10.5 * u, 1, 1)
       );
     }
   }

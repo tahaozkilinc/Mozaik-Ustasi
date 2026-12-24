@@ -628,6 +628,88 @@ button {
   filter: brightness(0.7) saturate(0.8) sepia(0.12);
 }
 
+/*
+ * Lamplight: windows glow and torches burn by the gates once it gets dark. The layer sits
+ * in every city picture and is shown only at dusk (faint) and at night.
+ */
+.city-art .city-lights {
+  display: none;
+}
+
+.home[data-phase='dusk'] .hero-land .city-lights,
+.home[data-phase='night'] .hero-land .city-lights {
+  display: inline;
+}
+
+.home[data-phase='dusk'] .hero-land .city-lights {
+  opacity: 0.55;
+}
+
+/* The city is dimmed at night; its lamps are not, so they shine against it. */
+.home[data-phase='night'] .hero-land .city-lights {
+  filter: brightness(1.45) saturate(1.7);
+}
+
+.city-lights .pane {
+  animation: lamp-glow 5.5s ease-in-out var(--glow, 0s) infinite alternate;
+}
+
+.city-lights .torch-glow {
+  animation: torch-glow 1.3s ease-in-out var(--flicker, 0s) infinite alternate;
+}
+
+@keyframes torch-glow {
+  from {
+    opacity: 0.75;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.city-lights .torch .flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: torch-flicker 0.9s ease-in-out var(--flicker, 0s) infinite alternate;
+}
+
+@keyframes lamp-glow {
+  from {
+    opacity: 0.82;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes torch-flicker {
+  0% {
+    transform: scale(1, 1) skewX(0deg);
+  }
+
+  35% {
+    transform: scale(0.92, 1.12) skewX(-4deg);
+  }
+
+  70% {
+    transform: scale(1.06, 0.9) skewX(3deg);
+  }
+
+  100% {
+    transform: scale(0.96, 1.06) skewX(-2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .city-lights .pane,
+  .city-lights .torch-glow,
+  .city-lights .torch .flame {
+    animation: none;
+  }
+}
+
 .home[data-phase='night'] .hero-cloud {
   opacity: 0.22;
 }
@@ -994,8 +1076,10 @@ button {
 .play-go .icon {
   width: 24px;
   height: 24px;
-  /* A play mark points the same way in every language, like media controls do. */
-  margin-left: 3px;
+  /*
+   * A play mark points the same way in every language, like media controls do. The drawn
+   * triangle already leans a touch right so it looks centred; no extra margin on top.
+   */
 }
 
 .home-nav {
