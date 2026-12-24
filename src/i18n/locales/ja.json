@@ -242,7 +242,7 @@
   "settings.skyClock.desc": "夜明け、昼、夕暮れ、星空の夜。オフにすると昼のままです。",
   "settings.adPrivacy": "広告のプライバシー設定",
   "settings.adPrivacy.open": "変更",
-  "shop.closed": "ショップはまもなくオープンします。プレイしてコインとブースターを集めよう。",
+  "shop.closed": "ここでは本物のお金はかかりません。コインとブースターはプレイで手に入ります：ステージ、宝箱、毎日のプレゼント。",
   "home.streak": "連勝 {n}",
   "home.hard": "難しい",
   "streak.title": "職人の連勝",

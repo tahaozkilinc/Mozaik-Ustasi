@@ -52,4 +52,11 @@ describe('App Store listing', () => {
     }
     expect(REVIEW_NOTES).toContain('offline');
   });
+
+  it('answers every question App Review asked, within the notes field', () => {
+    expect(REVIEW_NOTES.length).toBeLessThanOrEqual(4000);
+    for (let n = 1; n <= 7; n++) expect(REVIEW_NOTES).toMatch(new RegExp(`^${n}\\. [A-Z]`, 'm'));
+    expect(REVIEW_NOTES).toContain('432 levels');
+    expect(REVIEW_NOTES).not.toMatch(/coming soon|opens soon/i);
+  });
 });

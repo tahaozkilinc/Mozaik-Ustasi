@@ -134,8 +134,27 @@ Gizlilik: ${docUrl('privacy', 'tr')}`,
 ];
 
 /** Pasted into App Review Information > Notes. */
-export const REVIEW_NOTES = `Mozaik Master is a single-player tile puzzle that works fully offline. There is no account or sign-in, and no server.
+/**
+ * The review notes: the answers App Review asked for under Guideline 2.1 (Information
+ * Needed), kept here so every later submission carries them. At most 4000 characters.
+ */
+export const REVIEW_NOTES = `1. SCREEN RECORDING
+A recording made on an iPhone with the latest iOS is attached to our reply in App Store Connect. It starts at launch and shows the typical flow: the intro, the home screen, a level from start to win, a lost level, the city being built, the Cities, Album, Daily mosaic, Bazaar and Settings screens. The app has no accounts, no user-generated content and no paid content.
 
-How to play: tap a tile on the board to move it to the basket at the bottom. Three tiles of one colour clear and paint that colour into the mosaic at the top. The level is lost if the five basket slots fill with tiles that do not make a triple.
+2. PURPOSE AND AUDIENCE
+Mozaik Master is a single-player tile-matching puzzle for teens and adults who enjoy calm, short puzzle sessions, rated 4+. Each level is a glazed tile mosaic inspired by a historic city (Troy, Ephesus, Kyoto, Cairo and 14 more). The player clears tiles in threes and every finished mosaic rebuilds a piece of that city. It offers a relaxing, offline brain game that also shows the decorative arts of 18 cultures.
 
-This version has no ads, no in-app purchases and no tracking. Progress is stored on the device only. Optional reminders are local notifications, asked for only after the fifth level.`;
+3. HOW TO USE THE MAIN FEATURES
+No sign-in, no setup and no sample files are needed. Open the app and tap Level 1 (the red Play button). A short tutorial shows the rule: tap a free tile on the board to move it into the tray at the bottom; three tiles of one colour clear. Clear the board to win; the level is lost when the five tray slots fill without a triple. Boosters (Undo, Shuffle, Extra slot, Master's hand) sit under the tray. From the home screen: Cities (18 cities, 432 levels), Album (finished mosaics), Daily mosaic (one new puzzle a day), Bazaar (explains that coins and boosters are earned by playing), Settings (language, sound, music, vibration, colour-blind mode, reminders).
+
+4. EXTERNAL SERVICES
+None. The app makes no network requests and has no server, login, analytics, advertising or AI service. Progress is saved on the device only. Optional daily reminders are local notifications scheduled on the device, requested only after the fifth level. Music and sounds are generated inside the app.
+
+5. REGIONAL DIFFERENCES
+None. The app works the same in every region. It follows the device language (13 languages) and the sky follows the device clock (day and night).
+
+6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not applicable. All art is original, drawn by the app in code in the style of traditional tile work; no photos, logos or protected material are used. The fonts are licensed under the SIL Open Font License.
+
+7. IN-APP PURCHASES
+None. Nothing can be bought with money. Coins and boosters are only earned by playing.`;

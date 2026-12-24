@@ -501,7 +501,8 @@ async function fillReviewDetail(versionId: string): Promise<void> {
   }
   const attributes: Record<string, unknown> = {};
   if (detail?.attributes.demoAccountRequired !== false) attributes.demoAccountRequired = false;
-  if (!text(detail?.attributes.notes)) attributes.notes = REVIEW_NOTES;
+  // The notes answer App Review's questions, so they are kept in step with the listing.
+  if (text(detail?.attributes.notes) !== REVIEW_NOTES) attributes.notes = REVIEW_NOTES;
   const contactMissing = CONTACT.filter((field) => !text(detail?.attributes[field]));
   say(
     `- review details: ${Object.keys(attributes).length ? `set ${fieldList(attributes).replace('demoAccountRequired', 'sign-in not required')}` : 'sign-in not required and notes already set'}`,

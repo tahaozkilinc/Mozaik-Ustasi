@@ -242,7 +242,7 @@
   "settings.skyClock.desc": "黎明、白天、日落和星夜。关闭后一直是白天。",
   "settings.adPrivacy": "广告隐私选项",
   "settings.adPrivacy.open": "更改",
-  "shop.closed": "商店即将开放。玩游戏就能获得金币和道具。",
+  "shop.closed": "这里没有任何东西需要真钱。金币和道具都来自游戏：关卡、宝箱和每日礼物。",
   "home.streak": "连胜 {n}",
   "home.hard": "困难",
   "streak.title": "大师连胜",
