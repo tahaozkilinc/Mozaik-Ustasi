@@ -1,10 +1,12 @@
 import { BOOSTER_KINDS, type BoosterKind } from './boosters';
 import { STARTING_BOOSTERS, STARTING_COINS } from './economy';
+import { MAX_ENERGY } from './energy';
 import { CITY_IDS, type CityId } from './meta';
 import { MAX_STARS, type LevelRecord } from './score';
 import { isTipId, type TipId } from './tips';
 
-export const SAVE_VERSION = 1;
+/** 2: three mosaics per stone piece (648 levels); 1 had two (432 levels). */
+export const SAVE_VERSION = 2;
 export const DEFAULT_VOLUME = 0.8;
 
 /** A number in 0..1, or the fallback for anything else. */
@@ -64,6 +66,12 @@ export interface SaveData {
   readonly seenTips: readonly TipId[];
   /** The soft question about reminders was asked once; the answer lives in settings. */
   readonly remindersAsked: boolean;
+  /** Energy points stored at `energyAt`; more come back with time (see energy.ts). */
+  readonly energy: number;
+  /** Start of the refill clock in ms since 1970; null while the bar is full. */
+  readonly energyAt: number | null;
+  /** Last time the player opened or left the game, for the next-day reminder. */
+  readonly lastSeenAt: number | null;
 }
 
 export interface SaveStore {
@@ -104,6 +112,9 @@ export function createDefaultSave(): SaveData {
     giftDate: null,
     seenTips: [],
     remindersAsked: false,
+    energy: MAX_ENERGY,
+    energyAt: null,
+    lastSeenAt: null,
   };
 }
 
@@ -117,6 +128,10 @@ const bool = (value: unknown, fallback: boolean): boolean =>
 
 const count = (value: unknown, fallback: number): number =>
   typeof value === 'number' && Number.isFinite(value) && value >= 0 ? Math.floor(value) : fallback;
+
+/** A moment in ms since 1970, or null for anything else. */
+const time = (value: unknown): number | null =>
+  typeof value === 'number' && Number.isFinite(value) && value > 0 ? Math.floor(value) : null;
 
 const uniqueSorted = <T>(values: T[], compare: (a: T, b: T) => number): T[] =>
   [...new Set(values)].sort(compare);
@@ -134,13 +149,45 @@ export function lockDevState(save: SaveData): SaveData {
   return { ...save, devUnlockAll: false, flagOverrides: {}, adsRemoved: false };
 }
 
+/**
+ * Version 1 numbered two mosaics per stone piece, 24 per city; version 2 has three, 36 per
+ * city. A piece's first mosaic stays its first, its last stays its last, and a piece that
+ * was finished is finished still, so nobody loses a building or a star in the update.
+ */
+const V1_PER_CITY = 24;
+const V2_PER_CITY = 36;
+
+function v1Place(n: number): { base: number; step: number } {
+  const city = Math.floor((n - 1) / V1_PER_CITY);
+  const inCity = (n - 1) % V1_PER_CITY;
+  return { base: city * V2_PER_CITY + Math.floor(inCity / 2) * 3 + 1, step: inCity % 2 };
+}
+
+/** The new number of a version-1 level: first mosaics keep step 0, finishing ones go to 2. */
+export function levelFromV1(n: number): number {
+  const { base, step } = v1Place(n);
+  return base + step * 2;
+}
+
+function levelsFromV1(levels: readonly number[]): number[] {
+  const done = new Set(levels);
+  return levels.flatMap((n) => {
+    const { base, step } = v1Place(n);
+    if (step === 0) return [base];
+    // A finished piece: its new middle mosaic counts as done too.
+    return done.has(n - 1) ? [base + 1, base + 2] : [base + 2];
+  });
+}
+
 export function migrateSave(raw: unknown): SaveData {
   const defaults = createDefaultSave();
-  if (!isObject(raw) || raw.version !== SAVE_VERSION) return defaults;
+  if (!isObject(raw) || (raw.version !== 1 && raw.version !== SAVE_VERSION)) return defaults;
+  const v1 = raw.version === 1;
 
-  const levels = Array.isArray(raw.completedLevels)
+  const stored = Array.isArray(raw.completedLevels)
     ? raw.completedLevels.filter((n): n is number => Number.isInteger(n) && (n as number) > 0)
     : [];
+  const levels = v1 ? levelsFromV1(stored) : stored;
   const dailies = Array.isArray(raw.dailyCompleted)
     ? raw.dailyCompleted.filter(
         (d): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d),
@@ -161,7 +208,7 @@ export function migrateSave(raw: unknown): SaveData {
       const score = count(record.score, -1);
       const stars = count(record.stars, -1);
       if (score < 0 || stars < 1 || stars > MAX_STARS) return [];
-      return [[level, { score, stars }]];
+      return [[v1 ? String(levelFromV1(Number(level))) : level, { score, stars }]];
     }),
   );
   const attempts = Object.fromEntries(
@@ -194,7 +241,11 @@ export function migrateSave(raw: unknown): SaveData {
     adsRemoved: bool(raw.adsRemoved, false),
     starterPackOwned: bool(raw.starterPackOwned, false),
     lastInterstitialLevel:
-      typeof raw.lastInterstitialLevel === 'number' ? count(raw.lastInterstitialLevel, 0) : null,
+      typeof raw.lastInterstitialLevel !== 'number'
+        ? null
+        : v1 && raw.lastInterstitialLevel >= 1
+          ? levelFromV1(count(raw.lastInterstitialLevel, 1))
+          : count(raw.lastInterstitialLevel, 0),
     attempts,
     homeCity: (CITY_IDS as readonly unknown[]).includes(raw.homeCity)
       ? (raw.homeCity as CityId)
@@ -211,6 +262,9 @@ export function migrateSave(raw: unknown): SaveData {
       ? uniqueSorted(raw.seenTips.filter(isTipId), (a, b) => a.localeCompare(b))
       : [],
     remindersAsked: bool(raw.remindersAsked, false),
+    energy: Math.min(MAX_ENERGY, count(raw.energy, MAX_ENERGY)),
+    energyAt: time(raw.energyAt),
+    lastSeenAt: time(raw.lastSeenAt),
   };
 }
 

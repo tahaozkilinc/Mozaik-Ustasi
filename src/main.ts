@@ -44,9 +44,13 @@ async function main(): Promise<void> {
   if (!root) throw new Error('#app missing');
   // The intro goes up first, over the launch screen's cream, and plays while the fonts load
   // and the home screen is drawn underneath.
+  const storage = browserStorage();
+  const store = new StorageSaveStore(storage);
   if (wantsIntro()) {
+    const { settings } = store.load();
     void playIntro(document.body, {
       reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      volume: settings.sound ? settings.soundVolume : 0,
     });
   }
   installStage(root);
@@ -54,8 +58,7 @@ async function main(): Promise<void> {
   applyOrnaments(document.documentElement);
   registerServiceWorker();
   await loadCanvasFonts().catch(() => undefined);
-  const storage = browserStorage();
-  new App(root, new StorageSaveStore(storage), storage).start();
+  new App(root, store, storage).start();
 }
 
 void main();

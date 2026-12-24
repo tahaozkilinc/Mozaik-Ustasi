@@ -36,6 +36,8 @@ const ICONS = {
     '<path d="M14.2 19 H17.8 L18.6 23.5 H13.4 Z M10.5 23.5 H21.5 V27 H10.5 Z" fill="currentColor"/>',
   /** An eight-pointed star in saffron: a run of triples. */
   spark: `<path d="M16 2.5 L19.2 10.3 L27.5 8.5 L21.7 14.8 L27.5 21.5 L19.2 19.7 L16 27.5 L12.8 19.7 L4.5 21.5 L10.3 14.8 L4.5 8.5 L12.8 10.3 Z" fill="${PALETTE.saffron}" stroke="${PALETTE.navy}" stroke-width="1.4" stroke-linejoin="round"/>`,
+  /** A glazed lightning spark: one point of energy. */
+  energy: `<path d="M18.6 2.8 L6.8 17.6 Q6 18.8 7.4 18.8 H14.2 L11.6 28.4 Q11.4 29.6 12.4 28.6 L25.2 13.6 Q26 12.4 24.6 12.4 H17.8 L20.2 3.6 Q20.4 2.2 18.6 2.8 Z" fill="${PALETTE.turquoise}" stroke="${PALETTE.navy}" stroke-width="1.6" stroke-linejoin="round"/><path d="M17.4 6.6 L10.6 15.6 H13.2" fill="none" stroke="${PALETTE.white}" stroke-opacity="0.75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
   coin: `<circle cx="16" cy="16" r="13" fill="${PALETTE.saffron}"/><circle cx="16" cy="16" r="10" fill="none" stroke="${PALETTE.navy}" stroke-opacity="0.35" stroke-width="1.6"/>${rosette(16, 16, 9, PALETTE.white, PALETTE.coral)}`,
   undo: `${stroke('M11 12.5 H19.5 A6.8 6.8 0 0 1 19.5 26 H12')}<path d="M5.5 12.5 L12.5 6.5 V18.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`,
   shuffle: `${stroke('M5 10 H10 Q15 10 17 16 Q19 22 24 22 H25')}${stroke('M5 22 H10 Q13 22 14.5 19 M17.5 13 Q19 10 24 10 H25')}<path d="M24 5.5 L29 10 L24 14.5 Z M24 17.5 L29 22 L24 26.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>`,

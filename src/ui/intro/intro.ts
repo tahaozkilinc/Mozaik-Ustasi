@@ -1,3 +1,4 @@
+import { playIntroSound } from './introSound';
 import { GLAZE, LETTER, TULIP, type GlazeName } from './logoMosaic';
 import { WORDMARK } from './wordmarkGlyphs';
 
@@ -137,6 +138,8 @@ export function introMarkup(): string {
 
 export interface IntroOptions {
   readonly reducedMotion: boolean;
+  /** Sound volume 0..1 from the settings; 0 (sound off) keeps the intro silent. */
+  readonly volume?: number;
 }
 
 /**
@@ -150,6 +153,9 @@ export function playIntro(host: HTMLElement, options: IntroOptions): Promise<voi
   el.dataset.testid = 'intro';
   el.innerHTML = introMarkup();
   host.appendChild(el);
+
+  // The sound follows the moving picture, so the still version stays silent.
+  const sound = options.reducedMotion ? null : playIntroSound(options.volume ?? 0);
 
   return new Promise((resolve) => {
     let leaving = false;
@@ -170,7 +176,10 @@ export function playIntro(host: HTMLElement, options: IntroOptions): Promise<voi
       el.addEventListener('animationend', (e) => e.target === el && finish());
       timers.push(window.setTimeout(finish, INTRO_TIMING.fade + 150));
     };
-    el.addEventListener('pointerdown', leave);
+    el.addEventListener('pointerdown', () => {
+      sound?.stop();
+      leave();
+    });
     timers.push(
       window.setTimeout(leave, options.reducedMotion ? INTRO_TIMING.still : INTRO_TIMING.leave),
     );

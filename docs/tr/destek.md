@@ -22,6 +22,10 @@ Hayır. Oyunun tamamı internetsiz oynanır.
 
 Bu sürümde yok. Jeton ve güçlendiriciler oynayarak kazanılır.
 
+### Enerji nedir?
+
+11. seviyeden itibaren her seviye 1 enerji harcar. En çok 5 enerjin olur ve her 12 dakikada bir enerji geri gelir; boş çubuk bir saat içinde yeniden dolar. Oyunda kazandığın jetonlarla da doldurabilirsin. Günün mozaiği her zaman ücretsizdir.
+
 ### Hatırlatmaları nasıl kapatırım?
 
 Oyunda Ayarlar’ı aç ve Hatırlatmalar’ı kapat. Hatırlatmalar cihazında kurulur, hiçbir yere gönderilmez.

@@ -3029,3 +3029,130 @@ select.select {
     transform: translateY(-3vh) scale(1.08);
   }
 }
+
+/* Energy: a pill on the home screen, a card when it runs out, a row in the Bazaar. */
+
+.energy-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 4px 12px 4px 5px;
+  border: 2px solid var(--navy);
+  border-radius: 20px;
+  background: var(--cream-light);
+  color: var(--navy);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--navy);
+  cursor: pointer;
+  transition: transform 90ms ease-out;
+}
+
+.energy-badge:active {
+  transform: translateY(2px);
+}
+
+.energy-badge .icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+.energy-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+}
+
+.energy-wait {
+  font-size: 0.78em;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+.energy-badge.empty {
+  background: #f7e1d6;
+}
+
+.energy-badge.empty .icon {
+  animation: energy-wait 1.8s ease-in-out infinite;
+}
+
+@keyframes energy-wait {
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+.energy-hero .icon {
+  animation: energy-hero 2.4s ease-in-out infinite;
+}
+
+@keyframes energy-hero {
+  50% {
+    transform: translateY(-4px) rotate(-6deg);
+  }
+}
+
+.energy-line {
+  display: flex;
+  justify-content: center;
+}
+
+.energy-meter {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+  background: var(--cream-deep);
+}
+
+.energy-meter span {
+  width: 30px;
+  height: 18px;
+  border-radius: 6px;
+  background: rgba(28, 37, 65, 0.14);
+  box-shadow: inset 0 2px 0 rgba(28, 37, 65, 0.12);
+}
+
+.energy-meter span.on {
+  background: linear-gradient(180deg, #4cc3bd, var(--turquoise));
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    0 1px 0 var(--navy);
+}
+
+.energy-clock {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.energy-rule {
+  font-size: var(--text-sm);
+  opacity: 0.8;
+}
+
+.energy-product h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.energy-product h3 .icon {
+  width: 28px;
+  height: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .energy-badge.empty .icon,
+  .energy-hero .icon {
+    animation: none;
+  }
+}

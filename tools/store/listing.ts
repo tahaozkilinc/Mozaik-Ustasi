@@ -39,18 +39,18 @@ export const LISTINGS: readonly Listing[] = [
     name: 'Mozaik Master',
     subtitle: 'Tile Match Puzzle & Mosaics',
     promotionalText:
-      'Match glazed tiles in threes, paint historic mosaics and rebuild 18 legendary cities, from Troy to Kyoto. 432 levels, and no Wi-Fi needed.',
+      'Match glazed tiles in threes, paint historic mosaics and rebuild 18 legendary cities, from Troy to Kyoto. 648 levels, and no Wi-Fi needed.',
     description: `Match three. Paint the mosaic. Rebuild the great cities of the world.
 
 Mozaik Master is a calm, clever tile puzzle. Tap glazed tiles to gather them in your basket: every three of one colour paint that colour into the mosaic. Fill the basket's five slots with tiles that will not pair up and the level is over, so think a move ahead.
 
 A JOURNEY THROUGH 18 CITIES
-Travel from Troy, Ephesus and Ottoman Iznik to Fez, Lisbon, Kyoto, Samarkand, Cusco and beyond: 18 cities in 14 countries. Every two mosaics raise a piece of the city, and each city is crowned with a museum treasure for your album.
+Travel from Troy, Ephesus and Ottoman Iznik to Fez, Lisbon, Kyoto, Samarkand, Cusco and beyond: 18 cities in 14 countries. Every three mosaics raise a piece of the city, and each city is crowned with a museum treasure for your album.
 
 MUSIC FOR EVERY CITY
 Each city plays its own tune in its own tradition, from the ney of Konya to the koto of Kyoto, composed while you play.
 
-432 LEVELS, EVERY ONE WINNABLE
+648 LEVELS, EVERY ONE WINNABLE
 Every level is checked by a solver, so every puzzle can be won with the right moves. In the last cities, the mosaics draw famous landmarks.
 
 FRESH TWISTS
@@ -63,7 +63,7 @@ COMBOS, STARS AND THE GUILD
 Chain triples before the hourglass runs out for big combos, earn up to three stars, fill star chests and climb the Guild of Masters.
 
 SOMETHING NEW EVERY DAY
-Come back for the daily mosaic, daily gifts and your master's streak.
+Come back for the daily mosaic, daily gifts and your master's streak. Energy refills within the hour on its own, and the daily mosaic is always free.
 
 MADE FOR EVERYONE
 - Plays fully offline, no account needed
@@ -88,18 +88,18 @@ Privacy: ${docUrl('privacy', 'en')}`,
     name: 'Mozaik Master',
     subtitle: 'Taş Eşleştirme Bulmacası',
     promotionalText:
-      "Sırlı taşları üçer üçer eşle, tarihi mozaikleri boya ve Truva'dan Kyoto'ya 18 efsanevi şehri yeniden kur. 432 seviye, internet gerekmez.",
+      "Sırlı taşları üçer üçer eşle, tarihi mozaikleri boya ve Truva'dan Kyoto'ya 18 efsanevi şehri yeniden kur. 648 seviye, internet gerekmez.",
     description: `Üçünü eşle, mozaiği boya. Dünyanın büyük şehirlerini yeniden kur.
 
 Mozaik Master sakin ama zekice bir taş bulmacası. Sırlı taşlara dokunup sepetine topla: aynı renkten her üç taş, o rengi mozaiğe boyar. Sepetin beş yuvası birbiriyle eşleşmeyen taşlarla dolarsa seviye biter; bu yüzden bir hamle sonrasını düşün.
 
 18 ŞEHİRLİK BİR YOLCULUK
-Truva, Efes ve Osmanlı İznik'inden Fes, Lizbon, Kyoto, Semerkant, Cusco ve ötesine: 14 ülkeden 18 şehir. Her iki mozaik şehrin bir parçasını kurar; her şehir, albümüne girecek bir müze eseriyle taçlanır.
+Truva, Efes ve Osmanlı İznik'inden Fes, Lizbon, Kyoto, Semerkant, Cusco ve ötesine: 14 ülkeden 18 şehir. Her üç mozaik şehrin bir parçasını kurar; her şehir, albümüne girecek bir müze eseriyle taçlanır.
 
 HER ŞEHRE KENDİ MÜZİĞİ
 Her şehir kendi geleneğinden kendi ezgisini çalar: Konya'da ney, Kyoto'da koto. Ezgiler sen oynarken bestelenir.
 
-HEPSİ KAZANILABİLİR 432 SEVİYE
+HEPSİ KAZANILABİLİR 648 SEVİYE
 Her seviye bir çözücüyle denendi; doğru hamlelerle her bulmaca kazanılır. Son şehirlerde mozaikler ünlü simge yapıların silüetlerini çizer.
 
 YENİ SÜRPRİZLER
@@ -112,7 +112,7 @@ KOMBOLAR, YILDIZLAR VE LONCA
 Kum saati bitmeden üçlüleri art arda yap, büyük kombolar kazan; üç yıldıza kadar topla, yıldız sandıklarını doldur ve Ustalar Loncası'nda yüksel.
 
 HER GÜN YENİ BİR ŞEY
-Günün mozaiği, günlük hediyeler ve usta serin için her gün geri gel.
+Günün mozaiği, günlük hediyeler ve usta serin için her gün geri gel. Enerji bir saat içinde kendiliğinden dolar; günün mozaiği her zaman ücretsizdir.
 
 HERKES İÇİN
 - Tamamen internetsiz oynanır, hesap gerekmez
@@ -145,10 +145,10 @@ A recording made on an iPhone with the latest iOS is attached to our reply in Ap
 Mozaik Master is a single-player tile-matching puzzle for teens and adults who enjoy calm, short puzzle sessions, rated 4+. Each level is a glazed tile mosaic inspired by a historic city (Troy, Ephesus, Kyoto, Cairo and 14 more). The player clears tiles in threes and every finished mosaic rebuilds a piece of that city. It offers a relaxing, offline brain game that also shows the decorative arts of 18 cultures.
 
 3. HOW TO USE THE MAIN FEATURES
-No sign-in, no setup and no sample files are needed. Open the app and tap Level 1 (the red Play button). A short tutorial shows the rule: tap a free tile on the board to move it into the tray at the bottom; three tiles of one colour clear. Clear the board to win; the level is lost when the five tray slots fill without a triple. Boosters (Undo, Shuffle, Extra slot, Master's hand) sit under the tray. From the home screen: Cities (18 cities, 432 levels), Album (finished mosaics), Daily mosaic (one new puzzle a day), Bazaar (explains that coins and boosters are earned by playing), Settings (language, sound, music, vibration, colour-blind mode, reminders).
+No sign-in, no setup and no sample files are needed. Open the app and tap Level 1 (the red Play button). A short tutorial shows the rule: tap a free tile on the board to move it into the tray at the bottom; three tiles of one colour clear. Clear the board to win; the level is lost when the five tray slots fill without a triple. Boosters (Undo, Shuffle, Extra slot, Master's hand) sit under the tray. Each level from Level 11 on uses 1 energy; energy refills by itself (1 point every 12 minutes, 5 at most) or with coins earned in play, and the Daily mosaic is always free. From the home screen: Cities (18 cities, 648 levels), Album (finished mosaics), Daily mosaic (one new puzzle a day), Bazaar (explains that coins and boosters are earned by playing), Settings (language, sound, music, vibration, colour-blind mode, reminders).
 
 4. EXTERNAL SERVICES
-None. The app makes no network requests and has no server, login, analytics, advertising or AI service. Progress is saved on the device only. Optional daily reminders are local notifications scheduled on the device, requested only after the fifth level. Music and sounds are generated inside the app.
+None. The app makes no network requests and has no server, login, analytics, advertising or AI service. Progress is saved on the device only. Optional reminders (energy full again, the daily gift) are local notifications scheduled on the device, requested only after the fifth level or from the energy card. Music and sounds are generated inside the app.
 
 5. REGIONAL DIFFERENCES
 None. The app works the same in every region. It follows the device language (13 languages) and the sky follows the device clock (day and night).

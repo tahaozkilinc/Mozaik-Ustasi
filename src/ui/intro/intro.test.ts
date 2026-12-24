@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { INTRO_TIMING, introMarkup } from './intro';
 import { TULIP } from './logoMosaic';
 import { WORDMARK } from './wordmarkGlyphs';
+import { introScore } from './introSound';
 
 const delays = (markup: string, cls: string): number[] =>
   [...markup.matchAll(new RegExp(`class="${cls}" style="--d:(\\d+)ms`, 'g'))].map((m) =>
@@ -34,5 +35,29 @@ describe('intro', () => {
     expect(ids.length).toBeGreaterThan(0);
     expect(ids.every((id) => id.startsWith('intro-'))).toBe(true);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe('intro sound', () => {
+  const score = introScore();
+
+  it('rings once per diagonal of tiles, in step with the tiles and rising', () => {
+    const plucks = score.filter((n) => n.type === 'triangle' && n.duration < 0.3);
+    expect(plucks).toHaveLength(TULIP.length * 2 - 1);
+    for (let i = 1; i < plucks.length; i++) {
+      expect(plucks[i]!.hz).toBeGreaterThan(plucks[i - 1]!.hz);
+      expect(plucks[i]!.at - plucks[i - 1]!.at).toBeCloseTo(INTRO_TIMING.tileStep / 1000, 5);
+    }
+  });
+
+  it('is over before the intro leaves, and never loud', () => {
+    for (const note of score) {
+      expect(note.at).toBeGreaterThanOrEqual(0);
+      expect(note.at + note.duration).toBeLessThanOrEqual(
+        (INTRO_TIMING.leave + INTRO_TIMING.fade) / 1000,
+      );
+      expect(note.peak).toBeLessThanOrEqual(0.2);
+      expect(note.attack).toBeLessThan(note.duration);
+    }
   });
 });

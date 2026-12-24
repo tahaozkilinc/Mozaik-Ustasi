@@ -1,4 +1,6 @@
 import type { AppContext } from '../../app/context';
+import { FREE_LEVELS } from '../../core/energy';
+import { energyBadge } from '../energy/energy';
 import type { Route, Scene } from '../../app/routes';
 import { dateKey } from '../../core/daily';
 import { prepareLevel } from '../../core/level';
@@ -208,6 +210,10 @@ export function createHomeScene(ctx: AppContext): Scene {
     goals.replaceChildren();
     const s = ctx.save;
     if (s.completedLevels.length === 0) return;
+    // The energy bar shows up a couple of levels before it starts to count.
+    if (!s.devUnlockAll && next > FREE_LEVELS - 2) {
+      goals.append(energyBadge(ctx, () => updateCoinBadge(coins, ctx.save.coins)));
+    }
     if (giftStatus(s, dateKey(new Date())).available) {
       goals.append(
         pill(

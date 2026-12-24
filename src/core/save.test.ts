@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createDefaultSave, MemorySaveStore, migrateSave, SAVE_VERSION } from './save';
+import { createDefaultSave, levelFromV1, MemorySaveStore, migrateSave, SAVE_VERSION } from './save';
 
 describe('save migration', () => {
   it('round-trips through JSON unchanged', () => {
@@ -26,9 +26,27 @@ describe('save migration', () => {
     expect(migrateSave({ version: SAVE_VERSION, homeCity: 'atlantis' }).homeCity).toBeNull();
   });
 
+  it('moves version-1 progress (two mosaics a piece) onto three mosaics a piece', () => {
+    const old = migrateSave({
+      version: 1,
+      // Troy pieces 0 and 1 finished, piece 2 started; Ephesus piece 0 finished.
+      completedLevels: [1, 2, 3, 4, 5, 25, 26],
+      levelRecords: { '2': { score: 900, stars: 3 }, '5': { score: 500, stars: 2 } },
+      lastInterstitialLevel: 26,
+    });
+    expect(old.version).toBe(SAVE_VERSION);
+    expect(old.completedLevels).toEqual([1, 2, 3, 4, 5, 6, 7, 37, 38, 39]);
+    expect(old.levelRecords).toEqual({
+      '3': { score: 900, stars: 3 },
+      '7': { score: 500, stars: 2 },
+    });
+    expect(old.lastInterstitialLevel).toBe(39);
+    expect(levelFromV1(432)).toBe(648);
+  });
+
   it('falls back to defaults for garbage', () => {
     expect(migrateSave(null)).toEqual(createDefaultSave());
-    expect(migrateSave('{"version":1')).toEqual(createDefaultSave());
+    expect(migrateSave('{"version":2')).toEqual(createDefaultSave());
     expect(migrateSave({ version: 99, coins: 5 })).toEqual(createDefaultSave());
   });
 

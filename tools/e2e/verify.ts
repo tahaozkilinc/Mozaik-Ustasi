@@ -6,7 +6,8 @@ import { BOOSTER_KINDS } from '../../src/core/boosters';
 import { crackLeft } from '../../src/core/game';
 import { MARK_INTRO_LEVEL, type RevealMode } from '../../src/core/level';
 import { CRACK_REPAIR_TAPS } from '../../src/core/boosters';
-import { GOLD_TILE_COINS } from '../../src/core/tips';
+import { GOLD_TILE_COINS, TIP_IDS } from '../../src/core/tips';
+import { ENERGY_REFILL_COINS, FREE_LEVELS, MAX_ENERGY } from '../../src/core/energy';
 import { LEVEL_REWARD_COINS } from '../../src/core/economy';
 import { createDefaultSave, type SaveData } from '../../src/core/save';
 import { dateKey } from '../../src/core/daily';
@@ -497,6 +498,58 @@ async function dailyRun(browser: Browser, url: string): Promise<void> {
   await page.context().close();
 }
 
+/**
+ * Energy: a level past the free ones takes a point; with none left the energy card opens,
+ * the free daily mosaic is one tap away, and a refill for coins starts the level.
+ */
+async function energyRun(browser: Browser, url: string): Promise<void> {
+  const page = await openPage(browser, PRIMARY.options);
+  const done = Array.from({ length: FREE_LEVELS + 3 }, (_, i) => i + 1);
+  await seedSave(page, url, (save) => ({
+    ...save,
+    completedLevels: done,
+    seenTips: [...TIP_IDS],
+    remindersAsked: true,
+    energy: 1,
+    energyAt: Date.now(),
+  }));
+  await page.getByTestId('energy').waitFor({ timeout: UI_TIMEOUT_MS });
+  await page.getByTestId('play').click();
+  await waitForLevel(page, done.length + 1);
+  record('starting a level spends one energy', (await readSave(page)).energy === 0);
+
+  await page.goto(url);
+  await page.getByTestId('play').click();
+  const card = page.getByTestId('energy-dialog');
+  await card.waitFor({ timeout: UI_TIMEOUT_MS });
+  await page.waitForTimeout(400);
+  await shot(page, PRIMARY.name, 'energy-empty', true);
+  await layoutCheck(page, 'energy card');
+  await page.getByTestId('energy-daily').click();
+  await page.waitForFunction(
+    () => window.__mozaikTest?.game()?.levelId.startsWith('daily-'),
+    undefined,
+    {
+      timeout: UI_TIMEOUT_MS,
+    },
+  );
+  record('out of energy: the daily mosaic is free', (await readSave(page)).energy === 0);
+
+  await page.goto(url);
+  const coins = (await readSave(page)).coins;
+  await page.getByTestId('play').click();
+  await card.waitFor({ timeout: UI_TIMEOUT_MS });
+  await page.getByTestId('energy-refill').click();
+  await waitForLevel(page, done.length + 1);
+  const after = await readSave(page);
+  record(
+    'refill for coins fills the bar and starts the level',
+    after.coins === coins - ENERGY_REFILL_COINS && after.energy === MAX_ENERGY - 1,
+    `${after.coins} coins, ${after.energy} energy`,
+  );
+  await page.context().close();
+}
+
 /** A player deep in the world tour: city choice on the home screen and music per city. */
 async function worldRun(browser: Browser, url: string): Promise<void> {
   const page = await openPage(browser, PRIMARY.options);
@@ -905,6 +958,7 @@ async function main(): Promise<void> {
     await offlineRun(browser, url);
     await monetisationRun(browser, url);
     await dailyRun(browser, url);
+    await energyRun(browser, url);
     await worldRun(browser, url);
     await localeSweep(browser, url);
     await slideOffRun(browser, url);

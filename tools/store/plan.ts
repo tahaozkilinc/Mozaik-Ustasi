@@ -174,12 +174,12 @@ export const SCENES: readonly Scene[] = [
       en: {
         title: 'Mosaics that draw landmarks',
         accent: 'landmarks',
-        line: '432 levels, every one solvable',
+        line: '648 levels, every one solvable',
       },
       tr: {
         title: 'Simge yapıları çizen mozaikler',
         accent: 'Simge yapıları',
-        line: 'Her biri çözülebilir 432 seviye',
+        line: 'Her biri çözülebilir 648 seviye',
       },
     },
   },

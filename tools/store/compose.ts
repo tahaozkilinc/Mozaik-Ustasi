@@ -323,11 +323,11 @@ interface WideCopy {
 const WIDE_COPY: Readonly<Record<StoreLang['code'], WideCopy>> = {
   en: {
     tagline: 'Match three. Paint the mosaic.<br>Rebuild the great cities of the world.',
-    facts: ['432 levels', '18 cities', '13 languages'],
+    facts: ['648 levels', '18 cities', '13 languages'],
   },
   tr: {
     tagline: 'Üçünü eşle, mozaiği boya.<br>Dünyanın büyük şehirlerini yeniden kur.',
-    facts: ['432 seviye', '18 şehir', '13 dil'],
+    facts: ['648 seviye', '18 şehir', '13 dil'],
   },
 };
 

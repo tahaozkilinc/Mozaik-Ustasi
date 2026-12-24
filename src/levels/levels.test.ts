@@ -12,7 +12,7 @@ import {
 } from '../core/level';
 import { artifactMosaic, ARTIFACT_OF_CITY } from '../core/artifacts';
 import { LANDMARKS_OF_CITY } from '../core/landmarks';
-import { cityOfLevel, LEVELS_PER_CITY } from '../core/meta';
+import { cityOfLevel, cityStartLevel, LEVELS_PER_CITY, LEVELS_PER_PIECE } from '../core/meta';
 import { solveLevel } from '../core/solver';
 import { LEVELS } from './index';
 
@@ -25,8 +25,8 @@ const PRESSURE_FROM_LEVEL = 9;
 const HARD_CEILING = 0.8;
 
 describe('shipped levels', () => {
-  it('has 432 levels numbered in order', () => {
-    expect(LEVELS).toHaveLength(432);
+  it('has 648 levels numbered in order', () => {
+    expect(LEVELS).toHaveLength(648);
     LEVELS.forEach((level, index) => {
       expect(level.number).toBe(index + 1);
       expect(level.id).toBe(`level-${String(index + 1).padStart(3, '0')}`);
@@ -83,11 +83,11 @@ describe('shipped levels', () => {
     }
   });
 
-  it('draws a landmark silhouette on the second mosaic of every piece in the last three cities', () => {
+  it('draws a landmark silhouette on the last mosaic of every piece in the last three cities', () => {
     for (const level of LEVELS) {
       const place = cityOfLevel(level.number)!;
       const late = (LANDMARKS_OF_CITY as Record<string, readonly string[] | undefined>)[place.city];
-      const expected = late && place.step === 1 && level.style !== 'museum';
+      const expected = late && place.step === LEVELS_PER_PIECE - 1 && level.style !== 'museum';
       expect(level.style === 'silhouette', level.id).toBe(Boolean(expected));
       if (level.style !== 'silhouette') continue;
       expect(late, level.id).toContain(level.landmark);
@@ -105,8 +105,8 @@ describe('shipped levels', () => {
       return rates.reduce((sum, rate) => sum + rate, 0) / rates.length;
     };
     const stretches: [number, number][] = [
-      [7, 120],
-      [121, VEILED_FROM_LEVEL - 1],
+      [7, cityStartLevel(5) - 1],
+      [cityStartLevel(5), VEILED_FROM_LEVEL - 1],
       [VEILED_FROM_LEVEL, LEVELS.length],
     ];
     for (const [from, to] of stretches) {

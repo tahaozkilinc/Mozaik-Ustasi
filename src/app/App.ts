@@ -20,6 +20,8 @@ import { MusicService } from '../services/audio/music/MusicService';
 import { HapticsService, type HapticCue } from '../services/haptics/HapticsService';
 import { createNotificationService } from '../services/notifications/NotificationService';
 import { planReminders } from '../core/reminders';
+import { energyStatus, levelCostsEnergy, settleEnergy, spendEnergy } from '../core/energy';
+import { showEnergyDialog } from '../scenes/energy/energy';
 import { ClosedStore } from '../services/purchase/ClosedStore';
 import { FakePurchaseService } from '../services/purchase/FakePurchaseService';
 import type { KeyValueStorage } from '../services/storage/keyValue';
@@ -79,9 +81,17 @@ export class App implements AppContext {
     root.addEventListener('pointerdown', () => this.unlockAudio(), { capture: true });
     document.addEventListener('visibilitychange', () => {
       this.services.music.setHidden(document.hidden);
+      this.markSeen();
       this.planReminders(document.hidden);
     });
+    this.markSeen();
     installTestHooks(this);
+  }
+
+  /** Keeps the stored energy bar current and notes the visit, on opening and on leaving. */
+  private markSeen(): void {
+    const now = Date.now();
+    this.update((save) => ({ ...settleEnergy(save, now), lastSeenAt: now }));
   }
 
   get t(): Translate {
@@ -136,6 +146,32 @@ export class App implements AppContext {
   }
 
   navigate(route: Route): void {
+    if (route.name === 'level' && !this.payForLevel(route.number)) return;
+    this.show(route);
+  }
+
+  /**
+   * A campaign level past the free ones takes a point of energy as it starts. With none
+   * left, the energy card opens over the current screen instead, and leads on from there.
+   */
+  private payForLevel(number: number): boolean {
+    const now = Date.now();
+    if (!levelCostsEnergy(this.data, number)) return true;
+    if (energyStatus(this.data, now).energy > 0) {
+      this.update((save) => spendEnergy(save, now));
+      return true;
+    }
+    const from = this.current?.route.name;
+    void showEnergyDialog(this, 'empty').then((choice) => {
+      if (choice === 'refilled') this.navigate({ name: 'level', number });
+      else if (choice === 'daily') this.navigate({ name: 'daily' });
+      // From a finished board there is nothing left to do there: back home.
+      else if (from === 'level' || from === 'daily') this.navigate({ name: 'home' });
+    });
+    return false;
+  }
+
+  private show(route: Route): void {
     this.dialogs.closeImmediately();
     this.current?.scene.destroy?.();
     this.current?.scene.element.remove();
@@ -187,7 +223,7 @@ export class App implements AppContext {
     this.language = this.resolveLocale();
     this.translate = createTranslator(this.language);
     this.applySettings();
-    if (this.current) this.navigate(this.current.route);
+    if (this.current) this.show(this.current.route);
   }
 
   feedback(sound: SoundCue, haptic?: HapticCue, strength?: number): void {

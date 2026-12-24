@@ -47,7 +47,7 @@ describe('App Store listing', () => {
 
   it('makes no claim the app cannot back up', () => {
     for (const listing of LISTINGS) {
-      expect(listing.description).toContain('432');
+      expect(listing.description).toContain('648');
       expect(listing.description).not.toMatch(/#1|\bbest\b|en iyi|free forever/i);
     }
     expect(REVIEW_NOTES).toContain('offline');
@@ -56,7 +56,7 @@ describe('App Store listing', () => {
   it('answers every question App Review asked, within the notes field', () => {
     expect(REVIEW_NOTES.length).toBeLessThanOrEqual(4000);
     for (let n = 1; n <= 7; n++) expect(REVIEW_NOTES).toMatch(new RegExp(`^${n}\\. [A-Z]`, 'm'));
-    expect(REVIEW_NOTES).toContain('432 levels');
+    expect(REVIEW_NOTES).toContain('648 levels');
     expect(REVIEW_NOTES).not.toMatch(/coming soon|opens soon/i);
   });
 });

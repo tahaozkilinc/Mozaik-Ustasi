@@ -7,6 +7,14 @@ import { button, coinBadge, screenHeader, updateCoinBadge } from '../../ui/compo
 import { toast } from '../../ui/dialog';
 import { h } from '../../ui/dom';
 import { productName } from '../../ui/overlays';
+import { icon } from '../../ui/icons';
+import {
+  buyEnergyRefill,
+  ENERGY_REFILL_COINS,
+  energyStatus,
+  FREE_LEVELS,
+  MAX_ENERGY,
+} from '../../core/energy';
 
 const DESCRIPTION_KEYS = {
   remove_ads: 'shop.removeAds.desc',
@@ -32,6 +40,40 @@ export function createShopScene(ctx: AppContext): Scene {
     testId: 'restore',
   });
 
+  // Energy is the one thing coins buy here, besides boosters during play.
+  const energyCard = (): HTMLElement => {
+    const status = energyStatus(ctx.save, Date.now());
+    return h(
+      'section',
+      { className: 'panel product energy-product', attrs: { 'data-testid': 'product-energy' } },
+      h('h3', {
+        html: `${icon('energy')}<span>${t('energy.label')} ${status.energy}/${MAX_ENERGY}</span>`,
+      }),
+      h('p', { text: t('energy.rule', { n: FREE_LEVELS }) }),
+      button(
+        t('energy.refill', { n: ENERGY_REFILL_COINS }),
+        () => {
+          const before = ctx.save;
+          ctx.update((save) => buyEnergyRefill(save, Date.now()));
+          if (ctx.save === before) {
+            ctx.feedback('fail', 'error');
+            toast(ctx.root, t(status.energy >= MAX_ENERGY ? 'energy.full' : 'booster.notEnough'));
+            return;
+          }
+          ctx.feedback('booster', 'success');
+          render();
+        },
+        {
+          tone: 'secondary',
+          icon: 'coin',
+          wide: true,
+          disabled: status.energy >= MAX_ENERGY,
+          testId: 'buy-energy',
+        },
+      ),
+    );
+  };
+
   const render = (): void => {
     const closed = loaded && products.length === 0;
     fairNote.hidden = closed;
@@ -39,6 +81,7 @@ export function createShopScene(ctx: AppContext): Scene {
     if (closed) {
       // The phone build sells nothing until App Store / Google Play billing is connected.
       list.replaceChildren(
+        energyCard(),
         h('p', {
           className: 'panel fair-note',
           text: t('shop.closed'),
@@ -49,6 +92,7 @@ export function createShopScene(ctx: AppContext): Scene {
       return;
     }
     list.replaceChildren(
+      energyCard(),
       ...products.map((product) => {
         const available = canBuyProduct(ctx.save, product.id);
         return h(

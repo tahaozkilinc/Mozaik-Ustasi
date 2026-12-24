@@ -22,6 +22,10 @@ No. The whole game plays offline.
 
 Not in this version. Coins and boosters are earned by playing.
 
+### What is energy?
+
+Each level from Level 11 on uses 1 energy. You hold up to 5, and one comes back every 12 minutes, so an empty bar is full again within the hour. You can also refill it with coins earned in play. The daily mosaic is always free.
+
 ### How do I turn reminders off?
 
 Open Settings in the game and switch Reminders off. They are set on your device and never sent anywhere.
