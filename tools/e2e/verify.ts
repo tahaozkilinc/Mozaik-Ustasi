@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { chromium, devices, type Browser, type BrowserContextOptions, type Page } from 'playwright';
 import { build, preview } from 'vite';
 import { BOOSTER_KINDS } from '../../src/core/boosters';
-import { crackLeft } from '../../src/core/game';
+import { crackLeft, triplesDone } from '../../src/core/game';
 import { MARK_INTRO_LEVEL, type RevealMode } from '../../src/core/level';
 import { CRACK_REPAIR_TAPS } from '../../src/core/boosters';
 import { GOLD_TILE_COINS, TIP_IDS } from '../../src/core/tips';
@@ -11,6 +11,7 @@ import { ENERGY_REFILL_COINS, FREE_LEVELS, MAX_ENERGY } from '../../src/core/ene
 import { LEVEL_REWARD_COINS } from '../../src/core/economy';
 import { createDefaultSave, type SaveData } from '../../src/core/save';
 import { dateKey } from '../../src/core/daily';
+import { CITY_IDS, cityStartLevel } from '../../src/core/meta';
 import { CHEST_REWARDS, DAILY_GIFTS } from '../../src/core/rewards';
 import { readLevels } from '../levelFiles';
 import { LOCALES } from '../../src/i18n';
@@ -38,7 +39,7 @@ const LOSE_LEVEL = 6;
 const FIRST_INTERSTITIAL_LEVEL = 21;
 const DEV_MENU_TAPS = 7;
 /** Fez is the sixth city; each city is 24 levels. */
-const FEZ_FIRST_LEVEL = 5 * 24 + 1;
+const FEZ_FIRST_LEVEL = cityStartLevel(CITY_IDS.indexOf('fez'));
 const UI_TIMEOUT_MS = 10_000;
 /** Longest screen or dialog entrance animation, so screenshots show the settled frame. */
 const ENTRANCE_MS = 450;
@@ -498,6 +499,38 @@ async function dailyRun(browser: Browser, url: string): Promise<void> {
   await page.context().close();
 }
 
+/** The pause button stops the hourglass: a combo survives a long pause. */
+async function pauseRun(browser: Browser, url: string): Promise<void> {
+  const page = await openPage(browser, PRIMARY.options);
+  await page.goto(url);
+  await page.getByTestId('play').click();
+  await waitForLevel(page, 1);
+  const moves = solution(1, 'classic');
+  const tripleAfter = async (from: number): Promise<number> => {
+    for (let i = from; i < moves.length; i++) {
+      const before = triplesDone(await gameState(page));
+      await playMoves(page, [moves[i] as number]);
+      await waitSettled(page);
+      if (triplesDone(await gameState(page)) > before) return i + 1;
+    }
+    return moves.length;
+  };
+  const next = await tripleAfter(0);
+  await page.getByTestId('pause').click();
+  await page.getByTestId('pause-dialog').waitFor({ timeout: UI_TIMEOUT_MS });
+  await page.waitForTimeout(4500);
+  await page.getByTestId('pause-resume').click();
+  await page.getByTestId('pause-dialog').waitFor({ state: 'detached', timeout: UI_TIMEOUT_MS });
+  await tripleAfter(next);
+  const combo = await page.evaluate(() => window.__mozaikTest?.game()?.combo() ?? 0);
+  record(
+    'pause stops the hourglass: the combo goes on after a long pause',
+    combo === 2,
+    `combo ${combo}`,
+  );
+  await page.context().close();
+}
+
 /**
  * Energy: a level past the free ones takes a point; with none left the energy card opens,
  * the free daily mosaic is one tap away, and a refill for coins starts the level.
@@ -830,7 +863,8 @@ async function phoneBuildRun(browser: Browser): Promise<void> {
     await page.getByTestId('shop-closed').waitFor({ timeout: UI_TIMEOUT_MS });
     record(
       'phone build: nothing for sale before real billing',
-      (await page.locator('[data-testid^=buy-]').count()) === 0,
+      // The energy refill is paid in coins earned by playing, not money.
+      (await page.locator('[data-testid^=buy-]:not([data-testid=buy-energy])').count()) === 0,
     );
     await shot(page, 'phone', 'shop-closed');
     await page.context().close();
@@ -952,19 +986,27 @@ async function main(): Promise<void> {
   const url = `http://localhost:${PORT}/`;
   const browser = await chromium.launch();
   try {
-    for (const device of DEVICES) await deviceRun(browser, url, device);
-    await loseThenWin(browser, url);
-    await orderedRevealRun(browser, url);
-    await offlineRun(browser, url);
-    await monetisationRun(browser, url);
-    await dailyRun(browser, url);
-    await energyRun(browser, url);
-    await worldRun(browser, url);
-    await localeSweep(browser, url);
-    await slideOffRun(browser, url);
-    await goalsRun(browser, url);
-    await specialTilesRun(browser, url);
-    await phoneBuildRun(browser);
+    // E2E_ONLY=loseThenWin,energyRun runs just those scenarios while debugging one.
+    const only = process.env.E2E_ONLY?.split(',');
+    const run = async (name: string, scenario: () => Promise<void>): Promise<void> => {
+      if (!only || only.includes(name)) await scenario();
+    };
+    await run('deviceRun', async () => {
+      for (const device of DEVICES) await deviceRun(browser, url, device);
+    });
+    await run('loseThenWin', () => loseThenWin(browser, url));
+    await run('orderedRevealRun', () => orderedRevealRun(browser, url));
+    await run('offlineRun', () => offlineRun(browser, url));
+    await run('monetisationRun', () => monetisationRun(browser, url));
+    await run('dailyRun', () => dailyRun(browser, url));
+    await run('energyRun', () => energyRun(browser, url));
+    await run('pauseRun', () => pauseRun(browser, url));
+    await run('worldRun', () => worldRun(browser, url));
+    await run('localeSweep', () => localeSweep(browser, url));
+    await run('slideOffRun', () => slideOffRun(browser, url));
+    await run('goalsRun', () => goalsRun(browser, url));
+    await run('specialTilesRun', () => specialTilesRun(browser, url));
+    await run('phoneBuildRun', () => phoneBuildRun(browser));
   } catch (error) {
     record(
       'scenario finished',

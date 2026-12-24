@@ -20,7 +20,7 @@ import { MusicService } from '../services/audio/music/MusicService';
 import { HapticsService, type HapticCue } from '../services/haptics/HapticsService';
 import { createNotificationService } from '../services/notifications/NotificationService';
 import { planReminders } from '../core/reminders';
-import { energyStatus, levelCostsEnergy, settleEnergy, spendEnergy } from '../core/energy';
+import { energyStatus, levelCostsEnergy, spendEnergy } from '../core/energy';
 import { showEnergyDialog } from '../scenes/energy/energy';
 import { ClosedStore } from '../services/purchase/ClosedStore';
 import { FakePurchaseService } from '../services/purchase/FakePurchaseService';
@@ -81,17 +81,9 @@ export class App implements AppContext {
     root.addEventListener('pointerdown', () => this.unlockAudio(), { capture: true });
     document.addEventListener('visibilitychange', () => {
       this.services.music.setHidden(document.hidden);
-      this.markSeen();
       this.planReminders(document.hidden);
     });
-    this.markSeen();
     installTestHooks(this);
-  }
-
-  /** Keeps the stored energy bar current and notes the visit, on opening and on leaving. */
-  private markSeen(): void {
-    const now = Date.now();
-    this.update((save) => ({ ...settleEnergy(save, now), lastSeenAt: now }));
   }
 
   get t(): Translate {

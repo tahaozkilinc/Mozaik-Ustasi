@@ -70,8 +70,6 @@ export interface SaveData {
   readonly energy: number;
   /** Start of the refill clock in ms since 1970; null while the bar is full. */
   readonly energyAt: number | null;
-  /** Last time the player opened or left the game, for the next-day reminder. */
-  readonly lastSeenAt: number | null;
 }
 
 export interface SaveStore {
@@ -114,7 +112,6 @@ export function createDefaultSave(): SaveData {
     remindersAsked: false,
     energy: MAX_ENERGY,
     energyAt: null,
-    lastSeenAt: null,
   };
 }
 
@@ -264,7 +261,6 @@ export function migrateSave(raw: unknown): SaveData {
     remindersAsked: bool(raw.remindersAsked, false),
     energy: Math.min(MAX_ENERGY, count(raw.energy, MAX_ENERGY)),
     energyAt: time(raw.energyAt),
-    lastSeenAt: time(raw.lastSeenAt),
   };
 }
 

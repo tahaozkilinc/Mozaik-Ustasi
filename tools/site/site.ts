@@ -141,6 +141,10 @@ const WORDS: Readonly<Record<SiteLang, Words>> = {
           'Not in this version. Coins and boosters are earned by playing.',
         ],
         [
+          'What is energy?',
+          'Each level from Level 11 on uses 1 energy. You hold up to 5, and one comes back every 12 minutes, so an empty bar is full again within the hour. You can also refill it with coins earned in play. The daily mosaic is always free.',
+        ],
+        [
           'How do I turn reminders off?',
           'Open Settings in the game and switch Reminders off. They are set on your device and never sent anywhere.',
         ],
@@ -236,6 +240,10 @@ const WORDS: Readonly<Record<SiteLang, Words>> = {
         [
           'Reklam ya da uygulama içi satın alma var mı?',
           'Bu sürümde yok. Jeton ve güçlendiriciler oynayarak kazanılır.',
+        ],
+        [
+          'Enerji nedir?',
+          '11. seviyeden itibaren her seviye 1 enerji harcar. En çok 5 enerjin olur ve her 12 dakikada bir enerji geri gelir; boş çubuk bir saat içinde yeniden dolar. Oyunda kazandığın jetonlarla da doldurabilirsin. Günün mozaiği her zaman ücretsizdir.',
         ],
         [
           'Hatırlatmaları nasıl kapatırım?',

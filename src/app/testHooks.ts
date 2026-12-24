@@ -11,6 +11,8 @@ export interface GameProbe {
   /** Viewport coordinates of a stack's top tile, or null when the stack is empty. */
   readonly tapPoint: (stack: number) => { x: number; y: number } | null;
   readonly settled: () => boolean;
+  /** The running combo: triples in a row, each within the hourglass of the last. */
+  readonly combo: () => number;
 }
 
 export interface TestHooks {

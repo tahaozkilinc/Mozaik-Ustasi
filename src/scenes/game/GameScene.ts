@@ -274,6 +274,12 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
     view.resize(width, height, renderScale(MAX_DEVICE_PIXEL_RATIO));
     hint.anchor(view.hintBottom());
   };
+  // Leaving the app (a call, the home button) stops the combo clock like the pause button.
+  const onVisibility = (): void => {
+    if (document.hidden) view.hold('away');
+    else view.release('away');
+  };
+  document.addEventListener('visibilitychange', onVisibility);
   const resizeObserver = new ResizeObserver(fitCanvas);
   resizeObserver.observe(host);
   window.addEventListener(STAGE_EVENT, fitCanvas);
@@ -453,7 +459,9 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
       freeUses[kind]--;
       source = 'streak_gift';
     } else {
+      view.hold('booster');
       source = await acquireBooster(ctx, kind);
+      view.release('booster');
     }
     refreshWallet();
     if (!source) return;
@@ -477,7 +485,9 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
     if (finished || ctx.dialogs.isOpen) return;
     ctx.feedback('button', 'light');
     const atStake = state.moves > 0 ? streakAtStake() : 0;
+    view.hold('pause');
     const choice = await showPausePanel(ctx, atStake);
+    view.release('pause');
     if (choice !== 'resume' && atStake > 0) loseStreak();
     if (choice === 'restart') ctx.navigate(currentRoute());
     else if (choice === 'home') ctx.navigate({ name: 'home' });
@@ -644,12 +654,14 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
       return { x: rect.left + point.x * scale, y: rect.top + point.y * scale };
     },
     settled: () => view.settled && !ctx.dialogs.isOpen,
+    combo: () => view.runningCombo,
   });
 
   return {
     element,
     destroy: () => {
       finished = true;
+      document.removeEventListener('visibilitychange', onVisibility);
       resizeObserver.disconnect();
       window.removeEventListener(STAGE_EVENT, fitCanvas);
       canvas.removeEventListener('pointerdown', onPointerDown);

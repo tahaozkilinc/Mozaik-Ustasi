@@ -54,7 +54,7 @@ export function levelCostsEnergy(save: SaveData, levelNumber: number): boolean {
 export function spendEnergy(save: SaveData, now: number): SaveData {
   const status = energyStatus(save, now);
   if (status.energy <= 0) return save;
-  const anchor = status.nextAt === null ? now : (status.nextAt) - ENERGY_REFILL_MS;
+  const anchor = status.nextAt === null ? now : status.nextAt - ENERGY_REFILL_MS;
   return { ...save, energy: status.energy - 1, energyAt: anchor };
 }
 

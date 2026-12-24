@@ -86,9 +86,9 @@ describe('energy', () => {
   });
 
   it('survives a round trip through storage and repairs broken values', () => {
-    const save = { ...createDefaultSave(), energy: 2, energyAt: T0, lastSeenAt: T0 };
+    const save = { ...createDefaultSave(), energy: 2, energyAt: T0 };
     expect(migrateSave(JSON.parse(JSON.stringify(save)))).toEqual(save);
-    const broken = migrateSave({ ...save, energy: 99, energyAt: 'soon', lastSeenAt: -4 });
-    expect(broken).toMatchObject({ energy: MAX_ENERGY, energyAt: null, lastSeenAt: null });
+    const broken = migrateSave({ ...save, energy: 99, energyAt: 'soon' });
+    expect(broken).toMatchObject({ energy: MAX_ENERGY, energyAt: null });
   });
 });

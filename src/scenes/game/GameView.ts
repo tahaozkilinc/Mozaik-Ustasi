@@ -182,6 +182,9 @@ export class GameView {
   private best = 0;
   private tripleTotal = 0;
   private lastTripleAt = -Infinity;
+  /** While the game is paused the combo clock stands still; why it is held, and since when. */
+  private readonly holds = new Set<string>();
+  private heldAt: number | null = null;
   private popups: Popup[] = [];
   private wasInDanger = false;
   private width = 0;
@@ -266,6 +269,11 @@ export class GameView {
   /** Triple points so far; the scene adds the finishing bonuses. */
   get score(): number {
     return this.tripleTotal;
+  }
+
+  /** The current run of quick triples. */
+  get runningCombo(): number {
+    return this.combo;
   }
 
   /** Longest run of quick triples this attempt. */
@@ -729,7 +737,7 @@ export class GameView {
     const lively =
       this.trauma > 0 ||
       this.popups.length > 0 ||
-      this.now - this.lastTripleAt < COMBO_WINDOW_MS + HOURGLASS_FLIP_MS + 100;
+      (this.heldAt === null && this.comboElapsed() < COMBO_WINDOW_MS + HOURGLASS_FLIP_MS + 100);
     if (busy || lively || this.particles.active || this.animatesContinuously()) {
       this.frame = requestAnimationFrame(this.tick);
     } else {
@@ -806,7 +814,7 @@ export class GameView {
       240,
       layout.slot * 0.2,
     );
-    this.combo = this.now - this.lastTripleAt <= COMBO_WINDOW_MS ? this.combo + 1 : 1;
+    this.combo = this.comboElapsed() <= COMBO_WINDOW_MS ? this.combo + 1 : 1;
     this.lastTripleAt = this.now;
     this.best = Math.max(this.best, this.combo);
     const points = triplePoints(this.combo);
@@ -1299,12 +1307,36 @@ export class GameView {
     ctx.restore();
   }
 
+  /** Time since the last triple on the combo clock, which stops while the game is held. */
+  private comboElapsed(): number {
+    return (this.heldAt ?? this.now) - this.lastTripleAt;
+  }
+
+  /**
+   * Stops the combo clock (the pause panel, a booster offer, the app in the background).
+   * Several reasons can hold it at once; it runs again when the last one lets go.
+   */
+  hold(reason: string): void {
+    if (this.holds.size === 0) this.heldAt = Math.max(this.now, performance.now());
+    this.holds.add(reason);
+  }
+
+  release(reason: string): void {
+    if (!this.holds.delete(reason) || this.holds.size > 0 || this.heldAt === null) return;
+    const resumedAt = Math.max(this.now, performance.now());
+    // The time spent paused does not count: the triple moves forward by as much.
+    if (Number.isFinite(this.lastTripleAt)) this.lastTripleAt += resumedAt - this.heldAt;
+    this.now = resumedAt;
+    this.heldAt = null;
+    this.invalidate();
+  }
+
   /**
    * The combo window as an hourglass: sand runs while the next triple still counts as a
    * combo, and the glass turns over the moment the time is up.
    */
   private hourglassState(): { top: number; angle: number; flowing: boolean; pulse: number } {
-    const elapsed = this.now - this.lastTripleAt;
+    const elapsed = this.comboElapsed();
     if (elapsed < COMBO_WINDOW_MS) {
       const refill = clamp01(elapsed / HOURGLASS_REFILL_MS);
       return {
@@ -1518,7 +1550,7 @@ export class GameView {
    */
   private drawComboMedallion(layout: GameLayout): void {
     if (this.combo < 2) return;
-    const elapsed = this.now - this.lastTripleAt;
+    const elapsed = this.comboElapsed();
     const fade =
       elapsed <= COMBO_WINDOW_MS ? 1 : 1 - clamp01((elapsed - COMBO_WINDOW_MS) / HOURGLASS_FLIP_MS);
     if (fade <= 0) return;
