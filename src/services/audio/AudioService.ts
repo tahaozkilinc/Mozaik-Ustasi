@@ -1,3 +1,5 @@
+import { sharedAudioContext, wakeAudio } from './context';
+
 export type SoundCue =
   'tap' | 'land' | 'triple' | 'combo' | 'danger' | 'paint' | 'win' | 'fail' | 'button' | 'booster';
 
@@ -40,14 +42,19 @@ export class AudioService {
     this.enabled = enabled;
   }
 
+  /**
+   * Builds the sound graph on the app's audio context the first time, and wakes the context
+   * every time after: a touch, the app coming back to the front. A context left stopped by
+   * the system (iOS 'interrupted' after a call or a notification) would otherwise stay silent.
+   */
   unlock(): void {
     if (this.context) {
-      if (this.context.state === 'suspended') void this.context.resume();
+      wakeAudio(this.context);
       return;
     }
-    const Ctor = window.AudioContext as typeof AudioContext | undefined;
-    if (!Ctor) return;
-    const context = new Ctor();
+    const context = sharedAudioContext();
+    if (!context) return;
+    wakeAudio(context);
     const compressor = context.createDynamicsCompressor();
     const master = context.createGain();
     master.gain.value = MASTER_VOLUME * this.level;
@@ -58,6 +65,11 @@ export class AudioService {
     this.noise = this.createNoise(context);
   }
 
+  /** Wakes the context if sound has started before; never creates one without a touch. */
+  wakeIfStarted(): void {
+    if (this.context) wakeAudio(this.context);
+  }
+
   /** The running context and the shared mix bus, so music can join the same output. */
   get graph(): { context: AudioContext; input: AudioNode } | null {
     return this.context && this.mix ? { context: this.context, input: this.mix } : null;
@@ -66,7 +78,12 @@ export class AudioService {
   /** `strength` raises the combo chime a step per link in the chain. */
   play(cue: SoundCue, strength = 0): void {
     const context = this.context;
-    if (!this.enabled || !context || !this.master || context.state !== 'running') return;
+    if (!this.enabled || !context || !this.master) return;
+    if (context.state !== 'running') {
+      // Stopped by the system since the last sound: ask for it back; this one is skipped.
+      wakeAudio(context);
+      return;
+    }
     const t = context.currentTime;
     switch (cue) {
       case 'tap':

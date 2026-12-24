@@ -1,3 +1,4 @@
+import { sharedAudioContext } from '../../services/audio/context';
 import { INTRO_TIMING } from './intro';
 import { TULIP } from './logoMosaic';
 
@@ -79,37 +80,28 @@ export interface IntroSound {
 }
 
 /**
- * Plays the score through its own short-lived audio context. Phones (the app's web view)
- * may play sound before the first touch; a browser that will not is simply silent, since a
- * late start would be out of step with the picture.
+ * Plays the score through the app's one audio context, which the sound effects and the
+ * music take over afterwards. Phones (the app's web view) may play sound before the first
+ * touch; a browser that will not is simply silent, since a late start would be out of step
+ * with the picture.
  */
 export function playIntroSound(volume: number): IntroSound | null {
-  const Ctor = (window as { AudioContext?: typeof AudioContext }).AudioContext;
-  if (!Ctor || volume <= 0) return null;
-  let context: AudioContext;
-  try {
-    context = new Ctor();
-  } catch {
-    return null;
-  }
+  if (volume <= 0) return null;
+  const context = sharedAudioContext();
+  if (!context) return null;
   const master = context.createGain();
   master.gain.value = 0.75 * volume;
   master.connect(context.destination);
   const startedAt = performance.now();
   let stopped = false;
 
-  const close = (): void => {
-    if (context.state !== 'closed') void context.close().catch(() => undefined);
-  };
+  const release = (): void => master.disconnect();
 
   const begin = (): void => {
     if (stopped) return;
     // More than a beat late and the notes would trail the tiles: stay quiet instead.
     const late = (performance.now() - startedAt) / 1000;
-    if (late > 0.25) {
-      close();
-      return;
-    }
+    if (late > 0.25) return;
     const zero = context.currentTime - late;
     for (const note of introScore()) {
       const at = zero + note.at;
@@ -125,11 +117,11 @@ export function playIntroSound(volume: number): IntroSound | null {
       osc.start(at);
       osc.stop(at + note.duration + 0.05);
     }
-    window.setTimeout(close, INTRO_TIMING.leave + INTRO_TIMING.fade + 600 - late * 1000);
+    window.setTimeout(release, INTRO_TIMING.leave + INTRO_TIMING.fade + 600 - late * 1000);
   };
 
   if (context.state === 'running') begin();
-  else void context.resume().then(begin, close);
+  else void context.resume().then(begin, () => undefined);
 
   return {
     stop(): void {
@@ -139,7 +131,7 @@ export function playIntroSound(volume: number): IntroSound | null {
       master.gain.cancelScheduledValues(now);
       master.gain.setValueAtTime(master.gain.value, now);
       master.gain.linearRampToValueAtTime(0, now + 0.25);
-      window.setTimeout(close, 400);
+      window.setTimeout(release, 400);
     },
   };
 }

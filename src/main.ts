@@ -11,6 +11,7 @@ import { StorageSaveStore } from './services/storage/storageSaveStore';
 import { applyOrnaments } from './ui/ornament';
 import { applyTheme } from './ui/theme';
 import { playIntro } from './ui/intro/intro';
+import { useAmbientAudioSession } from './services/audio/context';
 
 const FONT_WAIT_MS = 1500;
 const CANVAS_FONT_WEIGHTS = ['600', '700'];
@@ -46,6 +47,7 @@ async function main(): Promise<void> {
   // and the home screen is drawn underneath.
   const storage = browserStorage();
   const store = new StorageSaveStore(storage);
+  useAmbientAudioSession();
   if (wantsIntro()) {
     const { settings } = store.load();
     void playIntro(document.body, {

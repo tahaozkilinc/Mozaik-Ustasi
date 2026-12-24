@@ -79,7 +79,11 @@ export class App implements AppContext {
     this.applySettings();
     // Browsers only allow audio after a gesture; the first touch anywhere unlocks it.
     root.addEventListener('pointerdown', () => this.unlockAudio(), { capture: true });
+    // The phone app may play sound before the first touch, so music starts with the home screen.
+    if (__NATIVE__) this.unlockAudio();
     document.addEventListener('visibilitychange', () => {
+      // Back in front: the system may have stopped the sound meanwhile; wake it again.
+      if (!document.hidden) this.services.audio.wakeIfStarted();
       this.services.music.setHidden(document.hidden);
       this.planReminders(document.hidden);
     });
