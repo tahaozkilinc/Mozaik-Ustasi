@@ -1,0 +1,56 @@
+{
+  "id": "level-566",
+  "number": 566,
+  "title": "Tessera: Pearl Border II",
+  "style": "tessera",
+  "difficulty": "normal",
+  "palette": ["cobalt", "saffron", "green", "aubergine", "coral", "turquoise"],
+  "mosaic": [
+    "1515151515151",
+    "5663663663665",
+    "1623223223261",
+    "5623644463265",
+    "1623422243261",
+    "5624233324265",
+    "1624233324261",
+    "5624233324265",
+    "1623422243261",
+    "5623644463265",
+    "1623223223261",
+    "5663663663665",
+    "1515151515151"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "turquoise", "coral", "cobalt", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "saffron", "aubergine", "green", "turquoise", "coral", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["green", "turquoise", "aubergine", "green", "turquoise", "turquoise", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "aubergine", "saffron", "green", "saffron", "coral", "cobalt"] },
+      { "column": 4, "row": 0, "topToBottom": ["cobalt", "saffron", "saffron", "green", "cobalt", "cobalt", "coral"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["saffron", "green", "turquoise", "green", "turquoise", "coral"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["aubergine", "saffron", "saffron", "green", "turquoise", "turquoise", "turquoise"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["green", "aubergine", "saffron", "saffron", "coral", "turquoise", "cobalt"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["green", "turquoise", "saffron", "turquoise", "saffron", "turquoise", "cobalt"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["aubergine", "turquoise", "coral", "green", "turquoise", "saffron", "cobalt"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["green", "green", "aubergine", "saffron", "coral", "turquoise", "cobalt"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["aubergine", "saffron", "saffron", "green", "turquoise", "cobalt", "cobalt"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["saffron", "aubergine", "turquoise", "turquoise", "turquoise", "coral", "cobalt"] }
+    ]
+  },
+  "marks": [
+    { "stack": 2, "depth": 0, "kind": "seal", "value": 1 },
+    { "stack": 4, "depth": 1, "kind": "crack", "value": 7 },
+    { "stack": 6, "depth": 0, "kind": "seal", "value": 5 },
+    { "stack": 9, "depth": 0, "kind": "seal", "value": 4 }
+  ],
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.46,
+    "estimatedSeconds": 79,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

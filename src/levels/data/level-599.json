@@ -1,0 +1,49 @@
+{
+  "id": "level-599",
+  "number": 599,
+  "title": "Alicatado: Water Stair II",
+  "style": "alicatado",
+  "difficulty": "easy",
+  "palette": ["green", "turquoise", "aubergine", "saffron"],
+  "mosaic": [
+    "1111111111111",
+    "11.1.1.1.1.11",
+    "1...........1",
+    "11..22222..11",
+    "1..2223222..1",
+    "11.2234322.11",
+    "1..2344432..1",
+    "11.2234322.11",
+    "1..2223222..1",
+    "11..22222..11",
+    "1...........1",
+    "11.1.1.1.1.11",
+    "1111111111111"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "green", "turquoise", "green", "green", "green", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "green", "green", "green", "green", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "turquoise", "aubergine", "turquoise", "green", "green", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["green", "aubergine", "aubergine", "turquoise", "turquoise", "green", "green"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["saffron", "saffron", "turquoise", "green", "green", "green", "green"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["turquoise", "turquoise", "turquoise", "turquoise", "turquoise", "green", "green"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["turquoise", "turquoise", "turquoise", "green", "green", "green", "green"] }
+    ]
+  },
+  "marks": [
+    { "stack": 0, "depth": 0, "kind": "gold" },
+    { "stack": 0, "depth": 5, "kind": "gold" },
+    { "stack": 2, "depth": 0, "kind": "gold" }
+  ],
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.82, "orderedReveal": 0.13 },
+    "carefulWinRate": 0.87,
+    "estimatedSeconds": 30,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

@@ -1,53 +1,53 @@
 {
   "id": "level-149",
   "number": 149,
-  "title": "Azulejo: Tram Line",
-  "style": "azulejo",
+  "title": "Iznik: Carnation II",
+  "style": "iznik",
   "difficulty": "easy",
-  "palette": ["cobalt", "green", "turquoise", "saffron"],
+  "palette": ["cobalt", "aubergine", "coral", "green"],
   "mosaic": [
-    "2.2.2.2.2.2.2",
-    ".221..1..122.",
-    "2211..1..1122",
-    ".11...1...11.",
-    "2...33133...2",
-    "....33433....",
-    "2111144411112",
-    "....33433....",
-    "2...33133...2",
-    ".11...1...11.",
-    "2211..1..1122",
-    ".221..1..122.",
-    "2.2.2.2.2.2.2"
+    "1.1.1.1.1.1.1",
+    "......4......",
+    "1...1.4.1...1",
+    "...2214122...",
+    "1.122111221.1",
+    "...1133311...",
+    "1444133314441",
+    "...1133311...",
+    "1.122111221.1",
+    "...2214122...",
+    "1...1.4.1...1",
+    "......4......",
+    "1.1.1.1.1.1.1"
   ],
   "board": {
     "columns": 4,
     "rows": 3,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["turquoise", "cobalt", "cobalt", "green", "green"] },
-      { "column": 1, "row": 0, "topToBottom": ["turquoise", "turquoise", "cobalt", "green"] },
-      { "column": 2, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "green"] },
-      { "column": 3, "row": 0, "topToBottom": ["saffron", "cobalt", "cobalt", "green"] },
-      { "column": 0, "row": 1, "topToBottom": ["turquoise", "green"] },
-      { "column": 1, "row": 1, "topToBottom": ["turquoise", "cobalt", "cobalt", "cobalt", "cobalt", "green"] },
-      { "column": 2, "row": 1, "topToBottom": ["green", "green"] },
-      { "column": 3, "row": 1, "topToBottom": ["cobalt", "green", "green", "green"] },
-      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "turquoise", "cobalt", "cobalt", "cobalt", "cobalt", "green"] },
-      { "column": 1.5, "row": 2, "topToBottom": ["turquoise", "saffron", "cobalt", "green", "green", "green"] },
-      { "column": 2.5, "row": 2, "topToBottom": ["turquoise", "turquoise", "green", "green"] }
+      { "column": 0, "row": 0, "topToBottom": ["coral", "cobalt", "cobalt", "green", "cobalt"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "green", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["green", "green", "aubergine", "cobalt", "cobalt"] },
+      { "column": 3, "row": 0, "topToBottom": ["aubergine", "cobalt", "aubergine", "green", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt"] },
+      { "column": 1, "row": 1, "topToBottom": ["aubergine", "coral", "cobalt", "cobalt"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "aubergine", "cobalt", "cobalt", "cobalt"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["coral", "cobalt", "cobalt", "aubergine", "aubergine", "cobalt"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["cobalt", "green", "aubergine", "cobalt"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "aubergine", "cobalt"] }
     ]
   },
   "marks": [
-    { "stack": 3, "depth": 0, "kind": "gold" },
-    { "stack": 8, "depth": 0, "kind": "gold" },
-    { "stack": 10, "depth": 1, "kind": "gold" }
+    { "stack": 2, "depth": 0, "kind": "gold" },
+    { "stack": 5, "depth": 1, "kind": "gold" },
+    { "stack": 7, "depth": 0, "kind": "gold" }
   ],
   "analysis": {
-    "moves": 48,
+    "moves": 42,
     "peakBasket": 3,
-    "heuristicWinRate": { "classic": 0.61, "orderedReveal": 0.32 },
-    "carefulWinRate": 0.97,
-    "estimatedSeconds": 27,
+    "heuristicWinRate": { "classic": 0.39, "orderedReveal": 0.13 },
+    "carefulWinRate": 0.94,
+    "estimatedSeconds": 25,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

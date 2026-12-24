@@ -1,0 +1,49 @@
+{
+  "id": "level-626",
+  "number": 626,
+  "title": "Batik: Lotus Pond II",
+  "style": "batik",
+  "difficulty": "easy",
+  "palette": ["green", "saffron", "coral", "cobalt"],
+  "mosaic": [
+    "1111111111111",
+    "143.22.33.221",
+    "13.22.43.22.1",
+    "1.22.33.22.41",
+    "122.43.22.331",
+    "12.33.22.43.1",
+    "1.43.22.33.21",
+    "133.22.43.221",
+    "13.22.33.22.1",
+    "1.22.43.22.31",
+    "122.33.22.431",
+    "12.43.22.33.1",
+    "1111111111111"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "coral", "cobalt", "coral", "green", "coral", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "saffron", "cobalt", "saffron", "coral", "green", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "coral", "coral", "saffron", "green", "green", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "cobalt", "saffron", "saffron", "saffron", "green", "green"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["coral", "saffron", "coral", "saffron", "green", "green"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["saffron", "green", "green", "saffron", "green", "green", "green"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["saffron", "coral", "saffron", "saffron", "green", "green", "green"] }
+    ]
+  },
+  "marks": [
+    { "stack": 1, "depth": 0, "kind": "gold" },
+    { "stack": 1, "depth": 3, "kind": "gold" },
+    { "stack": 2, "depth": 0, "kind": "gold" }
+  ],
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.41, "orderedReveal": 0.06 },
+    "carefulWinRate": 0.89,
+    "estimatedSeconds": 30,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

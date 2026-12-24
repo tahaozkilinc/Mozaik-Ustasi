@@ -1,42 +1,41 @@
 {
   "id": "level-020",
   "number": 20,
-  "title": "Kilim: Bird Pair II",
+  "title": "Kilim: Star Field II",
   "style": "kilim",
   "difficulty": "normal",
-  "palette": ["turquoise", "aubergine", "saffron", "coral", "green", "cobalt"],
+  "palette": ["coral", "aubergine", "saffron", "turquoise", "green", "cobalt"],
   "mosaic": [
     "3.35.5.53.3",
-    ".2..626..2.",
-    "3.444.444.3",
+    "....626....",
+    "3..44.44..3",
     "5.42.1.24.5",
     ".64.111.46.",
     "52.11111.25",
     ".64.111.46.",
     "5.42.1.24.5",
-    "3.444.444.3",
-    ".2..626..2.",
+    "3..44.44..3",
+    "....626....",
     "3.35.5.53.3"
   ],
   "board": {
-    "columns": 4,
+    "columns": 3,
     "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["cobalt", "aubergine", "green", "green"] },
-      { "column": 1, "row": 0, "topToBottom": ["coral", "coral", "green", "aubergine", "coral", "coral"] },
-      { "column": 2, "row": 0, "topToBottom": ["turquoise", "turquoise", "aubergine", "aubergine", "turquoise", "saffron", "saffron"] },
-      { "column": 3, "row": 0, "topToBottom": ["cobalt", "green", "saffron", "saffron"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["green", "cobalt", "aubergine", "coral", "green"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["coral", "saffron"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["turquoise", "turquoise", "turquoise", "aubergine", "saffron"] }
+      { "column": 0, "row": 0, "topToBottom": ["coral", "turquoise", "coral", "turquoise", "turquoise", "aubergine", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "aubergine", "turquoise", "green", "green", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "cobalt", "green", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "aubergine", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["turquoise", "cobalt", "saffron", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "turquoise", "coral", "coral", "green", "saffron"] }
     ]
   },
   "analysis": {
-    "moves": 33,
+    "moves": 30,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.1, "orderedReveal": 0 },
-    "carefulWinRate": 0.88,
-    "estimatedSeconds": 21,
+    "heuristicWinRate": { "classic": 0.04, "orderedReveal": 0.04 },
+    "carefulWinRate": 0.89,
+    "estimatedSeconds": 19,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

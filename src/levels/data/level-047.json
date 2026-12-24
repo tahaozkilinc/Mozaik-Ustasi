@@ -1,10 +1,10 @@
 {
   "id": "level-047",
   "number": 47,
-  "title": "Roman: Harbour Road",
+  "title": "Roman: Corner Fans II",
   "style": "roman",
-  "difficulty": "hard",
-  "palette": ["aubergine", "coral", "cobalt", "green", "turquoise", "saffron"],
+  "difficulty": "normal",
+  "palette": ["aubergine", "green", "saffron", "coral", "turquoise", "cobalt"],
   "mosaic": [
     "1616161616161",
     "62.2.2.2.2.26",
@@ -21,26 +21,25 @@
     "1616161616161"
   ],
   "board": {
-    "columns": 5,
+    "columns": 4,
     "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["saffron", "coral", "coral", "coral", "aubergine", "saffron", "saffron"] },
-      { "column": 1, "row": 0, "topToBottom": ["cobalt", "coral", "coral", "saffron"] },
-      { "column": 2, "row": 0, "topToBottom": ["turquoise", "green", "green", "cobalt", "cobalt", "coral", "saffron"] },
-      { "column": 3, "row": 0, "topToBottom": ["green", "cobalt", "cobalt", "saffron", "aubergine", "saffron"] },
-      { "column": 4, "row": 0, "topToBottom": ["green", "coral", "saffron", "aubergine", "aubergine", "saffron", "saffron"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["turquoise", "coral", "aubergine", "aubergine", "saffron", "saffron", "coral"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["green", "coral", "aubergine", "aubergine", "saffron"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["aubergine", "cobalt", "turquoise", "cobalt", "cobalt", "coral", "aubergine"] },
-      { "column": 3.5, "row": 1, "topToBottom": ["green", "cobalt", "coral", "saffron", "aubergine", "saffron", "aubergine"] }
+      { "column": 0, "row": 0, "topToBottom": ["green", "green", "cobalt", "aubergine"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "turquoise", "aubergine", "aubergine", "aubergine"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "coral", "saffron", "green", "green", "cobalt", "green"] },
+      { "column": 0, "row": 1, "topToBottom": ["aubergine", "aubergine", "aubergine", "cobalt"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "cobalt", "green", "aubergine"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "saffron", "saffron", "saffron", "cobalt", "green", "aubergine"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "coral", "saffron", "green", "cobalt", "cobalt", "cobalt"] }
     ]
   },
   "analysis": {
-    "moves": 57,
+    "moves": 39,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.02, "orderedReveal": 0 },
-    "carefulWinRate": 0.66,
-    "estimatedSeconds": 43,
+    "heuristicWinRate": { "classic": 0.11, "orderedReveal": 0.1 },
+    "carefulWinRate": 0.9,
+    "estimatedSeconds": 24,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

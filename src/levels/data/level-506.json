@@ -1,0 +1,56 @@
+{
+  "id": "level-506",
+  "number": 506,
+  "title": "Tocapu: Chakana II",
+  "style": "tocapu",
+  "difficulty": "normal",
+  "palette": ["cobalt", "saffron", "aubergine", "green", "coral", "turquoise"],
+  "mosaic": [
+    "6424246424246",
+    "4..5..3..5..4",
+    "2..1..6..1..2",
+    "4515553555154",
+    "2..5..6..5..2",
+    "4..5..3..5..4",
+    "6363636363636",
+    "4..5..3..5..4",
+    "2..5..6..5..2",
+    "4515553555154",
+    "2..1..6..1..2",
+    "4..5..3..5..4",
+    "6424246424246"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "coral", "aubergine", "green", "saffron", "saffron", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "cobalt", "green", "green", "green", "green", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "coral", "coral", "coral", "green", "coral", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["aubergine", "turquoise", "coral", "turquoise", "turquoise", "green", "green"] },
+      { "column": 4, "row": 0, "topToBottom": ["aubergine", "coral", "turquoise", "coral", "green", "green"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["aubergine", "coral", "coral", "turquoise", "saffron", "saffron", "green"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["coral", "coral", "coral", "coral", "cobalt", "saffron", "saffron"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["coral", "cobalt", "aubergine", "turquoise", "coral", "green", "green"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["turquoise", "aubergine", "cobalt", "green", "turquoise", "saffron", "green"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["green", "coral", "coral", "cobalt", "green", "turquoise", "saffron"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["coral", "turquoise", "cobalt", "coral", "saffron", "saffron", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["turquoise", "turquoise", "coral", "aubergine", "coral", "saffron", "green"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["saffron", "turquoise", "coral", "coral", "saffron", "saffron", "saffron"] }
+    ]
+  },
+  "marks": [
+    { "stack": 1, "depth": 0, "kind": "seal", "value": 2 },
+    { "stack": 6, "depth": 0, "kind": "seal", "value": 3 },
+    { "stack": 8, "depth": 0, "kind": "seal", "value": 1 },
+    { "stack": 12, "depth": 1, "kind": "crack", "value": 11 }
+  ],
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.54,
+    "estimatedSeconds": 74,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

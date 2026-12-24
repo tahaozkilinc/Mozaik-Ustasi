@@ -1,0 +1,50 @@
+{
+  "id": "level-464",
+  "number": 464,
+  "title": "Faience: Temple Frieze II",
+  "style": "faience",
+  "difficulty": "easy",
+  "palette": ["turquoise", "cobalt", "green", "coral"],
+  "mosaic": [
+    "1111111111111",
+    "1444244424441",
+    "1...2...2...1",
+    "12..22..22..1",
+    "1444244424441",
+    "1232324232321",
+    "1232344432321",
+    "1232324232321",
+    "1444244424441",
+    "12..22..22..1",
+    "1...2...2...1",
+    "1444244424441",
+    "1111111111111"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "cobalt", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "cobalt", "coral", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "coral", "coral", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["green", "coral", "cobalt", "cobalt", "coral", "coral", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["coral", "coral", "coral", "turquoise", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "green", "cobalt", "turquoise", "coral", "turquoise", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "turquoise", "coral", "coral", "turquoise"] }
+    ]
+  },
+  "marks": [
+    { "stack": 0, "depth": 0, "kind": "gold" },
+    { "stack": 1, "depth": 0, "kind": "gold" },
+    { "stack": 4, "depth": 1, "kind": "gold" }
+  ],
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.68, "orderedReveal": 0.33 },
+    "carefulWinRate": 0.93,
+    "estimatedSeconds": 28,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

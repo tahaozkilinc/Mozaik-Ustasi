@@ -1,54 +1,50 @@
 {
   "id": "level-066",
   "number": 66,
-  "title": "Opus: Cistern Vault II",
-  "style": "opus",
-  "difficulty": "hard",
-  "palette": ["saffron", "cobalt", "coral", "turquoise", "aubergine", "green"],
+  "title": "Roman: Library Steps III",
+  "style": "roman",
+  "difficulty": "normal",
+  "palette": ["aubergine", "turquoise", "saffron", "green", "coral", "cobalt"],
   "mosaic": [
-    ".33.......33.",
-    "3446.....6443",
-    "3443..2..3443",
-    ".63622222636.",
-    "...2211122...",
-    "...2155512...",
-    "..221555122..",
-    "...2155512...",
-    "...2211122...",
-    ".63622222636.",
-    "3443..2..3443",
-    "3446.....6443",
-    ".33.......33."
+    "1616161616161",
+    "62.2.2.2.2.26",
+    "1.....3.....1",
+    "62...3.3...26",
+    "1...3.4.3...1",
+    "62.3.454.3.26",
+    "1.3.45554.3.1",
+    "62.3.454.3.26",
+    "1...3.4.3...1",
+    "62...3.3...26",
+    "1.....3.....1",
+    "62.2.2.2.2.26",
+    "1616161616161"
   ],
   "board": {
-    "columns": 4,
-    "rows": 3,
+    "columns": 5,
+    "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["aubergine", "green", "cobalt", "green", "cobalt", "green", "turquoise"] },
-      { "column": 1, "row": 0, "topToBottom": ["saffron", "cobalt", "cobalt", "coral", "green", "coral", "coral"] },
-      { "column": 2, "row": 0, "topToBottom": ["turquoise", "aubergine", "cobalt", "cobalt", "green", "coral", "coral"] },
-      { "column": 3, "row": 0, "topToBottom": ["aubergine", "turquoise", "turquoise", "turquoise", "coral"] },
-      { "column": 0, "row": 1, "topToBottom": ["cobalt", "saffron", "cobalt", "cobalt", "coral", "turquoise", "cobalt"] },
-      { "column": 1, "row": 1, "topToBottom": ["saffron", "saffron", "cobalt", "coral"] },
-      { "column": 2, "row": 1, "topToBottom": ["aubergine", "saffron", "saffron", "coral", "green", "turquoise"] },
-      { "column": 3, "row": 1, "topToBottom": ["cobalt", "aubergine", "saffron", "aubergine", "cobalt", "green", "green"] },
-      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "cobalt", "cobalt", "coral", "coral", "coral", "turquoise"] },
-      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "cobalt", "coral", "green"] },
-      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "turquoise", "coral", "coral"] }
+      { "column": 0, "row": 0, "topToBottom": ["coral", "green", "turquoise", "turquoise", "turquoise", "aubergine", "aubergine"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "turquoise", "turquoise", "turquoise", "turquoise", "cobalt", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["green", "cobalt", "green", "cobalt", "aubergine", "aubergine", "cobalt"] },
+      { "column": 3, "row": 0, "topToBottom": ["aubergine", "aubergine"] },
+      { "column": 4, "row": 0, "topToBottom": ["coral", "saffron", "turquoise", "saffron", "cobalt", "cobalt", "aubergine"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["aubergine"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["cobalt", "turquoise", "aubergine", "aubergine", "cobalt"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["coral", "cobalt", "aubergine", "cobalt", "aubergine"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["saffron", "saffron", "saffron", "cobalt"] }
     ]
   },
   "marks": [
-    { "stack": 1, "depth": 0, "kind": "seal", "value": 2 },
-    { "stack": 4, "depth": 0, "kind": "gold" },
-    { "stack": 9, "depth": 2, "kind": "gold" },
-    { "stack": 10, "depth": 0, "kind": "seal", "value": 2 }
+    { "stack": 3, "depth": 0, "kind": "gold" },
+    { "stack": 6, "depth": 1, "kind": "gold" }
   ],
   "analysis": {
-    "moves": 66,
+    "moves": 45,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
-    "carefulWinRate": 0.52,
-    "estimatedSeconds": 55,
+    "heuristicWinRate": { "classic": 0.13, "orderedReveal": 0 },
+    "carefulWinRate": 0.75,
+    "estimatedSeconds": 32,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

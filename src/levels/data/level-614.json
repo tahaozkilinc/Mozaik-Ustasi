@@ -1,0 +1,56 @@
+{
+  "id": "level-614",
+  "number": 614,
+  "title": "Batik: Kawung II",
+  "style": "batik",
+  "difficulty": "normal",
+  "palette": ["aubergine", "saffron", "cobalt", "coral", "green", "turquoise"],
+  "mosaic": [
+    "4646464646464",
+    "655.55.55.556",
+    "451.11.11.154",
+    "6..3.....3..6",
+    "451.11.11.154",
+    "651.15.51.156",
+    "4.....2.....4",
+    "651.15.51.156",
+    "451.11.11.154",
+    "6..3.....3..6",
+    "451.11.11.154",
+    "655.55.55.556",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "aubergine", "aubergine", "green", "turquoise", "coral", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "green", "aubergine", "coral", "coral", "green", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["green", "aubergine", "green", "coral", "coral", "coral", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["aubergine", "aubergine", "aubergine", "cobalt", "aubergine", "green", "coral"] },
+      { "column": 4, "row": 0, "topToBottom": ["turquoise", "aubergine", "cobalt", "coral", "turquoise", "turquoise", "green"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["aubergine", "aubergine", "cobalt", "green", "green", "green", "green"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["saffron", "aubergine", "aubergine", "green", "turquoise", "coral", "coral"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["turquoise", "saffron", "green", "green", "coral", "coral", "turquoise"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["aubergine", "aubergine", "green", "green", "turquoise", "turquoise", "turquoise"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "green", "turquoise", "turquoise", "green", "coral"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["green", "aubergine", "aubergine", "green", "turquoise", "coral", "coral"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["green", "aubergine", "aubergine", "aubergine", "aubergine", "green", "coral"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["aubergine", "green", "green", "coral", "coral", "turquoise", "turquoise"] }
+    ]
+  },
+  "marks": [
+    { "stack": 0, "depth": 0, "kind": "seal", "value": 1 },
+    { "stack": 2, "depth": 0, "kind": "seal", "value": 2 },
+    { "stack": 7, "depth": 1, "kind": "crack", "value": 7 },
+    { "stack": 10, "depth": 0, "kind": "seal", "value": 4 }
+  ],
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.68,
+    "estimatedSeconds": 67,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

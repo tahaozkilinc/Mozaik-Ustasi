@@ -1,0 +1,56 @@
+{
+  "id": "level-638",
+  "number": 638,
+  "title": "Batik: Gamelan II",
+  "style": "batik",
+  "difficulty": "normal",
+  "palette": ["aubergine", "cobalt", "coral", "saffron", "green", "turquoise"],
+  "mosaic": [
+    "4545454545454",
+    "5.666.222.665",
+    "4631.232.1364",
+    "561.222.661.5",
+    "46.232.136.24",
+    "5.222.661.225",
+    "4232.636.2324",
+    "522.166.222.5",
+    "42.631.232.64",
+    "5.166.222.165",
+    "4631.232.1364",
+    "566.222.666.5",
+    "4545454545454"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "cobalt", "cobalt", "turquoise", "aubergine", "cobalt", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise", "coral", "turquoise", "cobalt", "aubergine", "saffron", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt", "saffron", "saffron", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "coral", "cobalt", "green", "turquoise", "green", "saffron"] },
+      { "column": 4, "row": 0, "topToBottom": ["turquoise", "cobalt", "cobalt", "cobalt", "turquoise", "turquoise", "green"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["aubergine", "cobalt", "coral", "aubergine", "green", "turquoise", "green"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["cobalt", "cobalt", "aubergine", "turquoise", "turquoise", "saffron"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["coral", "turquoise", "cobalt", "aubergine", "saffron", "green", "green"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["cobalt", "aubergine", "cobalt", "coral", "saffron", "saffron", "turquoise"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "coral", "green", "green", "green", "green"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["turquoise", "cobalt", "turquoise", "green", "green", "turquoise", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["coral", "turquoise", "cobalt", "cobalt", "cobalt", "aubergine", "saffron"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["saffron", "aubergine", "coral", "cobalt", "saffron", "turquoise", "saffron"] }
+    ]
+  },
+  "marks": [
+    { "stack": 2, "depth": 2, "kind": "crack", "value": 45 },
+    { "stack": 6, "depth": 0, "kind": "seal", "value": 5 },
+    { "stack": 9, "depth": 0, "kind": "seal", "value": 3 },
+    { "stack": 10, "depth": 0, "kind": "seal", "value": 5 }
+  ],
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.49,
+    "estimatedSeconds": 77,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

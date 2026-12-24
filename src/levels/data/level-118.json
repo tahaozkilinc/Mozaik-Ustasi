@@ -1,53 +1,51 @@
 {
   "id": "level-118",
   "number": 118,
-  "title": "Iznik: Rose Branch II",
-  "style": "iznik",
-  "difficulty": "normal",
-  "palette": ["cobalt", "turquoise", "coral", "saffron", "aubergine", "green"],
+  "title": "Seljuk: Medrese Ceiling",
+  "style": "seljuk",
+  "difficulty": "easy",
+  "palette": ["turquoise", "aubergine", "cobalt", "saffron"],
   "mosaic": [
-    "5.5.5.5.5.5.5",
+    "1...1...1...1",
     "......4......",
-    "5...1.4.1...5",
-    "...2264622...",
-    "5.122111221.5",
-    "...6133316...",
-    "5444133314445",
-    "...6133316...",
-    "5.122111221.5",
-    "...2264622...",
-    "5...1.4.1...5",
+    "..111111111..",
+    "..144222441..",
+    "1.142222241.1",
+    "..122333221..",
+    ".41223332214.",
+    "..122333221..",
+    "1.142222241.1",
+    "..144222441..",
+    "..111111111..",
     "......4......",
-    "5.5.5.5.5.5.5"
+    "1...1...1...1"
   ],
   "board": {
     "columns": 5,
-    "rows": 3,
+    "rows": 2,
     "stacks": [
-      { "column": 0.5, "row": 0, "topToBottom": ["aubergine", "cobalt", "green", "cobalt"] },
-      { "column": 1.5, "row": 0, "topToBottom": ["saffron", "cobalt", "green", "turquoise", "saffron", "cobalt", "aubergine"] },
-      { "column": 2.5, "row": 0, "topToBottom": ["cobalt", "coral", "cobalt", "cobalt", "saffron", "turquoise", "aubergine"] },
-      { "column": 3.5, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "green", "turquoise", "turquoise", "aubergine"] },
-      { "column": 0, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "turquoise", "saffron", "aubergine", "aubergine"] },
-      { "column": 1, "row": 1, "topToBottom": ["turquoise", "turquoise", "saffron", "turquoise", "cobalt", "aubergine"] },
-      { "column": 2, "row": 1, "topToBottom": ["green", "turquoise", "saffron", "aubergine", "aubergine"] },
-      { "column": 3, "row": 1, "topToBottom": ["cobalt", "saffron", "aubergine"] },
-      { "column": 4, "row": 1, "topToBottom": ["cobalt", "coral", "coral", "turquoise", "turquoise", "turquoise", "aubergine"] },
-      { "column": 0.5, "row": 2, "topToBottom": ["coral", "coral", "green", "saffron", "turquoise", "aubergine", "aubergine"] },
-      { "column": 1.5, "row": 2, "topToBottom": ["coral", "turquoise", "cobalt", "aubergine", "aubergine"] },
-      { "column": 2.5, "row": 2, "topToBottom": ["coral", "coral", "saffron", "saffron", "aubergine", "aubergine", "aubergine"] },
-      { "column": 3.5, "row": 2, "topToBottom": ["coral", "cobalt", "turquoise", "green", "saffron", "cobalt"] }
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "turquoise", "saffron", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "aubergine", "saffron", "saffron", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "aubergine", "aubergine", "saffron", "turquoise", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["aubergine", "turquoise", "turquoise"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["saffron", "aubergine", "turquoise"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["aubergine", "aubergine", "aubergine", "saffron", "turquoise", "turquoise"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["aubergine", "aubergine", "aubergine", "turquoise"] }
     ]
   },
   "marks": [
-    { "stack": 3, "depth": 3, "kind": "crack", "value": 41 }
+    { "stack": 0, "depth": 0, "kind": "gold" },
+    { "stack": 8, "depth": 0, "kind": "gold" },
+    { "stack": 8, "depth": 3, "kind": "gold" }
   ],
   "analysis": {
-    "moves": 78,
-    "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
-    "carefulWinRate": 0.79,
-    "estimatedSeconds": 53,
+    "moves": 36,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.69, "orderedReveal": 0.41 },
+    "carefulWinRate": 0.98,
+    "estimatedSeconds": 20,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

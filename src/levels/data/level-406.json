@@ -1,54 +1,50 @@
 {
   "id": "level-406",
   "number": 406,
-  "title": "Silhouette: Garden Fountain, dusk",
-  "style": "silhouette",
-  "difficulty": "normal",
-  "landmark": "fountain",
-  "palette": ["aubergine", "saffron", "cobalt", "coral", "green"],
+  "title": "Jaali: Peacock Eye",
+  "style": "jaali",
+  "difficulty": "easy",
+  "palette": ["coral", "saffron", "cobalt", "turquoise"],
   "mosaic": [
     "1111111111111",
-    "1221112111111",
-    "2222121211111",
-    "2222113111111",
-    "1221133311111",
-    "4433333333344",
-    "4443333333444",
-    "4444433344444",
-    "4444433344444",
-    "4333333333334",
-    "3323323233233",
-    "5555555555555",
-    "5555555555555"
+    "14.........41",
+    "1.....3.....1",
+    "1....333....1",
+    "14..3.2.3..41",
+    "1..3.2.2.3..1",
+    "1...2.2.2...1",
+    "14.2.2.2.2.41",
+    "1...2.2.2...1",
+    "1..2.2.2.2..1",
+    "1222222222221",
+    "1222222222221",
+    "1111111111111"
   ],
   "board": {
-    "columns": 5,
-    "rows": 3,
+    "columns": 4,
+    "rows": 2,
     "stacks": [
-      { "column": 0.5, "row": 0, "topToBottom": ["green", "cobalt", "coral", "aubergine", "coral", "aubergine", "aubergine"] },
-      { "column": 1.5, "row": 0, "topToBottom": ["aubergine", "cobalt", "aubergine", "aubergine", "coral", "aubergine", "saffron"] },
-      { "column": 2.5, "row": 0, "topToBottom": ["aubergine", "cobalt", "saffron", "aubergine", "coral", "green", "aubergine"] },
-      { "column": 3.5, "row": 0, "topToBottom": ["aubergine", "cobalt", "coral", "cobalt", "green", "coral", "green"] },
-      { "column": 0, "row": 1, "topToBottom": ["cobalt", "aubergine", "coral", "green", "aubergine", "saffron"] },
-      { "column": 1, "row": 1, "topToBottom": ["coral", "green", "coral", "aubergine", "coral", "cobalt", "aubergine"] },
-      { "column": 2, "row": 1, "topToBottom": ["cobalt", "coral", "cobalt", "cobalt", "green", "saffron", "green"] },
-      { "column": 3, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "aubergine", "aubergine", "coral", "green"] },
-      { "column": 4, "row": 1, "topToBottom": ["cobalt", "cobalt", "coral", "cobalt", "aubergine", "green", "aubergine"] },
-      { "column": 0.5, "row": 2, "topToBottom": ["coral", "cobalt", "cobalt", "coral", "coral", "green", "saffron"] },
-      { "column": 1.5, "row": 2, "topToBottom": ["cobalt", "saffron", "cobalt", "saffron", "coral", "aubergine", "green"] },
-      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "coral", "cobalt", "aubergine", "aubergine", "aubergine", "green"] },
-      { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "saffron", "aubergine", "saffron", "green", "green"] }
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "saffron", "turquoise", "saffron", "coral", "coral", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "saffron", "coral", "coral", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "coral", "saffron", "coral", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "saffron", "coral", "coral", "coral", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "saffron", "coral", "coral", "coral", "coral", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "cobalt", "saffron", "saffron", "coral", "coral", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "cobalt", "turquoise", "turquoise", "saffron", "coral", "coral"] }
     ]
   },
   "marks": [
-    { "stack": 9, "depth": 1, "kind": "crack", "value": 6 }
+    { "stack": 2, "depth": 4, "kind": "gold" },
+    { "stack": 4, "depth": 0, "kind": "gold" },
+    { "stack": 6, "depth": 0, "kind": "gold" }
   ],
   "analysis": {
-    "moves": 90,
-    "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
-    "carefulWinRate": 0.56,
-    "estimatedSeconds": 73,
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.69, "orderedReveal": 0.56 },
+    "carefulWinRate": 0.96,
+    "estimatedSeconds": 27,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

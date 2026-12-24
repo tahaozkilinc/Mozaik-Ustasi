@@ -1,0 +1,57 @@
+{
+  "id": "level-519",
+  "number": 519,
+  "title": "Tocapu: Andes Terrace III",
+  "style": "tocapu",
+  "difficulty": "normal",
+  "palette": ["turquoise", "saffron", "aubergine", "green", "cobalt", "coral"],
+  "mosaic": [
+    "4646464646464",
+    "632353.353236",
+    "42224.3.42224",
+    "632353.353236",
+    "4545464645454",
+    "63.36.1.63.36",
+    "4.3.41114.3.4",
+    "63.36.1.63.36",
+    "4545464645454",
+    "632353.353236",
+    "42224.3.42224",
+    "632353.353236",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["green", "coral", "coral", "aubergine", "saffron", "green", "coral"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["green", "aubergine", "aubergine", "aubergine", "cobalt", "green", "aubergine"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["cobalt", "cobalt", "coral", "green", "green", "coral", "green"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["turquoise", "saffron", "cobalt", "aubergine", "coral", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "green", "aubergine", "green", "saffron", "green", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "turquoise", "aubergine", "green", "cobalt", "coral", "aubergine"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "green", "cobalt", "coral", "saffron", "green", "green"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "green", "cobalt", "green", "aubergine", "saffron", "green"] },
+      { "column": 4, "row": 1, "topToBottom": ["coral", "aubergine", "saffron", "aubergine", "aubergine", "aubergine", "coral"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["cobalt", "coral", "saffron", "saffron", "saffron", "green", "green"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["aubergine", "cobalt", "aubergine", "aubergine", "saffron", "cobalt", "coral"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["green", "aubergine", "green", "coral", "aubergine", "green", "aubergine"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "aubergine", "saffron", "cobalt", "coral", "coral", "green"] }
+    ]
+  },
+  "marks": [
+    { "stack": 0, "depth": 0, "kind": "seal", "value": 3 },
+    { "stack": 1, "depth": 0, "kind": "gold" },
+    { "stack": 2, "depth": 0, "kind": "seal", "value": 5 },
+    { "stack": 4, "depth": 0, "kind": "seal", "value": 4 },
+    { "stack": 4, "depth": 2, "kind": "gold" }
+  ],
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.35,
+    "estimatedSeconds": 85,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

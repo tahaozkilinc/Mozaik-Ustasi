@@ -1,0 +1,56 @@
+{
+  "id": "level-596",
+  "number": 596,
+  "title": "Alicatado: Garden Path II",
+  "style": "alicatado",
+  "difficulty": "normal",
+  "palette": ["green", "turquoise", "coral", "saffron", "cobalt", "aubergine"],
+  "mosaic": [
+    "1616161616161",
+    "65.5.5.5.5.56",
+    "1...........1",
+    "65..22222..56",
+    "1..2223222..1",
+    "65.2234322.56",
+    "1..2344432..1",
+    "65.2234322.56",
+    "1..2223222..1",
+    "65..22222..56",
+    "1...........1",
+    "65.5.5.5.5.56",
+    "1616161616161"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["turquoise", "turquoise", "aubergine", "green", "aubergine", "green", "green"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["coral", "turquoise", "turquoise", "cobalt", "cobalt", "cobalt", "aubergine"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["cobalt", "saffron", "turquoise", "cobalt", "cobalt", "turquoise", "aubergine"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["coral", "green", "turquoise", "turquoise", "aubergine", "green", "aubergine"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "turquoise", "turquoise", "cobalt", "aubergine", "aubergine", "aubergine"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "turquoise", "turquoise", "cobalt", "cobalt", "aubergine", "aubergine"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "aubergine", "green", "green", "green", "green", "green"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "turquoise", "turquoise", "cobalt", "aubergine", "green", "aubergine"] },
+      { "column": 4, "row": 1, "topToBottom": ["saffron", "saffron", "saffron", "turquoise", "aubergine", "aubergine", "green"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["turquoise", "turquoise", "cobalt", "green", "cobalt", "green", "green"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "turquoise", "turquoise", "green", "green", "cobalt", "aubergine"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "coral", "turquoise", "cobalt", "green", "green"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["coral", "turquoise", "turquoise", "turquoise", "aubergine", "green", "green"] }
+    ]
+  },
+  "marks": [
+    { "stack": 3, "depth": 0, "kind": "seal", "value": 1 },
+    { "stack": 9, "depth": 0, "kind": "seal", "value": 5 },
+    { "stack": 11, "depth": 1, "kind": "crack", "value": 9 },
+    { "stack": 12, "depth": 0, "kind": "seal", "value": 1 }
+  ],
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.02, "orderedReveal": 0 },
+    "carefulWinRate": 0.63,
+    "estimatedSeconds": 70,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

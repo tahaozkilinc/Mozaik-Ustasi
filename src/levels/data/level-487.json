@@ -1,0 +1,50 @@
+{
+  "id": "level-487",
+  "number": 487,
+  "title": "Carpet: Cloud Band",
+  "style": "carpet",
+  "difficulty": "easy",
+  "palette": ["coral", "cobalt", "aubergine", "saffron"],
+  "mosaic": [
+    "2222222222222",
+    "21.1.1.1.1.12",
+    "2.22.222.22.2",
+    "212.2.2.2.212",
+    "2..2..3..2..2",
+    "212..343..212",
+    "2...34443...2",
+    "212..343..212",
+    "2..2..3..2..2",
+    "212.2.2.2.212",
+    "2.22.222.22.2",
+    "21.1.1.1.1.12",
+    "2222222222222"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "cobalt", "cobalt", "cobalt", "coral", "cobalt"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "coral", "cobalt", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "cobalt", "cobalt", "coral", "cobalt", "cobalt", "cobalt"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "coral", "cobalt", "cobalt", "coral", "coral", "cobalt"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "cobalt", "coral", "coral", "cobalt", "cobalt", "cobalt"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "coral", "cobalt", "cobalt", "cobalt"] },
+      { "column": 3, "row": 1, "topToBottom": ["aubergine", "cobalt", "cobalt", "cobalt"] }
+    ]
+  },
+  "marks": [
+    { "stack": 0, "depth": 0, "kind": "gold" },
+    { "stack": 1, "depth": 2, "kind": "gold" },
+    { "stack": 4, "depth": 0, "kind": "gold" }
+  ],
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.92, "orderedReveal": 0.92 },
+    "carefulWinRate": 1,
+    "estimatedSeconds": 26,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

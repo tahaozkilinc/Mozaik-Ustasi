@@ -1,0 +1,53 @@
+{
+  "id": "level-556",
+  "number": 556,
+  "title": "Tessera: Lamb Frieze",
+  "style": "tessera",
+  "difficulty": "normal",
+  "palette": ["cobalt", "saffron", "green", "turquoise", "aubergine", "coral"],
+  "mosaic": [
+    "1515151515151",
+    "5663663663665",
+    "1623223223261",
+    "5623644463265",
+    "1623422243261",
+    "5624233324265",
+    "1624233324261",
+    "5624233324265",
+    "1623422243261",
+    "5623644463265",
+    "1623223223261",
+    "5663663663665",
+    "1515151515151"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["green", "coral", "coral", "coral", "cobalt", "cobalt", "coral"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["turquoise", "green", "saffron", "green", "coral", "coral", "aubergine"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["saffron", "saffron", "green", "coral", "coral", "coral", "coral"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["turquoise", "saffron", "coral", "cobalt", "coral", "aubergine", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["turquoise", "turquoise", "cobalt", "aubergine", "aubergine", "cobalt", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "green", "green", "saffron", "saffron", "aubergine", "aubergine"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "turquoise", "saffron", "green", "saffron", "saffron", "cobalt"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "green", "turquoise", "saffron", "coral", "aubergine", "aubergine"] },
+      { "column": 4, "row": 1, "topToBottom": ["green", "saffron", "saffron", "green", "coral", "cobalt", "aubergine"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["aubergine", "saffron", "green", "saffron", "saffron", "aubergine", "cobalt"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["cobalt", "saffron", "green", "green", "cobalt", "coral", "cobalt"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["saffron", "turquoise", "coral", "saffron", "coral", "coral", "aubergine"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["saffron", "green", "turquoise", "coral", "green", "coral"] }
+    ]
+  },
+  "marks": [
+    { "stack": 9, "depth": 1, "kind": "crack", "value": 6 }
+  ],
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.45,
+    "estimatedSeconds": 79,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

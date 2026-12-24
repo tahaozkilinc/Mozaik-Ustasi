@@ -1,49 +1,42 @@
 {
   "id": "level-029",
   "number": 29,
-  "title": "Roman: Lozenge Hall",
-  "style": "roman",
-  "difficulty": "easy",
-  "palette": ["saffron", "coral", "aubergine", "green"],
+  "title": "Kilim: Bird Pair II",
+  "style": "kilim",
+  "difficulty": "normal",
+  "palette": ["coral", "cobalt", "saffron", "turquoise", "green", "aubergine"],
   "mosaic": [
-    "1111111111111",
-    "12.2.2.2.2.21",
-    "1.....3.....1",
-    "12...3.3...21",
-    "1...3.4.3...1",
-    "12.3.414.3.21",
-    "1.3.41114.3.1",
-    "12.3.414.3.21",
-    "1...3.4.3...1",
-    "12...3.3...21",
-    "1.....3.....1",
-    "12.2.2.2.2.21",
-    "1111111111111"
+    "3.35.5.53.3",
+    ".2...2...2.",
+    "3.4.444.4.3",
+    "5..26.62..5",
+    "..46.1.64..",
+    "524.111.425",
+    "..46.1.64..",
+    "5..26.62..5",
+    "3.4.444.4.3",
+    ".2...2...2.",
+    "3.35.5.53.3"
   ],
   "board": {
     "columns": 4,
     "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["saffron", "coral"] },
-      { "column": 1, "row": 0, "topToBottom": ["aubergine", "coral", "saffron"] },
-      { "column": 2, "row": 0, "topToBottom": ["saffron", "coral"] },
-      { "column": 3, "row": 0, "topToBottom": ["aubergine", "coral", "saffron", "saffron"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["green", "aubergine", "coral"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["green", "saffron", "saffron", "saffron", "saffron"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["saffron", "saffron", "green", "saffron", "coral"] }
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "cobalt", "green", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "cobalt", "saffron", "cobalt", "green", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "saffron"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["coral", "aubergine", "turquoise", "turquoise", "turquoise", "green", "saffron"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["aubergine", "coral", "turquoise", "turquoise", "cobalt"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["coral", "turquoise", "turquoise", "saffron", "turquoise", "saffron", "saffron"] }
     ]
   },
-  "marks": [
-    { "stack": 1, "depth": 0, "kind": "gold" },
-    { "stack": 5, "depth": 0, "kind": "gold" },
-    { "stack": 6, "depth": 1, "kind": "gold" }
-  ],
   "analysis": {
-    "moves": 24,
-    "peakBasket": 3,
-    "heuristicWinRate": { "classic": 0.37, "orderedReveal": 0.22 },
-    "carefulWinRate": 0.99,
-    "estimatedSeconds": 13,
+    "moves": 33,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.12, "orderedReveal": 0.01 },
+    "carefulWinRate": 0.81,
+    "estimatedSeconds": 22,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

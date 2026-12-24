@@ -1,53 +1,51 @@
 {
   "id": "level-334",
   "number": 334,
-  "title": "Carpet: Four Gardens II",
-  "style": "carpet",
-  "difficulty": "normal",
-  "palette": ["coral", "aubergine", "saffron", "cobalt", "turquoise", "green"],
+  "title": "Girih: Registan Gate",
+  "style": "girih",
+  "difficulty": "easy",
+  "palette": ["turquoise", "saffron", "cobalt", "green"],
   "mosaic": [
-    "5656565656565",
-    "64.4.4.4.4.46",
-    "5.11.111.11.5",
-    "641.1.1.1.146",
-    "5..1..2..1..5",
-    "641..232..146",
-    "5...23332...5",
-    "641..232..146",
-    "5..1..2..1..5",
-    "641.1.1.1.146",
-    "5.11.111.11.5",
-    "64.4.4.4.4.46",
-    "5656565656565"
+    "1111111111111",
+    "12.2.2.2.2.21",
+    "1.2.2.2.2.2.1",
+    "12.2.2.2.2.21",
+    "1.2.2.3.2.2.1",
+    "12.2.343.2.21",
+    "1.2.34443.2.1",
+    "12.2.343.2.21",
+    "1.2.2.3.2.2.1",
+    "12.2.2.2.2.21",
+    "1.2.2.2.2.2.1",
+    "12.2.2.2.2.21",
+    "1111111111111"
   ],
   "board": {
     "columns": 5,
-    "rows": 3,
+    "rows": 2,
     "stacks": [
-      { "column": 0.5, "row": 0, "topToBottom": ["aubergine", "coral", "cobalt", "coral", "turquoise", "turquoise", "green"] },
-      { "column": 1.5, "row": 0, "topToBottom": ["saffron", "coral", "coral", "saffron", "green", "cobalt", "turquoise"] },
-      { "column": 2.5, "row": 0, "topToBottom": ["coral", "saffron", "cobalt", "cobalt", "cobalt", "turquoise", "turquoise"] },
-      { "column": 3.5, "row": 0, "topToBottom": ["aubergine", "coral", "coral", "coral", "green", "cobalt", "turquoise"] },
-      { "column": 0, "row": 1, "topToBottom": ["aubergine", "turquoise", "aubergine", "coral", "green", "turquoise", "green"] },
-      { "column": 1, "row": 1, "topToBottom": ["coral", "saffron", "coral", "coral", "green", "turquoise", "turquoise"] },
-      { "column": 2, "row": 1, "topToBottom": ["coral", "coral", "cobalt", "coral", "green", "green", "green"] },
-      { "column": 3, "row": 1, "topToBottom": ["saffron", "green", "coral", "cobalt", "green", "turquoise", "green"] },
-      { "column": 4, "row": 1, "topToBottom": ["coral", "coral", "cobalt", "cobalt", "cobalt", "green", "turquoise"] },
-      { "column": 0.5, "row": 2, "topToBottom": ["coral", "cobalt", "cobalt", "turquoise", "cobalt", "green"] },
-      { "column": 1.5, "row": 2, "topToBottom": ["aubergine", "coral", "coral", "turquoise", "green", "green", "turquoise"] },
-      { "column": 2.5, "row": 2, "topToBottom": ["aubergine", "coral", "coral", "coral", "cobalt", "turquoise", "turquoise"] },
-      { "column": 3.5, "row": 2, "topToBottom": ["coral", "coral", "coral", "saffron", "green", "turquoise", "green"] }
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "saffron", "turquoise", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "saffron", "saffron", "saffron", "turquoise", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "turquoise", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "turquoise", "turquoise", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["cobalt", "saffron", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["green", "saffron", "saffron", "saffron", "saffron", "turquoise", "turquoise"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["green", "saffron", "saffron", "saffron", "turquoise", "turquoise"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["cobalt", "saffron", "saffron", "saffron", "turquoise", "saffron", "turquoise"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["cobalt", "saffron", "turquoise", "turquoise"] }
     ]
   },
   "marks": [
-    { "stack": 4, "depth": 1, "kind": "crack", "value": 9 }
+    { "stack": 2, "depth": 0, "kind": "gold" },
+    { "stack": 3, "depth": 0, "kind": "gold" },
+    { "stack": 4, "depth": 1, "kind": "gold" }
   ],
   "analysis": {
-    "moves": 90,
-    "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
-    "carefulWinRate": 0.63,
-    "estimatedSeconds": 70,
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.9, "orderedReveal": 0.77 },
+    "carefulWinRate": 1,
+    "estimatedSeconds": 26,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

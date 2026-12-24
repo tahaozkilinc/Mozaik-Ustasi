@@ -1,7 +1,7 @@
 {
   "id": "level-003",
   "number": 3,
-  "title": "Kilim: Ram Horn",
+  "title": "Kilim: First Knot III",
   "style": "kilim",
   "difficulty": "normal",
   "palette": ["coral", "aubergine", "saffron", "turquoise"],
@@ -17,28 +17,27 @@
     "34.434.43"
   ],
   "board": {
-    "columns": 4,
-    "rows": 3,
+    "columns": 5,
+    "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["turquoise", "turquoise"] },
-      { "column": 1, "row": 0, "topToBottom": ["saffron", "saffron"] },
-      { "column": 2, "row": 0, "topToBottom": ["coral", "aubergine", "saffron"] },
-      { "column": 3, "row": 0, "topToBottom": ["coral", "coral", "aubergine"] },
-      { "column": 0, "row": 1, "topToBottom": ["coral", "aubergine", "turquoise"] },
-      { "column": 1, "row": 1, "topToBottom": ["aubergine", "aubergine", "turquoise"] },
-      { "column": 2, "row": 1, "topToBottom": ["coral", "turquoise"] },
-      { "column": 3, "row": 1, "topToBottom": ["coral", "aubergine", "aubergine"] },
-      { "column": 0.5, "row": 2, "topToBottom": ["aubergine", "turquoise"] },
-      { "column": 1.5, "row": 2, "topToBottom": ["turquoise", "turquoise", "turquoise"] },
-      { "column": 2.5, "row": 2, "topToBottom": ["aubergine"] }
+      { "column": 0, "row": 0, "topToBottom": ["saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "aubergine", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["aubergine", "aubergine", "aubergine"] },
+      { "column": 4, "row": 0, "topToBottom": ["coral", "coral", "aubergine", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["aubergine", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "aubergine", "aubergine", "aubergine", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["turquoise"] }
     ]
   },
   "analysis": {
-    "moves": 27,
+    "moves": 24,
     "peakBasket": 3,
-    "heuristicWinRate": { "classic": 0.64, "orderedReveal": 0.53 },
+    "heuristicWinRate": { "classic": 0.63, "orderedReveal": 0.54 },
     "carefulWinRate": 1,
-    "estimatedSeconds": 15,
+    "estimatedSeconds": 13,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

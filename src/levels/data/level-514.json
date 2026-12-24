@@ -1,0 +1,49 @@
+{
+  "id": "level-514",
+  "number": 514,
+  "title": "Tocapu: Sun Gate",
+  "style": "tocapu",
+  "difficulty": "easy",
+  "palette": ["coral", "saffron", "aubergine", "cobalt"],
+  "mosaic": [
+    "2222222222222",
+    "2.2.23.32.2.2",
+    "22222.3.22222",
+    "2.2.23.32.2.2",
+    "2222222222222",
+    "23.3214123.32",
+    "2.3.24442.3.2",
+    "23.3214123.32",
+    "2222222222222",
+    "2.2.23.32.2.2",
+    "22222.3.22222",
+    "2.2.23.32.2.2",
+    "2222222222222"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "saffron", "aubergine", "aubergine", "aubergine", "saffron", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "saffron", "aubergine", "saffron", "saffron", "saffron", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "saffron", "saffron", "saffron", "saffron", "saffron", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "saffron", "saffron", "saffron", "saffron", "saffron", "saffron"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["coral", "cobalt", "saffron", "saffron", "saffron", "saffron", "saffron"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["coral", "aubergine", "saffron", "saffron", "saffron", "saffron"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["cobalt", "aubergine", "saffron", "saffron", "saffron", "saffron", "saffron"] }
+    ]
+  },
+  "marks": [
+    { "stack": 0, "depth": 6, "kind": "gold" },
+    { "stack": 4, "depth": 0, "kind": "gold" },
+    { "stack": 6, "depth": 0, "kind": "gold" }
+  ],
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.75, "orderedReveal": 0.75 },
+    "carefulWinRate": 1,
+    "estimatedSeconds": 26,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

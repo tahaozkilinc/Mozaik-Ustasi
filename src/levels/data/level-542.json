@@ -1,0 +1,56 @@
+{
+  "id": "level-542",
+  "number": 542,
+  "title": "Tessera: Starry Vault II",
+  "style": "tessera",
+  "difficulty": "normal",
+  "palette": ["cobalt", "saffron", "aubergine", "turquoise", "coral", "green"],
+  "mosaic": [
+    "1515151515151",
+    "5636663666365",
+    "1632223222361",
+    "5636664666365",
+    "1626444446261",
+    "5636463646365",
+    "1634433344361",
+    "5636463646365",
+    "1626444446261",
+    "5636664666365",
+    "1632223222361",
+    "5636663666365",
+    "1515151515151"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["green", "green", "aubergine", "saffron", "green", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise", "turquoise", "cobalt", "green", "coral", "cobalt", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "aubergine", "green", "saffron", "aubergine", "green", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["green", "green", "green", "green", "green", "cobalt", "cobalt"] },
+      { "column": 4, "row": 0, "topToBottom": ["turquoise", "aubergine", "saffron", "aubergine", "coral", "coral", "cobalt"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["green", "turquoise", "saffron", "saffron", "green", "green", "green"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["turquoise", "turquoise", "saffron", "green", "aubergine", "green", "green"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["green", "green", "aubergine", "aubergine", "aubergine", "aubergine", "coral"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["turquoise", "saffron", "turquoise", "green", "green", "green", "coral"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["turquoise", "green", "aubergine", "green", "green", "cobalt", "cobalt"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["coral", "turquoise", "aubergine", "coral", "cobalt", "cobalt", "cobalt"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["aubergine", "green", "green", "cobalt", "aubergine", "coral", "cobalt"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["turquoise", "saffron", "saffron", "green", "aubergine", "coral", "green"] }
+    ]
+  },
+  "marks": [
+    { "stack": 2, "depth": 0, "kind": "seal", "value": 1 },
+    { "stack": 6, "depth": 0, "kind": "seal", "value": 3 },
+    { "stack": 9, "depth": 0, "kind": "seal", "value": 4 },
+    { "stack": 10, "depth": 1, "kind": "crack", "value": 13 }
+  ],
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.56,
+    "estimatedSeconds": 73,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

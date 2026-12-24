@@ -1,45 +1,41 @@
 {
   "id": "level-023",
   "number": 23,
-  "title": "Kilim: Dowry Chest",
+  "title": "Kilim: Loom Border II",
   "style": "kilim",
-  "difficulty": "hard",
-  "palette": ["coral", "aubergine", "saffron", "turquoise", "green", "cobalt"],
+  "difficulty": "easy",
+  "palette": ["coral", "turquoise", "saffron", "aubergine"],
   "mosaic": [
-    ".64.46.64.46.",
-    "653..3.3..356",
-    "432.3.2.3.234",
-    "...3.555.3...",
-    "4.3.22.22.3.4",
-    "63.52.1.25.36",
-    "..25.111.52..",
-    "63.52.1.25.36",
-    "4.3.22.22.3.4",
-    "...3.555.3...",
-    "432.3.2.3.234",
-    "653..3.3..356",
-    ".64.46.64.46."
+    "3.33.3.33.3",
+    ".....2.....",
+    "3...444...3",
+    "3..22.22..3",
+    "..42.1.24..",
+    "324.111.423",
+    "..42.1.24..",
+    "3..22.22..3",
+    "3...444...3",
+    ".....2.....",
+    "3.33.3.33.3"
   ],
   "board": {
-    "columns": 4,
+    "columns": 3,
     "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["green", "saffron", "aubergine", "green", "green", "turquoise"] },
-      { "column": 1, "row": 0, "topToBottom": ["coral", "saffron", "aubergine", "saffron", "aubergine", "turquoise", "turquoise"] },
-      { "column": 2, "row": 0, "topToBottom": ["turquoise", "aubergine", "coral", "green", "saffron", "saffron", "turquoise"] },
-      { "column": 3, "row": 0, "topToBottom": ["green", "saffron", "saffron", "cobalt"] },
-      { "column": 0, "row": 1, "topToBottom": ["saffron", "saffron", "turquoise", "cobalt"] },
-      { "column": 1, "row": 1, "topToBottom": ["aubergine", "aubergine", "green", "saffron", "saffron", "turquoise"] },
-      { "column": 2, "row": 1, "topToBottom": ["aubergine", "saffron", "cobalt", "cobalt"] },
-      { "column": 3, "row": 1, "topToBottom": ["turquoise", "aubergine", "coral", "aubergine", "cobalt", "turquoise", "cobalt"] }
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise", "saffron", "coral", "saffron", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "aubergine", "aubergine", "turquoise", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["coral", "turquoise", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "turquoise"] }
     ]
   },
   "analysis": {
-    "moves": 45,
+    "moves": 18,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.02, "orderedReveal": 0 },
-    "carefulWinRate": 0.74,
-    "estimatedSeconds": 32,
+    "heuristicWinRate": { "classic": 0.52, "orderedReveal": 0.32 },
+    "carefulWinRate": 0.98,
+    "estimatedSeconds": 10,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

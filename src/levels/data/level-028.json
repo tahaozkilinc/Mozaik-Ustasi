@@ -1,45 +1,42 @@
 {
   "id": "level-028",
   "number": 28,
-  "title": "Roman: Chequer Frame II",
-  "style": "roman",
-  "difficulty": "hard",
-  "palette": ["turquoise", "coral", "saffron", "green", "aubergine", "cobalt"],
+  "title": "Kilim: Bird Pair",
+  "style": "kilim",
+  "difficulty": "easy",
+  "palette": ["turquoise", "aubergine", "saffron", "coral"],
   "mosaic": [
-    "6515156515156",
-    "52.2.2.2.2.25",
-    "1.....3.....1",
-    "52...343...25",
-    "1...3.4.3...1",
-    "52.3.444.3.25",
-    "6.344444443.6",
-    "52.3.444.3.25",
-    "1...3.4.3...1",
-    "52...343...25",
-    "1.....3.....1",
-    "52.2.2.2.2.25",
-    "6515156515156"
+    "3.33.3.33.3",
+    ".2..222..2.",
+    "3.444.444.3",
+    "3.42.1.24.3",
+    ".24.111.42.",
+    "32.11111.23",
+    ".24.111.42.",
+    "3.42.1.24.3",
+    "3.444.444.3",
+    ".2..222..2.",
+    "3.33.3.33.3"
   ],
   "board": {
     "columns": 4,
     "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["green", "coral", "aubergine", "cobalt", "aubergine"] },
-      { "column": 1, "row": 0, "topToBottom": ["green", "green", "saffron", "coral", "aubergine", "turquoise", "turquoise"] },
-      { "column": 2, "row": 0, "topToBottom": ["green", "green", "aubergine", "turquoise", "aubergine"] },
-      { "column": 3, "row": 0, "topToBottom": ["saffron", "green", "green", "coral", "coral", "coral", "aubergine"] },
-      { "column": 0, "row": 1, "topToBottom": ["green", "turquoise", "coral"] },
-      { "column": 1, "row": 1, "topToBottom": ["aubergine", "coral", "coral", "turquoise"] },
-      { "column": 2, "row": 1, "topToBottom": ["green", "saffron", "cobalt", "aubergine", "aubergine", "coral", "turquoise"] },
-      { "column": 3, "row": 1, "topToBottom": ["aubergine", "saffron", "saffron", "cobalt", "saffron", "aubergine", "aubergine"] }
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "aubergine", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["coral", "coral", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["turquoise", "aubergine", "coral", "coral", "saffron"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["turquoise", "aubergine", "aubergine"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["aubergine", "coral", "coral", "saffron"] }
     ]
   },
   "analysis": {
-    "moves": 45,
-    "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.02, "orderedReveal": 0 },
-    "carefulWinRate": 0.66,
-    "estimatedSeconds": 34,
+    "moves": 21,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.69, "orderedReveal": 0.62 },
+    "carefulWinRate": 1,
+    "estimatedSeconds": 12,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

@@ -1,10 +1,10 @@
 {
   "id": "level-013",
   "number": 13,
-  "title": "Kilim: Star Field",
+  "title": "Kilim: Hands on Hips",
   "style": "kilim",
   "difficulty": "hard",
-  "palette": ["saffron", "aubergine", "coral", "turquoise", "green"],
+  "palette": ["coral", "aubergine", "green", "turquoise", "saffron"],
   "mosaic": [
     ".53.35.53.35.",
     "5....444....5",
@@ -21,23 +21,22 @@
     ".53.35.53.35."
   ],
   "board": {
-    "columns": 4,
+    "columns": 3,
     "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["turquoise", "saffron", "saffron", "aubergine", "turquoise", "green", "aubergine"] },
-      { "column": 1, "row": 0, "topToBottom": ["green", "turquoise", "turquoise", "turquoise", "turquoise", "coral", "coral"] },
-      { "column": 2, "row": 0, "topToBottom": ["saffron", "green", "coral"] },
-      { "column": 3, "row": 0, "topToBottom": ["turquoise", "turquoise", "aubergine", "coral"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["saffron", "turquoise", "turquoise", "turquoise", "green", "coral"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["turquoise", "saffron", "aubergine", "aubergine", "aubergine", "green"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["coral", "saffron", "aubergine", "aubergine", "aubergine", "green"] }
+      { "column": 0, "row": 0, "topToBottom": ["coral", "turquoise", "green", "aubergine", "saffron", "green", "aubergine"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise", "saffron", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "turquoise", "turquoise", "coral", "green", "saffron", "aubergine"] },
+      { "column": 0, "row": 1, "topToBottom": ["aubergine", "coral", "coral", "aubergine", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "coral", "aubergine", "turquoise", "aubergine", "saffron", "green"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "turquoise", "turquoise", "turquoise", "turquoise", "green", "aubergine"] }
     ]
   },
   "analysis": {
-    "moves": 39,
+    "moves": 36,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.05, "orderedReveal": 0 },
-    "carefulWinRate": 0.7,
+    "heuristicWinRate": { "classic": 0.09, "orderedReveal": 0 },
+    "carefulWinRate": 0.63,
     "estimatedSeconds": 28,
     "verifiedModes": ["classic", "orderedReveal"]
   }

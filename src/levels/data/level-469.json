@@ -1,0 +1,50 @@
+{
+  "id": "level-469",
+  "number": 469,
+  "title": "Carpet: Herati",
+  "style": "carpet",
+  "difficulty": "easy",
+  "palette": ["cobalt", "coral", "saffron", "aubergine"],
+  "mosaic": [
+    "2222222222222",
+    "21.1.1.1.1.12",
+    "2.2..222..2.2",
+    "21..2.2.2..12",
+    "2..2..3..2..2",
+    "212..343..212",
+    "2...34443...2",
+    "212..343..212",
+    "2..2..3..2..2",
+    "21..2.2.2..12",
+    "2.2..222..2.2",
+    "21.1.1.1.1.12",
+    "2222222222222"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["coral", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "coral", "saffron", "coral", "cobalt", "coral", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "cobalt", "coral", "cobalt", "coral", "coral", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "coral", "coral", "coral", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["aubergine", "coral", "coral", "cobalt", "coral", "coral", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["aubergine", "coral", "coral", "coral", "cobalt", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "coral", "cobalt", "coral", "coral", "coral", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "coral", "coral", "cobalt", "cobalt", "coral", "coral"] }
+    ]
+  },
+  "marks": [
+    { "stack": 0, "depth": 0, "kind": "gold" },
+    { "stack": 3, "depth": 0, "kind": "gold" },
+    { "stack": 6, "depth": 6, "kind": "gold" }
+  ],
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.62, "orderedReveal": 0.58 },
+    "carefulWinRate": 1,
+    "estimatedSeconds": 27,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

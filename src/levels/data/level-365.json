@@ -1,49 +1,51 @@
 {
   "id": "level-365",
   "number": 365,
-  "title": "Tessera: Jewelled Cross",
-  "style": "tessera",
+  "title": "Delft: Spider Corner II",
+  "style": "delft",
   "difficulty": "easy",
-  "palette": ["cobalt", "saffron", "green", "turquoise"],
+  "palette": ["cobalt", "saffron", "turquoise", "aubergine"],
   "mosaic": [
     "1111111111111",
-    "1223223223221",
-    "1223223223221",
-    "1223244423221",
-    "1223422243221",
-    "1224233324221",
-    "1224233324221",
-    "1224233324221",
-    "1223422243221",
-    "1223244423221",
-    "1223223223221",
-    "1223223223221",
+    "122.......221",
+    "12..22222..21",
+    "1..22...22..1",
+    "1.22.3.3.22.1",
+    "1.2...4...2.1",
+    "1.2.34443.2.1",
+    "1.2...4...2.1",
+    "1.22.3.3.22.1",
+    "1..22...22..1",
+    "12..22222..21",
+    "122.......221",
     "1111111111111"
   ],
   "board": {
-    "columns": 4,
+    "columns": 5,
     "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["turquoise", "saffron", "green", "cobalt", "saffron", "saffron", "cobalt"] },
-      { "column": 1, "row": 0, "topToBottom": ["saffron", "saffron", "green", "green", "cobalt", "saffron"] },
-      { "column": 2, "row": 0, "topToBottom": ["saffron", "turquoise", "saffron", "cobalt", "cobalt", "saffron", "cobalt"] },
-      { "column": 3, "row": 0, "topToBottom": ["turquoise", "saffron", "saffron", "saffron", "cobalt", "cobalt", "cobalt"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["green", "green", "turquoise", "green", "saffron", "saffron", "saffron"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["green", "saffron", "turquoise", "saffron", "cobalt", "cobalt", "cobalt"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["green", "green", "turquoise", "saffron", "cobalt", "cobalt", "cobalt"] }
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "saffron", "saffron", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "saffron", "saffron", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "saffron", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["aubergine", "saffron", "saffron", "cobalt"] },
+      { "column": 4, "row": 0, "topToBottom": ["turquoise", "cobalt", "cobalt"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["saffron", "saffron", "cobalt", "saffron", "cobalt"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["turquoise", "turquoise", "saffron", "cobalt", "cobalt", "cobalt"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["saffron", "saffron", "saffron", "saffron", "cobalt", "cobalt", "cobalt"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["saffron", "saffron", "saffron", "saffron", "cobalt", "cobalt"] }
     ]
   },
   "marks": [
-    { "stack": 0, "depth": 5, "kind": "gold" },
-    { "stack": 2, "depth": 0, "kind": "gold" },
-    { "stack": 3, "depth": 0, "kind": "gold" }
+    { "stack": 0, "depth": 0, "kind": "gold" },
+    { "stack": 5, "depth": 1, "kind": "gold" },
+    { "stack": 8, "depth": 0, "kind": "gold" }
   ],
   "analysis": {
     "moves": 48,
     "peakBasket": 3,
-    "heuristicWinRate": { "classic": 0.47, "orderedReveal": 0.24 },
-    "carefulWinRate": 0.83,
-    "estimatedSeconds": 31,
+    "heuristicWinRate": { "classic": 0.89, "orderedReveal": 0.86 },
+    "carefulWinRate": 0.9,
+    "estimatedSeconds": 29,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

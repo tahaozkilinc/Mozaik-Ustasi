@@ -1,0 +1,61 @@
+{
+  "id": "level-517",
+  "number": 517,
+  "title": "Tocapu: Andes Terrace",
+  "style": "tocapu",
+  "difficulty": "hard",
+  "palette": ["green", "saffron", "aubergine", "coral", "cobalt", "turquoise"],
+  "mosaic": [
+    "4646464646464",
+    "61.1532351.16",
+    "4.1.42224.1.4",
+    "61.1532351.16",
+    "4545464645454",
+    "632363.363236",
+    "42224.3.42224",
+    "632363.363236",
+    "4545464645454",
+    "61.1532351.16",
+    "4.1.42224.1.4",
+    "61.1532351.16",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "turquoise", "coral", "aubergine", "coral", "aubergine", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "turquoise", "aubergine", "coral", "turquoise", "green", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "green", "aubergine", "green", "cobalt", "turquoise", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "coral", "saffron", "turquoise", "green", "coral", "coral"] },
+      { "column": 4, "row": 0, "topToBottom": ["turquoise", "aubergine", "green", "green", "coral", "turquoise", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "cobalt", "cobalt", "turquoise", "turquoise", "turquoise", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "aubergine", "cobalt", "saffron", "saffron", "green", "cobalt"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "coral", "cobalt", "aubergine", "saffron", "turquoise", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "aubergine", "saffron", "cobalt", "turquoise", "cobalt", "turquoise"] },
+      { "column": 4, "row": 1, "topToBottom": ["coral", "aubergine", "aubergine", "aubergine", "green", "turquoise", "coral"] },
+      { "column": 0, "row": 2, "topToBottom": ["saffron", "coral", "green", "green", "turquoise", "turquoise", "turquoise"] },
+      { "column": 1, "row": 2, "topToBottom": ["green", "saffron", "cobalt", "cobalt", "coral", "coral", "coral"] },
+      { "column": 2, "row": 2, "topToBottom": ["coral", "saffron", "coral", "saffron", "saffron", "aubergine", "turquoise"] },
+      { "column": 3, "row": 2, "topToBottom": ["aubergine", "saffron", "saffron", "coral", "coral", "turquoise", "coral"] },
+      { "column": 4, "row": 2, "topToBottom": ["turquoise", "saffron", "cobalt", "saffron", "green", "turquoise", "coral"] }
+    ]
+  },
+  "marks": [
+    { "stack": 0, "depth": 0, "kind": "seal", "value": 2 },
+    { "stack": 1, "depth": 2, "kind": "crack", "value": 12 },
+    { "stack": 7, "depth": 0, "kind": "seal", "value": 2 },
+    { "stack": 8, "depth": 1, "kind": "crack", "value": 22 },
+    { "stack": 10, "depth": 0, "kind": "seal", "value": 5 },
+    { "stack": 11, "depth": 0, "kind": "seal", "value": 4 },
+    { "stack": 12, "depth": 2, "kind": "crack", "value": 46 }
+  ],
+  "analysis": {
+    "moves": 105,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.31,
+    "estimatedSeconds": 101,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

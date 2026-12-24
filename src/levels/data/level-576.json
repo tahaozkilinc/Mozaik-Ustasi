@@ -1,0 +1,57 @@
+{
+  "id": "level-576",
+  "number": 576,
+  "title": "Museum: Doves at the Bowl",
+  "style": "museum",
+  "difficulty": "normal",
+  "artifact": "doves",
+  "palette": ["coral", "saffron", "cobalt", "turquoise", "aubergine", "green"],
+  "mosaic": [
+    "1212121212121",
+    "2333333333332",
+    "1333333333331",
+    "2333443443332",
+    "1344453544431",
+    "2444433344442",
+    "1432222222341",
+    "2333244423332",
+    "1333322233331",
+    "2333332333332",
+    "1333322233331",
+    "2666666666662",
+    "1212121212121"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["green", "saffron", "turquoise", "cobalt", "cobalt", "saffron", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "saffron", "turquoise", "turquoise", "saffron", "coral", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "cobalt", "cobalt", "saffron", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["aubergine", "saffron", "cobalt", "cobalt", "cobalt", "cobalt", "saffron"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron", "aubergine", "turquoise", "turquoise", "coral", "coral", "coral"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["saffron", "saffron", "turquoise", "cobalt", "cobalt", "coral", "saffron"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["turquoise", "cobalt", "cobalt", "cobalt", "saffron", "green", "saffron"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["cobalt", "cobalt", "green", "green", "cobalt", "green", "coral"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["saffron", "turquoise", "cobalt", "cobalt", "cobalt", "cobalt", "coral"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["cobalt", "saffron", "saffron", "cobalt", "saffron", "cobalt", "saffron"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["green", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt", "coral"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "turquoise", "aubergine", "cobalt", "coral", "coral", "coral"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "cobalt", "saffron"] }
+    ]
+  },
+  "marks": [
+    { "stack": 4, "depth": 0, "kind": "gold" },
+    { "stack": 6, "depth": 5, "kind": "gold" },
+    { "stack": 7, "depth": 0, "kind": "gold" },
+    { "stack": 9, "depth": 1, "kind": "gold" }
+  ],
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.56,
+    "estimatedSeconds": 73,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

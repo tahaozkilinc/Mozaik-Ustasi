@@ -1,0 +1,63 @@
+{
+  "id": "level-441",
+  "number": 441,
+  "title": "Faience: Winged Sun III",
+  "style": "faience",
+  "difficulty": "hard",
+  "palette": ["turquoise", "saffron", "cobalt", "coral", "green", "aubergine"],
+  "mosaic": [
+    "4646464646464",
+    "6335335335336",
+    "4..1..1..1..4",
+    "61.11.11.11.6",
+    "4335335335334",
+    "6525253525256",
+    "4525233325254",
+    "6525253525256",
+    "4335335335334",
+    "61.11.11.11.6",
+    "4..1..1..1..4",
+    "6335335335336",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "turquoise", "cobalt", "green", "green", "aubergine", "aubergine"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "cobalt", "coral", "aubergine", "aubergine", "aubergine", "aubergine"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "green", "green", "saffron", "turquoise", "cobalt", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "green", "green", "green", "cobalt", "coral", "aubergine"] },
+      { "column": 4, "row": 0, "topToBottom": ["cobalt", "green", "green", "turquoise", "coral", "cobalt", "aubergine"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "turquoise", "cobalt", "aubergine", "coral", "aubergine", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "turquoise", "cobalt", "cobalt", "aubergine", "aubergine", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "green", "cobalt", "aubergine", "coral", "coral", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "saffron", "green", "saffron", "cobalt", "aubergine", "coral"] },
+      { "column": 4, "row": 1, "topToBottom": ["turquoise", "green", "turquoise", "green", "green", "cobalt", "coral"] },
+      { "column": 0, "row": 2, "topToBottom": ["cobalt", "saffron", "turquoise", "cobalt", "green", "coral", "aubergine"] },
+      { "column": 1, "row": 2, "topToBottom": ["green", "cobalt", "green", "green", "saffron", "aubergine", "coral"] },
+      { "column": 2, "row": 2, "topToBottom": ["green", "cobalt", "cobalt", "cobalt", "turquoise", "turquoise", "aubergine"] },
+      { "column": 3, "row": 2, "topToBottom": ["coral", "saffron", "turquoise", "cobalt", "cobalt", "cobalt", "coral"] },
+      { "column": 4, "row": 2, "topToBottom": ["saffron", "cobalt", "turquoise", "green", "turquoise", "coral", "aubergine"] }
+    ]
+  },
+  "marks": [
+    { "stack": 0, "depth": 0, "kind": "seal", "value": 5 },
+    { "stack": 2, "depth": 0, "kind": "gold" },
+    { "stack": 3, "depth": 0, "kind": "seal", "value": 5 },
+    { "stack": 4, "depth": 2, "kind": "crack", "value": 29 },
+    { "stack": 7, "depth": 0, "kind": "seal", "value": 5 },
+    { "stack": 8, "depth": 0, "kind": "gold" },
+    { "stack": 8, "depth": 2, "kind": "crack", "value": 7 },
+    { "stack": 9, "depth": 2, "kind": "crack", "value": 45 },
+    { "stack": 14, "depth": 0, "kind": "seal", "value": 1 }
+  ],
+  "analysis": {
+    "moves": 105,
+    "peakBasket": 5,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.23,
+    "estimatedSeconds": 106,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

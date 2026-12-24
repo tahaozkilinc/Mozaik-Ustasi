@@ -1,0 +1,50 @@
+{
+  "id": "level-509",
+  "number": 509,
+  "title": "Tocapu: Step Fret II",
+  "style": "tocapu",
+  "difficulty": "easy",
+  "palette": ["aubergine", "saffron", "coral", "green"],
+  "mosaic": [
+    "2222222222222",
+    "2.2.23.32.2.2",
+    "22222.3.22222",
+    "2.2.23.32.2.2",
+    "2222222222222",
+    "23.3214123.32",
+    "2.3.24442.3.2",
+    "23.3214123.32",
+    "2222222222222",
+    "2.2.23.32.2.2",
+    "22222.3.22222",
+    "2.2.23.32.2.2",
+    "2222222222222"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "coral", "saffron", "coral", "coral", "saffron", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "saffron", "green", "saffron", "saffron", "saffron", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "saffron", "saffron", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["coral", "saffron", "saffron", "saffron", "saffron", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["aubergine", "saffron", "green", "coral", "saffron", "saffron", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["aubergine", "saffron", "saffron", "saffron", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["green", "saffron", "saffron", "saffron", "saffron", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "saffron", "saffron", "saffron"] }
+    ]
+  },
+  "marks": [
+    { "stack": 0, "depth": 0, "kind": "gold" },
+    { "stack": 1, "depth": 1, "kind": "gold" },
+    { "stack": 4, "depth": 0, "kind": "gold" }
+  ],
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.58, "orderedReveal": 0.53 },
+    "carefulWinRate": 0.99,
+    "estimatedSeconds": 27,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

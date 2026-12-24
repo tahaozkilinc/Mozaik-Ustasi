@@ -1,42 +1,41 @@
 {
   "id": "level-017",
   "number": 17,
-  "title": "Kilim: Nomad Tent",
+  "title": "Kilim: Burdock II",
   "style": "kilim",
   "difficulty": "normal",
-  "palette": ["coral", "cobalt", "saffron", "turquoise", "green", "aubergine"],
+  "palette": ["green", "aubergine", "saffron", "turquoise", "coral", "cobalt"],
   "mosaic": [
     "3.35.5.53.3",
-    ".2...2...2.",
-    "3.4.444.4.3",
+    ".....2.....",
+    "3...444...3",
     "5..26.62..5",
     "..46.1.64..",
     "524.111.425",
     "..46.1.64..",
     "5..26.62..5",
-    "3.4.444.4.3",
-    ".2...2...2.",
+    "3...444...3",
+    ".....2.....",
     "3.35.5.53.3"
   ],
   "board": {
-    "columns": 4,
+    "columns": 3,
     "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["saffron", "cobalt", "cobalt", "turquoise", "turquoise", "green"] },
-      { "column": 1, "row": 0, "topToBottom": ["saffron", "saffron"] },
-      { "column": 2, "row": 0, "topToBottom": ["coral", "cobalt", "coral", "turquoise", "turquoise", "green"] },
-      { "column": 3, "row": 0, "topToBottom": ["coral", "aubergine", "cobalt", "turquoise", "turquoise", "green", "green"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["turquoise", "cobalt", "cobalt", "saffron"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["aubergine", "aubergine", "turquoise", "turquoise", "green", "saffron"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["green", "saffron"] }
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "aubergine", "turquoise", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "green", "green", "coral", "saffron", "saffron", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "green", "coral", "aubergine", "turquoise", "aubergine", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "aubergine", "turquoise", "turquoise", "turquoise", "aubergine", "aubergine"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "saffron", "saffron"] }
     ]
   },
   "analysis": {
-    "moves": 33,
+    "moves": 30,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.06, "orderedReveal": 0.01 },
-    "carefulWinRate": 0.85,
-    "estimatedSeconds": 21,
+    "heuristicWinRate": { "classic": 0.1, "orderedReveal": 0 },
+    "carefulWinRate": 0.93,
+    "estimatedSeconds": 18,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

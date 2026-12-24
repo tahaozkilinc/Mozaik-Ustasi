@@ -1,7 +1,7 @@
 {
   "id": "level-019",
   "number": 19,
-  "title": "Kilim: Bird Pair",
+  "title": "Kilim: Star Field",
   "style": "kilim",
   "difficulty": "easy",
   "palette": ["green", "aubergine", "saffron", "turquoise"],
@@ -19,24 +19,23 @@
     "3.33.3.33.3"
   ],
   "board": {
-    "columns": 4,
+    "columns": 3,
     "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["green", "turquoise", "turquoise"] },
-      { "column": 1, "row": 0, "topToBottom": ["green", "saffron", "saffron"] },
-      { "column": 2, "row": 0, "topToBottom": ["aubergine", "turquoise", "saffron", "saffron"] },
-      { "column": 3, "row": 0, "topToBottom": ["aubergine", "turquoise", "saffron"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["turquoise", "saffron"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["green", "aubergine", "aubergine"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["aubergine", "turquoise", "aubergine"] }
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "aubergine", "turquoise", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "green", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["aubergine", "green", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["turquoise", "aubergine", "aubergine", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "turquoise", "saffron"] }
     ]
   },
   "analysis": {
-    "moves": 21,
+    "moves": 18,
     "peakBasket": 3,
-    "heuristicWinRate": { "classic": 0.81, "orderedReveal": 0.72 },
-    "carefulWinRate": 0.97,
-    "estimatedSeconds": 12,
+    "heuristicWinRate": { "classic": 0.53, "orderedReveal": 0.48 },
+    "carefulWinRate": 0.99,
+    "estimatedSeconds": 10,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

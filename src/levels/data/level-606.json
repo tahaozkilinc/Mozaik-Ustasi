@@ -1,0 +1,59 @@
+{
+  "id": "level-606",
+  "number": 606,
+  "title": "Silhouette: Horseshoe Arch, day",
+  "style": "silhouette",
+  "difficulty": "normal",
+  "landmark": "archway",
+  "palette": ["cobalt", "coral", "turquoise", "saffron", "green"],
+  "mosaic": [
+    "1111111111111",
+    "1212121212121",
+    "1111111111111",
+    "1111333331111",
+    "1113334333111",
+    "1133344433311",
+    "1133334333311",
+    "1122222222211",
+    "1112222222111",
+    "1115555555111",
+    "1115555555111",
+    "1215555555121",
+    "1115555555111"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["saffron", "coral", "coral", "cobalt", "cobalt", "coral", "cobalt"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["turquoise", "turquoise", "coral", "turquoise", "green", "cobalt", "cobalt"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["turquoise", "saffron", "turquoise", "turquoise", "green", "green", "cobalt"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["turquoise", "green", "green", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["turquoise", "coral", "green", "cobalt", "green", "cobalt", "cobalt"] },
+      { "column": 1, "row": 1, "topToBottom": ["coral", "green", "green", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "turquoise", "green", "coral", "cobalt", "cobalt", "cobalt"] },
+      { "column": 4, "row": 1, "topToBottom": ["turquoise", "coral", "turquoise", "coral", "cobalt", "cobalt", "cobalt"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["green", "coral", "saffron", "cobalt", "green", "cobalt", "cobalt"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["cobalt", "turquoise", "coral", "green", "turquoise", "cobalt", "cobalt"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "green", "cobalt", "green", "cobalt"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "turquoise", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt"] }
+    ]
+  },
+  "marks": [
+    { "stack": 2, "depth": 1, "kind": "crack", "value": 14 },
+    { "stack": 3, "depth": 0, "kind": "seal", "value": 4 },
+    { "stack": 4, "depth": 6, "kind": "gold" },
+    { "stack": 10, "depth": 0, "kind": "gold" },
+    { "stack": 11, "depth": 0, "kind": "seal", "value": 5 },
+    { "stack": 12, "depth": 0, "kind": "seal", "value": 5 }
+  ],
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.53,
+    "estimatedSeconds": 75,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

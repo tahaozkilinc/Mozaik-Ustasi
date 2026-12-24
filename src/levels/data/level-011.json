@@ -1,7 +1,7 @@
 {
   "id": "level-011",
   "number": 11,
-  "title": "Kilim: Burdock",
+  "title": "Kilim: Eye Medallion II",
   "style": "kilim",
   "difficulty": "normal",
   "palette": ["saffron", "aubergine", "coral", "turquoise", "green"],
@@ -22,19 +22,19 @@
     "columns": 3,
     "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["aubergine", "turquoise", "turquoise", "green", "aubergine"] },
-      { "column": 1, "row": 0, "topToBottom": ["green", "saffron", "aubergine", "green", "coral", "coral"] },
-      { "column": 2, "row": 0, "topToBottom": ["aubergine", "aubergine"] },
-      { "column": 0, "row": 1, "topToBottom": ["saffron", "aubergine", "aubergine", "turquoise", "turquoise", "coral", "green"] },
-      { "column": 1, "row": 1, "topToBottom": ["green", "turquoise", "aubergine", "coral"] },
-      { "column": 2, "row": 1, "topToBottom": ["saffron", "aubergine", "turquoise", "coral", "green", "coral"] }
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "turquoise", "green", "turquoise", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "turquoise", "aubergine", "aubergine", "green", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "green"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "green", "aubergine", "aubergine", "coral", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["turquoise", "turquoise", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["green", "saffron", "turquoise", "coral", "green"] }
     ]
   },
   "analysis": {
-    "moves": 30,
+    "moves": 27,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.21, "orderedReveal": 0.03 },
-    "carefulWinRate": 0.95,
+    "heuristicWinRate": { "classic": 0.16, "orderedReveal": 0.01 },
+    "carefulWinRate": 0.88,
     "estimatedSeconds": 17,
     "verifiedModes": ["classic", "orderedReveal"]
   }

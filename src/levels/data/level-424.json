@@ -1,54 +1,50 @@
 {
   "id": "level-424",
   "number": 424,
-  "title": "Silhouette: Coconut Palm, dusk",
-  "style": "silhouette",
-  "difficulty": "normal",
-  "landmark": "palms",
-  "palette": ["aubergine", "cobalt", "saffron", "coral", "green"],
+  "title": "Jaali: Mirror Hall",
+  "style": "jaali",
+  "difficulty": "easy",
+  "palette": ["coral", "saffron", "green", "cobalt"],
   "mosaic": [
     "1111111111111",
-    "1112212211331",
-    "1221121223333",
-    "1211121123333",
-    "1111121111331",
-    "4444424444444",
-    "4444442444444",
-    "4444442444444",
-    "4444444244444",
-    "4444444244444",
-    "5555552225555",
-    "5555555555555",
-    "5555555555555"
+    "14.........41",
+    "1.....3.....1",
+    "1....333....1",
+    "14..3.2.3..41",
+    "1..3.2.2.3..1",
+    "1...2.2.2...1",
+    "14.2.2.2.2.41",
+    "1...2.2.2...1",
+    "1..2.2.2.2..1",
+    "1222222222221",
+    "1222222222221",
+    "1111111111111"
   ],
   "board": {
-    "columns": 5,
-    "rows": 3,
+    "columns": 4,
+    "rows": 2,
     "stacks": [
-      { "column": 0.5, "row": 0, "topToBottom": ["aubergine", "cobalt", "green", "coral", "green", "saffron", "aubergine"] },
-      { "column": 1.5, "row": 0, "topToBottom": ["green", "coral", "coral", "aubergine", "aubergine", "green", "green"] },
-      { "column": 2.5, "row": 0, "topToBottom": ["coral", "saffron", "saffron", "aubergine", "green", "green", "green"] },
-      { "column": 3.5, "row": 0, "topToBottom": ["aubergine", "cobalt", "coral", "green", "cobalt", "green", "green"] },
-      { "column": 0, "row": 1, "topToBottom": ["coral", "cobalt", "aubergine", "coral", "coral", "cobalt", "coral"] },
-      { "column": 1, "row": 1, "topToBottom": ["aubergine", "coral", "coral", "green", "coral", "coral", "coral"] },
-      { "column": 2, "row": 1, "topToBottom": ["coral", "aubergine", "coral", "coral", "green", "green", "aubergine"] },
-      { "column": 3, "row": 1, "topToBottom": ["cobalt", "aubergine", "coral", "aubergine", "coral", "green", "aubergine"] },
-      { "column": 4, "row": 1, "topToBottom": ["cobalt", "coral", "coral", "green", "green", "coral", "aubergine"] },
-      { "column": 0.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "coral", "coral", "green", "aubergine"] },
-      { "column": 1.5, "row": 2, "topToBottom": ["coral", "coral", "saffron", "coral", "coral", "coral", "aubergine"] },
-      { "column": 2.5, "row": 2, "topToBottom": ["coral", "coral", "cobalt", "coral", "cobalt", "aubergine", "aubergine"] },
-      { "column": 3.5, "row": 2, "topToBottom": ["cobalt", "coral", "saffron", "aubergine", "saffron", "aubergine", "aubergine"] }
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "cobalt", "coral", "saffron", "coral", "coral", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "coral", "coral", "coral", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "coral", "coral", "coral", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "cobalt", "saffron", "coral", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "cobalt", "coral", "coral", "coral", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "saffron", "coral", "coral", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "green", "coral", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "saffron", "saffron", "saffron", "saffron", "coral", "coral"] }
     ]
   },
   "marks": [
-    { "stack": 1, "depth": 1, "kind": "crack", "value": 6 }
+    { "stack": 3, "depth": 0, "kind": "gold" },
+    { "stack": 7, "depth": 0, "kind": "gold" },
+    { "stack": 7, "depth": 1, "kind": "gold" }
   ],
   "analysis": {
-    "moves": 90,
-    "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
-    "carefulWinRate": 0.63,
-    "estimatedSeconds": 69,
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.51, "orderedReveal": 0.49 },
+    "carefulWinRate": 0.96,
+    "estimatedSeconds": 28,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

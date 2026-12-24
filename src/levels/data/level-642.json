@@ -1,0 +1,59 @@
+{
+  "id": "level-642",
+  "number": 642,
+  "title": "Silhouette: Temple Spire, day",
+  "style": "silhouette",
+  "difficulty": "normal",
+  "landmark": "candi",
+  "palette": ["turquoise", "cobalt", "saffron", "coral", "green"],
+  "mosaic": [
+    "1111112111111",
+    "1111112111331",
+    "1111122213333",
+    "1111124213333",
+    "1111222221331",
+    "4444224224444",
+    "4244222224424",
+    "2224224224222",
+    "2422222222242",
+    "2222224222222",
+    "2222244422222",
+    "5555555555555",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "green", "coral", "turquoise", "cobalt"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["coral", "coral", "cobalt", "turquoise", "cobalt", "saffron"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["cobalt", "turquoise", "green", "green", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["turquoise", "cobalt", "cobalt", "saffron", "coral", "green", "green"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "cobalt", "turquoise", "turquoise", "cobalt", "cobalt", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "cobalt", "coral", "green", "coral", "coral", "green"] },
+      { "column": 2, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt", "green", "turquoise", "green"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "green", "turquoise", "cobalt"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "turquoise", "turquoise", "turquoise", "coral", "cobalt", "green"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "cobalt", "coral", "turquoise", "turquoise", "cobalt"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["coral", "saffron", "cobalt", "saffron", "turquoise", "cobalt", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "cobalt", "turquoise", "turquoise", "cobalt", "green"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["coral", "saffron", "cobalt", "cobalt", "turquoise", "turquoise", "green"] }
+    ]
+  },
+  "marks": [
+    { "stack": 0, "depth": 0, "kind": "seal", "value": 4 },
+    { "stack": 1, "depth": 0, "kind": "gold" },
+    { "stack": 4, "depth": 0, "kind": "seal", "value": 5 },
+    { "stack": 10, "depth": 1, "kind": "crack", "value": 5 },
+    { "stack": 11, "depth": 2, "kind": "gold" },
+    { "stack": 12, "depth": 0, "kind": "seal", "value": 1 }
+  ],
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.65,
+    "estimatedSeconds": 68,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "level-646",
+  "number": 646,
+  "title": "Batik: Sultan Court",
+  "style": "batik",
+  "difficulty": "normal",
+  "palette": ["aubergine", "cobalt", "coral", "saffron", "green", "turquoise"],
+  "mosaic": [
+    "4646464646464",
+    "655.55.55.556",
+    "451.11.11.154",
+    "6..3.....3..6",
+    "451.11.11.154",
+    "651.15.51.156",
+    "4.....2.....4",
+    "651.15.51.156",
+    "451.11.11.154",
+    "6..3.....3..6",
+    "451.11.11.154",
+    "655.55.55.556",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "green", "green", "saffron", "turquoise", "saffron", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "coral", "aubergine", "aubergine", "saffron", "saffron", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "aubergine", "aubergine", "green", "turquoise", "turquoise", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["green", "cobalt", "aubergine", "green", "saffron", "aubergine", "green"] },
+      { "column": 4, "row": 0, "topToBottom": ["aubergine", "aubergine", "saffron", "green", "turquoise", "green", "saffron"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["green", "aubergine", "aubergine", "green", "saffron", "green", "saffron"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["cobalt", "aubergine", "green", "aubergine", "turquoise", "saffron", "saffron"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["aubergine", "aubergine", "aubergine", "turquoise", "green", "turquoise"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["aubergine", "green", "green", "aubergine", "saffron", "green", "saffron"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["green", "coral", "aubergine", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "green", "coral", "aubergine", "green", "saffron", "turquoise"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "green", "green", "green", "saffron", "green", "turquoise"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["aubergine", "aubergine", "green", "saffron", "turquoise", "turquoise", "turquoise"] }
+    ]
+  },
+  "marks": [
+    { "stack": 10, "depth": 1, "kind": "crack", "value": 7 }
+  ],
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.59,
+    "estimatedSeconds": 72,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

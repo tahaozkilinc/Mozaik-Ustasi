@@ -1,0 +1,64 @@
+{
+  "id": "level-549",
+  "number": 549,
+  "title": "Silhouette: Cypress Hill, night",
+  "style": "silhouette",
+  "difficulty": "hard",
+  "landmark": "cypresses",
+  "palette": ["cobalt", "saffron", "aubergine", "turquoise", "green"],
+  "mosaic": [
+    "1111111111111",
+    "1221111111111",
+    "2222111311111",
+    "2222111311131",
+    "1221113331131",
+    "4434443334333",
+    "4434443334333",
+    "4333433333333",
+    "4333433333333",
+    "5333553335333",
+    "5535555355535",
+    "5555555555555",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "aubergine", "aubergine", "aubergine", "green", "saffron", "cobalt"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "cobalt", "cobalt", "turquoise", "turquoise", "green", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "aubergine", "green", "aubergine", "aubergine", "cobalt", "cobalt"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "aubergine", "cobalt", "green", "green", "aubergine", "green"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron", "aubergine", "green", "green", "aubergine", "cobalt", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["aubergine", "aubergine", "turquoise", "cobalt", "green", "green", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["aubergine", "aubergine", "aubergine", "aubergine", "saffron", "cobalt", "cobalt"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "cobalt", "cobalt", "cobalt", "aubergine", "cobalt", "green"] },
+      { "column": 3, "row": 1, "topToBottom": ["aubergine", "saffron", "aubergine", "aubergine", "cobalt", "green", "cobalt"] },
+      { "column": 4, "row": 1, "topToBottom": ["aubergine", "aubergine", "aubergine", "cobalt", "saffron", "aubergine", "green"] },
+      { "column": 0, "row": 2, "topToBottom": ["cobalt", "aubergine", "green", "aubergine", "green", "saffron", "green"] },
+      { "column": 1, "row": 2, "topToBottom": ["cobalt", "aubergine", "saffron", "cobalt", "cobalt", "cobalt", "green"] },
+      { "column": 2, "row": 2, "topToBottom": ["aubergine", "aubergine", "green", "turquoise", "cobalt", "green", "green"] },
+      { "column": 3, "row": 2, "topToBottom": ["green", "green", "aubergine", "aubergine", "saffron", "cobalt", "cobalt"] },
+      { "column": 4, "row": 2, "topToBottom": ["cobalt", "turquoise", "saffron", "cobalt", "turquoise", "cobalt", "green"] }
+    ]
+  },
+  "marks": [
+    { "stack": 1, "depth": 0, "kind": "seal", "value": 1 },
+    { "stack": 1, "depth": 1, "kind": "crack", "value": 27 },
+    { "stack": 4, "depth": 1, "kind": "crack", "value": 9 },
+    { "stack": 4, "depth": 4, "kind": "gold" },
+    { "stack": 6, "depth": 0, "kind": "seal", "value": 1 },
+    { "stack": 6, "depth": 3, "kind": "crack", "value": 56 },
+    { "stack": 11, "depth": 0, "kind": "gold" },
+    { "stack": 13, "depth": 0, "kind": "seal", "value": 4 },
+    { "stack": 14, "depth": 0, "kind": "seal", "value": 3 }
+  ],
+  "analysis": {
+    "moves": 105,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.44,
+    "estimatedSeconds": 93,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

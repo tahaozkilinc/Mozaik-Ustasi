@@ -1,55 +1,52 @@
 {
   "id": "level-116",
   "number": 116,
-  "title": "Iznik: Cloud Band II",
-  "style": "iznik",
+  "title": "Seljuk: Portal Knot II",
+  "style": "seljuk",
   "difficulty": "normal",
-  "palette": ["cobalt", "turquoise", "aubergine", "green", "coral", "saffron"],
+  "palette": ["turquoise", "cobalt", "coral", "saffron", "aubergine", "green"],
   "mosaic": [
-    "5.5.5.5.5.5.5",
-    ".............",
-    "5...41214...5",
-    "...6662666...",
-    "5.221111122.5",
-    "..121333121..",
-    "5444133314445",
-    "..121333121..",
-    "5.221111122.5",
-    "...6662666...",
-    "5...41214...5",
-    ".............",
-    "5.5.5.5.5.5.5"
+    "4...4...4...4",
+    "......5......",
+    "..161616161..",
+    "..655222556..",
+    "4.152222251.4",
+    "..622333226..",
+    ".51223332215.",
+    "..622333226..",
+    "4.152222251.4",
+    "..655222556..",
+    "..161616161..",
+    "......5......",
+    "4...4...4...4"
   ],
   "board": {
-    "columns": 5,
+    "columns": 4,
     "rows": 3,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "turquoise", "coral"] },
-      { "column": 1, "row": 0, "topToBottom": ["green", "cobalt", "saffron", "green", "coral", "coral"] },
-      { "column": 2, "row": 0, "topToBottom": ["cobalt", "turquoise", "saffron", "saffron", "turquoise", "cobalt", "coral"] },
-      { "column": 3, "row": 0, "topToBottom": ["cobalt", "aubergine", "green", "saffron", "turquoise", "coral", "coral"] },
-      { "column": 4, "row": 0, "topToBottom": ["aubergine", "turquoise", "saffron", "saffron", "turquoise", "coral", "coral"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["cobalt", "cobalt", "turquoise", "cobalt", "green"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["aubergine", "aubergine", "aubergine", "cobalt", "coral", "coral"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["cobalt", "turquoise", "coral", "coral"] },
-      { "column": 3.5, "row": 1, "topToBottom": ["coral", "cobalt", "cobalt", "coral"] },
-      { "column": 0.5, "row": 2, "topToBottom": ["cobalt", "green", "turquoise", "cobalt", "cobalt", "green", "coral"] },
-      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "aubergine", "coral", "turquoise", "turquoise", "green", "coral"] },
-      { "column": 2.5, "row": 2, "topToBottom": ["turquoise", "saffron", "coral"] },
-      { "column": 3.5, "row": 2, "topToBottom": ["aubergine", "aubergine", "aubergine", "cobalt", "saffron", "green", "green"] }
+      { "column": 0, "row": 0, "topToBottom": ["coral", "coral", "cobalt", "aubergine", "turquoise", "saffron", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "aubergine", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["coral", "cobalt", "cobalt", "cobalt", "turquoise", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "aubergine", "aubergine", "turquoise", "green", "aubergine"] },
+      { "column": 0, "row": 1, "topToBottom": ["turquoise", "coral", "coral", "cobalt", "cobalt", "turquoise", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "aubergine", "turquoise", "green", "aubergine"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "cobalt", "aubergine", "turquoise", "turquoise", "saffron", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "green", "green", "green"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["cobalt", "cobalt", "aubergine", "turquoise", "saffron"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["cobalt", "saffron"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "coral", "saffron", "green", "green"] }
     ]
   },
   "marks": [
-    { "stack": 3, "depth": 0, "kind": "seal", "value": 1 },
-    { "stack": 4, "depth": 0, "kind": "seal", "value": 3 },
-    { "stack": 6, "depth": 2, "kind": "crack", "value": 15 }
+    { "stack": 4, "depth": 1, "kind": "crack", "value": 12 },
+    { "stack": 7, "depth": 0, "kind": "seal", "value": 1 }
   ],
   "analysis": {
-    "moves": 75,
+    "moves": 60,
     "peakBasket": 4,
     "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
-    "carefulWinRate": 0.82,
-    "estimatedSeconds": 50,
+    "carefulWinRate": 0.78,
+    "estimatedSeconds": 41,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

@@ -1,0 +1,53 @@
+{
+  "id": "level-610",
+  "number": 610,
+  "title": "Alicatado: Red Fort",
+  "style": "alicatado",
+  "difficulty": "normal",
+  "palette": ["green", "turquoise", "saffron", "aubergine", "cobalt", "coral"],
+  "mosaic": [
+    "1616161616161",
+    "65.5.5.5.5.56",
+    "1...........1",
+    "65..22222..56",
+    "1..2223222..1",
+    "65.2234322.56",
+    "1..2344432..1",
+    "65.2234322.56",
+    "1..2223222..1",
+    "65..22222..56",
+    "1...........1",
+    "65.5.5.5.5.56",
+    "1616161616161"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["green", "green", "saffron", "green", "cobalt", "green", "coral"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["turquoise", "turquoise", "cobalt", "coral", "green", "green", "green"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["aubergine", "saffron", "turquoise", "turquoise", "cobalt", "green", "coral"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["aubergine", "saffron", "turquoise", "turquoise", "turquoise", "cobalt", "green"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "turquoise", "turquoise", "cobalt", "green", "cobalt", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["aubergine", "turquoise", "turquoise", "green", "coral", "green", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "aubergine", "cobalt", "coral", "green", "coral", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "turquoise", "cobalt", "cobalt", "green", "coral", "coral"] },
+      { "column": 4, "row": 1, "topToBottom": ["aubergine", "turquoise", "turquoise", "cobalt", "coral", "coral", "green"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "turquoise", "cobalt", "cobalt", "green", "coral"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["turquoise", "turquoise", "coral", "cobalt", "cobalt", "coral", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["turquoise", "turquoise", "turquoise", "turquoise", "coral", "cobalt", "coral"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["saffron", "turquoise", "turquoise", "coral", "green", "green", "green"] }
+    ]
+  },
+  "marks": [
+    { "stack": 0, "depth": 1, "kind": "crack", "value": 5 }
+  ],
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.58,
+    "estimatedSeconds": 72,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "level-628",
+  "number": 628,
+  "title": "Batik: Garuda Wing",
+  "style": "batik",
+  "difficulty": "normal",
+  "palette": ["aubergine", "saffron", "coral", "cobalt", "green", "turquoise"],
+  "mosaic": [
+    "4545454545454",
+    "5.666.222.665",
+    "4631.232.1364",
+    "561.222.661.5",
+    "46.232.136.24",
+    "5.222.661.225",
+    "4232.636.2324",
+    "522.166.222.5",
+    "42.631.232.64",
+    "5.166.222.165",
+    "4631.232.1364",
+    "566.222.666.5",
+    "4545454545454"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["aubergine", "saffron", "saffron", "saffron", "green", "cobalt", "cobalt"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["aubergine", "saffron", "coral", "cobalt", "turquoise", "green", "green"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["coral", "turquoise", "aubergine", "saffron", "cobalt", "green"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["saffron", "coral", "saffron", "saffron", "cobalt", "cobalt", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["coral", "turquoise", "aubergine", "aubergine", "aubergine", "turquoise", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "saffron", "aubergine", "cobalt", "turquoise", "cobalt", "green"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "turquoise", "saffron", "saffron", "coral", "turquoise", "green"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "saffron", "cobalt", "green", "turquoise", "turquoise", "cobalt"] },
+      { "column": 4, "row": 1, "topToBottom": ["cobalt", "aubergine", "saffron", "saffron", "saffron", "green", "green"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["coral", "coral", "saffron", "aubergine", "turquoise", "cobalt", "green"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["turquoise", "saffron", "saffron", "coral", "green", "green", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["turquoise", "turquoise", "saffron", "saffron", "turquoise", "cobalt", "turquoise"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["saffron", "saffron", "saffron", "coral", "turquoise", "turquoise", "green"] }
+    ]
+  },
+  "marks": [
+    { "stack": 8, "depth": 1, "kind": "crack", "value": 10 }
+  ],
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.44,
+    "estimatedSeconds": 80,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

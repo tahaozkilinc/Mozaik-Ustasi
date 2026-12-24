@@ -1,53 +1,51 @@
 {
   "id": "level-352",
   "number": 352,
-  "title": "Tocapu: Llama Path II",
-  "style": "tocapu",
-  "difficulty": "normal",
-  "palette": ["coral", "saffron", "green", "aubergine", "cobalt", "turquoise"],
+  "title": "Girih: Silk Road",
+  "style": "girih",
+  "difficulty": "easy",
+  "palette": ["turquoise", "saffron", "cobalt", "green"],
   "mosaic": [
-    "4646464646464",
-    "61.1532351.16",
-    "4.1.42224.1.4",
-    "61.1532351.16",
-    "4545464645454",
-    "632363.363236",
-    "42224.3.42224",
-    "632363.363236",
-    "4545464645454",
-    "61.1532351.16",
-    "4.1.42224.1.4",
-    "61.1532351.16",
-    "4646464646464"
+    "1111111111111",
+    "12.2.2.2.2.21",
+    "1.2.2.2.2.2.1",
+    "12.2.2.2.2.21",
+    "1.2.2.3.2.2.1",
+    "12.2.343.2.21",
+    "1.2.34443.2.1",
+    "12.2.343.2.21",
+    "1.2.2.3.2.2.1",
+    "12.2.2.2.2.21",
+    "1.2.2.2.2.2.1",
+    "12.2.2.2.2.21",
+    "1111111111111"
   ],
   "board": {
     "columns": 5,
-    "rows": 3,
+    "rows": 2,
     "stacks": [
-      { "column": 0.5, "row": 0, "topToBottom": ["green", "saffron", "coral", "turquoise", "aubergine", "aubergine"] },
-      { "column": 1.5, "row": 0, "topToBottom": ["turquoise", "turquoise", "cobalt", "saffron", "cobalt", "turquoise", "turquoise"] },
-      { "column": 2.5, "row": 0, "topToBottom": ["aubergine", "saffron", "cobalt", "aubergine", "coral", "aubergine", "aubergine"] },
-      { "column": 3.5, "row": 0, "topToBottom": ["aubergine", "aubergine", "cobalt", "aubergine", "cobalt", "green", "turquoise"] },
-      { "column": 0, "row": 1, "topToBottom": ["green", "aubergine", "aubergine", "saffron", "cobalt", "coral", "turquoise"] },
-      { "column": 1, "row": 1, "topToBottom": ["green", "aubergine", "green", "coral", "aubergine", "coral", "aubergine"] },
-      { "column": 2, "row": 1, "topToBottom": ["aubergine", "cobalt", "saffron", "cobalt", "aubergine", "coral", "turquoise"] },
-      { "column": 3, "row": 1, "topToBottom": ["green", "turquoise", "saffron", "aubergine", "aubergine", "aubergine", "turquoise"] },
-      { "column": 4, "row": 1, "topToBottom": ["turquoise", "turquoise", "green", "coral", "aubergine", "coral", "turquoise"] },
-      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "saffron", "saffron", "turquoise", "turquoise", "coral", "aubergine"] },
-      { "column": 1.5, "row": 2, "topToBottom": ["coral", "turquoise", "saffron", "turquoise", "turquoise", "coral", "aubergine"] },
-      { "column": 2.5, "row": 2, "topToBottom": ["green", "cobalt", "green", "cobalt", "green", "coral", "aubergine"] },
-      { "column": 3.5, "row": 2, "topToBottom": ["green", "cobalt", "cobalt", "saffron", "saffron", "green", "aubergine"] }
+      { "column": 0, "row": 0, "topToBottom": ["green", "green", "saffron", "turquoise", "turquoise", "turquoise", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "saffron", "saffron", "saffron", "saffron", "turquoise", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "saffron", "turquoise", "saffron", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "turquoise", "turquoise", "saffron", "turquoise"] },
+      { "column": 4, "row": 0, "topToBottom": ["cobalt", "green", "saffron", "turquoise", "saffron", "turquoise", "turquoise"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["turquoise", "turquoise"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["cobalt", "saffron", "saffron", "turquoise", "saffron", "turquoise", "turquoise"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["saffron", "saffron", "turquoise"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["saffron", "turquoise", "saffron"] }
     ]
   },
   "marks": [
-    { "stack": 10, "depth": 1, "kind": "crack", "value": 12 }
+    { "stack": 0, "depth": 0, "kind": "gold" },
+    { "stack": 3, "depth": 2, "kind": "gold" },
+    { "stack": 8, "depth": 0, "kind": "gold" }
   ],
   "analysis": {
-    "moves": 90,
-    "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
-    "carefulWinRate": 0.42,
-    "estimatedSeconds": 81,
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.78, "orderedReveal": 0.54 },
+    "carefulWinRate": 1,
+    "estimatedSeconds": 27,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

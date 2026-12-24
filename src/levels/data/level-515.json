@@ -1,0 +1,55 @@
+{
+  "id": "level-515",
+  "number": 515,
+  "title": "Tocapu: Sun Gate II",
+  "style": "tocapu",
+  "difficulty": "normal",
+  "palette": ["green", "saffron", "aubergine", "coral", "cobalt", "turquoise"],
+  "mosaic": [
+    "5555555555555",
+    "5.1.62.26.1.5",
+    "51115.2.51115",
+    "5.1.62.26.1.5",
+    "5656555556565",
+    "52.2543452.25",
+    "5.2.53335.2.5",
+    "52.2543452.25",
+    "5656555556565",
+    "5.1.62.26.1.5",
+    "51115.2.51115",
+    "5.1.62.26.1.5",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "green", "saffron", "cobalt", "cobalt"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["cobalt", "cobalt", "turquoise", "turquoise", "cobalt", "turquoise", "cobalt"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["green", "cobalt", "saffron", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["turquoise", "cobalt", "cobalt", "cobalt", "green", "cobalt", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["aubergine", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "green", "turquoise", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "coral", "turquoise", "saffron", "green", "turquoise", "cobalt"] },
+      { "column": 3, "row": 1, "topToBottom": ["cobalt", "cobalt", "saffron", "cobalt", "green", "green", "cobalt"] },
+      { "column": 4, "row": 1, "topToBottom": ["coral", "turquoise", "turquoise", "cobalt", "green", "turquoise", "green"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["aubergine", "cobalt", "green", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["cobalt", "coral", "saffron", "saffron", "cobalt", "turquoise", "cobalt"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "saffron", "turquoise", "saffron", "cobalt", "cobalt", "cobalt"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["aubergine", "green", "green", "cobalt", "cobalt", "cobalt"] }
+    ]
+  },
+  "marks": [
+    { "stack": 7, "depth": 0, "kind": "seal", "value": 1 },
+    { "stack": 8, "depth": 0, "kind": "seal", "value": 5 },
+    { "stack": 11, "depth": 0, "kind": "seal", "value": 3 }
+  ],
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.04, "orderedReveal": 0 },
+    "carefulWinRate": 0.66,
+    "estimatedSeconds": 68,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

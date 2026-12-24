@@ -1,0 +1,57 @@
+{
+  "id": "level-435",
+  "number": 435,
+  "title": "Faience: Lotus Bud III",
+  "style": "faience",
+  "difficulty": "normal",
+  "palette": ["turquoise", "cobalt", "aubergine", "coral", "green", "saffron"],
+  "mosaic": [
+    "4646464646464",
+    "6335335335336",
+    "4..1..1..1..4",
+    "61.11.11.11.6",
+    "4335335335334",
+    "6525253525256",
+    "4525233325254",
+    "6525253525256",
+    "4335335335334",
+    "61.11.11.11.6",
+    "4..1..1..1..4",
+    "6335335335336",
+    "4646464646464"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["aubergine", "green", "green", "turquoise", "aubergine", "coral", "coral"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["saffron", "turquoise", "cobalt", "aubergine", "aubergine", "saffron"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["green", "turquoise", "cobalt", "saffron", "aubergine", "aubergine", "saffron"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["green", "green", "turquoise", "aubergine", "aubergine", "green", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["aubergine", "green", "turquoise", "turquoise", "green", "coral", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "aubergine", "green", "green", "aubergine", "coral", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "coral", "cobalt", "saffron", "coral", "coral", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["aubergine", "aubergine", "aubergine", "cobalt", "turquoise", "saffron", "coral"] },
+      { "column": 4, "row": 1, "topToBottom": ["green", "aubergine", "turquoise", "aubergine", "aubergine", "saffron", "saffron"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["aubergine", "aubergine", "green", "aubergine", "coral", "saffron", "saffron"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["green", "green", "turquoise", "green", "coral", "aubergine", "coral"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["green", "green", "turquoise", "turquoise", "saffron", "coral", "coral"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["aubergine", "turquoise", "aubergine", "green", "coral", "aubergine", "saffron"] }
+    ]
+  },
+  "marks": [
+    { "stack": 1, "depth": 0, "kind": "gold" },
+    { "stack": 2, "depth": 0, "kind": "seal", "value": 1 },
+    { "stack": 2, "depth": 3, "kind": "gold" },
+    { "stack": 3, "depth": 0, "kind": "seal", "value": 3 },
+    { "stack": 10, "depth": 0, "kind": "seal", "value": 4 }
+  ],
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
+    "carefulWinRate": 0.55,
+    "estimatedSeconds": 74,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "level-521",
+  "number": 521,
+  "title": "Tocapu: Quipu II",
+  "style": "tocapu",
+  "difficulty": "normal",
+  "palette": ["coral", "saffron", "turquoise", "green", "cobalt", "aubergine"],
+  "mosaic": [
+    "5555555555555",
+    "5.1.62.26.1.5",
+    "51115.2.51115",
+    "5.1.62.26.1.5",
+    "5656555556565",
+    "52.2543452.25",
+    "5.2.53335.2.5",
+    "52.2543452.25",
+    "5656555556565",
+    "5.1.62.26.1.5",
+    "51115.2.51115",
+    "5.1.62.26.1.5",
+    "5555555555555"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "green", "aubergine", "aubergine", "cobalt", "coral", "cobalt"] },
+      { "column": 1, "row": 0, "topToBottom": ["turquoise", "cobalt", "cobalt", "aubergine", "aubergine", "cobalt", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "aubergine", "aubergine", "coral", "cobalt", "cobalt", "cobalt"] },
+      { "column": 3, "row": 0, "topToBottom": ["green", "cobalt", "saffron", "aubergine", "cobalt", "cobalt", "cobalt"] },
+      { "column": 4, "row": 0, "topToBottom": ["coral", "saffron", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["cobalt", "saffron", "coral", "cobalt", "coral", "cobalt", "cobalt"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["saffron", "cobalt", "coral", "saffron", "coral", "coral", "cobalt"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["green", "cobalt", "coral", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["turquoise", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["cobalt", "aubergine", "saffron", "coral", "cobalt", "cobalt", "cobalt"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["saffron", "saffron", "cobalt", "aubergine", "aubergine", "coral", "cobalt"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["coral", "saffron", "aubergine", "cobalt", "cobalt", "aubergine", "cobalt"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["turquoise", "saffron", "saffron", "cobalt", "cobalt", "cobalt", "cobalt"] }
+    ]
+  },
+  "marks": [
+    { "stack": 1, "depth": 0, "kind": "seal", "value": 1 },
+    { "stack": 9, "depth": 0, "kind": "seal", "value": 2 },
+    { "stack": 10, "depth": 0, "kind": "seal", "value": 3 }
+  ],
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.05, "orderedReveal": 0 },
+    "carefulWinRate": 0.81,
+    "estimatedSeconds": 60,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

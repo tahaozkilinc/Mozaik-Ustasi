@@ -1,51 +1,53 @@
 {
   "id": "level-226",
   "number": 226,
-  "title": "Girih: Kufic Brick II",
-  "style": "girih",
+  "title": "Azulejo: Chequer Wall",
+  "style": "azulejo",
   "difficulty": "easy",
-  "palette": ["turquoise", "cobalt", "green", "saffron"],
+  "palette": ["cobalt", "green", "turquoise", "saffron"],
   "mosaic": [
-    "1111111111111",
-    "12.2.2.2.2.21",
-    "1.2.2.2.2.2.1",
-    "12.2.2.2.2.21",
-    "1.2.2.3.2.2.1",
-    "12.2.343.2.21",
-    "1.2.34443.2.1",
-    "12.2.343.2.21",
-    "1.2.2.3.2.2.1",
-    "12.2.2.2.2.21",
-    "1.2.2.2.2.2.1",
-    "12.2.2.2.2.21",
-    "1111111111111"
+    "2.2.2.2.2.2.2",
+    ".221..1..122.",
+    "2211..1..1122",
+    ".11...1...11.",
+    "2...33133...2",
+    "....33433....",
+    "2111144411112",
+    "....33433....",
+    "2...33133...2",
+    ".11...1...11.",
+    "2211..1..1122",
+    ".221..1..122.",
+    "2.2.2.2.2.2.2"
   ],
   "board": {
-    "columns": 5,
-    "rows": 2,
+    "columns": 4,
+    "rows": 3,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["cobalt", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise"] },
-      { "column": 1, "row": 0, "topToBottom": ["cobalt", "cobalt", "turquoise", "turquoise", "turquoise"] },
-      { "column": 2, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise"] },
-      { "column": 3, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt", "cobalt", "turquoise"] },
-      { "column": 4, "row": 0, "topToBottom": ["green", "cobalt", "cobalt", "turquoise", "turquoise"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["green", "cobalt", "cobalt", "cobalt", "cobalt", "turquoise"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["saffron", "saffron", "cobalt", "turquoise", "turquoise", "turquoise", "turquoise"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["cobalt", "cobalt", "turquoise"] },
-      { "column": 3.5, "row": 1, "topToBottom": ["green", "cobalt", "saffron", "cobalt", "cobalt", "cobalt", "turquoise"] }
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "cobalt", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "cobalt", "green", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "green", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["green", "cobalt", "cobalt", "cobalt", "cobalt", "green", "green"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "green", "green", "green"] },
+      { "column": 1, "row": 1, "topToBottom": ["turquoise", "turquoise", "green"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "green"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "cobalt", "green"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["turquoise", "turquoise", "saffron", "cobalt", "cobalt", "cobalt", "green"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["turquoise", "turquoise", "turquoise", "cobalt", "green", "green"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["turquoise", "green"] }
     ]
   },
   "marks": [
-    { "stack": 0, "depth": 4, "kind": "gold" },
-    { "stack": 1, "depth": 0, "kind": "gold" },
-    { "stack": 5, "depth": 0, "kind": "gold" }
+    { "stack": 7, "depth": 1, "kind": "gold" },
+    { "stack": 8, "depth": 0, "kind": "gold" },
+    { "stack": 9, "depth": 0, "kind": "gold" }
   ],
   "analysis": {
     "moves": 48,
     "peakBasket": 3,
-    "heuristicWinRate": { "classic": 0.71, "orderedReveal": 0.46 },
-    "carefulWinRate": 0.96,
-    "estimatedSeconds": 27,
+    "heuristicWinRate": { "classic": 0.45, "orderedReveal": 0.05 },
+    "carefulWinRate": 1,
+    "estimatedSeconds": 26,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

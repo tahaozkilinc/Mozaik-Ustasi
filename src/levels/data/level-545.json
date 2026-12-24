@@ -1,0 +1,49 @@
+{
+  "id": "level-545",
+  "number": 545,
+  "title": "Tessera: Gold Ground II",
+  "style": "tessera",
+  "difficulty": "easy",
+  "palette": ["cobalt", "green", "saffron", "turquoise"],
+  "mosaic": [
+    "1111111111111",
+    "1232223222321",
+    "1232223222321",
+    "1232224222321",
+    "1222444442221",
+    "1232433342321",
+    "1234433344321",
+    "1232433342321",
+    "1222444442221",
+    "1232224222321",
+    "1232223222321",
+    "1232223222321",
+    "1111111111111"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["saffron", "turquoise", "saffron", "saffron", "green", "cobalt", "cobalt"] },
+      { "column": 1, "row": 0, "topToBottom": ["green", "green", "green", "cobalt", "green", "cobalt", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "green", "turquoise", "green", "green", "cobalt", "cobalt"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "green", "saffron", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["green", "green", "green", "cobalt", "cobalt", "cobalt"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["turquoise", "turquoise", "saffron", "green", "cobalt", "cobalt", "green"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["turquoise", "saffron", "green", "saffron", "green", "saffron", "green"] }
+    ]
+  },
+  "marks": [
+    { "stack": 0, "depth": 0, "kind": "gold" },
+    { "stack": 1, "depth": 0, "kind": "gold" },
+    { "stack": 2, "depth": 2, "kind": "gold" }
+  ],
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.48, "orderedReveal": 0.21 },
+    "carefulWinRate": 0.89,
+    "estimatedSeconds": 30,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

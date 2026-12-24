@@ -1,50 +1,51 @@
 {
   "id": "level-370",
   "number": 370,
-  "title": "Silhouette: Bell Tower, dawn",
-  "style": "silhouette",
+  "title": "Delft: Tulip Vase",
+  "style": "delft",
   "difficulty": "easy",
-  "landmark": "belltower",
-  "palette": ["turquoise", "aubergine", "saffron", "green"],
+  "palette": ["green", "turquoise", "saffron", "aubergine"],
   "mosaic": [
     "1111111111111",
-    "1112111113311",
-    "1122211133331",
-    "1122211133331",
-    "1122211113311",
-    "1122211111111",
-    "1122211111111",
-    "1122211112111",
-    "1122211122211",
-    "1222222222221",
-    "2222222222222",
-    "2222222222222",
-    "4444444444444"
+    "122.......221",
+    "12..22222..21",
+    "1..22...22..1",
+    "1.22..3..22.1",
+    "1.2...4...2.1",
+    "1.2.34443.2.1",
+    "1.2...4...2.1",
+    "1.22..3..22.1",
+    "1..22...22..1",
+    "12..22222..21",
+    "122.......221",
+    "1111111111111"
   ],
   "board": {
-    "columns": 4,
+    "columns": 5,
     "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "saffron", "turquoise", "aubergine", "aubergine"] },
-      { "column": 1, "row": 0, "topToBottom": ["turquoise", "turquoise", "aubergine", "aubergine", "turquoise", "green", "turquoise"] },
-      { "column": 2, "row": 0, "topToBottom": ["turquoise", "saffron", "turquoise", "aubergine", "aubergine", "aubergine", "turquoise"] },
-      { "column": 3, "row": 0, "topToBottom": ["aubergine", "turquoise", "turquoise", "turquoise", "turquoise", "turquoise", "green"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["turquoise", "aubergine", "aubergine", "aubergine", "turquoise", "turquoise", "turquoise"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["aubergine", "aubergine", "aubergine", "aubergine", "aubergine", "turquoise", "turquoise"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["turquoise", "aubergine", "aubergine", "saffron", "turquoise", "green"] }
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "green", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "saffron", "green", "turquoise", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["turquoise", "turquoise", "green", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["saffron", "aubergine", "turquoise", "turquoise", "green", "green", "green"] },
+      { "column": 4, "row": 0, "topToBottom": ["saffron", "turquoise", "turquoise", "turquoise", "turquoise", "green", "green"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["turquoise", "turquoise", "green", "turquoise", "green", "green", "green"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["turquoise", "green", "green", "green"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["turquoise", "turquoise", "green", "green"] },
+      { "column": 3.5, "row": 1, "topToBottom": ["aubergine", "turquoise", "turquoise", "green", "green", "green", "turquoise"] }
     ]
   },
   "marks": [
     { "stack": 1, "depth": 0, "kind": "gold" },
-    { "stack": 2, "depth": 2, "kind": "gold" },
-    { "stack": 5, "depth": 0, "kind": "gold" }
+    { "stack": 4, "depth": 0, "kind": "gold" },
+    { "stack": 8, "depth": 6, "kind": "gold" }
   ],
   "analysis": {
     "moves": 48,
-    "peakBasket": 3,
-    "heuristicWinRate": { "classic": 0.38, "orderedReveal": 0.36 },
-    "carefulWinRate": 0.91,
-    "estimatedSeconds": 29,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0.49, "orderedReveal": 0.35 },
+    "carefulWinRate": 0.95,
+    "estimatedSeconds": 28,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

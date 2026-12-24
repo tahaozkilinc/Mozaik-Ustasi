@@ -1,0 +1,61 @@
+{
+  "id": "level-535",
+  "number": 535,
+  "title": "Tocapu: Moon Temple",
+  "style": "tocapu",
+  "difficulty": "hard",
+  "palette": ["coral", "saffron", "aubergine", "green", "cobalt", "turquoise"],
+  "mosaic": [
+    "6424246424246",
+    "4..5..3..5..4",
+    "2..1..6..1..2",
+    "4515553555154",
+    "2..5..6..5..2",
+    "4..5..3..5..4",
+    "6363636363636",
+    "4..5..3..5..4",
+    "2..5..6..5..2",
+    "4515553555154",
+    "2..1..6..1..2",
+    "4..5..3..5..4",
+    "6424246424246"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "green", "aubergine", "cobalt", "turquoise", "green", "green"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "cobalt", "cobalt", "aubergine", "saffron", "green", "green"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "cobalt", "cobalt", "saffron", "turquoise", "turquoise", "green"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "turquoise", "turquoise", "coral", "cobalt", "turquoise", "green"] },
+      { "column": 4, "row": 0, "topToBottom": ["aubergine", "aubergine", "turquoise", "cobalt", "turquoise", "saffron", "green"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "turquoise", "turquoise", "cobalt", "coral", "coral", "cobalt"] },
+      { "column": 1, "row": 1, "topToBottom": ["cobalt", "aubergine", "coral", "coral", "saffron", "saffron", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["turquoise", "aubergine", "cobalt", "coral", "aubergine", "green", "green"] },
+      { "column": 3, "row": 1, "topToBottom": ["green", "cobalt", "coral", "turquoise", "green", "saffron", "saffron"] },
+      { "column": 4, "row": 1, "topToBottom": ["coral", "aubergine", "cobalt", "cobalt", "green", "saffron", "green"] },
+      { "column": 0, "row": 2, "topToBottom": ["aubergine", "aubergine", "aubergine", "cobalt", "turquoise", "saffron", "green"] },
+      { "column": 1, "row": 2, "topToBottom": ["turquoise", "turquoise", "cobalt", "turquoise", "green", "saffron", "green"] },
+      { "column": 2, "row": 2, "topToBottom": ["cobalt", "cobalt", "cobalt", "saffron", "saffron", "saffron", "green"] },
+      { "column": 3, "row": 2, "topToBottom": ["cobalt", "cobalt", "coral", "green", "green", "green", "green"] },
+      { "column": 4, "row": 2, "topToBottom": ["cobalt", "cobalt", "green", "cobalt", "saffron", "green", "turquoise"] }
+    ]
+  },
+  "marks": [
+    { "stack": 0, "depth": 1, "kind": "crack", "value": 6 },
+    { "stack": 3, "depth": 2, "kind": "crack", "value": 20 },
+    { "stack": 4, "depth": 0, "kind": "seal", "value": 1 },
+    { "stack": 6, "depth": 0, "kind": "seal", "value": 4 },
+    { "stack": 6, "depth": 1, "kind": "crack", "value": 30 },
+    { "stack": 10, "depth": 0, "kind": "seal", "value": 1 },
+    { "stack": 14, "depth": 0, "kind": "seal", "value": 5 }
+  ],
+  "analysis": {
+    "moves": 105,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.27,
+    "estimatedSeconds": 104,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "level-455",
+  "number": 455,
+  "title": "Faience: Faience Hippo II",
+  "style": "faience",
+  "difficulty": "easy",
+  "palette": ["turquoise", "coral", "saffron", "cobalt"],
+  "mosaic": [
+    "1111111111111",
+    "1442442442441",
+    "1..2..2..2..1",
+    "12.22.22.22.1",
+    "1442442442441",
+    "1232324232321",
+    "1232344432321",
+    "1232324232321",
+    "1442442442441",
+    "12.22.22.22.1",
+    "1..2..2..2..1",
+    "1442442442441",
+    "1111111111111"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "coral", "cobalt", "coral", "coral", "turquoise", "turquoise"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "saffron", "turquoise", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "saffron", "coral", "turquoise", "cobalt", "turquoise"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "turquoise", "saffron", "coral", "coral", "turquoise", "turquoise"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "cobalt", "turquoise", "coral", "turquoise"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "cobalt", "coral", "turquoise", "turquoise"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "coral", "saffron", "cobalt", "coral", "turquoise", "cobalt"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "coral", "coral", "coral", "cobalt", "cobalt", "turquoise"] }
+    ]
+  },
+  "marks": [
+    { "stack": 0, "depth": 0, "kind": "gold" },
+    { "stack": 3, "depth": 0, "kind": "gold" },
+    { "stack": 4, "depth": 1, "kind": "gold" }
+  ],
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.33, "orderedReveal": 0.03 },
+    "carefulWinRate": 0.88,
+    "estimatedSeconds": 30,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

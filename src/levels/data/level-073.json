@@ -1,51 +1,50 @@
 {
   "id": "level-073",
   "number": 73,
-  "title": "Seljuk: Eight Point",
-  "style": "seljuk",
+  "title": "Opus: Quincunx",
+  "style": "opus",
   "difficulty": "easy",
-  "palette": ["cobalt", "turquoise", "aubergine", "saffron"],
+  "palette": ["cobalt", "saffron", "coral", "turquoise"],
   "mosaic": [
-    "1...1...1...1",
-    "......4......",
-    "..111111111..",
-    "..144222441..",
-    "1.142222241.1",
-    "..122333221..",
-    ".41223332214.",
-    "..122333221..",
-    "1.142222241.1",
-    "..144222441..",
-    "..111111111..",
-    "......4......",
-    "1...1...1...1"
+    ".33...2...33.",
+    "3443..2..3443",
+    "3443..2..3443",
+    ".33322222333.",
+    "...2211122...",
+    "...2111112...",
+    "2222111112222",
+    "...2111112...",
+    "...2211122...",
+    ".33322222333.",
+    "3443..2..3443",
+    "3443..2..3443",
+    ".33...2...33."
   ],
   "board": {
-    "columns": 5,
+    "columns": 4,
     "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["aubergine", "aubergine", "saffron", "cobalt", "cobalt"] },
-      { "column": 1, "row": 0, "topToBottom": ["turquoise", "cobalt"] },
-      { "column": 2, "row": 0, "topToBottom": ["turquoise", "turquoise", "turquoise", "cobalt", "cobalt"] },
-      { "column": 3, "row": 0, "topToBottom": ["saffron", "saffron"] },
-      { "column": 4, "row": 0, "topToBottom": ["turquoise", "cobalt"] },
-      { "column": 0.5, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt"] },
-      { "column": 1.5, "row": 1, "topToBottom": ["aubergine", "saffron", "cobalt", "cobalt"] },
-      { "column": 2.5, "row": 1, "topToBottom": ["turquoise", "saffron", "saffron", "cobalt", "cobalt", "cobalt"] },
-      { "column": 3.5, "row": 1, "topToBottom": ["turquoise", "turquoise", "turquoise", "cobalt"] }
+      { "column": 0, "row": 0, "topToBottom": ["cobalt", "cobalt", "saffron", "coral", "saffron", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "cobalt", "saffron", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "saffron", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["coral", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "saffron", "saffron", "saffron", "turquoise", "turquoise"] },
+      { "column": 3, "row": 1, "topToBottom": ["coral", "saffron", "coral"] }
     ]
   },
   "marks": [
     { "stack": 0, "depth": 0, "kind": "gold" },
-    { "stack": 7, "depth": 0, "kind": "gold" },
-    { "stack": 7, "depth": 5, "kind": "gold" }
+    { "stack": 1, "depth": 3, "kind": "gold" },
+    { "stack": 2, "depth": 0, "kind": "gold" }
   ],
   "analysis": {
-    "moves": 33,
+    "moves": 27,
     "peakBasket": 3,
-    "heuristicWinRate": { "classic": 0.82, "orderedReveal": 0.62 },
+    "heuristicWinRate": { "classic": 0.6, "orderedReveal": 0.59 },
     "carefulWinRate": 1,
-    "estimatedSeconds": 18,
+    "estimatedSeconds": 15,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

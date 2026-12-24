@@ -1,52 +1,52 @@
 {
   "id": "level-094",
   "number": 94,
-  "title": "Seljuk: Han Courtyard II",
-  "style": "seljuk",
-  "difficulty": "normal",
-  "palette": ["turquoise", "cobalt", "aubergine", "saffron", "green", "coral"],
+  "title": "Opus: Imperial Floor",
+  "style": "opus",
+  "difficulty": "hard",
+  "palette": ["saffron", "cobalt", "coral", "turquoise", "aubergine", "green"],
   "mosaic": [
-    "4...4...4...4",
-    "......5......",
-    "..161616161..",
-    "..655222556..",
-    "4.152222251.4",
-    "..622333226..",
-    ".51223332215.",
-    "..622333226..",
-    "4.152222251.4",
-    "..655222556..",
-    "..161616161..",
-    "......5......",
-    "4...4...4...4"
+    ".33.......33.",
+    "3446.....6443",
+    "3443..2..3443",
+    ".63622222636.",
+    "...2211122...",
+    "...2155512...",
+    "..221555122..",
+    "...2155512...",
+    "...2211122...",
+    ".63622222636.",
+    "3443..2..3443",
+    "3446.....6443",
+    ".33.......33."
   ],
   "board": {
     "columns": 4,
     "rows": 3,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["aubergine", "aubergine", "cobalt", "green", "saffron", "coral", "saffron"] },
-      { "column": 1, "row": 0, "topToBottom": ["cobalt", "coral", "green", "saffron", "saffron"] },
-      { "column": 2, "row": 0, "topToBottom": ["coral", "turquoise", "turquoise", "green", "turquoise"] },
-      { "column": 3, "row": 0, "topToBottom": ["cobalt", "green", "turquoise", "turquoise", "turquoise"] },
-      { "column": 0, "row": 1, "topToBottom": ["aubergine", "cobalt", "cobalt", "turquoise", "turquoise", "coral", "coral"] },
-      { "column": 1, "row": 1, "topToBottom": ["green", "saffron"] },
-      { "column": 2, "row": 1, "topToBottom": ["aubergine", "aubergine", "cobalt", "turquoise", "green", "saffron"] },
-      { "column": 3, "row": 1, "topToBottom": ["coral", "cobalt", "cobalt", "cobalt", "coral", "coral", "saffron"] },
-      { "column": 0, "row": 2, "topToBottom": ["green", "turquoise", "green"] },
-      { "column": 1, "row": 2, "topToBottom": ["saffron", "aubergine", "cobalt", "cobalt", "coral", "coral", "green"] },
-      { "column": 2, "row": 2, "topToBottom": ["cobalt", "cobalt", "cobalt", "coral", "saffron"] },
-      { "column": 3, "row": 2, "topToBottom": ["green", "green", "cobalt", "coral", "green", "turquoise", "turquoise"] }
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "saffron", "cobalt", "turquoise", "green", "turquoise", "coral"] },
+      { "column": 1, "row": 0, "topToBottom": ["saffron", "saffron", "saffron", "cobalt", "coral", "turquoise", "coral"] },
+      { "column": 2, "row": 0, "topToBottom": ["cobalt", "cobalt", "green", "coral", "coral"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "cobalt", "coral", "green"] },
+      { "column": 0, "row": 1, "topToBottom": ["saffron", "saffron", "cobalt", "coral", "green", "coral", "coral"] },
+      { "column": 1, "row": 1, "topToBottom": ["aubergine", "cobalt", "cobalt", "coral"] },
+      { "column": 2, "row": 1, "topToBottom": ["cobalt", "green", "cobalt", "turquoise", "green", "coral"] },
+      { "column": 3, "row": 1, "topToBottom": ["aubergine", "saffron", "green", "aubergine", "cobalt", "cobalt", "coral"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["saffron", "cobalt", "coral", "green", "green", "coral", "coral"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["aubergine", "cobalt", "cobalt", "turquoise", "turquoise"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["turquoise", "aubergine", "saffron", "cobalt", "turquoise", "cobalt", "turquoise"] }
     ]
   },
   "marks": [
-    { "stack": 9, "depth": 1, "kind": "crack", "value": 11 }
+    { "stack": 3, "depth": 0, "kind": "seal", "value": 2 },
+    { "stack": 5, "depth": 0, "kind": "seal", "value": 1 }
   ],
   "analysis": {
     "moves": 66,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
-    "carefulWinRate": 0.81,
-    "estimatedSeconds": 44,
+    "heuristicWinRate": { "classic": 0.02, "orderedReveal": 0 },
+    "carefulWinRate": 0.51,
+    "estimatedSeconds": 56,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

@@ -1,0 +1,50 @@
+{
+  "id": "level-491",
+  "number": 491,
+  "title": "Carpet: Rosette II",
+  "style": "carpet",
+  "difficulty": "easy",
+  "palette": ["coral", "cobalt", "saffron", "aubergine"],
+  "mosaic": [
+    "2222222222222",
+    "21.1.1.1.1.12",
+    "2.22.222.22.2",
+    "212.2.2.2.212",
+    "2..2..3..2..2",
+    "212..343..212",
+    "2...34443...2",
+    "212..343..212",
+    "2..2..3..2..2",
+    "212.2.2.2.212",
+    "2.22.222.22.2",
+    "21.1.1.1.1.12",
+    "2222222222222"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["aubergine", "cobalt", "coral", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 1, "row": 0, "topToBottom": ["cobalt", "cobalt", "coral", "coral", "cobalt"] },
+      { "column": 2, "row": 0, "topToBottom": ["saffron", "saffron", "cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "cobalt", "coral", "cobalt", "cobalt", "cobalt", "coral"] },
+      { "column": 0, "row": 1, "topToBottom": ["cobalt", "cobalt", "cobalt", "cobalt"] },
+      { "column": 1, "row": 1, "topToBottom": ["aubergine", "cobalt", "cobalt", "coral", "cobalt", "cobalt"] },
+      { "column": 2, "row": 1, "topToBottom": ["aubergine", "cobalt", "coral", "coral", "coral", "cobalt", "cobalt"] },
+      { "column": 3, "row": 1, "topToBottom": ["saffron", "cobalt", "cobalt", "cobalt", "cobalt", "cobalt"] }
+    ]
+  },
+  "marks": [
+    { "stack": 3, "depth": 4, "kind": "gold" },
+    { "stack": 4, "depth": 0, "kind": "gold" },
+    { "stack": 7, "depth": 0, "kind": "gold" }
+  ],
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.95, "orderedReveal": 0.84 },
+    "carefulWinRate": 1,
+    "estimatedSeconds": 26,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

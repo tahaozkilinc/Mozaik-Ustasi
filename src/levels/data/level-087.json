@@ -1,53 +1,52 @@
 {
   "id": "level-087",
   "number": 87,
-  "title": "Seljuk: Sultan Star",
-  "style": "seljuk",
+  "title": "Opus: Ambo Panel III",
+  "style": "opus",
   "difficulty": "normal",
-  "palette": ["saffron", "cobalt", "aubergine", "turquoise", "coral", "green"],
+  "palette": ["coral", "cobalt", "saffron", "turquoise", "green", "aubergine"],
   "mosaic": [
-    "4...4.1.4...4",
-    ".....555.....",
-    "..161616161..",
-    "..652222256..",
-    "4.122232221.4",
-    ".56223332265.",
-    "1512333332151",
-    ".56223332265.",
-    "4.122232221.4",
-    "..652222256..",
-    "..161616161..",
-    ".....555.....",
-    "4...4.1.4...4"
+    ".33...6...33.",
+    "3443..6..3443",
+    "3443..2..3443",
+    ".33322222333.",
+    "...2211122...",
+    "...2155512...",
+    "6622155512266",
+    "...2155512...",
+    "...2211122...",
+    ".33322222333.",
+    "3443..2..3443",
+    "3443..6..3443",
+    ".33...6...33."
   ],
   "board": {
-    "columns": 4,
-    "rows": 3,
+    "columns": 5,
+    "rows": 2,
     "stacks": [
-      { "column": 0, "row": 0, "topToBottom": ["green", "saffron"] },
-      { "column": 1, "row": 0, "topToBottom": ["cobalt", "aubergine", "cobalt", "cobalt", "green", "cobalt", "turquoise"] },
-      { "column": 2, "row": 0, "topToBottom": ["aubergine", "cobalt", "saffron", "green", "saffron", "turquoise"] },
-      { "column": 3, "row": 0, "topToBottom": ["cobalt", "cobalt", "turquoise", "turquoise", "cobalt", "saffron", "coral"] },
-      { "column": 0, "row": 1, "topToBottom": ["aubergine", "cobalt", "cobalt", "cobalt", "green", "green", "saffron"] },
-      { "column": 1, "row": 1, "topToBottom": ["coral", "saffron", "saffron"] },
-      { "column": 2, "row": 1, "topToBottom": ["saffron", "aubergine", "cobalt", "coral", "coral"] },
-      { "column": 3, "row": 1, "topToBottom": ["aubergine", "cobalt", "cobalt", "coral", "green", "saffron", "turquoise"] },
-      { "column": 0.5, "row": 2, "topToBottom": ["aubergine", "cobalt", "cobalt", "green", "saffron", "coral", "coral"] },
-      { "column": 1.5, "row": 2, "topToBottom": ["coral", "saffron", "green", "coral", "turquoise"] },
-      { "column": 2.5, "row": 2, "topToBottom": ["aubergine", "aubergine", "cobalt", "aubergine", "cobalt", "green", "saffron"] }
+      { "column": 0, "row": 0, "topToBottom": ["coral", "cobalt", "cobalt", "saffron", "saffron", "saffron", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "green", "coral", "aubergine", "saffron", "turquoise"] },
+      { "column": 2, "row": 0, "topToBottom": ["green", "green", "cobalt", "cobalt", "turquoise", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["cobalt", "green", "coral", "cobalt", "cobalt", "cobalt", "saffron"] },
+      { "column": 4, "row": 0, "topToBottom": ["green", "cobalt", "turquoise", "saffron"] },
+      { "column": 0, "row": 1, "topToBottom": ["green", "coral", "cobalt", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["saffron", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["coral", "cobalt", "aubergine", "saffron", "turquoise", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["turquoise", "saffron", "turquoise", "saffron"] },
+      { "column": 4, "row": 1, "topToBottom": ["coral", "saffron", "cobalt", "saffron", "saffron"] }
     ]
   },
   "marks": [
-    { "stack": 3, "depth": 0, "kind": "seal", "value": 1 },
-    { "stack": 3, "depth": 4, "kind": "gold" },
-    { "stack": 6, "depth": 0, "kind": "gold" }
+    { "stack": 0, "depth": 0, "kind": "gold" },
+    { "stack": 5, "depth": 0, "kind": "seal", "value": 1 },
+    { "stack": 7, "depth": 3, "kind": "gold" }
   ],
   "analysis": {
-    "moves": 63,
+    "moves": 51,
     "peakBasket": 4,
-    "heuristicWinRate": { "classic": 0.01, "orderedReveal": 0 },
-    "carefulWinRate": 0.68,
-    "estimatedSeconds": 47,
+    "heuristicWinRate": { "classic": 0.02, "orderedReveal": 0 },
+    "carefulWinRate": 0.55,
+    "estimatedSeconds": 42,
     "verifiedModes": ["classic", "orderedReveal"]
   }
 }

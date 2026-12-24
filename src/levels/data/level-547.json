@@ -1,0 +1,50 @@
+{
+  "id": "level-547",
+  "number": 547,
+  "title": "Tessera: Jewelled Cross",
+  "style": "tessera",
+  "difficulty": "normal",
+  "palette": ["cobalt", "coral", "green", "turquoise", "saffron", "aubergine"],
+  "mosaic": [
+    "1515151515151",
+    "5636663666365",
+    "1632223222361",
+    "5636644466365",
+    "1626423246261",
+    "5634263624365",
+    "1634333334361",
+    "5634263624365",
+    "1626423246261",
+    "5636644466365",
+    "1632223222361",
+    "5636663666365",
+    "1515151515151"
+  ],
+  "board": {
+    "columns": 5,
+    "rows": 3,
+    "stacks": [
+      { "column": 0.5, "row": 0, "topToBottom": ["coral", "aubergine", "green", "cobalt", "saffron", "cobalt", "cobalt"] },
+      { "column": 1.5, "row": 0, "topToBottom": ["green", "turquoise", "coral", "green", "green", "aubergine"] },
+      { "column": 2.5, "row": 0, "topToBottom": ["aubergine", "green", "turquoise", "aubergine", "green", "green", "saffron"] },
+      { "column": 3.5, "row": 0, "topToBottom": ["turquoise", "aubergine", "aubergine", "aubergine", "aubergine", "cobalt", "cobalt"] },
+      { "column": 0, "row": 1, "topToBottom": ["turquoise", "saffron", "turquoise", "green", "green", "aubergine", "saffron"] },
+      { "column": 1, "row": 1, "topToBottom": ["green", "turquoise", "coral", "aubergine", "green", "aubergine", "saffron"] },
+      { "column": 2, "row": 1, "topToBottom": ["green", "turquoise", "coral", "green", "aubergine", "aubergine", "saffron"] },
+      { "column": 3, "row": 1, "topToBottom": ["aubergine", "aubergine", "aubergine", "aubergine", "aubergine", "aubergine", "aubergine"] },
+      { "column": 4, "row": 1, "topToBottom": ["aubergine", "turquoise", "coral", "aubergine", "aubergine", "cobalt", "cobalt"] },
+      { "column": 0.5, "row": 2, "topToBottom": ["green", "aubergine", "turquoise", "coral", "green", "cobalt", "cobalt"] },
+      { "column": 1.5, "row": 2, "topToBottom": ["green", "coral", "coral", "aubergine", "saffron", "cobalt", "saffron"] },
+      { "column": 2.5, "row": 2, "topToBottom": ["cobalt", "coral", "aubergine", "coral", "saffron", "saffron", "cobalt"] },
+      { "column": 3.5, "row": 2, "topToBottom": ["coral", "green", "green", "coral", "aubergine", "saffron", "saffron"] }
+    ]
+  },
+  "analysis": {
+    "moves": 90,
+    "peakBasket": 4,
+    "heuristicWinRate": { "classic": 0, "orderedReveal": 0 },
+    "carefulWinRate": 0.56,
+    "estimatedSeconds": 74,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}

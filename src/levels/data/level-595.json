@@ -1,0 +1,49 @@
+{
+  "id": "level-595",
+  "number": 595,
+  "title": "Alicatado: Garden Path",
+  "style": "alicatado",
+  "difficulty": "easy",
+  "palette": ["saffron", "turquoise", "aubergine", "green"],
+  "mosaic": [
+    "1111111111111",
+    "11.1.1.1.1.11",
+    "1...........1",
+    "11..22222..11",
+    "1..2223222..1",
+    "11.2234322.11",
+    "1..2344432..1",
+    "11.2234322.11",
+    "1..2223222..1",
+    "11..22222..11",
+    "1...........1",
+    "11.1.1.1.1.11",
+    "1111111111111"
+  ],
+  "board": {
+    "columns": 4,
+    "rows": 2,
+    "stacks": [
+      { "column": 0, "row": 0, "topToBottom": ["turquoise", "saffron", "turquoise", "saffron", "saffron", "saffron"] },
+      { "column": 1, "row": 0, "topToBottom": ["aubergine", "green", "turquoise", "turquoise", "saffron", "saffron", "saffron"] },
+      { "column": 2, "row": 0, "topToBottom": ["aubergine", "turquoise", "turquoise", "saffron", "saffron", "saffron", "saffron"] },
+      { "column": 3, "row": 0, "topToBottom": ["turquoise", "aubergine", "turquoise", "saffron", "saffron", "saffron", "saffron"] },
+      { "column": 0.5, "row": 1, "topToBottom": ["green", "turquoise", "turquoise", "saffron", "saffron", "saffron", "saffron"] },
+      { "column": 1.5, "row": 1, "topToBottom": ["turquoise", "turquoise", "turquoise", "saffron", "saffron", "saffron", "saffron"] },
+      { "column": 2.5, "row": 1, "topToBottom": ["green", "turquoise", "turquoise", "saffron", "saffron", "saffron", "saffron"] }
+    ]
+  },
+  "marks": [
+    { "stack": 1, "depth": 0, "kind": "gold" },
+    { "stack": 4, "depth": 4, "kind": "gold" },
+    { "stack": 5, "depth": 0, "kind": "gold" }
+  ],
+  "analysis": {
+    "moves": 48,
+    "peakBasket": 3,
+    "heuristicWinRate": { "classic": 0.61, "orderedReveal": 0.44 },
+    "carefulWinRate": 0.99,
+    "estimatedSeconds": 27,
+    "verifiedModes": ["classic", "orderedReveal"]
+  }
+}
