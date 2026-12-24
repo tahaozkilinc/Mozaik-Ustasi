@@ -91,10 +91,10 @@ const open =
 export const SCENES: readonly Scene[] = [
   {
     id: 'play',
-    setup: { done: 104 },
+    setup: { done: 156 },
     act: async (page) => {
       await startLevel(page);
-      await playPart(page, 105, 0.7);
+      await playPart(page, 157, 0.7);
     },
     caption: {
       en: {
@@ -111,7 +111,7 @@ export const SCENES: readonly Scene[] = [
   },
   {
     id: 'home',
-    setup: { done: 420, homeCity: 'ottoman' },
+    setup: { done: 630, homeCity: 'ottoman' },
     act: still,
     caption: {
       en: {
@@ -128,7 +128,7 @@ export const SCENES: readonly Scene[] = [
   },
   {
     id: 'cities',
-    setup: { done: 420 },
+    setup: { done: 630 },
     act: open('cities'),
     caption: {
       en: {
@@ -145,10 +145,10 @@ export const SCENES: readonly Scene[] = [
   },
   {
     id: 'special',
-    setup: { done: 161 },
+    setup: { done: 242 },
     act: async (page) => {
       await startLevel(page);
-      await playPart(page, 162, 0.05);
+      await playPart(page, 243, 0.05);
     },
     caption: {
       en: {
@@ -165,10 +165,10 @@ export const SCENES: readonly Scene[] = [
   },
   {
     id: 'silhouette',
-    setup: { done: 394 },
+    setup: { done: 591 },
     act: async (page) => {
       await startLevel(page);
-      await playPart(page, 395, 0.9);
+      await playPart(page, 592, 0.9);
     },
     caption: {
       en: {
@@ -185,10 +185,10 @@ export const SCENES: readonly Scene[] = [
   },
   {
     id: 'win',
-    setup: { done: 104 },
+    setup: { done: 156 },
     act: async (page) => {
       await startLevel(page);
-      await playAll(page, 105);
+      await playAll(page, 157);
     },
     caption: {
       en: {
@@ -205,7 +205,7 @@ export const SCENES: readonly Scene[] = [
   },
   {
     id: 'album',
-    setup: { done: 420 },
+    setup: { done: 630 },
     act: async (page) => {
       await open('album')(page);
       // The second row of museum pieces, so a treasure sits in the middle of the screen.
@@ -227,7 +227,7 @@ export const SCENES: readonly Scene[] = [
   },
   {
     id: 'night',
-    setup: { done: 420, homeCity: 'kyoto', sky: 'dusk' },
+    setup: { done: 630, homeCity: 'kyoto', sky: 'dusk' },
     act: still,
     caption: {
       en: {
