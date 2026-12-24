@@ -21,9 +21,17 @@ export const CITY_IDS = [
 export type CityId = (typeof CITY_IDS)[number];
 
 export const PIECES_PER_CITY = 12;
-/** Each stone piece takes two mosaics: the first lays its foundation, the second finishes it. */
-export const LEVELS_PER_PIECE = 2;
+/**
+ * Each stone piece takes three mosaics: the first lays its foundation, the second raises
+ * its walls, the third finishes it. (Up to version 1.0 it was two; see migrateSave.)
+ */
+export const LEVELS_PER_PIECE = 3;
 export const LEVELS_PER_CITY = PIECES_PER_CITY * LEVELS_PER_PIECE;
+
+/** The first level of the city at this index (0 is Troy). */
+export function cityStartLevel(cityIndex: number): number {
+  return cityIndex * LEVELS_PER_CITY + 1;
+}
 
 export interface CityProgress {
   readonly city: CityId;
@@ -37,7 +45,7 @@ export interface CityProgress {
 export interface LevelPlace {
   readonly city: CityId;
   readonly piece: number;
-  /** 0: this mosaic lays the piece's foundation; 1: it finishes the piece. */
+  /** 0: this mosaic lays the piece's foundation; LEVELS_PER_PIECE - 1: it finishes the piece. */
   readonly step: number;
 }
 

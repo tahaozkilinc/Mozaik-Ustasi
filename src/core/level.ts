@@ -2,6 +2,7 @@ import { ARTIFACT_IDS, type ArtifactId } from './artifacts';
 import { LANDMARK_IDS, type LandmarkId } from './landmarks';
 import { isTileColor, type TileColor } from './colors';
 import { TRIPLE_SIZE } from './constants';
+import { cityStartLevel } from './meta';
 import { buildRevealPlan, GROUND_COLOR, type MosaicCell, type RevealPlan } from './reveal';
 
 export type RevealMode = 'classic' | 'orderedReveal';
@@ -109,17 +110,17 @@ export interface LevelDefinition {
 }
 
 /** From Samarkand (the tenth city) on, only the top tile of each stack shows. */
-export const VEILED_FROM_LEVEL = 217;
+export const VEILED_FROM_LEVEL = cityStartLevel(9);
 
 /**
  * Where each special tile first appears: the first normal level of a city, right after
  * its easy opener, so every new city brings something new to learn.
  */
 export const MARK_INTRO_LEVEL: Record<TileMark, number> = {
-  gold: 26,
-  seal: 50,
-  crack: 74,
-  mystery: 146,
+  gold: cityStartLevel(1) + 1,
+  seal: cityStartLevel(2) + 1,
+  crack: cityStartLevel(3) + 1,
+  mystery: cityStartLevel(6) + 1,
 };
 
 export function isVeiled(definition: LevelDefinition): boolean {

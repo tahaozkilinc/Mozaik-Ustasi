@@ -8,7 +8,7 @@ import {
   type MosaicStyle,
   type TileMark,
 } from '../src/core/level';
-import { cityOfLevel, LEVELS_PER_CITY, LEVELS_PER_PIECE } from '../src/core/meta';
+import { CITY_IDS, cityOfLevel, LEVELS_PER_CITY, LEVELS_PER_PIECE } from '../src/core/meta';
 import {
   LANDMARKS_OF_CITY,
   SKY_MOODS,
@@ -16,10 +16,10 @@ import {
   type LandmarkPainting,
 } from '../src/core/landmarks';
 
-export const LEVEL_TOTAL = 432;
+export const LEVEL_TOTAL = CITY_IDS.length * LEVELS_PER_CITY;
 
 /**
- * One city is 24 mosaics. Inside it the pressure rises in small waves: two or three normal
+ * One city is 36 mosaics. Inside it the pressure rises in small waves: two or three normal
  * levels, a hard one, then an easy breather, and the city ends on its museum piece.
  */
 const CITY_WAVE: readonly DifficultyTier[] = [
@@ -27,8 +27,15 @@ const CITY_WAVE: readonly DifficultyTier[] = [
   ...['easy', 'normal', 'normal', 'normal', 'hard'],
   ...['easy', 'normal', 'normal', 'hard'],
   ...['easy', 'normal', 'normal', 'normal', 'hard'],
-  ...['easy', 'normal', 'normal', 'normal', 'hard', 'normal'],
+  ...['easy', 'normal', 'normal', 'hard'],
+  ...['easy', 'normal', 'normal', 'normal', 'hard'],
+  ...['easy', 'normal', 'normal', 'hard'],
+  ...['easy', 'normal', 'normal', 'hard', 'normal'],
 ] as DifficultyTier[];
+if (CITY_WAVE.length !== LEVELS_PER_CITY) throw new Error('CITY_WAVE must cover one city');
+
+/** Special tiles grow at the same pace per city whatever a city's length in levels. */
+const CITY_SCALE = LEVELS_PER_CITY / 24;
 
 /** Troy teaches: a longer run-in before the first hard level. */
 const FIRST_CITY_WAVE: readonly DifficultyTier[] = [
@@ -41,7 +48,7 @@ const WAVE: readonly DifficultyTier[] = Array.from({ length: LEVEL_TOTAL }, (_, 
   return wave[i % CITY_WAVE.length] as DifficultyTier;
 });
 
-/** One city per chapter of 24 levels; each city has its own mosaic tradition. */
+/** One city per chapter; each city has its own mosaic tradition. */
 const CHAPTER_STYLES: readonly MosaicStyle[] = [
   'kilim',
   'roman',
@@ -337,13 +344,15 @@ const LANDMARK_TITLES: Record<LandmarkId, string> = {
 };
 
 /**
- * From Ravenna on, the second mosaic of every piece is a landmark seen against the sky.
+ * From Ravenna on, the last mosaic of every piece is a landmark seen against the sky.
  * Each landmark comes back at another time of day, sometimes from the other side.
  */
 function silhouetteFor(number: number): LandmarkPainting | undefined {
   const place = cityOfLevel(number);
   const landmarks = place ? LANDMARKS_OF_CITY[place.city] : undefined;
-  if (!place || !landmarks || place.step !== 1 || museumFinale(number)) return undefined;
+  if (!place || !landmarks || place.step !== LEVELS_PER_PIECE - 1 || museumFinale(number)) {
+    return undefined;
+  }
   const piece = place.piece;
   return {
     landmark: landmarks[piece % landmarks.length] as LandmarkId,
@@ -395,8 +404,8 @@ const MIN_PEAKS: Record<DifficultyTier, number> = { easy: 3, normal: 4, hard: 4 
 const PRESSURE_FROM_LEVEL = 9;
 
 /**
- * The game grew from 180 to 360 levels without getting longer per level: board size,
- * colours, depth and decoys follow the old curve at half speed.
+ * The game grew from 180 to 648 levels without getting longer per level: board size,
+ * colours, depth and decoys follow the old curve once per piece, not once per level.
  */
 const pace = (number: number): number => Math.ceil(number / LEVELS_PER_PIECE);
 
@@ -422,7 +431,7 @@ function triplesFor(number: number, tier: DifficultyTier): number {
 
 function gridSizeFor(number: number, tier: DifficultyTier): number {
   if (number <= 4) return 9;
-  if (tier === 'hard' || number > 24) return 13;
+  if (tier === 'hard' || number > LEVELS_PER_CITY) return 13;
   return 11;
 }
 
@@ -484,15 +493,19 @@ export function marksFor(number: number, tier: DifficultyTier, museum: boolean):
 
   const plan = { ...NO_MARKS, gold };
   if (since('seal') > 0) {
-    const growth = Math.floor(since('seal') / 48);
+    const growth = Math.floor(since('seal') / (48 * CITY_SCALE));
     plan.seals =
       tier === 'hard' ? Math.min(4, 2 + growth) : number % 3 === 1 ? 0 : Math.min(3, 1 + growth);
-    plan.sealMax = Math.min(5, 2 + Math.floor(since('seal') / 40));
+    plan.sealMax = Math.min(5, 2 + Math.floor(since('seal') / (40 * CITY_SCALE)));
   }
   if (since('crack') > 0) {
     plan.cracks =
-      tier === 'hard' ? Math.min(3, 1 + Math.floor(since('crack') / 72)) : number % 2 === 0 ? 1 : 0;
-    plan.crackSlack = Math.max(3, 7 - Math.floor(since('crack') / 48));
+      tier === 'hard'
+        ? Math.min(3, 1 + Math.floor(since('crack') / (72 * CITY_SCALE)))
+        : number % 2 === 0
+          ? 1
+          : 0;
+    plan.crackSlack = Math.max(3, 7 - Math.floor(since('crack') / (48 * CITY_SCALE)));
   }
   if (since('mystery') > 0 && number < VEILED_FROM_LEVEL) plan.mystery = 2 + (number % 3);
   return plan;
@@ -508,7 +521,7 @@ export function planLevel(number: number): PlannedLevel {
   const motif = MOTIF_NAMES[style][place?.piece ?? 0] as string;
   const artifact = museumFinale(number);
   const landmark = silhouetteFor(number);
-  const step = place?.step ? ' II' : '';
+  const step = ['', ' II', ' III'][place?.step ?? 0] ?? '';
   // Fewer, deeper stacks leave fewer good taps on show; decoys fill the basket with strays.
   const depthBase = early ? 2.4 : { easy: 3, normal: 4.6, hard: 5.6 }[tier];
   const decoyBase = early ? 0.1 : { easy: 0.05, normal: 0.4, hard: 0.6 }[tier];
