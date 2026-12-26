@@ -24,6 +24,8 @@ const API = 'https://api.appstoreconnect.apple.com';
 const BUNDLE_ID = 'com.mozaikustasi.game';
 const ART_DIR = process.env.STORE_ART_DIR ?? 'artifacts/store/out';
 const DRY_RUN = process.env.DRY_RUN !== 'false';
+/** After filling the page, send the version to App Review (only when its build is attached). */
+const SUBMIT = process.env.SUBMIT === 'true';
 /** SCREENSHOTS=false leaves the pictures as they are, to only fill texts and choose the build. */
 const SCREENSHOTS = process.env.SCREENSHOTS !== 'false';
 /** REPLACE_TEXTS=true writes every text that differs from the listing, not only empty ones. */
@@ -746,6 +748,49 @@ async function inspect(app: Resource, info: Resource, versionId: string): Promis
   say('');
 }
 
+/**
+ * Sends the version to App Review: one review submission holding this version, then
+ * submitted. A submission left open earlier is reused. Stops if no build is attached.
+ */
+async function submitForReview(appId: string, versionId: string, versionString: string) {
+  const build = await one(`/v1/appStoreVersions/${versionId}/build`);
+  if (!build) {
+    say(`- not sent: no build is attached to ${versionString} yet (run again once it is)`);
+    return;
+  }
+  say(`- send ${versionString} (${text(build.attributes.version)}) for review`);
+  if (DRY_RUN) return;
+  const open = await list(
+    `/v1/reviewSubmissions?filter[app]=${appId}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW,UNRESOLVED_ISSUES`,
+  );
+  const submission =
+    open[0] ??
+    (await write('POST', '/v1/reviewSubmissions', {
+      data: {
+        type: 'reviewSubmissions',
+        attributes: { platform: 'IOS' },
+        relationships: { app: { data: { type: 'apps', id: appId } } },
+      },
+    }))!.data;
+  const items = await list(`/v1/reviewSubmissions/${submission.id}/items`);
+  if (items.length === 0) {
+    await write('POST', '/v1/reviewSubmissionItems', {
+      data: {
+        type: 'reviewSubmissionItems',
+        relationships: {
+          reviewSubmission: { data: { type: 'reviewSubmissions', id: submission.id } },
+          appStoreVersion: { data: { type: 'appStoreVersions', id: versionId } },
+        },
+      },
+    });
+  }
+  await write('PATCH', `/v1/reviewSubmissions/${submission.id}`, {
+    data: { type: 'reviewSubmissions', id: submission.id, attributes: { submitted: true } },
+  });
+  const after = await one(`/v1/appStoreVersions/${versionId}`);
+  say(`- sent: ${versionString} is now ${text(after?.attributes.appStoreState) || 'submitted'}`);
+}
+
 async function main(): Promise<void> {
   say(DRY_RUN ? '## App Store page: dry run, nothing changed' : '## App Store page: updated');
   const app = (await list(`/v1/apps?filter[bundleId]=${BUNDLE_ID}`))[0];
@@ -830,6 +875,10 @@ async function main(): Promise<void> {
   say('');
   say('### Build');
   await attachBuild(app.id, version.id, versionString);
+  say('');
+  say('### Review');
+  if (!SUBMIT) say('- not sent for review (not asked for)');
+  else await submitForReview(app.id, version.id, versionString);
   say('');
   say('### Left for you');
   say(
