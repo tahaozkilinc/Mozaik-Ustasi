@@ -70,6 +70,29 @@ const DISPLAY_TYPE: Readonly<Record<string, string>> = {
   'ipad-13': 'APP_IPAD_PRO_3GEN_129',
 };
 
+/** Version states after which a new version can be opened. */
+const DONE = new Set([
+  'READY_FOR_SALE',
+  'READY_FOR_DISTRIBUTION',
+  'PENDING_DEVELOPER_RELEASE',
+  'PENDING_APPLE_RELEASE',
+  'REMOVED_FROM_SALE',
+  'DEVELOPER_REMOVED_FROM_SALE',
+  'REPLACED_WITH_NEW_VERSION',
+]);
+
+/** The app's version from package.json, e.g. 1.0.1. */
+const APP_VERSION = (
+  JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as {
+    version: string;
+  }
+).version;
+
+/** "1.0.0" and "1.0" name the same version in App Store Connect. */
+function shortVersion(v: string): string {
+  return v.replace(/(\.0)+$/, '') || '0';
+}
+
 /** Version states in which the page can still be edited. */
 const EDITABLE = new Set([
   'PREPARE_FOR_SUBMISSION',
@@ -229,7 +252,11 @@ async function fillAppInfo(info: Resource, listing: Listing): Promise<void> {
 }
 
 /** The version's page in this language, created when the language is new. */
-async function fillVersion(versionId: string, listing: Listing): Promise<string | null> {
+async function fillVersion(
+  versionId: string,
+  listing: Listing,
+  update: boolean,
+): Promise<string | null> {
   const locals = await list(`/v1/appStoreVersions/${versionId}/appStoreVersionLocalizations`);
   const local = locals.find((l) => l.attributes.locale === listing.locale);
   const wanted = {
@@ -238,6 +265,8 @@ async function fillVersion(versionId: string, listing: Listing): Promise<string 
     promotionalText: listing.promotionalText,
     supportUrl: listing.supportUrl,
     marketingUrl: listing.marketingUrl,
+    // Apple refuses "What's New" on an app's first version and asks for it on every other.
+    ...(update ? { whatsNew: listing.whatsNew } : {}),
   };
   if (!local) {
     say(
@@ -722,11 +751,33 @@ async function main(): Promise<void> {
   const app = (await list(`/v1/apps?filter[bundleId]=${BUNDLE_ID}`))[0];
   if (!app) throw new Error(`No app with bundle id ${BUNDLE_ID}`);
   const versions = await list(`/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=20`);
-  const version = versions.find(
+  let version = versions.find(
     (v) =>
       EDITABLE.has(text(v.attributes.appVersionState)) ||
       EDITABLE.has(text(v.attributes.appStoreState)),
   );
+  // Every version so far is out or approved: the version package.json names comes next.
+  // App Store Connect names versions without a trailing .0 (1.0, 1.0.1, 1.1).
+  const next = APP_VERSION.replace(/\.0$/, '');
+  const settled = versions.every((v) => DONE.has(text(v.attributes.appStoreState)));
+  const known = versions.some(
+    (v) => shortVersion(text(v.attributes.versionString)) === shortVersion(next),
+  );
+  if (!version && settled && !known) {
+    say(`- new version ${next}: every earlier version is out or approved`);
+    if (DRY_RUN) {
+      say('  (dry run: not created; the real run creates it and fills it)');
+      return;
+    }
+    const created = await write('POST', '/v1/appStoreVersions', {
+      data: {
+        type: 'appStoreVersions',
+        attributes: { platform: 'IOS', versionString: next, releaseType: 'AFTER_APPROVAL' },
+        relationships: { app: { data: { type: 'apps', id: app.id } } },
+      },
+    });
+    version = created!.data;
+  }
   if (!version) {
     throw new Error(
       `No iOS version can be edited now (${versions.map((v) => `${text(v.attributes.versionString)}: ${text(v.attributes.appStoreState)}`).join(', ')})`,
@@ -740,8 +791,9 @@ async function main(): Promise<void> {
   say('### Texts');
   for (const listing of LISTINGS) await fillAppInfo(info, listing);
   const localIds = new Map<string, string | null>();
+  const update = versions.some((v) => text(v.attributes.versionString) !== versionString);
   for (const listing of LISTINGS)
-    localIds.set(listing.locale, await fillVersion(version.id, listing));
+    localIds.set(listing.locale, await fillVersion(version.id, listing, update));
   say('');
   say('### Forms');
   await fillCategories(info);

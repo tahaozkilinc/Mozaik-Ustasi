@@ -21,6 +21,8 @@ export interface Listing {
   readonly supportUrl: string;
   readonly marketingUrl: string;
   readonly privacyUrl: string;
+  /** "What's New" for an update; Apple asks for it on every version after the first. */
+  readonly whatsNew: string;
 }
 
 /** Apple's limits, in characters. */
@@ -30,6 +32,7 @@ export const LIMITS = {
   promotionalText: 170,
   description: 4000,
   keywords: 100,
+  whatsNew: 4000,
 } as const;
 
 export const LISTINGS: readonly Listing[] = [
@@ -81,6 +84,15 @@ Privacy: ${docUrl('privacy', 'en')}`,
     supportUrl: docUrl('support', 'en'),
     marketingUrl: '',
     privacyUrl: docUrl('privacy', 'en'),
+    whatsNew: `What's new in this version:
+- 648 levels: 36 mosaics in every city.
+- Energy: each level takes one point, and a point comes back every 12 minutes. The first 10 levels and the daily mosaic are always free.
+- Optional reminders when your energy is full, and once a day.
+- Play any finished mosaic again from the album.
+- At night the cities light up: glowing windows and torches by the gates.
+- Softer sounds and gentler music, and the opening animation now has sound.
+- The hourglass stops while the game is paused.
+- Sound no longer drops out after leaving the app and coming back.`,
   },
   {
     language: 'Türkçe',
@@ -130,6 +142,15 @@ Gizlilik: ${docUrl('privacy', 'tr')}`,
     supportUrl: docUrl('support', 'tr'),
     marketingUrl: '',
     privacyUrl: docUrl('privacy', 'tr'),
+    whatsNew: `Bu sürümde yenilikler:
+- 648 bölüm: her şehirde 36 mozaik.
+- Enerji: her seviye bir enerji harcar, her 12 dakikada bir enerji geri gelir. İlk 10 seviye ve günün mozaiği her zaman ücretsiz.
+- İsteğe bağlı hatırlatmalar: enerji dolunca ve günde bir kez.
+- Bitirdiğin mozaikleri albümden yeniden oyna.
+- Gece şehirler ışıl ışıl: pencereler yanıyor, kapılarda meşaleler var.
+- Daha yumuşak sesler ve müzik; giriş animasyonu artık sesli.
+- Oyunu duraklatınca kum saati de durur.
+- Uygulamadan çıkıp dönünce sesin kesilmesi düzeltildi.`,
   },
 ];
 
