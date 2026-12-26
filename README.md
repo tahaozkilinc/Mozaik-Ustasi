@@ -194,6 +194,7 @@ Müzik dosya değil: `src/services/audio/music/` her çubuğu tema verisinden o 
 - Uygulamadan çıkıp dönünce ses: telefon uygulaması öne geldiğinde ses motoru sıfırdan kurulur (eskisi kapatılır), çünkü iOS kesintiden sonra sesi "çalıyor" gösterip sessiz bırakabiliyor. Tarayıcıda uyandırmak yeterli.
 - Albümden yeniden oynama: bitmiş her mozaikte küçük bir oynat işareti var; dokununca o seviye yeniden açılır. İlk 10 seviyeden sonrası her seviye gibi 1 enerji harcar, saatlik sınır böylece korunur. Geçmiş günlük mozaikler yeniden oynanmaz (günlük mozaik o günün bulmacasıdır).
 - Reklamla enerji: enerji kartında, reklam hazırsa "Reklam izle: +1 enerji" düğmesi çıkar; ödüllü reklam bitince 1 enerji gelir ve seviye başlar. Reklam yüklü değilse düğme hiç görünmez. Mağaza derlemesinde AdMob kimlikleri girilene kadar reklam olmadığından bu düğme de görünmez.
+- Sürüm 1.0.1: 1.0 onaylandığı için Apple 1.0.0 numaralı yeni derleme kabul etmiyor; güncellemeler 1.0.1 olarak gider. Mağaza aracı, önceki bütün sürümler yayında ya da onaylıysa package.json'daki sürümü App Store Connect'te kendisi açar, açıklamayı, tanıtım metnini ve "Yenilikler" metnini (Türkçe ve İngilizce, listing.ts) doldurur ve derlemeyi ekler. İncelemeye gönderme kararı App Store Connect'te kalır.
 
 ## Özel taşlar
 
