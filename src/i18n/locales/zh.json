@@ -129,6 +129,7 @@
   "dev.clearAnalytics": "清空队列",
   "dev.reset": "重置进度",
   "dev.resetConfirm": "删除所有进度？",
+  "album.replay": "再玩一次",
   "album.title": "相册",
   "album.empty": "完成的马赛克会收集在这里。",
   "album.daily": "每日 {date}",
@@ -309,6 +310,8 @@
   "energy.refill": "花{n}金币补满",
   "energy.notify": "回满时提醒我",
   "energy.notifyOn": "能量回满时我们会提醒你。",
+  "energy.watchAd": "观看广告：能量 +1",
+  "energy.adGranted": "能量 +1",
   "energy.daily": "玩今日马赛克（免费）",
   "energy.wait": "我等等",
   "energy.rule": "每关消耗1点能量。前{n}关和今日马赛克免费。"

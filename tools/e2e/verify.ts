@@ -580,6 +580,32 @@ async function energyRun(browser: Browser, url: string): Promise<void> {
     after.coins === coins - ENERGY_REFILL_COINS && after.energy === MAX_ENERGY - 1,
     `${after.coins} coins, ${after.energy} energy`,
   );
+
+  // Out of energy again: a rewarded ad gives one point and the level starts on it.
+  await seedSave(page, url, (save) => ({
+    ...save,
+    completedLevels: done,
+    seenTips: [...TIP_IDS],
+    remindersAsked: true,
+    energy: 0,
+    energyAt: Date.now(),
+  }));
+  await page.getByTestId('play').click();
+  await card.waitFor({ timeout: UI_TIMEOUT_MS });
+  await page.getByTestId('energy-ad').click();
+  await page.getByTestId('fake-ad').waitFor({ state: 'detached', timeout: UI_TIMEOUT_MS });
+  await waitForLevel(page, done.length + 1);
+  record(
+    'out of energy: a rewarded ad gives one point and starts the level',
+    (await readSave(page)).energy === 0,
+  );
+
+  // The album: a finished mosaic plays again from there.
+  await page.goto(url);
+  await page.getByTestId('album').click();
+  await page.getByTestId('album-level-3').click();
+  await waitForLevel(page, 3);
+  record('album: a finished mosaic can be played again', true);
   await page.context().close();
 }
 

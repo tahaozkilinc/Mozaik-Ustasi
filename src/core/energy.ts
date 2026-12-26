@@ -64,6 +64,19 @@ export function buyEnergyRefill(save: SaveData, now: number): SaveData {
   return { ...save, coins: save.coins - ENERGY_REFILL_COINS, energy: MAX_ENERGY, energyAt: null };
 }
 
+/**
+ * One point for watching a rewarded ad. Time already counted towards the next point is
+ * kept; at a full bar the clock stops.
+ */
+export function grantEnergy(save: SaveData, now: number): SaveData {
+  const settled = settleEnergy(save, now);
+  if (settled.energy >= MAX_ENERGY) return settled;
+  const energy = settled.energy + 1;
+  return energy >= MAX_ENERGY
+    ? { ...settled, energy: MAX_ENERGY, energyAt: null }
+    : { ...settled, energy };
+}
+
 /** Writes the points that came back into the save, so the stored bar stays small and true. */
 export function settleEnergy(save: SaveData, now: number): SaveData {
   const status = energyStatus(save, now);

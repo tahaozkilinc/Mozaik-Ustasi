@@ -1,7 +1,7 @@
 import { resolveFlags, type FeatureFlags } from '../config/flags';
 import { cityOfLevel, type CityId } from '../core/meta';
 import { homeCity } from '../core/profile';
-import { lockDevState, type SaveData, type SaveStore } from '../core/save';
+import { lockDevState, withStartVolumes, type SaveData, type SaveStore } from '../core/save';
 import {
   createTranslator,
   detectLocale,
@@ -34,6 +34,9 @@ import { createScene } from './scenes';
 import { installTestHooks } from './testHooks';
 
 /** Composition root: owns the save, the services and whichever scene is on screen. */
+/** Away this long, the phone app builds its sound again on the way back. */
+const AUDIO_REBUILD_AFTER_MS = 700;
+
 export class App implements AppContext {
   readonly dialogs: DialogHost;
   readonly services: Services;
@@ -48,7 +51,8 @@ export class App implements AppContext {
     private readonly store: SaveStore,
     storage: KeyValueStorage,
   ) {
-    this.data = __NATIVE__ ? lockDevState(store.load()) : store.load();
+    const loaded = withStartVolumes(store.load());
+    this.data = __NATIVE__ ? lockDevState(loaded) : loaded;
     this.language = this.resolveLocale();
     this.translate = createTranslator(this.language);
     this.dialogs = new DialogHost(root);
@@ -81,9 +85,14 @@ export class App implements AppContext {
     root.addEventListener('pointerdown', () => this.unlockAudio(), { capture: true });
     // The phone app may play sound before the first touch, so music starts with the home screen.
     if (__NATIVE__) this.unlockAudio();
+    let hiddenAt = 0;
     document.addEventListener('visibilitychange', () => {
-      // Back in front: the system may have stopped the sound meanwhile; wake it again.
-      if (!document.hidden) this.services.audio.wakeIfStarted();
+      if (document.hidden) hiddenAt = Date.now();
+      // Back in front: the system may have stopped the sound meanwhile. In the phone app
+      // the sound is rebuilt from scratch, since iOS can leave the old one silent while it
+      // claims to be playing; in a browser waking it is enough.
+      else if (__NATIVE__ && Date.now() - hiddenAt > AUDIO_REBUILD_AFTER_MS) this.rebuildAudio();
+      else this.services.audio.wakeIfStarted();
       this.services.music.setHidden(document.hidden);
       this.planReminders(document.hidden);
     });
@@ -238,6 +247,14 @@ export class App implements AppContext {
       default:
         return null;
     }
+  }
+
+  private rebuildAudio(): void {
+    const { audio, music } = this.services;
+    music.detach();
+    audio.rebuild();
+    const graph = audio.graph;
+    if (graph) music.attach(graph.context, graph.input);
   }
 
   private unlockAudio(): void {

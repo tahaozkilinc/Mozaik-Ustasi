@@ -7,7 +7,25 @@ import { isTipId, type TipId } from './tips';
 
 /** 2: three mosaics per stone piece (648 levels); 1 had two (432 levels). */
 export const SAVE_VERSION = 2;
-export const DEFAULT_VOLUME = 0.8;
+/**
+ * Every launch the game opens at these levels: music low in the background, effects a little
+ * above it. A slider moved during play holds until the game is closed; the on/off switches
+ * are kept for good, so a player who wants silence keeps it.
+ */
+export const START_SOUND_VOLUME = 0.4;
+export const START_MUSIC_VOLUME = 0.2;
+
+/** The save with the volumes the game opens at. */
+export function withStartVolumes(save: SaveData): SaveData {
+  return {
+    ...save,
+    settings: {
+      ...save.settings,
+      soundVolume: START_SOUND_VOLUME,
+      musicVolume: START_MUSIC_VOLUME,
+    },
+  };
+}
 
 /** A number in 0..1, or the fallback for anything else. */
 function unit(value: unknown, fallback: number): number {
@@ -87,8 +105,8 @@ export function createDefaultSave(): SaveData {
     settings: {
       sound: true,
       music: true,
-      soundVolume: DEFAULT_VOLUME,
-      musicVolume: DEFAULT_VOLUME,
+      soundVolume: START_SOUND_VOLUME,
+      musicVolume: START_MUSIC_VOLUME,
       shake: true,
       haptics: true,
       colorblind: false,

@@ -5,6 +5,7 @@ import {
   ENERGY_REFILL_MS,
   energyStatus,
   FREE_LEVELS,
+  grantEnergy,
   levelCostsEnergy,
   MAX_ENERGY,
   settleEnergy,
@@ -90,5 +91,22 @@ describe('energy', () => {
     expect(migrateSave(JSON.parse(JSON.stringify(save)))).toEqual(save);
     const broken = migrateSave({ ...save, energy: 99, energyAt: 'soon' });
     expect(broken).toMatchObject({ energy: MAX_ENERGY, energyAt: null });
+  });
+});
+
+describe('energy for a rewarded ad', () => {
+  it('gives one point and keeps the time towards the next', () => {
+    const empty = { ...createDefaultSave(), energy: 0, energyAt: T0 };
+    const later = T0 + 5 * 60_000;
+    const after = grantEnergy(empty, later);
+    expect(energyStatus(after, later).energy).toBe(1);
+    expect(energyStatus(after, T0 + ENERGY_REFILL_MS).energy).toBe(2);
+  });
+
+  it('does nothing to a full bar and stops the clock when it fills one', () => {
+    const full = createDefaultSave();
+    expect(grantEnergy(full, T0)).toEqual(settleEnergy(full, T0));
+    const almost = { ...createDefaultSave(), energy: MAX_ENERGY - 1, energyAt: T0 };
+    expect(grantEnergy(almost, T0 + 1000)).toMatchObject({ energy: MAX_ENERGY, energyAt: null });
   });
 });

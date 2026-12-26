@@ -19,6 +19,8 @@ interface AlbumEntry {
   readonly museum: boolean;
   readonly definition: () => LevelDefinition;
   readonly completed: boolean;
+  /** A campaign level, which can be played again from here; a past daily cannot. */
+  readonly number?: number;
 }
 
 export function createAlbumScene(ctx: AppContext): Scene {
@@ -33,6 +35,7 @@ export function createAlbumScene(ctx: AppContext): Scene {
       museum: definition.artifact !== undefined,
       definition: () => definition,
       completed: completed.has(definition.number),
+      number: definition.number,
     })),
     ...[...save.dailyCompleted].reverse().map((key) => ({
       label: t('album.daily', { date: key }),
@@ -48,15 +51,42 @@ export function createAlbumScene(ctx: AppContext): Scene {
   const pending: { canvas: HTMLCanvasElement; entry: AlbumEntry }[] = [];
   for (const entry of entries) {
     const canvas = h('canvas', { attrs: { 'aria-hidden': 'true' } });
+    // A finished level is a button: tapping it plays the level again (for a point of energy
+    // past the free levels, like any level).
+    const replay = entry.completed && entry.number !== undefined ? entry.number : null;
+    const className = [
+      'album-item',
+      entry.completed ? '' : 'locked',
+      entry.museum ? 'museum' : '',
+      replay !== null ? 'replay' : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
     grid.append(
       h(
-        'figure',
-        {
-          className: ['album-item', entry.completed ? '' : 'locked', entry.museum ? 'museum' : '']
-            .filter(Boolean)
-            .join(' '),
-        },
-        canvas,
+        replay !== null ? 'button' : 'figure',
+        replay !== null
+          ? {
+              className,
+              attrs: {
+                type: 'button',
+                'data-testid': `album-level-${replay}`,
+                'aria-label': `${entry.label}: ${t('album.replay')}`,
+              },
+              on: {
+                click: () => {
+                  ctx.feedback('button', 'light');
+                  ctx.navigate({ name: 'level', number: replay });
+                },
+              },
+            }
+          : { className },
+        h(
+          'span',
+          { className: 'album-thumb' },
+          canvas,
+          replay !== null ? h('span', { className: 'album-play', html: icon('play') }) : null,
+        ),
         h('span', { text: entry.label }),
         entry.stars > 0
           ? h(

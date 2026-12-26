@@ -4,8 +4,26 @@ import { createNoise, createRoom, PluckCache, playVoice, type Rig } from './inst
 import { secondsPerBeat, type Theme } from './score';
 import { THEMES } from './themes';
 
-/** Music sits under the sound effects. */
-const MUSIC_VOLUME = 0.32;
+/** Music sits under the sound effects, as a soft bed rather than a tune in front. */
+const MUSIC_VOLUME = 0.26;
+/** The music is rolled off above this: plucks and bells keep their shape, not their edge. */
+const MUSIC_WARM_HZ = 2600;
+/**
+ * Bright percussion (jingles, rattles, claps, cymbals, high frame-drum strokes) is what tires
+ * the ear over a long session; it plays at this share of its written strength.
+ */
+const PERCUSSION_SHARE = 0.45;
+const PERCUSSION = new Set([
+  'frameHigh',
+  'jingles',
+  'tek',
+  'ka',
+  'qraqeb',
+  'clap',
+  'crotales',
+  'woodblock',
+  'stomp',
+]);
 /** The settings volume the mix was balanced at. */
 const TUNED_VOLUME = 0.8;
 /** Bars are scheduled this far ahead of the clock, so a busy main thread never stutters. */
@@ -49,11 +67,26 @@ export class MusicService {
     this.noise = createNoise(context);
     this.output = context.createGain();
     this.output.gain.value = MUSIC_VOLUME * this.level;
-    this.output.connect(destination);
+    const warm = context.createBiquadFilter();
+    warm.type = 'lowpass';
+    warm.frequency.value = MUSIC_WARM_HZ;
+    warm.Q.value = 0.5;
+    this.output.connect(warm).connect(destination);
     this.room = context.createConvolver();
     this.room.buffer = createRoom(context);
     this.room.connect(this.output);
     this.sync();
+  }
+
+  /** Leaves the current audio graph (it is being rebuilt); attach() joins the new one. */
+  detach(): void {
+    this.stopRun();
+    this.output?.disconnect();
+    this.room?.disconnect();
+    this.context = null;
+    this.output = null;
+    this.room = null;
+    this.noise = null;
   }
 
   /** 0..1 from the settings; the default 0.8 plays at the volume the mix was tuned at. */
@@ -177,7 +210,7 @@ export function scheduleBar(rig: Rig, theme: Theme, bar: number, seed: number, s
       at: Math.max(start, start + event.beat * beat + (Math.random() - 0.5) * drift),
       hz: event.hz,
       seconds: event.beats * beat,
-      velocity: event.velocity,
+      velocity: PERCUSSION.has(event.voice) ? event.velocity * PERCUSSION_SHARE : event.velocity,
       ...(event.bend ? { bend: true } : {}),
     });
   }

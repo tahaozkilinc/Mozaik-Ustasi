@@ -6,7 +6,9 @@ import {
   FREE_LEVELS,
   MAX_ENERGY,
   type EnergyStatus,
+  grantEnergy,
 } from '../../core/energy';
+import { watchRewarded } from '../game/boosterFlow';
 import { button } from '../../ui/components';
 import { toast } from '../../ui/dialog';
 import { h } from '../../ui/dom';
@@ -125,9 +127,27 @@ export function showEnergyDialog(ctx: AppContext, reason: 'empty' | 'info'): Pro
             ? t('energy.full')
             : t('energy.fullIn', { time: formatClock(now.fullAt - Date.now()) });
         refill.disabled = now.energy >= MAX_ENERGY;
+        if (watchAd) watchAd.disabled = now.energy >= MAX_ENERGY;
         // A point came back while the card was open: the level can start now.
         if (reason === 'empty' && now.energy > 0) close('closed');
       };
+      // A rewarded ad for one point, offered only when an ad is loaded and ready to play.
+      const watchAd = ctx.services.ads.isReady('rewarded')
+        ? button(
+            t('energy.watchAd'),
+            () => {
+              void watchRewarded(ctx, 'energy').then((watched) => {
+                if (!watched) return;
+                ctx.update((save) => grantEnergy(save, Date.now()));
+                ctx.feedback('booster', 'success');
+                toast(ctx.root, t('energy.adGranted'));
+                if (reason === 'empty') close('refilled');
+                else render();
+              });
+            },
+            { tone: 'secondary', wide: true, testId: 'energy-ad' },
+          )
+        : null;
       const notify =
         ctx.services.notifications.available && !ctx.save.settings.reminders
           ? button(
@@ -156,6 +176,7 @@ export function showEnergyDialog(ctx: AppContext, reason: 'empty' | 'info'): Pro
         h('p', { text: t('energy.emptyBody') }),
         h('p', { className: 'energy-rule', text: t('energy.rule', { n: FREE_LEVELS }) }),
         refill,
+        watchAd,
         reason === 'empty'
           ? button(t('energy.daily'), () => close('daily'), {
               tone: 'cobalt',

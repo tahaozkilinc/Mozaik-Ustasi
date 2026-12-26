@@ -1739,6 +1739,41 @@ select.select {
   text-align: center;
 }
 
+.album-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+/* A small play mark on a finished mosaic: tap to play it again. */
+.album-play {
+  position: absolute;
+  right: 6px;
+  bottom: 9px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--navy);
+  border-radius: 50%;
+  background: var(--cream-light);
+  color: var(--coral);
+}
+
+.album-play .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.album-item.replay {
+  font: inherit;
+  color: inherit;
+}
+
+.album-item.replay:active .album-thumb {
+  transform: scale(0.96);
+}
+
 .album-item.locked canvas {
   opacity: 0.35;
   box-shadow: none;

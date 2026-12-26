@@ -1,3 +1,4 @@
+import { START_SOUND_VOLUME } from './core/save';
 import '@fontsource/el-messiri/400.css';
 import '@fontsource/el-messiri/500.css';
 import '@fontsource/el-messiri/600.css';
@@ -52,7 +53,7 @@ async function main(): Promise<void> {
     const { settings } = store.load();
     void playIntro(document.body, {
       reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-      volume: settings.sound ? settings.soundVolume : 0,
+      volume: settings.sound ? START_SOUND_VOLUME : 0,
     });
   }
   installStage(root);

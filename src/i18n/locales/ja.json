@@ -129,6 +129,7 @@
   "dev.clearAnalytics": "キューを消去",
   "dev.reset": "進行状況をリセット",
   "dev.resetConfirm": "すべての進行状況を削除しますか？",
+  "album.replay": "もう一度遊ぶ",
   "album.title": "アルバム",
   "album.empty": "完成したモザイクはここに集まります。",
   "album.daily": "デイリー {date}",
@@ -309,6 +310,8 @@
   "energy.refill": "{n}コインで回復",
   "energy.notify": "満タンになったら知らせて",
   "energy.notifyOn": "エネルギーが満タンになったらお知らせします。",
+  "energy.watchAd": "広告を見る：エネルギー+1",
+  "energy.adGranted": "エネルギー+1",
   "energy.daily": "今日のモザイクで遊ぶ（無料）",
   "energy.wait": "待つ",
   "energy.rule": "各レベルでエネルギーを1使います。最初の{n}レベルと今日のモザイクは無料です。"

@@ -70,7 +70,7 @@ export async function acquireBooster(
 
 export async function watchRewarded(
   ctx: AppContext,
-  placement: 'booster' | 'continue',
+  placement: 'booster' | 'continue' | 'energy',
 ): Promise<boolean> {
   const result = await ctx.services.ads.show('rewarded', placement);
   if (result === 'completed') return true;

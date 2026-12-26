@@ -25,6 +25,17 @@ export function sharedAudioContext(): AudioContext | null {
 }
 
 /**
+ * Drops the app's context for good, so the next sharedAudioContext() makes a fresh one.
+ * iOS can leave a context that came back from an interruption reporting 'running' while it
+ * plays nothing at all; a new context is the only cure that always works.
+ */
+export function discardAudioContext(): void {
+  const old = shared;
+  shared = null;
+  if (old && old.state !== 'closed') void old.close().catch(() => undefined);
+}
+
+/**
  * Brings a stopped context back. Browsers start it 'suspended' until a touch, and iOS sets
  * it 'interrupted' whenever something else takes the sound (a call, Siri, a notification,
  * another app); either way it stays silent until it is asked to resume.

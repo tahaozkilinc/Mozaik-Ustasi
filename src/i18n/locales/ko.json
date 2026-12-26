@@ -129,6 +129,7 @@
   "dev.clearAnalytics": "대기열 비우기",
   "dev.reset": "진행 초기화",
   "dev.resetConfirm": "모든 진행 상황을 삭제할까요?",
+  "album.replay": "다시 하기",
   "album.title": "앨범",
   "album.empty": "완성한 모자이크가 여기에 모여요.",
   "album.daily": "데일리 {date}",
@@ -309,6 +310,8 @@
   "energy.refill": "{n}코인으로 채우기",
   "energy.notify": "가득 차면 알려 주세요",
   "energy.notifyOn": "에너지가 가득 차면 알려 드릴게요.",
+  "energy.watchAd": "광고 보기: 에너지 +1",
+  "energy.adGranted": "에너지 +1",
   "energy.daily": "오늘의 모자이크 하기 (무료)",
   "energy.wait": "기다릴게요",
   "energy.rule": "레벨마다 에너지 1을 써요. 처음 {n}개 레벨과 오늘의 모자이크는 무료예요."

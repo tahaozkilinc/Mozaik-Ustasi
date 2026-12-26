@@ -1,9 +1,11 @@
-import { sharedAudioContext, wakeAudio } from './context';
+import { discardAudioContext, sharedAudioContext, wakeAudio } from './context';
 
 export type SoundCue =
   'tap' | 'land' | 'triple' | 'combo' | 'danger' | 'paint' | 'win' | 'fail' | 'button' | 'booster';
 
-const MASTER_VOLUME = 0.45;
+const MASTER_VOLUME = 0.4;
+/** Everything above this is rolled off, so no sound is sharp or tinny. */
+const WARM_HZ = 3200;
 /** The settings volume the mix was balanced at. */
 const TUNED_VOLUME = 0.8;
 const PAINT_MIN_INTERVAL_MS = 45;
@@ -58,11 +60,31 @@ export class AudioService {
     const compressor = context.createDynamicsCompressor();
     const master = context.createGain();
     master.gain.value = MASTER_VOLUME * this.level;
-    master.connect(compressor).connect(context.destination);
+    const warm = context.createBiquadFilter();
+    warm.type = 'lowpass';
+    warm.frequency.value = WARM_HZ;
+    warm.Q.value = 0.5;
+    master.connect(warm).connect(compressor).connect(context.destination);
     this.context = context;
     this.master = master;
     this.mix = compressor;
     this.noise = this.createNoise(context);
+  }
+
+  /**
+   * Throws the sound graph away and builds it again on a new context: used when the app
+   * comes back from the background on a phone, where the old one may have gone silent.
+   * Does nothing if sound never started.
+   */
+  rebuild(): void {
+    if (!this.context) return;
+    this.master?.disconnect();
+    this.mix?.disconnect();
+    this.context = null;
+    this.master = null;
+    this.mix = null;
+    discardAudioContext();
+    this.unlock();
   }
 
   /** Wakes the context if sound has started before; never creates one without a touch. */
@@ -85,56 +107,58 @@ export class AudioService {
       return;
     }
     const t = context.currentTime;
+    // Soft and round on purpose: sine and triangle tones with gentle onsets, wooden taps
+    // instead of bright clicks, nothing above the warm filter on the master bus.
     switch (cue) {
       case 'tap':
-        this.click(t, 2400, 0.05, 0.5);
-        this.tone(t, 880, 0.07, 'triangle', 0.25);
+        this.click(t, 900, 0.05, 0.12);
+        this.tone(t, 520, 0.09, 'sine', 0.2);
         break;
       case 'land':
-        this.click(t, 1200, 0.06, 0.45);
-        this.tone(t, 420, 0.08, 'sine', 0.3);
+        this.click(t, 600, 0.05, 0.1);
+        this.tone(t, 330, 0.1, 'sine', 0.2);
         break;
       case 'triple':
-        [660, 880, 1175].forEach((hz, i) => this.tone(t + i * 0.055, hz, 0.16, 'triangle', 0.32));
-        this.tone(t + 0.17, 1760, 0.3, 'sine', 0.12);
+        [523, 659, 784].forEach((hz, i) => this.tone(t + i * 0.06, hz, 0.24, 'sine', 0.17));
+        this.tone(t + 0.18, 1046, 0.4, 'sine', 0.07);
         break;
       case 'combo': {
         // The triple chime climbs the Hicaz scale a step per link, so a run sounds like one.
         const lift = HICAZ_STEPS[Math.min(HICAZ_STEPS.length - 1, Math.max(0, strength - 1))] ?? 0;
         [0, 4, 7, 12].forEach((step, i) =>
-          this.tone(t + i * 0.05, semitone(660, step + lift), 0.16, 'triangle', 0.3),
+          this.tone(t + i * 0.055, semitone(523, step + lift), 0.24, 'sine', 0.16),
         );
-        this.tone(t + 0.2, semitone(1320, lift), 0.4, 'sine', 0.14);
+        this.tone(t + 0.22, semitone(1046, lift), 0.45, 'sine', 0.06);
         break;
       }
       case 'danger':
-        this.tone(t, 98, 0.16, 'sine', 0.5);
-        this.tone(t + 0.19, 92, 0.22, 'sine', 0.42);
-        this.click(t, 300, 0.05, 0.3);
+        this.tone(t, 110, 0.22, 'sine', 0.24);
+        this.tone(t + 0.22, 104, 0.28, 'sine', 0.2);
         break;
       case 'paint': {
         const now = performance.now();
         if (now - this.lastPaint < PAINT_MIN_INTERVAL_MS) return;
         this.lastPaint = now;
-        this.tone(t, 1400 + Math.random() * 500, 0.05, 'sine', 0.08);
+        this.tone(t, 880 + Math.random() * 300, 0.07, 'sine', 0.04);
         break;
       }
       case 'win':
         HICAZ_STEPS.forEach((step, i) =>
-          this.tone(t + i * 0.085, semitone(D4_HZ, step), 0.35, 'triangle', 0.28),
+          this.tone(t + i * 0.09, semitone(D4_HZ, step), 0.4, 'triangle', 0.14, 1800),
         );
-        this.tone(t + 0.72, semitone(D4_HZ, 12), 0.9, 'sine', 0.22);
-        this.tone(t + 0.72, semitone(D4_HZ, 7), 0.9, 'sine', 0.16);
+        this.tone(t + 0.76, semitone(D4_HZ, 12), 1, 'sine', 0.13);
+        this.tone(t + 0.76, semitone(D4_HZ, 7), 1, 'sine', 0.1);
         break;
       case 'fail':
-        this.tone(t, 330, 0.25, 'sawtooth', 0.12, 900);
-        this.tone(t + 0.2, 247, 0.45, 'sawtooth', 0.12, 700);
+        this.tone(t, 294, 0.3, 'sine', 0.14);
+        this.tone(t + 0.24, 220, 0.5, 'sine', 0.13);
         break;
       case 'button':
-        this.click(t, 3000, 0.03, 0.3);
+        this.tone(t, 660, 0.05, 'sine', 0.1);
         break;
       case 'booster':
-        this.sweep(t, 400, 2400, 0.35, 0.25);
+        this.sweep(t, 300, 1400, 0.4, 0.12);
+        this.tone(t + 0.3, 784, 0.3, 'sine', 0.08);
         break;
     }
   }
@@ -150,7 +174,8 @@ export class AudioService {
     const context = this.context as AudioContext;
     const gain = context.createGain();
     gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(peak, start + 0.006);
+    // A soft onset: 18 ms is quick enough to feel instant, slow enough not to click.
+    gain.gain.exponentialRampToValueAtTime(peak, start + Math.min(0.018, duration / 3));
     gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
     gain.connect(this.master as GainNode);
     return gain;
@@ -189,7 +214,7 @@ export class AudioService {
     const filter = context.createBiquadFilter();
     filter.type = 'bandpass';
     filter.frequency.value = hz;
-    filter.Q.value = 1.4;
+    filter.Q.value = 0.9;
     source.connect(filter).connect(this.envelope(start, duration, peak));
     source.start(start);
     source.stop(start + duration + 0.02);
@@ -201,7 +226,7 @@ export class AudioService {
     source.buffer = this.noise;
     const filter = context.createBiquadFilter();
     filter.type = 'bandpass';
-    filter.Q.value = 3;
+    filter.Q.value = 2;
     filter.frequency.setValueAtTime(fromHz, start);
     filter.frequency.exponentialRampToValueAtTime(toHz, start + duration);
     source.connect(filter).connect(this.envelope(start, duration, peak));
