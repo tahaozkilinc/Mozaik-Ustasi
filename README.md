@@ -195,6 +195,7 @@ Müzik dosya değil: `src/services/audio/music/` her çubuğu tema verisinden o 
 - Albümden yeniden oynama: bitmiş her mozaikte küçük bir oynat işareti var; dokununca o seviye yeniden açılır. İlk 10 seviyeden sonrası her seviye gibi 1 enerji harcar, saatlik sınır böylece korunur. Geçmiş günlük mozaikler yeniden oynanmaz (günlük mozaik o günün bulmacasıdır).
 - Reklamla enerji: enerji kartında, reklam hazırsa "Reklam izle: +1 enerji" düğmesi çıkar; ödüllü reklam bitince 1 enerji gelir ve seviye başlar. Reklam yüklü değilse düğme hiç görünmez. Mağaza derlemesinde AdMob kimlikleri girilene kadar reklam olmadığından bu düğme de görünmez.
 - Sürüm 1.0.1: 1.0 onaylandığı için Apple 1.0.0 numaralı yeni derleme kabul etmiyor; güncellemeler 1.0.1 olarak gider. Mağaza aracı, önceki bütün sürümler yayında ya da onaylıysa package.json'daki sürümü App Store Connect'te kendisi açar, açıklamayı, tanıtım metnini ve "Yenilikler" metnini (Türkçe ve İngilizce, listing.ts) doldurur ve derlemeyi ekler. "App Store page" iş akışında "submit" işaretlenirse, derleme ekliyse sürümü App Review'a da gönderir (1.0.1 böyle gönderildi).
+- Satış durumu: mağaza aracı her çalışmada (deneme çalışmasında da) uygulamanın kaç ülkede satışta olduğunu ve fiyatın seçili olup olmadığını yalnızca okuyup rapora yazar; satış ayarlarını hiç değiştirmez.
 
 ## Özel taşlar
 
