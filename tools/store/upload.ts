@@ -679,6 +679,47 @@ const short = (value: unknown, max = 70): string => {
 };
 
 /** What the page holds now, language by language, so a wrong or missing piece shows up. */
+/** Where the app is on sale and at what price; read only. */
+async function inspectSale(appId: string): Promise<void> {
+  say('### Sale');
+  try {
+    const availability = await one(`/v1/apps/${appId}/appAvailabilityV2`);
+    if (!availability) say('- availability: none set (the app is on sale nowhere)');
+    else {
+      say(
+        `- available in new countries: ${String(availability.attributes.availableInNewTerritories)}`,
+      );
+      const states = new Map<string, number>();
+      let path: string | null =
+        `/v2/appAvailabilities/${availability.id}/territoryAvailabilities?limit=200`;
+      while (path) {
+        const page = (await api('GET', path)) as {
+          data: Resource[];
+          links?: { next?: string };
+        };
+        for (const t of page.data) {
+          const a = t.attributes;
+          const key = `${a.available ? 'on sale' : 'not on sale'} (${
+            Array.isArray(a.contentStatuses) ? a.contentStatuses.join('+') : '?'
+          })`;
+          states.set(key, (states.get(key) ?? 0) + 1);
+        }
+        path = page.links?.next ? page.links.next.replace(API, '') : null;
+      }
+      for (const [key, count] of states) say(`- countries ${key}: ${count}`);
+    }
+  } catch (error) {
+    say(`- availability could not be read: ${(error as Error).message.slice(0, 300)}`);
+  }
+  try {
+    const schedule = await one(`/v1/apps/${appId}/appPriceSchedule`);
+    say(`- price schedule: ${schedule ? 'set' : 'none (no price chosen yet)'}`);
+  } catch (error) {
+    say(`- price schedule could not be read: ${(error as Error).message.slice(0, 300)}`);
+  }
+  say('');
+}
+
 async function inspect(app: Resource, info: Resource, versionId: string): Promise<void> {
   say('### What the page holds now');
   for (const local of await list(`/v1/appInfos/${info.id}/appInfoLocalizations`)) {
@@ -795,6 +836,7 @@ async function main(): Promise<void> {
   say(DRY_RUN ? '## App Store page: dry run, nothing changed' : '## App Store page: updated');
   const app = (await list(`/v1/apps?filter[bundleId]=${BUNDLE_ID}`))[0];
   if (!app) throw new Error(`No app with bundle id ${BUNDLE_ID}`);
+  await inspectSale(app.id);
   const versions = await list(`/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=20`);
   let version = versions.find(
     (v) =>
