@@ -40,7 +40,8 @@ describe('App Store listing', () => {
           expect(docs.has(url.slice(prefix.length)), url).toBe(true);
           expect(listing.description).toContain(url);
         }
-        expect(listing.marketingUrl).toBe('');
+        // The developer site at the domain root, where AdMob reads app-ads.txt.
+        expect(listing.marketingUrl).toBe('https://tahaozkilinc.github.io/');
       });
     });
   }
