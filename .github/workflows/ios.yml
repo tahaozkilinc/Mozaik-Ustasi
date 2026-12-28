@@ -111,9 +111,12 @@ jobs:
       ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-      ADMOB_IOS_APP_ID: ${{ secrets.ADMOB_IOS_APP_ID }}
-      VITE_ADMOB_IOS_REWARDED: ${{ secrets.ADMOB_IOS_REWARDED }}
-      VITE_ADMOB_IOS_INTERSTITIAL: ${{ secrets.ADMOB_IOS_INTERSTITIAL }}
+      # The game's AdMob ids. They are not secrets (every copy of the app carries them), so
+      # they live here; a secret of the same name replaces one. Only this store job uses
+      # them: simulator and test builds keep Google's test ads.
+      ADMOB_IOS_APP_ID: ${{ secrets.ADMOB_IOS_APP_ID || 'ca-app-pub-9444210842687778~1918101063' }}
+      VITE_ADMOB_IOS_REWARDED: ${{ secrets.ADMOB_IOS_REWARDED || 'ca-app-pub-9444210842687778/8607632498' }}
+      VITE_ADMOB_IOS_INTERSTITIAL: ${{ secrets.ADMOB_IOS_INTERSTITIAL || 'ca-app-pub-9444210842687778/3355305817' }}
     steps:
       - name: Every secret the upload needs is there
         env:

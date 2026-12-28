@@ -85,14 +85,10 @@ Privacy: ${docUrl('privacy', 'en')}`,
     marketingUrl: 'https://tahaozkilinc.github.io/',
     privacyUrl: docUrl('privacy', 'en'),
     whatsNew: `What's new in this version:
-- 648 levels: 36 mosaics in every city.
-- Energy: each level takes one point, and a point comes back every 12 minutes. The first 10 levels and the daily mosaic are always free.
-- Optional reminders when your energy is full, and once a day.
-- Play any finished mosaic again from the album.
-- At night the cities light up: glowing windows and torches by the gates.
-- Softer sounds and gentler music, and the opening animation now has sound.
-- The hourglass stops while the game is paused.
-- Sound no longer drops out after leaving the app and coming back.`,
+- Free with optional ads: watch a short ad for a booster, a second chance or a point of energy when you run out.
+- A short ad now and then between levels, never during play. The first 20 levels have none.
+- Ads ask for your consent where the law requires it; change your choice in Settings.
+- Small fixes and polish.`,
   },
   {
     language: 'Türkçe',
@@ -143,14 +139,10 @@ Gizlilik: ${docUrl('privacy', 'tr')}`,
     marketingUrl: 'https://tahaozkilinc.github.io/',
     privacyUrl: docUrl('privacy', 'tr'),
     whatsNew: `Bu sürümde yenilikler:
-- 648 bölüm: her şehirde 36 mozaik.
-- Enerji: her seviye bir enerji harcar, her 12 dakikada bir enerji geri gelir. İlk 10 seviye ve günün mozaiği her zaman ücretsiz.
-- İsteğe bağlı hatırlatmalar: enerji dolunca ve günde bir kez.
-- Bitirdiğin mozaikleri albümden yeniden oyna.
-- Gece şehirler ışıl ışıl: pencereler yanıyor, kapılarda meşaleler var.
-- Daha yumuşak sesler ve müzik; giriş animasyonu artık sesli.
-- Oyunu duraklatınca kum saati de durur.
-- Uygulamadan çıkıp dönünce sesin kesilmesi düzeltildi.`,
+- Ücretsiz, isteğe bağlı reklamlar: enerjin bitince ya da zorlandığında kısa bir reklam izleyip güçlendirici, ikinci şans ya da enerji kazan.
+- Seviyeler arasında arada bir kısa reklam; oyun sırasında asla. İlk 20 seviyede reklam yok.
+- Reklamlar, yasanın istediği yerlerde iznini sorar; seçimini Ayarlar'dan değiştirebilirsin.
+- Küçük düzeltmeler ve iyileştirmeler.`,
   },
 ];
 
