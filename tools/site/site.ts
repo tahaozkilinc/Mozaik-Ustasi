@@ -19,7 +19,7 @@ export interface SiteOptions {
 
 export { REPO_URL, SUPPORT_FORM_URL } from './links';
 /** The date the privacy policy below took effect; change it with the policy. */
-export const POLICY_DATE = { en: '23 December 2026', tr: '23 Aralık 2026' } as const;
+export const POLICY_DATE = { en: '28 December 2026', tr: '28 Aralık 2026' } as const;
 
 const EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
@@ -164,24 +164,35 @@ const WORDS: Readonly<Record<SiteLang, Words>> = {
       sections: [
         [
           'In short',
-          'Mozaik Master does not collect, share or sell any personal data. There is no account, no tracking and no analytics sent from the game.',
+          'Mozaik Master has no account and sends no data of its own anywhere. The game shows ads through Google AdMob, and AdMob collects some device data to show and measure those ads, as described below. Ads are personalised only if you allow it.',
         ],
         [
           'What stays on your device',
           'Your progress, scores and settings are stored on your device so the game can remember them. They never leave it, and they are deleted when you delete the app.',
         ],
-        ['Internet', 'The current version of the game does not connect to the internet.'],
+        [
+          'Advertising',
+          'The game shows ads from Google AdMob: a short ad now and then between levels, and rewarded ads that you choose to watch for a booster, a second chance or a point of energy.',
+        ],
+        [
+          'What AdMob may collect',
+          "To show, limit and measure ads and to prevent ad fraud, AdMob may collect the device's advertising identifier (on iPhone and iPad only if you allow tracking when the system asks), your IP address and the approximate location it reveals, information about the device and app such as the model, system version and language, and how you interact with ads, such as views and taps. Google processes this data under its own privacy policy: https://policies.google.com/privacy and https://policies.google.com/technologies/ads",
+        ],
+        [
+          'Your choices',
+          'On iPhone and iPad the system asks whether the game may track you; if you say no, the advertising identifier is not shared and ads are not personalised, and you can change this at any time in iOS Settings > Privacy & Security > Tracking. In the European Economic Area, the United Kingdom and Switzerland the game asks for your consent before ads are personalised, and you can change your choice at any time in the game\'s Settings under "Ad privacy options". Without consent you still see ads, but they are not based on your data.',
+        ],
+        [
+          'Internet',
+          'The game itself needs no internet to play. When the device is online, the ad component connects to Google to load ads.',
+        ],
         [
           'Notifications',
           'If you allow reminders, the game schedules them on your device. No server is involved, and you can turn them off at any time in Settings.',
         ],
         [
-          'Advertising',
-          'The current version shows no ads. If a future version adds ads, this policy will be updated before that version is released, and the game will ask for your consent where the law requires it.',
-        ],
-        [
           'Children',
-          'The game is suitable for all ages. Because it collects no personal data, it collects none from children either.',
+          'The game is suitable for all ages but is not directed at children under 13, and it does not knowingly collect personal data from them. Ads are requested without personalisation where the law requires it.',
         ],
         [
           'Changes',
@@ -265,24 +276,35 @@ const WORDS: Readonly<Record<SiteLang, Words>> = {
       sections: [
         [
           'Kısaca',
-          'Mozaik Master hiçbir kişisel veri toplamaz, paylaşmaz ya da satmaz. Hesap yoktur, takip yoktur ve oyundan hiçbir analitik veri gönderilmez.',
+          "Mozaik Master'da hesap yoktur ve oyun kendisi hiçbir yere veri göndermez. Oyun Google AdMob üzerinden reklam gösterir; AdMob bu reklamları göstermek ve ölçmek için aşağıda anlatılan bazı cihaz verilerini toplar. Reklamlar yalnızca izin verirsen kişiselleştirilir.",
         ],
         [
           'Cihazında kalanlar',
           'İlerlemen, puanların ve ayarların, oyun bunları hatırlasın diye cihazında saklanır. Cihazından hiç çıkmaz ve uygulamayı sildiğinde silinir.',
         ],
-        ['İnternet', 'Oyunun bu sürümü internete bağlanmaz.'],
+        [
+          'Reklamlar',
+          'Oyun Google AdMob reklamları gösterir: seviyeler arasında arada bir kısa bir reklam ve güçlendirici, ikinci şans ya da enerji için kendi isteğinle izlediğin ödüllü reklamlar.',
+        ],
+        [
+          "AdMob'un toplayabildikleri",
+          "AdMob reklamları göstermek, sıklığını sınırlamak, ölçmek ve reklam sahtekarlığını önlemek için şunları toplayabilir: cihazın reklam kimliği (iPhone ve iPad'de yalnızca sistem sorduğunda takibe izin verirsen), IP adresin ve bu adresin gösterdiği yaklaşık konum, model, sistem sürümü ve dil gibi cihaz ve uygulama bilgileri, görüntüleme ve dokunma gibi reklamlarla etkileşimin. Google bu verileri kendi gizlilik politikasına göre işler: https://policies.google.com/privacy ve https://policies.google.com/technologies/ads",
+        ],
+        [
+          'Seçimlerin',
+          'iPhone ve iPad\'de sistem, oyunun seni takip edip edemeyeceğini sorar; hayır dersen reklam kimliği paylaşılmaz ve reklamlar kişiselleştirilmez, bunu istediğin an iOS Ayarlar > Gizlilik ve Güvenlik > Takip bölümünden değiştirebilirsin. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre\'de oyun, reklamları kişiselleştirmeden önce iznini sorar; seçimini istediğin an oyunun Ayarlar bölümündeki "Reklam gizlilik seçenekleri"nden değiştirebilirsin. İzin vermezsen de reklam görürsün, ama bu reklamlar verilerine dayanmaz.',
+        ],
+        [
+          'İnternet',
+          "Oyunu oynamak için internet gerekmez. Cihaz çevrimiçiyken reklam bileşeni reklam yüklemek için Google'a bağlanır.",
+        ],
         [
           'Bildirimler',
           'Hatırlatmalara izin verirsen oyun bunları cihazında kurar. Hiçbir sunucu kullanılmaz ve Ayarlar’dan istediğin an kapatabilirsin.',
         ],
         [
-          'Reklamlar',
-          'Bu sürümde reklam yoktur. İleride bir sürüme reklam eklenirse bu politika o sürüm yayımlanmadan önce güncellenir ve oyun, yasanın gerektirdiği yerlerde iznini ister.',
-        ],
-        [
           'Çocuklar',
-          'Oyun her yaşa uygundur. Hiçbir kişisel veri toplamadığı için çocuklardan da veri toplamaz.',
+          'Oyun her yaşa uygundur ama 13 yaşından küçük çocuklara yönelik değildir ve onlardan bilerek kişisel veri toplamaz. Yasanın gerektirdiği yerlerde reklamlar kişiselleştirilmeden istenir.',
         ],
         [
           'Değişiklikler',

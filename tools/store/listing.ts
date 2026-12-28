@@ -69,9 +69,9 @@ SOMETHING NEW EVERY DAY
 Come back for the daily mosaic, daily gifts and your master's streak. Energy refills within the hour on its own, and the daily mosaic is always free.
 
 MADE FOR EVERYONE
-- Plays fully offline, no account needed
-- No ads and no in-app purchases in this version
-- Your progress stays on your device; no data is collected
+- Plays offline, no account needed
+- Free to play with optional ads: watch one for a booster, a second chance or a point of energy; no in-app purchases
+- Your progress stays on your device; ads ask for your consent where the law requires it
 - 13 languages
 - Colour-blind mode: every colour also carries its own motif
 - Optional reminders, set on your device only
@@ -127,9 +127,9 @@ HER GÜN YENİ BİR ŞEY
 Günün mozaiği, günlük hediyeler ve usta serin için her gün geri gel. Enerji bir saat içinde kendiliğinden dolar; günün mozaiği her zaman ücretsizdir.
 
 HERKES İÇİN
-- Tamamen internetsiz oynanır, hesap gerekmez
-- Bu sürümde reklam ve uygulama içi satın alma yok
-- İlerlemen cihazında kalır; hiçbir veri toplanmaz
+- İnternetsiz de oynanır, hesap gerekmez
+- Ücretsiz; isteğe bağlı reklam izleyerek güçlendirici, ikinci şans ya da enerji kazanırsın; uygulama içi satın alma yok
+- İlerlemen cihazında kalır; reklamlar, yasanın istediği yerlerde iznini sorar
 - 13 dil
 - Renk körlüğü modu: her rengin taşında ayrıca kendi motifi var
 - İsteğe bağlı hatırlatmalar, yalnızca cihazında kurulur
