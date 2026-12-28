@@ -161,7 +161,7 @@ Mozaik Master is a single-player tile-matching puzzle for teens and adults who e
 No sign-in, no setup and no sample files are needed. Open the app and tap Level 1 (the red Play button). A short tutorial shows the rule: tap a free tile on the board to move it into the tray at the bottom; three tiles of one colour clear. Clear the board to win; the level is lost when the five tray slots fill without a triple. Boosters (Undo, Shuffle, Extra slot, Master's hand) sit under the tray. Each level from Level 11 on uses 1 energy; energy refills by itself (1 point every 12 minutes, 5 at most) or with coins earned in play, and the Daily mosaic is always free. From the home screen: Cities (18 cities, 648 levels), Album (finished mosaics), Daily mosaic (one new puzzle a day), Bazaar (explains that coins and boosters are earned by playing), Settings (language, sound, music, vibration, colour-blind mode, reminders).
 
 4. EXTERNAL SERVICES
-None. The app makes no network requests and has no server, login, analytics, advertising or AI service. Progress is saved on the device only. Optional reminders (energy full again, the daily gift) are local notifications scheduled on the device, requested only after the fifth level or from the energy card. Music and sounds are generated inside the app.
+Advertising only: Google AdMob (Google Mobile Ads SDK with Google's User Messaging Platform). Rewarded ads are optional and offered for a booster, a second chance after a lost level, or 1 energy when energy runs out; an interstitial ad may show between levels, never during play, from Level 21 on and at most every third level. In the EEA, the UK and Switzerland Google's consent form appears before ads are personalised; the iOS App Tracking Transparency prompt appears before any ad is requested, and ads are not personalised if the player declines. The choice can be changed in Settings > Ad privacy options. The game has no server, login, analytics or AI service; progress is saved on the device only. Optional reminders (energy full again, the daily gift) are local notifications scheduled on the device. Music and sounds are generated inside the app.
 
 5. REGIONAL DIFFERENCES
 None. The app works the same in every region. It follows the device language (13 languages) and the sky follows the device clock (day and night).
@@ -170,4 +170,4 @@ None. The app works the same in every region. It follows the device language (13
 Not applicable. All art is original, drawn by the app in code in the style of traditional tile work; no photos, logos or protected material are used. The fonts are licensed under the SIL Open Font License.
 
 7. IN-APP PURCHASES
-None. Nothing can be bought with money. Coins and boosters are only earned by playing.`;
+None. Nothing can be bought with money. Coins and boosters are earned by playing or by watching an optional rewarded ad.`;
