@@ -213,6 +213,28 @@ jobs:
             -derivedDataPath build DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
             CODE_SIGNING_ALLOWED=NO archive | tail -30
 
+      # A static library is linked into the app's own binary when it is built, so a copy of
+      # it under Frameworks/ is dead weight that cannot be signed, and App Store Connect
+      # refuses the whole upload over it ("GoogleMobileAds ... is not properly signed").
+      # Dynamic frameworks are kept: the app loads them when it starts.
+      - name: Leave out static libraries copied into the app
+        run: |
+          frameworks="$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app/Frameworks"
+          [ -d "$frameworks" ] || { echo "no Frameworks folder"; exit 0; }
+          for fw in "$frameworks"/*.framework; do
+            [ -e "$fw" ] || continue
+            name=$(basename "$fw" .framework)
+            binary="$fw/$name"
+            kind=$(file -b "$binary" 2>/dev/null || echo missing)
+            echo "$name: $kind"
+            if [[ "$kind" == *"dynamically linked shared library"* ]]; then continue; fi
+            if [[ "$kind" == *"ar archive"* || "$kind" == *"object"* ]]; then
+              echo "::notice::Removing $name.framework: a static library, already linked into the app"
+              rm -rf "$fw"
+            fi
+          done
+          ls -la "$frameworks"
+
       - name: Check what is in the app
         run: |
           app="$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
