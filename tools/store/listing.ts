@@ -85,9 +85,9 @@ Privacy: ${docUrl('privacy', 'en')}`,
     marketingUrl: 'https://tahaozkilinc.github.io/',
     privacyUrl: docUrl('privacy', 'en'),
     whatsNew: `What's new in this version:
-- Free with optional ads: watch a short ad for a booster, a second chance or a point of energy when you run out.
-- A short ad now and then between levels, never during play. The first 20 levels have none.
-- Ads ask for your consent where the law requires it; change your choice in Settings.
+- A step-by-step lesson in the first two levels: a hand shows which stone to take and why.
+- A "How to play" card before the first level, and again any time from the pause menu.
+- Reminders now tell you what is waiting: full energy, which gift day is ready, how much of your city is rebuilt.
 - Small fixes and polish.`,
   },
   {
@@ -139,9 +139,9 @@ Gizlilik: ${docUrl('privacy', 'tr')}`,
     marketingUrl: 'https://tahaozkilinc.github.io/',
     privacyUrl: docUrl('privacy', 'tr'),
     whatsNew: `Bu sürümde yenilikler:
-- Ücretsiz, isteğe bağlı reklamlar: enerjin bitince ya da zorlandığında kısa bir reklam izleyip güçlendirici, ikinci şans ya da enerji kazan.
-- Seviyeler arasında arada bir kısa reklam; oyun sırasında asla. İlk 20 seviyede reklam yok.
-- Reklamlar, yasanın istediği yerlerde iznini sorar; seçimini Ayarlar'dan değiştirebilirsin.
+- İlk iki seviyede adım adım ders: bir el hangi taşı alacağını ve nedenini gösterir.
+- İlk seviyeden önce "Nasıl oynanır?" kartı; duraklatma menüsünden istediğin zaman yeniden açılır.
+- Bildirimler artık neyin beklediğini söyler: enerjin doldu, kaçıncı gün hediyen hazır, şehrinin ne kadarı tamamlandı.
 - Küçük düzeltmeler ve iyileştirmeler.`,
   },
 ];

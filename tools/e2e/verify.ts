@@ -183,12 +183,75 @@ async function waitForLevel(page: Page, number: number): Promise<void> {
 /** Cards for a new tile or booster open with the level; each is read and closed. */
 async function dismissTips(page: Page): Promise<string[]> {
   const titles: string[] = [];
+  if ((await page.getByTestId('howto-dialog').count()) > 0) {
+    titles.push(await page.getByTestId('howto-dialog').locator('h2').innerText());
+    await page.getByTestId('howto-ok').click();
+    await page.waitForTimeout(300);
+  }
   while ((await page.getByTestId('tip-dialog').count()) > 0) {
     titles.push(await page.getByTestId('tip-dialog').locator('h2').innerText());
     await page.getByTestId('tip-ok').click();
     await page.waitForTimeout(300);
   }
   return titles;
+}
+
+/**
+ * A new player's level 1: the rules card opens first and once; then a hand points at a
+ * tile it is safe to take, and the pause panel opens the rules again without leaving.
+ */
+async function checkLesson(page: Page, device: string, mode: RevealMode): Promise<void> {
+  const card = page.getByTestId('howto-dialog');
+  await card.waitFor({ timeout: UI_TIMEOUT_MS });
+  record(`${device} ${mode}: the rules card opens before level 1`, true);
+  await page.getByTestId('howto-ok').click();
+  await waitForLevel(page, 1);
+  record(
+    `${device} ${mode}: the rules card is remembered`,
+    (await readSave(page)).seenTips.includes('howto'),
+  );
+  const hand = page.getByTestId('coach-hand');
+  const handShown = await hand.evaluate((el) => !el.classList.contains('hidden'));
+  const box = await hand.boundingBox();
+  const state = await gameState(page);
+  const pointed = box
+    ? await page.evaluate(
+        ({ x, y }) => {
+          const game = window.__mozaikTest?.game();
+          if (!game) return -1;
+          let best = -1;
+          let bestDistance = Infinity;
+          game.state().stacks.forEach((_, i) => {
+            const p = game.tapPoint(i);
+            if (!p) return;
+            const d = Math.hypot(p.x - x, p.y - y);
+            if (d < bestDistance) {
+              bestDistance = d;
+              best = i;
+            }
+          });
+          return bestDistance < 40 ? best : -1;
+        },
+        // The fingertip is at the top left of the drawing (see .coach-hand).
+        { x: box.x + 12, y: box.y - 4 },
+      )
+    : -1;
+  record(
+    `${device} ${mode}: a hand points at a tile to take in level 1`,
+    handShown && pointed >= 0 && state.stacks[pointed] !== undefined,
+    `stack ${pointed}`,
+  );
+  await page.getByTestId('pause').click();
+  await page.getByTestId('pause-howto').click();
+  await card.waitFor({ timeout: UI_TIMEOUT_MS });
+  await page.getByTestId('howto-ok').click();
+  await page.waitForTimeout(300);
+  record(
+    `${device} ${mode}: the pause panel shows the rules again and play goes on`,
+    (await page.getByTestId('howto-dialog').count()) === 0 &&
+      (await gameState(page)).status === 'playing' &&
+      (await gameState(page)).moves === 0,
+  );
 }
 
 async function winLevel(
@@ -224,8 +287,10 @@ async function playOpeningLevels(
   mode: RevealMode,
   device: string,
   curated: boolean,
+  firstTime = false,
 ): Promise<void> {
   await page.getByTestId('play').click();
+  if (firstTime) await checkLesson(page, device, mode);
   let interstitials = 0;
   for (let number = 1; number <= AUTOPLAY_LEVELS; number++) {
     if (number > 1) {
@@ -294,7 +359,7 @@ async function deviceRun(
   await shot(page, device.name, 'home-start', curated);
   await layoutCheck(page, `${device.name} home`);
   await stageCheck(page, device.name);
-  await playOpeningLevels(page, 'classic', device.name, curated);
+  await playOpeningLevels(page, 'classic', device.name, curated, true);
   await page.getByTestId('win-home').click();
   await page.waitForTimeout(500);
   await shot(page, device.name, 'home-after-5', curated);
@@ -817,6 +882,7 @@ async function slideOffRun(browser: Browser, url: string): Promise<void> {
   const page = await openPage(browser, PRIMARY.options);
   await page.goto(url);
   await page.getByTestId('play').click();
+  await waitForLevel(page, 1);
   await waitSettled(page);
   const first = solution(1, 'classic')[0]!;
   const point = await page.evaluate((index) => window.__mozaikTest?.game()?.tapPoint(index), first);

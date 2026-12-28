@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ENERGY_REFILL_MS } from './energy';
-import { planReminders } from './reminders';
+import { LEVELS_PER_CITY } from './meta';
+import { planReminders, reminderFacts } from './reminders';
 import { createDefaultSave, type SaveData } from './save';
 
 const player = (change: Partial<SaveData> = {}): SaveData => {
@@ -63,5 +64,43 @@ describe('reminders', () => {
       }
       expect(new Set(plan.map((r) => r.id)).size).toBe(plan.length);
     }
+  });
+
+  it("fills each reminder with the player's own numbers", () => {
+    const now = new Date(2026, 5, 10, 14, 0);
+    const facts = reminderFacts(player(), now);
+    expect(facts.level).toBe(6);
+    expect(facts.left).toBe(LEVELS_PER_CITY - 5);
+    expect(facts.percent).toBe(Math.round((5 / LEVELS_PER_CITY) * 100));
+    expect(facts.done).toBe(5);
+    expect(facts.energy).toBe(5);
+
+    // Each daily note says something new: the gift row, where they left off, the city.
+    const plan = planReminders(player({ energy: 1, energyAt: now.getTime() }), now);
+    expect(plan.filter((r) => r.kind === 'daily').map((r) => r.text)).toEqual([
+      'daily.gift',
+      'daily.progress',
+      'daily.city',
+    ]);
+    expect(plan.find((r) => r.kind === 'energy')?.text).toBe('energy');
+    expect(plan.filter((r) => r.kind === 'comeback').map((r) => r.text)).toEqual([
+      'comeback.level',
+      'comeback.week',
+    ]);
+  });
+
+  it('names the gift day that will be waiting, and a city close to done', () => {
+    const now = new Date(2026, 5, 10, 14, 0);
+    // Gift claimed today on day 3 of the row: tomorrow's note offers day 4.
+    const claimed = player({ giftDate: '2026-06-10', giftDay: 2 });
+    const tomorrow = planReminders(claimed, now).find((r) => r.kind === 'daily');
+    expect(tomorrow?.facts.giftDay).toBe(4);
+
+    const nearly = Array.from({ length: LEVELS_PER_CITY - 3 }, (_, i) => i + 1);
+    const almost = planReminders(player({ completedLevels: nearly }), now).find(
+      (r) => r.kind === 'daily',
+    );
+    expect(almost?.text).toBe('daily.almost');
+    expect(almost?.facts.left).toBe(3);
   });
 });

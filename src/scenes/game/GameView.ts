@@ -335,6 +335,11 @@ export class GameView {
     return mosaic.y + mosaic.size - HINT_INSET;
   }
 
+  /** The basket's frame in CSS pixels of the canvas, for the first lessons. */
+  basketBox(): { x: number; y: number; w: number; h: number } | null {
+    return this.layout ? { ...this.layout.basket } : null;
+  }
+
   /** Centre of a stack's top tile in CSS pixels of the canvas, or null when it is empty. */
   tapPoint(stackIndex: number): Point | null {
     if (!this.layout || !this.state.stacks[stackIndex]?.length) return null;

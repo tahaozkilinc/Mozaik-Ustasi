@@ -45,7 +45,7 @@ export interface WinSummary {
 
 export type WinChoice = 'next' | 'home';
 export type FailChoice = 'ad' | 'coins' | 'retry' | 'home';
-export type PauseChoice = 'resume' | 'restart' | 'home';
+export type PauseChoice = 'resume' | 'restart' | 'home' | 'howto';
 
 function rewardLine(iconName: IconName, text: string, testId?: string): HTMLElement {
   const line = h('div', {
@@ -364,6 +364,11 @@ export function showPausePanel(ctx: AppContext, streakAtStake = 0): Promise<Paus
           icon: 'restart',
           wide: true,
           testId: 'pause-restart',
+        }),
+        button(t('howto.replay'), () => close('howto'), {
+          wide: true,
+          small: true,
+          testId: 'pause-howto',
         }),
         button(t('common.home'), () => close('home'), {
           wide: true,

@@ -40,7 +40,7 @@ import {
 } from '../../core/profile';
 import { createRng } from '../../core/rng';
 import { breakStreak, chestStatus, streakAfterWin, streakBonus } from '../../core/rewards';
-import { solveLevel } from '../../core/solver';
+import { COACHED_LEVELS, coachStep } from '../../core/coach';
 import { BOOSTER_UNLOCK_LEVEL, boosterUnlocked, GOLD_TILE_COINS, tipsFor } from '../../core/tips';
 import { shouldShowInterstitial } from '../../core/adPolicy';
 import { LEVEL_COUNT, levelByNumber } from '../../levels';
@@ -55,6 +55,8 @@ import { cityPattern } from '../../ui/ornament';
 import { CITY_TONES } from '../../ui/theme';
 import { acquireBooster, watchRewarded } from './boosterFlow';
 import { GameView, type ViewCue } from './GameView';
+import { CoachOverlay } from './coachOverlay';
+import { showHowToDialog } from './howtoDialog';
 import { HintBanner } from './hints';
 import { showFailPanel, showPausePanel, showWinPanel } from './panels';
 import { showTipDialog } from './tipDialog';
@@ -65,8 +67,9 @@ export type GameTarget =
 
 const MAX_DEVICE_PIXEL_RATIO = 3;
 /** Onboarding levels that ring the next good move while the player follows it. */
-const GUIDED_LEVELS = 2;
-const GUIDED_MOVES = 3;
+/** How long the lesson's timed lines stay. */
+const COACH_SHORT_MS = 2800;
+const COACH_LONG_MS = 4600;
 const HINT_SHORT_MS = 3200;
 const HINT_LONG_MS = 4500;
 const INTRO_MS = 2600;
@@ -166,7 +169,10 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
     attrs: { role: 'img', 'aria-label': t('a11y.board'), 'data-testid': 'board' },
   });
   const hint = new HintBanner();
-  const host = h('div', { className: 'game-canvas-host' }, canvas, hint.element);
+  const coach = new CoachOverlay();
+  const host = h('div', { className: 'game-canvas-host' }, canvas, coach.element, hint.element);
+  /** Set by the lesson below: moves the hand when the board is laid out again. */
+  let relayCoach = (): void => undefined;
   const boosterButtons = new Map<BoosterKind, HTMLButtonElement>();
   const boosterBar = h('nav', { className: 'booster-bar' });
   for (const kind of BOOSTER_KINDS) {
@@ -273,6 +279,7 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
     if (width === 0 || height === 0) return;
     view.resize(width, height, renderScale(MAX_DEVICE_PIXEL_RATIO));
     hint.anchor(view.hintBottom());
+    relayCoach();
   };
   // Leaving the app (a call, the home button) stops the combo clock like the pause button.
   const onVisibility = (): void => {
@@ -285,18 +292,56 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
   window.addEventListener(STAGE_EVENT, fitCanvas);
 
   // ---- onboarding ------------------------------------------------------------------
-  const guide =
-    !isDaily && definition.number <= GUIDED_LEVELS ? solveLevel(level, { mode }).moves : [];
-  let guideOnTrack = guide.length > 0;
-  const updateGuide = (): void => {
-    const nextMove = guide[state.moves];
-    const active = guideOnTrack && state.moves < GUIDED_MOVES && nextMove !== undefined;
-    view.setHint(active ? nextMove : -1);
+  // Levels 1 and 2 are a lesson: a hand points at the tile to take and a line says why,
+  // worked out again after every move (core/coach.ts). Level 1 walks through the first
+  // triple; after that, and in level 2, the coach speaks only when the basket fills up.
+  const coached = !isDaily && definition.number <= COACHED_LEVELS;
+  let taught = definition.number > 1;
+  /** A timed message is showing; the coach waits for it. */
+  let coachPaused = false;
+  const updateCoach = (): void => {
+    if (!coached) return;
+    if (finished || state.status !== 'playing') {
+      coach.hide();
+      view.setHint(-1);
+      if (!coachPaused) hint.hide();
+      return;
+    }
+    if (coachPaused) return;
+    const step = coachStep(state, taught);
+    const at = step && step.stack >= 0 ? view.tapPoint(step.stack) : null;
+    coach.point(at);
+    view.setHint(step && step.stack >= 0 ? step.stack : -1);
+    const warning = step?.kind === 'basketWarn' || step?.kind === 'lastSlot';
+    coach.outline(warning ? view.basketBox() : null, true);
+    hint.element.classList.toggle('alarm', step?.kind === 'lastSlot');
+    if (step) hint.show(t(`coach.${step.kind}`));
+    else hint.hide();
   };
-  updateGuide();
-  if (!isDaily && definition.number === 1) hint.show(t('game.hintTap'));
-  else if (!isDaily && definition.number === 2) hint.show(t('game.hintBasket'), HINT_LONG_MS);
-  else if (mode === 'orderedReveal' && !isDaily && definition.number <= 3) {
+  /** A message that holds the coach for a moment, then hands back to it. */
+  const coachSay = (text: string, ms: number, basket = false): Promise<void> => {
+    coachPaused = true;
+    coach.point(null);
+    view.setHint(-1);
+    coach.outline(basket ? view.basketBox() : null);
+    hint.element.classList.remove('alarm');
+    hint.show(text);
+    return new Promise((resolve) =>
+      window.setTimeout(() => {
+        coachPaused = false;
+        coach.outline(null);
+        updateCoach();
+        resolve();
+      }, ms),
+    );
+  };
+  if (coached) hint.element.classList.add('coach-line');
+  relayCoach = updateCoach;
+  if (coached && definition.number === 2) {
+    void coachSay(t('coach.level2'), COACH_LONG_MS, true);
+  } else if (coached) {
+    updateCoach();
+  } else if (mode === 'orderedReveal' && !isDaily && definition.number <= 3) {
     hint.show(t('game.hintOrdered'), HINT_LONG_MS);
   } else if (!isDaily && definition.number === VEILED_FROM_LEVEL) {
     hint.show(t('game.hintVeiled'), HINT_LONG_MS + 1500);
@@ -306,6 +351,12 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
 
   /** Cards for anything new on this board come first; the level notices follow them. */
   async function openLevel(): Promise<void> {
+    // The very first level opens with the rules on one card, once.
+    if (!isDaily && definition.number === 1 && !ctx.save.seenTips.includes('howto')) {
+      await showHowToDialog(ctx);
+      ctx.update((save) => markTipsSeen(save, ['howto']));
+      if (finished) return;
+    }
     const tips = tipsFor(definition, unlockLevel, ctx.save.seenTips);
     for (const tip of tips) {
       if (finished) return;
@@ -371,14 +422,14 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
     state = transition.state;
     view.apply(transition, previous);
     if (previous.moves === 0 && state.moves > 0) dismissIntro();
-    if (definition.number === 1 && !isDaily) {
-      if (previous.moves === 0 && state.moves === 1) hint.hide();
-      if (
-        transition.events.some((e) => e.type === 'tripleResolved') &&
-        previous.paintedPerColor.every((n) => n === 0)
-      ) {
-        hint.show(t('game.hintTriple'), HINT_SHORT_MS);
-      }
+    if (coached && !taught && transition.events.some((e) => e.type === 'tripleResolved')) {
+      // The first triple of the first level: say what just happened, then hand over.
+      taught = true;
+      void coachSay(t('coach.painted'), COACH_SHORT_MS).then(() =>
+        state.status === 'playing' ? coachSay(t('coach.yourTurn'), COACH_LONG_MS, true) : undefined,
+      );
+    } else {
+      updateCoach();
     }
     if (state.status === 'won' || state.status === 'lost') void settleOutcome();
   };
@@ -419,9 +470,7 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
       explainBlocked(stack);
       return;
     }
-    if (guide[state.moves] !== stack) guideOnTrack = false;
     commit(transition);
-    updateGuide();
   };
   /** A sealed tile does not move: its seal wiggles and the banner says what opens it. */
   const explainBlocked = (stack: number): void => {
@@ -470,8 +519,6 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
     boostersUsed++;
     trackBooster(kind, source);
     commit(transition);
-    guideOnTrack = false;
-    updateGuide();
   }
 
   function trackBooster(kind: BoosterKind, source: BoosterSource): void {
@@ -487,8 +534,10 @@ export function createGameScene(ctx: AppContext, target: GameTarget): Scene {
     const atStake = state.moves > 0 ? streakAtStake() : 0;
     view.hold('pause');
     const choice = await showPausePanel(ctx, atStake);
+    // The rules card keeps the hourglass stopped until it is closed.
+    if (choice === 'howto') await showHowToDialog(ctx);
     view.release('pause');
-    if (choice !== 'resume' && atStake > 0) loseStreak();
+    if (choice !== 'resume' && choice !== 'howto' && atStake > 0) loseStreak();
     if (choice === 'restart') ctx.navigate(currentRoute());
     else if (choice === 'home') ctx.navigate({ name: 'home' });
   }

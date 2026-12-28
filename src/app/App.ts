@@ -8,6 +8,7 @@ import {
   isLocale,
   isRightToLeft,
   type Locale,
+  type Params,
   type Translate,
 } from '../i18n';
 import { FakeAdService } from '../services/ads/FakeAdService';
@@ -19,7 +20,7 @@ import { AudioService, type SoundCue } from '../services/audio/AudioService';
 import { MusicService } from '../services/audio/music/MusicService';
 import { HapticsService, type HapticCue } from '../services/haptics/HapticsService';
 import { createNotificationService } from '../services/notifications/NotificationService';
-import { planReminders } from '../core/reminders';
+import { planReminders, type Reminder } from '../core/reminders';
 import { energyStatus, levelCostsEnergy, spendEnergy } from '../core/energy';
 import { showEnergyDialog } from '../scenes/energy/energy';
 import { ClosedStore } from '../services/purchase/ClosedStore';
@@ -114,10 +115,9 @@ export class App implements AppContext {
       ? planReminders(this.data, new Date()).map((reminder) => ({
           id: reminder.id,
           at: reminder.at,
-          title: this.t(`notify.${reminder.kind}.title`),
-          body: this.t(`notify.${reminder.kind}.body`, {
-            city: this.t(`city.${reminder.city}`),
-          }),
+          // The words are built on the player's own numbers: energy, gift day, city progress.
+          title: this.t(`notify.${reminder.text}.title`, reminderParams(reminder, this.t)),
+          body: this.t(`notify.${reminder.text}.body`, reminderParams(reminder, this.t)),
         }))
       : [];
     void service.replaceAll(notes);
@@ -280,4 +280,21 @@ export class App implements AppContext {
     document.documentElement.dir = isRightToLeft(this.language) ? 'rtl' : 'ltr';
     document.title = this.translate('app.title');
   }
+}
+
+/** The values a reminder's words are filled with. */
+function reminderParams(reminder: Reminder, t: Translate): Params {
+  const { facts } = reminder;
+  return {
+    city: t(`city.${facts.city}`),
+    level: facts.level,
+    left: facts.left,
+    percent: facts.percent,
+    stars: facts.stars,
+    done: facts.done,
+    total: facts.total,
+    energy: facts.energy,
+    day: facts.giftDay,
+    days: facts.giftDays,
+  };
 }

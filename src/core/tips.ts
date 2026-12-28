@@ -15,9 +15,11 @@ export const BOOSTER_UNLOCK_LEVEL: Readonly<Record<BoosterKind, number>> = {
 /** Coins each gold tile pays when its level is won. */
 export const GOLD_TILE_COINS = 3;
 
-export type TipId = `mark.${TileMark}` | `booster.${BoosterKind}`;
+/** `howto` is the rules card before the very first level. */
+export type TipId = `mark.${TileMark}` | `booster.${BoosterKind}` | 'howto';
 
 export const TIP_IDS: readonly TipId[] = [
+  'howto',
   ...TILE_MARKS.map((mark) => `mark.${mark}` as const),
   ...BOOSTER_KINDS.map((kind) => `booster.${kind}` as const),
 ];
