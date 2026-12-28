@@ -82,7 +82,7 @@ Privacy: ${docUrl('privacy', 'en')}`,
     keywords:
       'triple,match3,3 tiles,zen,relaxing,brain,offline,iznik,city,travel,history,art,classic,mahjong',
     supportUrl: docUrl('support', 'en'),
-    marketingUrl: '',
+    marketingUrl: 'https://tahaozkilinc.github.io/',
     privacyUrl: docUrl('privacy', 'en'),
     whatsNew: `What's new in this version:
 - 648 levels: 36 mosaics in every city.
@@ -140,7 +140,7 @@ Gizlilik: ${docUrl('privacy', 'tr')}`,
     keywords:
       'üçlü,çini,iznik,zeka,rahatlatıcı,internetsiz,şehir,tarih,sanat,klasik,eşleştir,3lü,oyun,bulmaca',
     supportUrl: docUrl('support', 'tr'),
-    marketingUrl: '',
+    marketingUrl: 'https://tahaozkilinc.github.io/',
     privacyUrl: docUrl('privacy', 'tr'),
     whatsNew: `Bu sürümde yenilikler:
 - 648 bölüm: her şehirde 36 mozaik.
