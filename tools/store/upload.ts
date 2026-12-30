@@ -793,6 +793,65 @@ async function inspect(app: Resource, info: Resource, versionId: string): Promis
  * Sends the version to App Review: one review submission holding this version, then
  * submitted. A submission left open earlier is reused. Stops if no build is attached.
  */
+/**
+ * The age rating form must say the app shows ads (Apple's "Advertising" descriptor); App
+ * Review stops a submission whose form says otherwise. Every app information record that
+ * is not the live one is set, so the version waiting for review carries the answer.
+ */
+async function fillAgeRating(appId: string): Promise<void> {
+  const infos = await list(`/v1/apps/${appId}/appInfos`);
+  const live = new Set(['READY_FOR_DISTRIBUTION', 'READY_FOR_SALE']);
+  const pending = infos.filter(
+    (i) => !live.has(text(i.attributes.state)) && !live.has(text(i.attributes.appStoreState)),
+  );
+  for (const info of pending.length ? pending : infos) {
+    const declaration = await one(`/v1/appInfos/${info.id}/ageRatingDeclaration`);
+    const state = text(info.attributes.state) || text(info.attributes.appStoreState);
+    if (!declaration) {
+      say(`- age rating (${state}): no form found`);
+      continue;
+    }
+    const fields = Object.keys(declaration.attributes);
+    if (!fields.includes('advertising')) {
+      say(`- age rating (${state}): no "advertising" field; fields: ${fields.join(', ')}`);
+      continue;
+    }
+    if (declaration.attributes.advertising === true) {
+      say(`- age rating (${state}): Advertising is already Yes`);
+      continue;
+    }
+    say(`- age rating (${state}): set Advertising to Yes (the game shows ads)`);
+    if (DRY_RUN) continue;
+    await write('PATCH', `/v1/ageRatingDeclarations/${declaration.id}`, {
+      data: {
+        type: 'ageRatingDeclarations',
+        id: declaration.id,
+        attributes: { advertising: true },
+      },
+    });
+  }
+}
+
+/**
+ * A submission App Review stopped (UNRESOLVED_ISSUES) goes back in once the form is put
+ * right; the version in it keeps its build.
+ */
+async function resubmitStopped(appId: string): Promise<boolean> {
+  const stopped = await list(
+    `/v1/reviewSubmissions?filter[app]=${appId}&filter[platform]=IOS&filter[state]=UNRESOLVED_ISSUES`,
+  );
+  const submission = stopped[0];
+  if (!submission) return false;
+  say('- a submission App Review stopped is waiting: send it again');
+  if (DRY_RUN) return true;
+  await write('PATCH', `/v1/reviewSubmissions/${submission.id}`, {
+    data: { type: 'reviewSubmissions', id: submission.id, attributes: { submitted: true } },
+  });
+  const after = await one(`/v1/reviewSubmissions/${submission.id}`);
+  say(`- sent again: the submission is now ${text(after?.attributes.state) || 'submitted'}`);
+  return true;
+}
+
 async function submitForReview(appId: string, versionId: string, versionString: string) {
   const build = await one(`/v1/appStoreVersions/${versionId}/build`);
   if (!build) {
@@ -837,6 +896,9 @@ async function main(): Promise<void> {
   const app = (await list(`/v1/apps?filter[bundleId]=${BUNDLE_ID}`))[0];
   if (!app) throw new Error(`No app with bundle id ${BUNDLE_ID}`);
   await inspectSale(app.id);
+  say('');
+  say('### Age rating');
+  await fillAgeRating(app.id);
   const versions = await list(`/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=20`);
   let version = versions.find(
     (v) =>
@@ -865,6 +927,7 @@ async function main(): Promise<void> {
     });
     version = created!.data;
   }
+  if (!version && SUBMIT && (await resubmitStopped(app.id))) return;
   if (!version) {
     throw new Error(
       `No iOS version can be edited now (${versions.map((v) => `${text(v.attributes.versionString)}: ${text(v.attributes.appStoreState)}`).join(', ')})`,
